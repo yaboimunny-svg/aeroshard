@@ -844,7 +844,7 @@ function build(){glitch();
   R.keys=n;
   if(!R.demo&&d>9)for(let j=0;j<(d>48?2:1);j++)if(rnd()<Math.min(.65,.3+d*.004)){const c=pick(all.filter(c=>c.k==='stone'&&R.grid[ix(c.x,c.y)]===c&&Math.hypot(c.x-R.sx,c.y-R.sy)>2));if(c)Object.assign(c,mk(c.x,c.y,'malware'))}
   if(!R.demo&&d>2&&rnd()<.12){const c=pick(all.filter(c=>c.k!=='key'&&far(c)>.5));if(c)Object.assign(c,mk(c.x,c.y,'star'))}}
- for(let j=gk==='dark'||gk==='swarm'?3:gk==='bonus'?0:1;j-->0&&!R.demo&&all.filter(c=>c.k==='charger').length<=j;){const c=pick(all.filter(c=>c.k==='stone'&&R.grid[ix(c.x,c.y)]===c));if(c)Object.assign(c,mk(c.x,c.y,'charger'))}
+ for(let j=gk==='dark'||gk==='swarm'||gk==='maze'?3:gk==='bonus'?0:1;j-->0&&!R.demo&&all.filter(c=>c.k==='charger').length<=j;){const c=pick(all.filter(c=>c.k==='stone'&&R.grid[ix(c.x,c.y)]===c));if(c)Object.assign(c,mk(c.x,c.y,'charger'))}
  for(const p of R.sp){p.x=R.sx+rnd(-.2,.2);p.y=R.sy+rnd(-.2,.2);p.tr=[];p.gl=null;p.last=null;p.tg=null;p.th=0}
  fit();if(!R.demo){
   if(d>V.best.depth)V.best.depth=d;
