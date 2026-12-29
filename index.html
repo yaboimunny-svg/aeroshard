@@ -1655,7 +1655,7 @@ function draw(dt){
   for(let i=2;i<t.length;i+=2){const a=scr(t[i-2],t[i-1]),b=scr(t[i],t[i+1]),u=i/t.length;g.strokeStyle=R.lance>0?'#a8ff5a':Z.lt&&!gx?mix(sp.g,'#08283d',.25):gx?`hsl(${190+((T*90+i*9)%140)} 100% 72%)`:sp.g;g.globalAlpha=u*(gx?.9:.6);g.lineWidth=z*u*1.1;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.globalAlpha=1;
   const[x,y]=scr(p.x,p.y);g.save();g.translate(x,y);g.rotate(p.a+PI/4);
   if(p.type==='sol')glow(g,0,0,z*3,'#ffd23d','c0');if(p.life&&p.life<2)g.globalAlpha=.35+.35*Math.sin(T*20);
-  const ga=g.globalAlpha;g.rotate(-p.a-PI/4);shardArt(p.type,p.slow>0?'#a8dcff':sp.g,p.a+PI/4,z*1.42);
+  const ga=g.globalAlpha;g.rotate(-p.a-PI/4);shardArt(p.type,p.slow>0?'#a8dcff':sp.g,p.a+PI/4,z*.95);
   g.globalAlpha=ga;g.rotate(p.a+PI/4);
   if(R.over>0||p.boost>0){g.strokeStyle='#fff';g.lineWidth=1.5;g.globalAlpha=.6;g.beginPath();g.arc(0,0,z*2,-.8,.8);g.stroke()}g.restore()}
  for(const p of R.sp)if(p.tg&&p.th>0&&R.phase==='play'&&!R.beacon&&!R.demo&&has(p,'smart')){const[x,y]=scr(p.tg.x,p.tg.y),q=r*(.78+.08*Math.sin(T*6));g.lineCap='round';for(const[c,w]of[[Z.lt?'#06331f':'#00000099',5],['#4dffa8',2.4]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){g.moveTo(x+a*q,y+b*q*.55);g.lineTo(x+a*q,y+b*q);g.lineTo(x+a*q*.55,y+b*q)}g.stroke()}}
