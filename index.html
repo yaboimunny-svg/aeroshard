@@ -1539,28 +1539,70 @@ const ART={
   for(let i=0;i<9;i++){const a=w*(i<5?.02+i*.045:.8+(i-5)*.055),b=h*(.86-.05*(i%3)),r=m*.007;y.fillStyle='#e8dcc0';y.fillRect(a-r,b,r*2,h);glow(y,a,b-r*2,m*.045,'#ffd26a','dd');y.fillStyle='#fff6d0';y.beginPath();y.ellipse(a,b-r*1.8,r*.7,r*1.9,0,0,TAU);y.fill()}
   const im=y.getImageData(0,0,w,h),d=im.data,B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];for(let i=0;i<d.length;i+=4){const p=i/4,X=p%w,Y=p/w|0,t=(B[(Y&3)*4+(X&3)]/16-.47)*40;for(let j=0;j<3;j++)d[i+j]=Math.round((d[i+j]+t)/40)*40}y.putImageData(im,0,0);for(let i=0;i<11;i++){const Y=n()*h|0,z=1+n()*3|0;y.drawImage(c,0,Y,w,z,(n()-.5)*w*.07,Y,w,z)}x.imageSmoothingEnabled=false;x.drawImage(c,0,0,w*q,h*q);x.imageSmoothingEnabled=true;x.fillStyle='#00000024';for(let i=0;i<H;i+=4)x.fillRect(0,i,W,1.5)}};
 ART.Aeroshard=ART['Frutiger Aero'];
-// each shard type's upper half, nose to tail; the lower half mirrors it
-const SHP={ember:[[1.75,0],[0,.88],[-1.25,0]],maul:[[1.3,0],[1.15,.8],[.1,1.05],[-1,.85],[-1.15,0]],arc:[[1.95,0],[.35,.42],[.75,1.05],[-.45,.6],[-1.6,1],[-1,0]],blast:[[1.7,0],[.75,.42],[.65,1.15],[-.15,.7],[-1.2,1.05],[-1.05,0]],borer:[[2.2,0],[.45,.5],[.4,.95],[-.35,.62],[-.4,1],[-1.2,.62],[-1.2,0]],seeker:[[1.95,0],[-1,1.12],[-.45,0]],splitter:[[1.75,0],[.25,.45],[-.3,1.2],[-1.5,.95],[-.7,0]],vesper:[[1.45,0],[1.15,.55],[.2,.85],[-.95,.62],[-1.3,0]],gilt:[[1.45,0],[.75,.92],[-.7,.92],[-1.4,0]],wraith:[[1.5,0],[.85,.85],[-.4,.75],[-1.8,1.05],[-1.05,.4],[-1.7,0]],comet:[[1.4,0],[1,.72],[0,.85],[-2.3,.28],[-1.7,0]],quake:[[1.3,0],[.95,.95],[-.2,1.1],[-1.1,.72],[-1.35,0]],reaper:[[1.95,0],[.6,.42],[-.35,1.4],[-.5,.48],[-1.4,.3],[-1.05,0]],rime:[[1.85,0],[.6,.32],[.55,1.05],[-.1,.45],[-1.05,.95],[-1.2,0]],prism:[[1.75,0],[-1.05,1.15],[-1.05,0]],smart:[[1.95,0],[.55,.5],[.15,1.2],[-.55,.75],[-1.4,1],[-.95,0]],sol:[[1.5,0],[.95,.85],[-.25,1.05],[-1.2,.65],[-1.4,0]]};
-/* Shards are soft, puffy gel. Each type's outline is puffed up into a rounded solid once, then shaded at 24 turns with
-   one broad light from above. There are no mirror reflections, so nothing flashes or slides while the shard spins. */
+/* Shards are soft, puffy gel, sculpted from parts. Nose along +x, except the upright ones (SUP), which keep their feet down and lean into the turn.
+   Each is one colour of gel: all the detail is relief. A part is [shape, roundness, lift]; cut: grooves [shape, depth, width];
+   eye: hollows that show the gel's deep tone. Shapes return how far inside a point is. */
+const SHD=(()=>{
+ const C=(...p)=>(x,y)=>{let m=-9;for(let i=0;i<Math.max(1,p.length-1);i++){const a=p[i],b=p[i+1]||a,ex=b[0]-a[0],ey=b[1]-a[1],l=ex*ex+ey*ey,u=l?clamp(((x-a[0])*ex+(y-a[1])*ey)/l,0,1):0;m=Math.max(m,a[2]+(b[2]-a[2])*u-Math.hypot(x-a[0]-ex*u,y-a[1]-ey*u))}return m},
+  P=(r,...p)=>(x,y)=>{let m=1e9,inn=false;for(let q=0,l=p.length-1;q<p.length;l=q++){const[ax,ay]=p[l],[bx,by]=p[q],ex=bx-ax,ey=by-ay,u=clamp(((x-ax)*ex+(y-ay)*ey)/(ex*ex+ey*ey),0,1);m=Math.min(m,(x-ax-ex*u)**2+(y-ay-ey*u)**2);if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inn=!inn}return r+(inn?1:-1)*Math.sqrt(m)},
+  M=(r,...p)=>P(r,...p,...p.slice().reverse().filter(q=>q[1]).map(q=>[q[0],-q[1]])),
+  B=(a,b,r,t=0)=>{const c=Math.cos(t),s=Math.sin(t);return(x,y)=>{const u=x-a,v=y-b,p=(u*c+v*s)/r[0],q=(v*c-u*s)/r[1],m=Math.hypot(p,q);return(1-m)*Math.min(...r)*(m>1?1:1)}},
+  arc=(a,b,r,t0,t1,w0,w1,n=9)=>C(...Array.from({length:n+1},(_,i)=>{const u=i/n,t=t0+(t1-t0)*u;return[a+Math.cos(t)*r,b+Math.sin(t)*r,typeof w0==='function'?w0(u):w0+(w1-w0)*u]})),
+  spin=(n,f,o=0)=>Array.from({length:n},(_,i)=>f(o+i*TAU/n,i)).flat(),pol=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r],
+  star=(n,R,r,f=.03,o=0,sx=1)=>P(f,...Array.from({length:n*2},(_,i)=>{const q=pol(o+i*PI/n,i%2?r:R);return[q[0]*sx,q[1]]})),
+  two=f=>[1,-1].flatMap(f);
+ return{
+ ember:{p:[[star(4,1.5,.55,.22,0,1.12),.75],[star(4,.8,.3,.12,0,1.12),.3,.5]]},
+ maul:{p:[[C([-1.75,0,.2],[.2,0,.2]),.2,.05],[C([-1.68,0,.32],[-1.4,0,.29]),.28,.15],[P(.24,[.12,-1.12],[1.02,-1.12],[1.02,1.12],[.12,1.12]),.5,.25],...two(s=>[[P(.12,[.0,s*.55],[1.14,s*.55],[1.14,s*.76],[.0,s*.76]),.2,.68]])]},
+ arc:{p:[[P(.17,[1.85,.12],[.1,-.9],[.22,-.22],[-1.8,-.32],[-.18,.92],[-.2,.26]),.5],[P(.05,[1.15,.06],[.24,-.5],[.4,-.02],[-1,-.12],[-.3,.5],[-.32,.06]),.2,.42]]},
+ blast:{p:[...spin(6,a=>[[C([...pol(a,.9),.36],[...pol(a,1.1),.3]),.3],[C([...pol(a,1.2),.2],[...pol(a,1.5),.19]),.19,.04]]),[B(0,0,[1.1,1.1]),.95,.12],[star(8,.66,.32,.08),.2,.93]],cut:[[(x,y)=>.05-Math.abs(Math.hypot(x,y)-.86),.12,.05]]},
+ borer:{p:[[P(.14,[-1.75,-.4],[-1.2,-.55],[-1.2,.55],[-1.75,.4]),.4],[P(.14,[-1.12,-.86],[-.72,-.86],[-.72,.86],[-1.12,.86]),.3,.34],[M(.12,[1.85,0],[-.56,.74]),.72,.12]],cut:[-.32,.12,.56,.98,1.36].map(q=>[C([q-.16,-.95,.075],[q+.16,.95,.075]),.2,.07])},
+ seeker:{p:[...two(s=>[[P(.12,[-.2,s*.3],[-1.45,s*1.12],[-1.5,s*.5],[-.95,s*.2]),.3]]),[M(.2,[1.7,0],[.5,.5],[-.9,.42],[-1.15,0]),.62,.15],[B(.42,0,[.44,.44]),.2,.6]],eye:[B(.42,0,[.25,.25])],cut:[-.35,-.68].map(q=>[C([q,-.7,.05],[q,.7,.05]),.16,.05])},
+ // a three-headed hydra: one body, three necks, six eyes
+ splitter:{p:[[C([-1.72,.3,.06],[-1.45,-.08,.15],[-1,0,.36],[-.6,0,.56]),.5],...two(s=>[[C([-.6,s*.18,.34],[-.2,s*.72,.24],[.3,s*.98,.2]),.27,.12],[P(.2,[.18,s*.8],[.62,s*.72],[1.06,s*.92],[1.02,s*1.06],[.5,s*1.28],[.2,s*1.18]),.36,.32]]),[C([-.6,0,.36],[.6,0,.22]),.32,.26],[M(.22,[1.5,.08],[1.05,.28],[.6,.2]),.4,.5]],
+  eye:[[.98,0],[.56,1],[.56,-1]].flatMap(([a,s])=>two(k=>[B(a,s+k*.21,[.14,.115])])),cut:[-1.05,-.78,-.5,-.22,.06].map(q=>[C([q,-.3,.045],[q-.1,0,.045],[q,.3,.045]),.12,.05])},
+ // a firefly: banded tail, two pairs of wings
+ vesper:{p:[[C([-1.3,0,.2],[-.85,0,.46],[-.2,0,.42]),.45,.1],...two(s=>[[B(-.35,s*.86,[.8,.36],-s*.5),.3,.1],[B(.12,s*.92,[.78,.32],s*.95),.3,.3]]),[C([.05,0,.34],[.35,0,.34]),.34,.35],[B(.86,0,[.4,.42]),.4,.3],...two(s=>[[C([1.1,s*.14,.07],[1.5,s*.42,.07],[1.62,s*.46,.12]),.1,.2]])],eye:two(s=>[B(.98,s*.24,[.13,.12])]),cut:[-.98,-.62].map(q=>[C([q,-.6,.06],[q,.6,.06]),.2,.06])},
+ // a thick coin: milled rim, sunken face, raised bar
+ gilt:{up:1,p:[[B(0,0,[1.42,1.54]),.32,.08],[P(.17,[-.17,-.54],[.17,-.54],[.17,.54],[-.17,.54]),.17,.3]],
+  cut:[[(x,y)=>(.76-Math.hypot(x/1.42,y/1.54))*1.4,.24,.1],[(x,y)=>{const m=Math.hypot(x/1.42,y/1.54),a=Math.atan2(y,x)*20/TAU;return m<.86?-1:.1-Math.abs(a-Math.round(a))*.4},.2,.06]],over:1},
+ // a little sheet ghost: round head, stub arms, scalloped hem, two tall eyes
+ wraith:{up:1,p:[[(()=>{const b=C([0,-.42,1.06],[0,.05,1.07],[0,.36,1.08]),l=[-.74,0,.74].map((q,i)=>C([q,i%2?1.13:1.05,.36],[q,.6,.34]));return(x,y)=>Math.max(b(x,y),...l.map(f=>f(x,y)))})(),.8],...two(s=>[[C([s*.85,.02,.24],[s*1.3,.3,.19]),.24,.2]])],
+  eye:two(s=>[B(s*.36,-.42,[.23,.36])]),cut:[-.37,.37].map(q=>[C([q,1.3,.1],[q,.62,.03]),.24,.08])},
+ comet:{p:[...[[0,.32,-2],[.62,.24,-1.6],[-.62,.24,-1.6]].map(([y,r,e])=>[C([.1,y*.6,r+.14],[-.8,y*1.05,r*.8],[e,y*1.3,.05]),.3,y?0:.12]),[B(.62,0,[.98,.92]),.85,.2]],cut:[[B(.98,-.3,[.3,.28]),.22,.12],[B(.42,.42,[.17,.16]),.18,.08]]},
+ // a boulder split by cracks
+ quake:{p:[[P(.22,[1.2,-.35],[1.1,.55],[.35,1.1],[-.6,1.05],[-1.25,.4],[-1.15,-.6],[-.35,-1.1],[.65,-.98]),.55]],cut:[[[.62,.3],[.8,.95]],[[-.4,.42],[-.5,1.3]],[[-.3,-.35],[-1.4,-.3]],[[.35,-.5],[.2,-1.3]]].map(([a,b])=>[C([.1,.05,.13],[...a,.1],[...b,.06]),.42,.11])},
+ // a scythe, blade first
+ reaper:{p:[[C([-1.4,.9,.15],[.15,-.95,.15]),.15,.1],[C([-1.44,.95,.24],[-1.24,.71,.2]),.18,.18],[arc(-.35,.5,1.5,-1.32,.62,u=>.36*(1-u)**.75+.02,0,14),.4,.2],[C([-.12,-.63,.24],[.2,-1.02,.27]),.26,.5]],cut:[[arc(-.35,.5,1.44,-1.05,.3,u=>.06*(1-u)+.02,0),.18,.05]]},
+ rime:{p:[...spin(6,a=>[[C([0,0,.2],[...pol(a,1.45),.19]),.2,.1],...[[.72,.5],[1.1,.32]].flatMap(([r,l])=>two(s=>{const b=pol(a,r),e=pol(a+s*.95,l);return[[C([...b,.16],[b[0]+e[0],b[1]+e[1],.13]),.16]]}))]),[P(.08,...spin(6,a=>[pol(a,.4)],PI/6)),.2,.24]]},
+ // three facets meeting in a point
+ prism:{p:[[M(.18,[1.6,0],[-1.1,1.2]),.5],[M(.08,[.95,0],[-.75,.74]),.2,.42]],cut:[[1.6,0],[-1.1,1.2],[-1.1,-1.2]].map(b=>[C([-.2,0,.075],[...b,.075]),.24,.07])},
+ // a small thinking machine: visor, two eyes, antenna
+ smart:{up:1,p:[[C([0,-1.1,.09],[0,-1.5,.09]),.09],[B(0,-1.62,[.25,.25]),.25,.1],...two(s=>[[C([s*1.3,-.05,.24],[s*1.3,.3,.24]),.24]]),[P(.42,[-.78,-.62],[.78,-.62],[.82,.6],[.42,.86],[-.42,.86],[-.82,.6]),.7,.1],...two(s=>[[B(s*.36,.03,[.19,.25]),.18,.62]])],eye:[P(.24,[-.6,-.24],[.6,-.24],[.6,.3],[-.6,.3])],lit:two(s=>[B(s*.36,.03,[.19,.25])])},
+ sol:{p:[...spin(8,(a,i)=>[[P(.09,pol(a-.3,.85),pol(a,i%2?1.5:1.75),pol(a+.3,.85)),.3]]),[B(0,0,[1.02,1.02]),.9,.2],[B(0,0,[.6,.6]),.4,.82]],cut:[[(x,y)=>.05-Math.abs(Math.hypot(x,y)-.8),.12,.05]]}}})();
 const SHG={},SHN=152,SHT=24;let shBake=0;
-function shardArt(t,c,a,z){const k=t+c,N=SHN,U=N/5.2;let S=SHG[k];
- if(!S){const hf=SHP[t]||SHP.ember,P=[...hf,...hf.slice(1,-1).reverse().map(q=>[q[0],-q[1]])].map(q=>[q[0]*.8,q[1]*.82]),ro=.46,w=.84,d=new Float32Array(N*N);let h=new Float32Array(N*N);
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i-N/2+.5)/U,y=(j-N/2+.5)/U;let m=1e9,inn=false;for(let q=0,l=P.length-1;q<P.length;l=q++){const[ax,ay]=P[l],[bx,by]=P[q],ex=bx-ax,ey=by-ay,u=clamp(((x-ax)*ex+(y-ay)*ey)/(ex*ex+ey*ey),0,1);m=Math.min(m,(x-ax-ex*u)**2+(y-ay-ey*u)**2);if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inn=!inn}d[j*N+i]=ro+(inn?1:-1)*Math.sqrt(m)}
-  const soft=(v,r)=>{for(let n=0;n<2;n++)for(const[p,q]of[[1,N],[N,1]]){const o=new Float32Array(N*N);for(let a=0;a<N;a++)for(let b=0;b<N;b++){let m=0,e=0;for(let f=-r;f<=r;f++){const g=b+f;if(g>=0&&g<N){m+=v[a*q+g*p];e++}}o[a*q+b*p]=m/e}v=o}return v},dd=soft(d,2);
-  for(let i=0;i<N*N;i++){const u=clamp(dd[i]/w,0,1);h[i]=Math.sqrt(1-(1-u)**2)*w*.95}
-  S=SHG[k]={d:dd,h:soft(h,2),f:[],c:[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255)}}
- const st=TAU/SHT,n=((Math.round(a/st)%SHT)+SHT)%SHT;let m=n;
+function shardArt(t,c,a,z){const k=t+c,N=SHN,U=N/5.2,D=SHD[t]||SHD.ember;let S=SHG[k];
+ if(!S){const d=new Float32Array(N*N).fill(-9),e=new Float32Array(N*N),aa=1/U;let h=new Float32Array(N*N);
+  // eight by eight patches, each measuring only the parts that reach it
+  for(let J=0;J<N;J+=8)for(let I=0;I<N;I+=8){const X=(I+4-N/2)/U,Y=(J+4-N/2)/U,near=(l,q)=>D.over?l:(l||[]).filter(e=>(q?e[0]:e)(X,Y)>-9/U),Dp=near(D.p,1),Dc=near(D.cut||[],1),De=near(D.eye),Dl=near(D.lit);if(!Dp.length)continue;
+  for(let j=J;j<J+8;j++)for(let i=I;i<I+8;i++){const x=(i-N/2+.5)/U,y=(j-N/2+.5)/U,n=j*N+i,F=l=>{let v=0;for(const f of l||[])v=Math.max(v,clamp(f(x,y)/aa+.5,0,1));return v},top=([f,r,l=0])=>{const v=f(x,y),u=clamp(v/r,0,1);if(v>d[n])d[n]=v;return v>-aa*2?(v>0?l:0)+Math.sqrt(1-(1-u)**2)*r*.95:0},m=D.over?Dp.length-1:Dp.length;
+   let H=0,K=0;for(let q=0;q<m;q++)H=Math.max(H,top(Dp[q]));
+   for(const[f,p,r]of Dc){const v=clamp(f(x,y)/r,0,1);H-=p*v;K=Math.max(K,v*(D.over?.16:.45))}
+   if(D.over){const v=top(Dp[m]);if(v>H){H=v;K=0}}
+   const o=F(De)*(1-F(Dl));d[n]+=aa*.5;h[n]=Math.max(0,H-o*.1);e[n]=Math.max(K,o)}}
+  for(let r=0;r<2;r++)for(const p of[1,N]){const o=h.slice();for(let i=N;i<N*N-N;i++)o[i]=(h[i-p]+2*h[i]+h[i+p])/4;h=o}
+  S=SHG[k]={d,h,e,f:[],c:[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255)}}
+ const st=TAU/SHT,n=D.up?0:((Math.round(a/st)%SHT)+SHT)%SHT;let m=n;
  if(!S.f[n]){if(shBake<2||!S.f.some(q=>q)){shBake++;S.f[n]=blow(S,n*st)}else for(let i=1;i<=SHT/2;i++){if(S.f[(n+i)%SHT]){m=(n+i)%SHT;break}if(S.f[(n-i+SHT)%SHT]){m=(n-i+SHT)%SHT;break}}}
- const q=z*2.6;g.save();g.rotate(a-m*st);g.drawImage(S.f[m],-q,-q,2*q,2*q);g.restore()}
+ const q=z*2.6;g.save();g.rotate(D.up?.2*Math.cos(a):a-m*st);g.drawImage(S.f[m],-q,-q,2*q,2*q);g.restore()}
 function blow(S,a){const N=SHN,U=N/5.2,v=document.createElement('canvas');v.width=v.height=N;const x=v.getContext('2d'),I=x.createImageData(N,N),o=I.data,co=Math.cos(a),si=Math.sin(a),[r,gr,b]=S.c,mx=Math.max(r,gr,b)||1,
   // the glass runs from a deep, saturated tone through its own colour to a pale one
   C=[r,gr,b].map(q=>q/mx),deep=C.map((q,i)=>q**2.1*.66+[0,.02,.07][i]),mid=C.map(q=>q**1.45*.99),pale=C.map(q=>.36+.64*q**.8),ss=(e,f,t)=>{t=clamp((t-e)/(f-e),0,1);return t*t*(3-2*t)};
  const at=(F,u,w)=>{const i=u|0,j=w|0;if(i<1||j<1||i>N-3||j>N-3)return 0;const p=u-i,q=w-j,k=j*N+i;return(F[k]*(1-p)+F[k+1]*p)*(1-q)+(F[k+N]*(1-p)+F[k+N+1]*p)*q};
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=i-N/2+.5,Y=j-N/2+.5,u=X*co+Y*si+N/2-.5,w=-X*si+Y*co+N/2-.5,d=at(S.d,u,w)*U;if(d<=0)continue;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=i-N/2+.5,Y=j-N/2+.5,u=X*co+Y*si+N/2-.5,w=-X*si+Y*co+N/2-.5,d=at(S.d,u,w)*U;if(d<=0)continue;const E=at(S.e,u,w);
   const gx=(at(S.h,u+1,w)-at(S.h,u-1,w))*U/2,gy=(at(S.h,u,w+1)-at(S.h,u,w-1))*U/2,l=1/Math.hypot(gx,gy,1),nx=-(gx*co-gy*si)*l,ny=-(gx*si+gy*co)*l,nz=l,y=Y/U,X1=X/U,rim=1-nz;
   const up=clamp(.5-ny*.42-nx*.22,0,1),q=y*.3+X1*.05,low=ss(-.1,.75,q+ny*.45),core=ss(.55,1,nz),W=ss(.78,1,nx*-.34+ny*-.6+nz*.72)*.62*ss(.08,.4,rim)+ss(.6,1,-ny)*rim*.2,T0=ss(.12,.9,rim)*(1.15-up)*.95+(1-core)*.12+ss(.1,.75,-q)*.22,P=low*.5+up*core*.12,k=(j*N+i)*4;
-  for(let c=0;c<3;c++){let V=mid[c]*(1-T0)+deep[c]*T0;V+=(pale[c]-V)*P;V+=(1-V)*W;o[k+c]=V*255}o[k+3]=255*Math.min(1,d/1.6)}
+  for(let c=0;c<3;c++){let V=mid[c]*(1-T0)+deep[c]*T0;V+=(pale[c]-V)*P;V+=(1-V)*W*(1-E);V+=(deep[c]*.42-V)*E;o[k+c]=V*255}o[k+3]=255*Math.min(1,d/1.3)}
  x.putImageData(I,0,0);return v}
 /* ───────── Living backdrops ─────────
    LIVE[i] draws what moves behind the board in style i. Nothing is stored: each thing's place comes from T and a fixed table. */
