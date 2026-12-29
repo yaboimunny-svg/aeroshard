@@ -520,7 +520,9 @@ const afford=n=>openN(n)&&L(n.id)<n.max&&(n.st?V.stones:V.gold)>=cost(n);
 const BAL={hp:5.5,grow:1.1,late:60,drain:2.2,climb:.09,feed:.35,cards:.4,clear:3,key:2,slay:20,phase:.2,charger:.07,boss:.65,heat:40,pay:.16,payUp:1.01,rich:5000};
 const TI=[{n:'Sunlight',p:25},{n:'Leaf',p:22},{n:'Aqua',p:19},{n:'Candy',p:14},{n:'Morpho',p:10},{n:'Aero',p:6},{n:'Utopia',p:3},{n:'Dark Matter',p:1}];
 // rare finds are scarce at depth 1 and climb to the TI odds by depth 30: P0 is where each tier starts, lateAt how far along the climb a depth is
-const P0=[55,28,11,4,1.4,.45,.12,.03],lateAt=d=>{const u=clamp((d-1)/29,0,1);return u*u*(3-2*u)},tierP=(i,d)=>P0[i]+(TI[i].p-P0[i])*lateAt(d);
+// deepP: Morpho (4) and Dark Matter (7) are all but impossible before depth 20, then ease in over eight depths
+const deepP=(i,d)=>i!==4&&i!==7?1:d<20?.01:clamp((d-19)/8,0,1);
+const P0=[55,28,11,4,1.4,.45,.12,.03],lateAt=d=>{const u=clamp((d-1)/29,0,1);return u*u*(3-2*u)},tierP=(i,d)=>(P0[i]+(TI[i].p-P0[i])*lateAt(d))*deepP(i,d);
 const pc=v=>`${+(Math.abs(v)*100).toFixed(1)}%`,sg=v=>v<0?'−':'+',cap1=t=>t[0].toUpperCase()+t.slice(1),lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // stat: [multiplies?, wording]
 const ST={dmg:[1,v=>`${sg(v)}${pc(v)} shard damage`],spd:[1,v=>`${sg(v)}${pc(v)} shard speed`],crit:[0,v=>`${sg(v)}${pc(v)} critical chance`],critx:[0,v=>`${sg(v)}${Math.abs(v)}× critical damage`],tap:[1,v=>`${sg(v)}${pc(v)} strike damage`],wide:[0,v=>`strikes splash ${pc(v)} more`],drain:[1,v=>`battery drains ${pc(v)} ${v<0?'slower':'faster'}`],glow:[0,v=>`+${v} battery per tile`],gold:[1,v=>`${sg(v)}${pc(v)} credits`],cd:[1,v=>`abilities recharge ${pc(v)} ${v<0?'faster':'slower'}`],turn:[1,v=>`shards obey the lure ${pc(v)} ${v<0?'less':'more'}`],lure:[0,v=>`+${pc(v)} shard damage while luring`],win:[0,v=>`combos last ${Math.abs(v)}s ${v<0?'less':'longer'}`],bane:[1,v=>`+${pc(v)} damage to threats`],nova:[1,v=>`+${pc(v)} Nova damage`],boomd:[1,v=>`${sg(v)}${pc(v)} blast damage`],boomr:[1,v=>`blasts reach ${pc(v)} ${v<0?'less':'farther'}`],zapd:[1,v=>`+${pc(v)} lightning damage`],ore:[1,v=>`coin tiles appear ${pc(v)} more often`],luck:[0,v=>`+${pc(v)} luck for Aero cards and up`],max:[2,v=>`${sg(v)}${Math.abs(v)} maximum battery`],fill:[2,v=>`restore ${v} battery`]};
@@ -2129,7 +2131,9 @@ function hud(full){
  for(let i=0;i<1300;i++){const u=Math.sqrt(rnd()),a=(i%2)*PI+u*7+rnd(-.4,.4),q=u*300;x.fillStyle=pick(['#fff','#bfe9ff','#ffd0f2','#e5cdff']);x.globalAlpha=rnd(.25,1);const z=rnd(.6,2.1);x.fillRect(320+Math.cos(a)*q,320+Math.sin(a)*q,z,z)}x.globalAlpha=1;
  for(let i=0;i<260;i++){x.fillStyle='#ffffffaa';x.fillRect(rnd(640),rnd(640),1.3,1.3)}blob(320,320,75,'#ffe9ffcc');document.documentElement.style.setProperty('--gx',`url(${c.toDataURL('image/jpeg',.85)})`)}
 let hand=[],draftLeft=0;
-const odds=min=>{const w=TI.map((t,i)=>i<min||i===7&&R.tc[7]?0:tierP(i,R.depth)*(i>4?(1+(E.luck||0)+R.pity*.04)*(L('fate')?2:1):1)),z=w.reduce((a,b)=>a+b,0);return w.map(q=>q/z)};
+// prizeP: tiers of a guaranteed prize (Guardian, star tile, vault). Early Guardians give Aero, the tier above it grows with depth, and Dark Matter follows deepP
+const prizeP=(i,d)=>i<6?1:i<7?.1+.35*clamp((d-6)/24,0,1):.14*(d<20?0:deepP(i,d));
+const odds=min=>{const w=TI.map((t,i)=>i<min||i===7&&R.tc[7]?0:(min>4?prizeP(i,R.depth):tierP(i,R.depth))*(i>4?(1+(E.luck||0)+R.pity*.04)*(L('fate')?2:1):1)),z=w.reduce((a,b)=>a+b,0);return w.map(q=>q/z)};
 function okC(r){const n=r.n,sp=R.sp,mu=Object.values(R.mu);
  const zap=R.tg.some(g=>g.a==='zap')||mu.some(a=>a.includes('zap'))||sp.some(p=>SP[p.type].tr.includes('zap'));
  const boom=R.tg.some(g=>g.a==='boom')||mu.some(a=>a.includes('boom'))||sp.some(p=>SP[p.type].tr.includes('boom'));
@@ -2148,8 +2152,8 @@ function okC(r){const n=r.n,sp=R.sp,mu=Object.values(R.mu);
  if(n==='Chain reaction')return boom;
  if(['Fizz','Big bubbles','Short fuse','Wide fuse'].includes(n))return has('blast');
  return true}
-function roll(min){const o=odds(min);let w=rnd(),t=0;while(t<7&&(w-=o[t])>=0)t++;for(const k of[t,...[0,1,2,3,4,5,6,7].filter(i=>i>=min&&i!==t).reverse(),...[4,3,2,1,0]]){const a=RL.filter(r=>r.t===k&&okC(r)&&!(k===7&&(R.tc[7]||E.multi&&hand.some(q=>q.t===7)))&&!hand.includes(r)&&!(uniq(r)&&R.picks.includes(r.id)));if(a.length)return pick(a)}}
-function openDraft(sub){calc();hand=[];const n=E.multi?2:L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Spark bloom'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every depth, and it lasts the whole dive. ${TAP} one.`}
+function roll(min){const o=odds(min);let w=rnd(),t=0;while(t<7&&(w-=o[t])>=0)t++;for(const k of[t,...[0,1,2,3,4,5,6,7].filter(i=>i!==t&&o[i]>0).sort((a,b)=>o[b]-o[a]),3,2,1,0,4]){const a=RL.filter(r=>r.t===k&&okC(r)&&!(k===7&&(R.tc[7]||E.multi&&hand.some(q=>q.t===7)))&&!hand.includes(r)&&!(uniq(r)&&R.picks.includes(r.id)));if(a.length)return pick(a)}}
+function openDraft(sub){calc();hand=[];const n=E.multi?2:L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:boss?3:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Spark bloom'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every depth, and it lasts the whole dive. ${TAP} one.`}
  const hi=Math.max(...hand.map(r=>r.t));R.pity=hi>4?0:R.pity+1;if(hi>5)sfx.galaxy();else if(hi>4)sfx.legend();hand.forEach((r,i)=>sfx.card(i,r.t));const D=$('draft');D.classList.toggle('gal',hi===6);D.classList.toggle('drk',hi===7);
  if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Both cards are yours. Tap to take them.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
  show('draft');$('dsub').textContent=sub;$('dsub').dataset.s=sub;$('cards').style.setProperty('--n',n);$('cards').innerHTML=hand.map((r,i)=>`<button class="card t${r.t}" id="card${i}" style="animation-delay:${i*.07}s">${cardIn(r)}</button>`).join('');hand.forEach((r,i)=>$('card'+i).onclick=()=>take(i));
