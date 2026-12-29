@@ -262,7 +262,7 @@ html,body{background:var(--bg)}
 <section id="stall" class="scr dim" hidden><div class="in"><div class="hd"><h2>Shop</h2><p id="ssub"></p></div><div class="purse"><span class="g" id="sgold"></span><span id="sbat"></span></div><div id="wares"></div><div class="row"><button class="b" id="bChg"></button><button class="b" id="bStk"></button><button class="b go" id="bLv">Next depth</button></div></div></section>
 <section id="vault" class="scr dim" hidden><div class="in"><div class="hd"><h2>Vaults</h2><p id="vsub"></p></div><div id="vts"></div><div class="row"><button class="b go" id="bVg" hidden></button></div></div></section>
 <section id="hlp" class="scr dim" hidden><div class="in"><div class="hd"><h2>Guide</h2></div>
-  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a pest to swat it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>Clearing a depth lets you pick a <b>card</b>. Rare cards are scarce at first and turn up more often until depth 30. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Aurora, Aero, Hologram and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
+  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a pest to swat it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it. Linger on one floor and it burns faster still.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>Clearing a depth lets you pick a <b>card</b>. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Aurora, Aero, Hologram and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
   <h3>Tiles</h3><dl id="leg"></dl>
   <h3>Pests</h3><div class="how"><p><b>Bug</b>, from depth 9, eats your battery until swatted.</p><p><b>Fortifier</b>, from depth 8, covers tiles with a dome that blocks 60% of the damage. Swat it and the dome is gone.</p><p><b>Firewall</b>, from depth 14, slowly bricks up tiles until you swat it.</p><p><b>Virus</b>, from depth 31, grabs a shard and slows it.</p><p><b>Worm</b>, from depth 46, seals the open space with new tile.</p><p><b>Golden glitches</b> carry a fortune and flee within seconds.</p><p><b>Guardians</b> always leave an Aero card or better behind. One waits after every five depths, and each style has its own. When the eye flares wide, strike it four times to stagger it. Each one has <b>three phases</b>, and gets faster and meaner with every phase you break. If it falls asleep to heal, strike it four times to wake it.</p></div>
   <h3>Glitch floors</h3><div class="how" id="gfl"></div>
@@ -396,7 +396,7 @@ const KD={
  plated:{hp:1.4,g:2.500,c:'#a9b4c2',tip:`<b>Chrome.</b> Shards barely scratch it. ${TAP} it yourself.`},
  ice:{hp:1.1,g:1.5,c:'#a5e2fb',tip:`<b>Ice.</b> Slows shards that touch it. Lure them away.`},
  cinder:{hp:1,g:2,c:'#ff8a1f',tip:`<b>Solar.</b> Speeds up a shard and charges your battery.`},
- charger:{hp:1,g:1.5,c:'#0a84ff',tip:`<b>Charger.</b> Pop it to refill 12% of your battery.`},
+ charger:{hp:1,g:1.5,c:'#0a84ff',tip:`<b>Charger.</b> Pop it to refill 7% of your battery.`},
  malware:{hp:1.5,g:4,c:'#2b1030',tip:`<b>Malware.</b> Spreads and drains your battery. Pop this one to cure the rest.`},
  rootkit:{hp:2.2,g:6,c:'#04262c',tip:`<b>Rootkit.</b> Infects tiles around it. They come back after you pop them. Break this and they all pop.`},
  nest:{hp:1.3,g:3,c:'#7a3fa0',tip:`<b>Infected.</b> Pests come out when it breaks.`},
@@ -462,6 +462,12 @@ const L=id=>V.lv[id]||0,cost=n=>n.st?n.base:Math.round(n.base*n.k**L(n.id)),open
 const afford=n=>openN(n)&&L(n.id)<n.max&&(n.st?V.stones:V.gold)>=cost(n);
 
 /* ───────── Cards: 238 across eight tiers ───────── */
+/* Difficulty in one place. hp, grow, late: a tile's health at depth 1, how much each depth adds, and the depth that stops.
+   drain, climb: battery lost a second and what each of the first 20 depths adds. feed: the most of that drain popped tiles can pay back; cards: the same for cards that restore battery on a trigger.
+   clear, key, slay: battery for a cleared depth, a core, a Guardian. phase, charger: shares of a full battery. boss: how much of the
+   tile growth a Guardian feels. heat: seconds past the grace period that double the drain. pay, payUp: credits per tile and per depth.
+   rich: credits earned in one dive that halve what comes after */
+const BAL={hp:5.5,grow:1.1,late:60,drain:1.9,climb:.09,feed:.35,cards:.4,clear:3,key:2,slay:20,phase:.2,charger:.07,boss:.65,heat:40,pay:.16,payUp:1.01,rich:5000};
 const TI=[{n:'Sunlight',p:25},{n:'Leaf',p:22},{n:'Aqua',p:19},{n:'Candy',p:14},{n:'Aurora',p:10},{n:'Aero',p:6},{n:'Hologram',p:3},{n:'Dark Matter',p:1}];
 // rare finds are scarce at depth 1 and climb to the TI odds by depth 30: P0 is where each tier starts, lateAt how far along the climb a depth is
 const P0=[55,28,11,4,1.4,.45,.12,.03],lateAt=d=>{const u=clamp((d-1)/29,0,1);return u*u*(3-2*u)},tierP=(i,d)=>P0[i]+(TI[i].p-P0[i])*lateAt(d);
@@ -469,7 +475,7 @@ const pc=v=>`${+(Math.abs(v)*100).toFixed(1)}%`,sg=v=>v<0?'−':'+',cap1=t=>t[0]
 // stat: [multiplies?, wording]
 const ST={dmg:[1,v=>`${sg(v)}${pc(v)} shard damage`],spd:[1,v=>`${sg(v)}${pc(v)} shard speed`],crit:[0,v=>`${sg(v)}${pc(v)} critical chance`],critx:[0,v=>`${sg(v)}${Math.abs(v)}× critical damage`],tap:[1,v=>`${sg(v)}${pc(v)} strike damage`],wide:[0,v=>`strikes splash ${pc(v)} more`],drain:[1,v=>`battery drains ${pc(v)} ${v<0?'slower':'faster'}`],glow:[0,v=>`+${v} battery per tile`],gold:[1,v=>`${sg(v)}${pc(v)} credits`],cd:[1,v=>`abilities recharge ${pc(v)} ${v<0?'faster':'slower'}`],turn:[1,v=>`shards obey the lure ${pc(v)} ${v<0?'less':'more'}`],lure:[0,v=>`+${pc(v)} shard damage while luring`],win:[0,v=>`combos last ${Math.abs(v)}s ${v<0?'less':'longer'}`],bane:[1,v=>`+${pc(v)} damage to pests`],nova:[1,v=>`+${pc(v)} Nova damage`],boomd:[1,v=>`${sg(v)}${pc(v)} blast damage`],boomr:[1,v=>`blasts reach ${pc(v)} ${v<0?'less':'farther'}`],zapd:[1,v=>`+${pc(v)} lightning damage`],ore:[1,v=>`coin tiles appear ${pc(v)} more often`],luck:[0,v=>`+${pc(v)} luck for Aero cards and up`],max:[2,v=>`${sg(v)}${Math.abs(v)} maximum battery`],fill:[2,v=>`restore ${v} battery`]};
 const say=o=>lst(Object.keys(o).map(k=>ST[k][1](o[k])));
-function giveS(o){for(const k in o){const v=o[k];if(k==='max'){R.max=Math.max(30,R.max+v);R.light=clamp(R.light+Math.max(0,v),1,R.max)}else if(k==='fill')R.light=Math.min(R.max,R.light+v);else if(ST[k][0])R.m[k]*=1+v;else R.m[k]+=v}}
+function giveS(o){for(const k in o){const v=o[k];if(k==='max'){R.max=Math.max(30,R.max+v);R.light=clamp(R.light+Math.max(0,v),1,R.max)}else if(k==='fill')R.light=Math.min(R.max,R.light+v);else if(v>0&&k in R.ad)R.ad[k]+=v;else if(ST[k][0])R.m[k]*=1+v;else R.m[k]+=v}}
 const CN={c10:['While your combo is 10 or more',()=>R.combo>=10],c15:['While your combo is 15 or more',()=>R.combo>=15],c25:['While your combo is 25 or more',()=>R.combo>=25],low:['Below 40% battery',()=>R.light<R.max*.4],high:['Above 70% battery',()=>R.light>R.max*.7],held:['While you hold the lure',()=>!!R.beacon],free:['While you are not luring',()=>!R.beacon],early:['For the first 12 seconds of a depth',()=>R.t<12],late:['After 15 seconds in a depth',()=>R.t>15],boss:['On Guardian depths',()=>isBoss(R.depth)],bugs:['While a pest is alive',()=>R.gl.length>0],last:['When one power core is left',()=>R.keys===1&&!R.boss],cooling:['While Nova recharges',()=>R.cd[0]>0],ready:['While Nova is ready',()=>R.cd[0]<=0],open:['When 40 or more tiles are open',()=>R.open>=40],tight:['When fewer than 15 tiles are open',()=>R.open<15],few:['With three shards or fewer',()=>R.sp.length<=3],dying:['Below 30% battery',()=>R.light<R.max*.3]};
 const EV={shat:n=>`Every ${n} tiles popped`,hit:n=>`Every ${n} shard hits`,tap:n=>`Every ${n} strikes`,crit:n=>`Every ${n} critical hits`,kill:()=>'Every pest killed',key:()=>'Every power core broken',ore:n=>`Every ${n} coin tiles broken`,combo:n=>`Every ${n} combo`,time:n=>`Every ${n} seconds`,cast:()=>'Every ability used',start:()=>'Start of every depth'};
 const AC2={zap:v=>`lightning strikes ${v} tiles`,boom:()=>'an explosion goes off',star:()=>'a star falls on a power core or Guardian',light:v=>`restore ${v} battery`,gold:()=>'a bundle of credits drops',ember:v=>`a bonus Spark flies for ${v}s`,midas:()=>'nearby tiles turn to coins',nova:()=>'one shard bursts in a small nova',haste:v=>`all shards are hastened for ${v}s`,cool:v=>`${v}s comes off every recharge`,chip:()=>'every exposed tile takes damage',still:v=>`battery stops draining for ${v}s, at most once every ${v+10}s`};
@@ -529,7 +535,7 @@ const RL=[
  A(6,'Big bang','blast','Every depth opens with an explosion that destroys half the tiles and a quarter of any Guardian.',()=>R.m.bang=1),
  A(6,'Supernova','nova','Nova, Overdrive and Lance are all unlocked and recharge in two seconds. So does each Blitz charge.',()=>R.m.sup=1),
  A(6,'Constellation','sun','Gain five Sol shards, and every shard you carry becomes a Sol.',()=>{for(let i=0;i<5;i++)addS('sol');R.sp.forEach(p=>p.type='sol')}),
- A(6,'Ghost world','ghost','Glass no longer stops your shards. They fly straight through, cutting everything.',()=>R.all.push('ghost')),
+ A(7,'Ghost world','ghost','Glass no longer stops your shards. They fly straight through, cutting everything.',()=>R.all.push('ghost')),
  A(6,'Skeleton key','stone','Every depth has only one power core.',()=>R.m.skel=1),
  A(6,'Paper world','wide','All tiles have 60% less health for the rest of the dive.',()=>R.m.paper=1),
  A(6,'Domino world','echo','Every tile you pop has a 45% chance to take a neighbour with it.',()=>R.m.domino=.45),
@@ -553,9 +559,10 @@ const cardIn=r=>`<div class="ic">${ic(r.i)}</div><b><small>${TI[r.t].n}</small>$
 function apply(id){const r=CARD[id];if(!r)return;r.f();R.picks.push(id);R.tc[r.t]++;calc()}
 
 /* effective stats: base, then conditions, then combo cards */
-let E={};
-const mod=(k,v)=>{if(ST[k][0])E[k]*=1+v;else E[k]+=v};
-function calc(){E={...R.m};for(const c of R.cm)if(CN[c.c][1]())for(const k in c.o)mod(k,c.o[k]);for(const c of R.sc2)mod(c.s,c.v*CT[c.c][1]());if(R.gim&&GF[R.gim].x2)E.gold*=2;if(R.gim==='float'){E.spd*=.5;E.dmg*=3;E.turn*=.6}E.drain=Math.max(.15,E.drain);E.cd=Math.max(.15,E.cd);E.crit=Math.max(0,E.crit);
+// R.ad holds the +% bonuses of a stat, which add up instead of multiplying each other, or damage outruns any tile. Penalties and the big doublings still multiply
+let E={},SUM={};
+const mod=(k,v)=>{if(v>0&&k in SUM)SUM[k]+=v;else if(ST[k][0])E[k]*=1+v;else E[k]+=v};
+function calc(){E={...R.m};SUM={...R.ad};for(const c of R.cm)if(CN[c.c][1]())for(const k in c.o)mod(k,c.o[k]);for(const c of R.sc2)mod(c.s,c.v*CT[c.c][1]());for(const k in SUM)E[k]*=1+SUM[k];E.gold/=1+R.earned/BAL.rich;if(R.gim&&GF[R.gim].x2)E.gold*=2;if(R.gim==='float'){E.spd*=.5;E.dmg*=3;E.turn*=.6}E.drain=Math.max(.15,E.drain);E.cd=Math.max(.15,E.cd);E.crit=Math.max(0,E.crit);
  const u=new Set(R.all);if(E.uni)for(const p of R.sp)for(const t of[...SP[p.type].tr,...(R.mu[p.type]||[])])u.add(t);R.tr={};for(const k in SP)R.tr[k]=new Set([...SP[k].tr,...(R.mu[k]||[]),...u])}
 const has=(p,t)=>R.tr[p.type].has(t)||p.tr2&&(p.tr2.has(t));
 function fuse(){const a=R.sp.filter(p=>!p.life),f=a[0];if(!f)return;R.m.one=1;let d=0;f.tr2=new Set;for(const p of a){d+=SP[p.type].d*(p.pow||1);for(const t of[...SP[p.type].tr,...(R.mu[p.type]||[])])f.tr2.add(t)}f.pow=d*1.5/SP[f.type].d;R.sp=[f]}
@@ -565,10 +572,10 @@ function go(t,x,y){const n=(E.echo3?3:1)*(rnd()<(E.twinT||0)?2:1);for(let i=0;i<
 const goal=()=>{const a=R.grid.filter(c=>c&&(c.k==='key'||c.k==='warden'));return a.length?pick(a):null};
 function temp(type,x,y,t){if(R.sp.length>=40)return;const n=R.sp.length;R.sp.push({type,x,y,a:rnd(TAU),tr:[],lock:0,slow:0,boost:0,idle:0,last:null,gl:null,spin:0,life:t})}
 function act(a,v,x,y){if(R.phase!=='play')return;const w=R.sp[0];if(x===undefined){const p=pick(R.sp)||{x:0,y:0};x=p.x;y=p.y}
- if(a==='zap')for(let i=0;i<v;i++)zap(x,y,R.m.dmg*R.xd*2+R.hp*.12);
+ if(a==='zap')for(let i=0;i<v;i++)zap(x,y,R.m.dmg*(1+R.ad.dmg)*R.xd*2+R.hp*.12);
  if(a==='boom')boom(x,y,1.5,R.hp*1.2);
  if(a==='star'){const c=goal();if(c)starfall(c.x,c.y,R.hp*3)}
- if(a==='light'){R.light=Math.min(R.max,R.light+v);text(x,y,`+${v} battery`,'#ffe9b8',.9)}
+ if(a==='light'){v=Math.min(v,R.tb);if(v<1)return;R.tb-=v;R.light=Math.min(R.max,R.light+v);text(x,y,`+${Math.floor(v)} battery`,'#ffe9b8',.9)}
  if(a==='gold'){const q=9*payAt(R.depth)*E.gold;V.gold+=q;R.earned+=q;for(let i=0;i<5;i++)mote(x,y);text(x,y,`+${fmt(Math.max(1,q))}`,'#ffcf8a',1.1)}
  if(a==='ember'){if(R.sp.length<26){temp('ember',x,y,v);ring(x,y,1.5,'#ffe27a')}}
  if(a==='midas'){let n=0;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const e=at(Math.round(x)+i,Math.round(y)+j);if(e&&e.k==='stone'){e.k='ore';e.hit=1;n++}}if(n)ring(x,y,1.8,'#ffd23d')}
@@ -579,7 +586,7 @@ function act(a,v,x,y){if(R.phase!=='play')return;const w=R.sp[0];if(x===undefine
  if(a==='still'){if(R.hc>0)return;R.hush=v;R.hc=v+10;text(x,y,'Hush','#a8ff5a',1.3)}}
 
 /* ───────── Dark Matter powers ───────── */
-const PW=[['Cleave',24],['Horizon',22],['Godhand',22],['Orbital',22],['Stasis',28],['Snap',26],['Rewind',34],['Freefall',45],['Beam',22],['Legion',24]],PK='VBNGHJKLTY';
+const PW=[['Cleave',24],['Horizon',22],['Godhand',22],['Orbital',22],['Stasis',28],['Snap',26],['Rewind',34],['Freefall',90],['Beam',22],['Legion',24]],PK='VBNGHJKLTY';
 function power(s){const j=R.pw[s];if(j===undefined||mode!=='play'||R.phase!=='play'||R.pcd[j]>0)return;R.pcd[j]=PW[j][1]*E.cd;const io=j===8?beamO():j===2&&R.beacon?R.beacon:j===1?R.sp[0]||{x:0,y:0}:{x:R.sx,y:R.sy};if(j===8)R.ba=R.beacon?Math.atan2(R.beacon.y-io.y,R.beacon.x-io.x):rnd(TAU);sfx.power(j,impact(j,io.x,io.y));R.shake=12;fire('cast');
  const cs=R.grid.filter(c=>c&&c.k!=='warden'),b=R.boss,bh=f=>{if(R.boss)hurt(at(R.boss.x,R.boss.y),R.boss.max*f/(R.boss.stag>0?2:1),null,{full:1,pct:1})};
  if(j===0){const w=c=>c.k==='key'?1000:1,up=rnd()<.5,f=c=>up?(c.x-c.y)-(R.sx-R.sy):(c.x+c.y)-(R.sx+R.sy);let l=0;for(const c of cs)l+=w(c)*Math.sign(f(c));const sd=l<0?-1:1;R.pt.push({k:'c',x:R.sx,y:R.sy,up,t:.7,m:.7});R.cut={up};R.freeze=Math.max(R.freeze,.14);
@@ -814,21 +821,21 @@ const inB=(x,y)=>Math.abs(x-y)<=R.A&&Math.abs(x+y)<=R.B;
 const at=(x,y)=>inB(x,y)?R.grid[ix(x,y)]:undefined;
 const DIR=[[1,0],[-1,0],[0,1],[0,-1]];
 function newRun(start,demo){
- R={cm:[],tg:[],sc2:[],mu:{},all:[],tc:TI.map(()=>0),n:{kill:0,key:0,ward:0},pw:[],pcd:{},tr:{},open:0,demo,start,depth:start,zi:0,sp:[],gl:[],pt:[],tx:[],q:[],picks:[],combo:0,ct:0,bestC:0,score:0,earned:0,broken:0,stones:0,time:0,shake:0,freeze:0,rr:L('dice'),revived:false,xd:1,pity:0,ns:0,sc:0,ft:3,gm:22,star:false,over:0,lance:0,cd:[0,0,0],bc:3,bt:0,dash:0,phase:'play',pend:0,
-  m:{dmg:1+L('edge')*.2,spd:1+L('quick')*.07,crit:L('crit')*.05,tap:1+L('tap')*.5,wide:L('wide')*.2,turn:1+L('lure')*.18,lure:L('lure')*.08,nova:1+L('nova')*.35,cd:1-L('nova')*.05,drain:1-L('burn')*.05,glow:L('glow')*.08,bane:1+L('bane')*.5,baneL:0,gold:1+L('gold')*.2,win:2+L('echo')*.25,shock:0,wire:0,spl:0,sip:0,inf:0,hunt:0,mom:0,critx:3,boomr:1,boomd:1,zapd:1,ore:1,luck:0}};
+ R={cm:[],tg:[],sc2:[],mu:{},all:[],tc:TI.map(()=>0),n:{kill:0,key:0,ward:0},ad:{dmg:L('edge')*.2,spd:L('quick')*.07,tap:L('tap')*.5,gold:L('gold')*.2},pw:[],pcd:{},tr:{},open:0,demo,start,depth:start,zi:0,sp:[],gl:[],pt:[],tx:[],q:[],picks:[],combo:0,ct:0,bestC:0,score:0,earned:0,broken:0,stones:0,time:0,shake:0,freeze:0,rr:L('dice'),revived:false,xd:1,pity:0,ns:0,sc:0,ft:3,gm:22,star:false,over:0,lance:0,cd:[0,0,0],bc:3,bt:0,dash:0,phase:'play',pend:0,
+  m:{dmg:1,spd:1,crit:L('crit')*.05,tap:1,wide:L('wide')*.2,turn:1+L('lure')*.18,lure:L('lure')*.08,nova:1+L('nova')*.35,cd:1-L('nova')*.05,drain:1-L('burn')*.05,glow:L('glow')*.08,bane:1+L('bane')*.5,baneL:0,gold:1,win:2+L('echo')*.25,shock:0,wire:0,spl:0,sip:0,inf:0,hunt:0,mom:0,critx:3,boomr:1,boomd:1,zapd:1,ore:1,luck:0}};
  R.max=100+L('wick')*14;R.light=R.max;
  for(let i=0;i<1+L('more');i++)addS('ember');
  if(L('blast'))addS('blast');if(L('arc'))addS('arc');if(L('borer'))addS('borer');for(let i=0;i<L('sol');i++)addS('sol');
  if(demo){addS('maul');addS('arc');addS('ember')}
  calc()}
-function addS(type){if(R.m.one){const f=R.sp[0];f.pow+=SP[type].d*1.5/SP[f.type].d;SP[type].tr.forEach(t=>f.tr2.add(t));return}if(R.sp.length>=26){R.m.dmg*=1.06;return}R.sp.push({type,x:R.sx||0,y:R.sy||0,a:rnd(TAU),tr:[],lock:0,slow:0,boost:0,idle:0,last:null,gl:null,spin:0})}
+function addS(type){if(R.m.one){const f=R.sp[0];f.pow+=SP[type].d*1.5/SP[f.type].d;SP[type].tr.forEach(t=>f.tr2.add(t));return}if(R.sp.length>=26){R.ad.dmg+=.06;return}R.sp.push({type,x:R.sx||0,y:R.sy||0,a:rnd(TAU),tr:[],lock:0,slow:0,boost:0,idle:0,last:null,gl:null,spin:0})}
 function build(){glitch();
  const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);R.phase='play';R.q=[];R.gl=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=0;R.dirty=true;R.over=R.lance=0;
  R.rb=[];R.rc={};R.fo=V.seen.fort?rnd(8,14):6;if(gk==='bonus'||gk==='swarm')R.gt=R.fo=1e9;
  layout0();const area=gk==='maze'?Math.min(110+d*2.6,215):Math.min(64+d*2.6,205),asp=clamp((W-16-sideL-sideR)/(H-top0-bot0),.5,2),k=Math.sqrt(area*2*asp);
  R.A=Math.max(4,Math.round((k-1)/2));R.B=Math.max(4,Math.round((k/asp-1)/2));R.grid=new Array(N*N).fill(null);
  const hp=R.hp=hpAt(d),tf=R.tf=R.demo?1:toughAt(d),all=[],end=th>24;
- calc();R.star=R.slain=false;R.skip=0;R.hole=null;R.beam=R.god=R.stop=R.hush=R.hc=R.dim=0;R.fb=10;R.sp=R.sp.filter(p=>!p.life);R.sp.forEach(p=>p.rp=0);if(E.price&&!R.demo&&!bare)R.light=Math.max(5,R.light-R.max*.15);R.sx=R.sy=0;if(boss)R.sx=R.sy=Math.round(R.B*.3);
+ calc();R.star=R.slain=false;R.skip=0;R.hole=null;R.beam=R.god=R.stop=R.hush=R.hc=R.dim=0;R.fb=10;R.tb=12;R.sp=R.sp.filter(p=>!p.life);R.sp.forEach(p=>p.rp=0);if(E.price&&!R.demo&&!bare)R.light=Math.max(5,R.light-R.max*.15);R.sx=R.sy=0;if(boss)R.sx=R.sy=Math.round(R.B*.3);
  const sp=R.demo?'mc':['','c','c','i','m','i','m','cm','p','pc','m','ci','mc','ip','ic','pc','ip','mp','cp','mc','ip','pi','cp','mp','pmc','pmci'][th],has=k=>sp.includes(k),up=Math.min(1,.45+d/90); // which special tiles a style uses
  const chance=[['ore',(R.demo?.06:.045+.045*lateAt(d))*(1+L('vein')*.3)*E.ore],['volatile',d>1?.045:0],['moss',has('m')?.08*up:0],['ice',has('i')?.09*up:0],['plated',has('p')?.08*up:0],['cinder',has('c')?.06:0],['nest',d>18?.018*up:0],['charger',.016]];
  if(gk==='chain')chance.unshift(['volatile',.5]);const mz=gk==='maze'?carve():null,wl=[];
@@ -839,7 +846,7 @@ function build(){glitch();
   if(gk==='bonus'){const c=mk(x,y,'ore');c.hp=c.max=c.max*.45;R.grid[ix(x,y)]=c;all.push(c);continue}
   let kd='stone',r=rnd();for(const[n,p]of chance){if(r<p){kd=n;break}r-=p}
   if(E.gage&&kd==='stone')kd='ore';const c=mk(x,y,kd);R.grid[ix(x,y)]=c;all.push(c)}
- if(boss){const b=-Math.round(R.B*.2),m=hp*tf*(18+th*1.3)*bossX(d);R.boss={x:b,y:b,vx:b,vy:b,z:R.zi,hp:m,max:m,t:th<4?7:5,cast:null,ct:0,taps:0,stag:0,hit:0,ph:1,sh:0,gd:m*.08};
+ if(boss){const b=-Math.round(R.B*.2),m=hp*tf**BAL.boss*(18+th*1.3)*bossX(d);R.boss={x:b,y:b,vx:b,vy:b,z:R.zi,hp:m,max:m,t:th<4?7:5,cast:null,ct:0,taps:0,stag:0,hit:0,ph:1,sh:0,gd:m*.08};
   for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)if(inB(b+x,b+y))R.grid[ix(b+x,b+y)]=mk(b+x,b+y,'warden');R.keys=0;R.kn=0}
  else if(bare||gk==='bonus'||gk==='swarm')R.keys=R.kn=0;
  else{const n=R.kn=E.skel?1:Math.min(4,1+(d>7)+(d>18)+(d>36));const far=c=>Math.hypot((c.x-c.y)/R.A,(c.x+c.y)/R.B),ks=[];
@@ -857,13 +864,15 @@ function build(){glitch();
   if(bare){hud(true);sfx.dive();return gk==='shop'?stall():vaults()}
   const gt=gk&&GF[gk];banner(gt?gt.n:`Depth ${d}`,gt?gt.b:boss?`${look().n}: ${bossT().n}`:`${look().n}: break ${R.kn} power core${R.kn>1?'s':''}`);if(boss){sfx.roar();later(1.9,()=>{if(R.boss&&R.boss.ph<2)speak('in')})}if(gk&&!V.seen['g_'+gk])intro(gk);else tips(all.concat(wl));if(E.bang)later(1,bang);later(.9,()=>fire('start'));sfx.dive();hud(true)}
 }
-// easy for 20 depths, then a slow climb. hpAt: how tough a tile is, drainAt: battery lost a second, payAt: what a tile is worth
-const hpAt=d=>5*1.03**Math.min(d-1,19)*1.12**clamp(d-20,0,40)*1.08**Math.max(0,d-60),drainAt=d=>1.5+Math.min(d,20)*.035+Math.max(0,d-20)*.05+Math.max(0,d-20)**2*.0012,payAt=d=>1.022**(d-1);
+// hpAt: how tough a tile is, drainAt: battery lost a second, payAt: what a tile is worth
+const hpAt=d=>BAL.hp*1.03**Math.min(d-1,19)*1.12**clamp(d-20,0,40)*1.08**Math.max(0,d-60),drainAt=d=>BAL.drain+Math.min(d,20)*BAL.climb+Math.max(0,d-20)*.05+Math.max(0,d-20)**2*.0012,payAt=d=>BAL.payUp**(d-1);
+// heat: linger on a floor and the drain climbs, so a build that can't break it can't sit there living off refills either
+const heat=()=>1+Math.max(0,R.t-(R.boss?60:40))/BAL.heat;
 // leastAt: the share of a depth's drain that no card or upgrade can remove. feed: battery from popped tiles, which can't outpace the drain for long
 const leastAt=d=>.15+.35*clamp((d-1)/47,0,1),feed=v=>{if(R.demo)return;v=Math.min(v,R.fb,R.max-R.light);if(v>0){R.fb-=v;R.light+=v}};
 // bossX: Guardian health on top of the tile curve
-const bossX=d=>3.5+d*.08;
-const toughAt=d=>(1+Math.max(0,d-20)/12)**1.6*1.035**Math.max(0,d-90);
+const bossX=d=>1.7+Math.min(d,24)*.16+Math.max(0,d-24)*.08;
+const toughAt=d=>BAL.grow**Math.min(d-1,BAL.late)*(1+Math.max(0,d-20)/12)**1.6*1.035**Math.max(0,d-90);
 const mk=(x,y,k)=>{const h=(R.hp||5)*(R.tf||1)*KD[k].hp*(E.paper?.4:1);return{x,y,k,hp:h,max:h,v:(x*7+y*13+x*y&3),cr:rnd(3)|0,lit:0,hit:0,dist:9}};
 function tips(all){
  const near3=k=>all.filter(c=>c.k===k).sort((a,b)=>Math.hypot(a.x-R.sx,a.y-R.sy)-Math.hypot(b.x-R.sx,b.y-R.sy)).slice(0,3),live=l=>()=>l.filter(c=>at(c.x,c.y)===c);
@@ -977,7 +986,7 @@ function hurt(c,d,src,o={}){
 function smash(c,src,o={}){
  if(c.dead||c.k==='maze'&&!o.wave)return;c.dead=true;R.grid[ix(c.x,c.y)]=null;R.dirty=true;const k=KD[c.k];
  if(!o.wave){R.combo++;R.ct=E.win;R.bestC=Math.max(R.bestC,R.combo);if(!c.nb)feed(.42+E.glow)}
- const mult=(1+Math.min(R.combo,50)*.04)*(o.wave?.35:1),g=k.g*(src&&has(src,'gilt')?3:1)*.32*payAt(R.depth)*mult*E.gold*(c.nb?0:1);R.broken++;
+ const mult=(1+Math.min(R.combo,50)*.04)*(o.wave?.35:1),g=k.g*(src&&has(src,'gilt')?3:1)*BAL.pay*payAt(R.depth)*mult*E.gold*(c.nb?0:1);R.broken++;
  if(!R.demo){V.gold+=g;R.earned+=g;R.score+=Math.round(10*k.g*R.depth*mult)}
  burst(c.x,c.y,c.k==='stone'?look().t[c.v]:k.c,o.wave?4:8);
  if(!R.demo&&k.g>=2)text(c.x,c.y,'+'+fmt(Math.max(1,g)),'#ffc68f',1.15);
@@ -990,7 +999,7 @@ function smash(c,src,o={}){
  if(src&&has(src,'boom')){const d=SP[src.type].d*(src.pow||1)*E.dmg*R.xd*1.8;later(.04,()=>boom(c.x,c.y,1.5,d))}else if(o.boom&&rnd()<(E.chain||0))later(.08,()=>boom(c.x,c.y,1.4,R.hp*1.1));
  if(c.k==='malware'){let n=0;for(const e of R.grid)if(e&&e.inf===c){e.inf=null;n++;ring(e.x,e.y,1.1,'#a8ff5a');jelly(e,2)}if(!R.demo&&n)text(c.x,c.y,'Cured','#a8ff5a',1.4)}
  if(c.k==='rootkit')purge(c);else if(c.rk)reboot(c);
- if(c.k==='charger'){const v=R.max*.12;R.light=Math.min(R.max,R.light+v);ring(c.x,c.y,2,'#8fe9ff');if(!R.demo)text(c.x,c.y,`+${Math.round(v)} battery`,'#8fe9ff',1.4)}
+ if(c.k==='charger'){const v=R.max*BAL.charger;R.light=Math.min(R.max,R.light+v);ring(c.x,c.y,2,'#8fe9ff');if(!R.demo)text(c.x,c.y,`+${Math.round(v)} battery`,'#8fe9ff',1.4)}
  if(R.gim==='dark'&&(c.k==='charger'||c.k==='cinder'))R.fl=3;
  if(c.k==='cinder'){R.light=Math.min(R.max,R.light+3);if(src)src.boost=3}
  if(c.k==='nest')for(let i=0;i<2+(R.depth>60);i++)gloom(c.x,c.y,i===2?'leech':'moth');
@@ -1003,7 +1012,7 @@ function smash(c,src,o={}){
   if(c.k==='star'){R.star=true;R.freeze=.15;sfx.legend();ring(c.x,c.y,7,'#ffe27a');ring(c.x,c.y,4,'#fff');banner('Star tile','Your next draft is all Aero and above',2.4)}}
  if(E.wire&&R.combo>=10)for(let i=0;i<E.wire;i++)zap(c.x,c.y,E.dmg*2);
  if((R.combo===25||R.combo%100===0)&&!R.demo){text(c.x,c.y-1,`${R.combo} combo`,'#fff',1.8);R.light=Math.min(R.max,R.light+3);ring(c.x,c.y,3,'#ffb27a');sfx.combo(R.combo)}
- if(c.k==='key'){R.keys--;R.n.key++;fire('key',c.x,c.y);if(E.rise)R.light=R.max;if(E.hour)R.over=Math.max(R.over,5);R.freeze=.09;R.light=Math.min(R.max,R.light+7);ring(c.x,c.y,5,'#a8ff5a');if(!R.demo)sfx.key();if(R.keys<=0)clear(c.x,c.y)}
+ if(c.k==='key'){R.keys--;R.n.key++;fire('key',c.x,c.y);if(E.rise)R.light=R.max;if(E.hour)R.over=Math.max(R.over,5);R.freeze=.09;R.light=Math.min(R.max,R.light+BAL.key);ring(c.x,c.y,5,'#a8ff5a');if(!R.demo)sfx.key();if(R.keys<=0)clear(c.x,c.y)}
  if(!R.demo)hud(true)}
 function boom(x,y,r,d){if(R.phase!=='play')return;r*=E.boomr;d*=E.boomd;ring(x,y,r+.6,'#ff8a5c');R.shake=Math.max(R.shake,6);if(!R.demo)sfx.boom();burst(x,y,'#ffb27a',6);
  let w=false;for(let a=Math.floor(x-r);a<=x+r;a++)for(let b=Math.floor(y-r);b<=y+r;b++)if(Math.hypot(a-x,b-y)<=r){const c=at(a,b);if(c&&!(c.k==='warden'&&w)){if(c.k==='warden')w=true;hurt(c,d,null,{full:1,boom:1})}}
@@ -1017,9 +1026,9 @@ function zap(x,y,d,skip){const o=[];for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){c
  if(!o.length)return null;const c=pick(o);R.pt.push({k:'z',x,y,x2:c.x,y2:c.y,t:.16,m:.16,j:rnd(9)});if(!R.demo)sfx.zap();hurt(c,d*E.zapd,null,{full:1});return c}
 function clear(x,y){R.phase='clear';R.pend=2;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared','')}
  for(const c of R.grid)if(c){const d=Math.hypot(c.x-x,c.y-y);R.q.push({t:.25+d*.09,f:()=>smash(c,null,{wave:1})})}
- R.light=Math.min(R.max,R.light+(R.demo?0:14))}
+ R.light=Math.min(R.max,R.light+(R.demo?0:BAL.clear))}
 // a Guardian has three phases of equal health. b.gd is the damage it takes in full, refilled over time: nothing past that lands, so no build skips the fight. A stagger doubles the refill. Damage never carries over: it shields itself, changes tactics and drops some battery
-function nextPhase(b){b.ph++;b.sh=1.8;b.cast=null;b.stag=0;b.t=1;b.n=0;const v=R.max*.35;R.light=Math.min(R.max,R.light+v);R.shake=16;R.freeze=Math.max(R.freeze,.14);sfx.roar();ring(b.x,b.y,8,'#fff');ring(b.x,b.y,5,PHC[b.ph-1]);for(let i=0;i<4;i++)burst(b.x+rnd(-1,1),b.y+rnd(-1,1),PHC[b.ph-1],10);
+function nextPhase(b){b.ph++;b.sh=1.8;b.cast=null;b.stag=0;b.t=1;b.n=0;const v=R.max*BAL.phase;R.light=Math.min(R.max,R.light+v);R.shake=16;R.freeze=Math.max(R.freeze,.14);sfx.roar();ring(b.x,b.y,8,'#fff');ring(b.x,b.y,5,PHC[b.ph-1]);for(let i=0;i<4;i++)burst(b.x+rnd(-1,1),b.y+rnd(-1,1),PHC[b.ph-1],10);
  text(b.x,b.y-2,`+${Math.round(v)} battery`,'#8fe9ff',1.6);banner(`Phase ${b.ph}`,b.ph===2?'It calls for help and moves faster':'Last stand: it attacks twice in a row',2);later(1.9,()=>{if(R.boss===b)speak(b.ph===2?'low':'last')});
  later(.5,()=>{if(R.boss!==b)return;for(let i=0;i<b.ph-(R.th<2);i++)gloom(b.x+rnd(-1,1),b.y+rnd(-1,1),i===2&&R.th>5?'leech':'moth')});later(.9,()=>{if(R.boss===b)bossMove(b,'shell')})}
 const PHC=['#ff6f61','#ffa23a','#e04bff'];
@@ -1027,7 +1036,7 @@ function slay(){const b=R.boss;if(R.phase!=='play')return;b.nm=bossT().n;R.slain
  for(let i=0;i<5;i++)burst(b.x+rnd(-1,1),b.y+rnd(-1,1),look().t[i%4],12);ring(b.x,b.y,8,'#fff');R.freeze=Math.max(R.freeze,.18);sfx.slay(impact(12,b.x,b.y));speak('die');
  const n=[1,1,2,2,3][R.zi]+L('tithe'),g=40*payAt(R.depth)*E.gold;V.stones+=n;R.stones+=n;V.gold+=g;R.earned+=g;R.score+=2500*R.depth;
  const z=Math.min(25,R.depth/PER|0);if(z>V.zone){V.zone=z;V.sel=z}
- clear(b.x,b.y);R.light=Math.min(R.max,R.light+40);R.pend=2.8;
+ clear(b.x,b.y);R.light=Math.min(R.max,R.light+BAL.slay);R.pend=2.8;
  if(R.depth>=156&&!V.won){V.won=true;banner('You reached the end','All 26 Guardians are down. Xpiritualism goes on forever from here.',4)}else banner(`${b.nm} is down`,`+${n} memory chip${n>1?'s':''}`,2.6);save()}
 
 /* ───────── Creatures ───────── */
@@ -1049,7 +1058,7 @@ function step(dt){
  R.over=Math.max(0,R.over-dt);R.lance=Math.max(0,R.lance-dt);for(let i=0;i<3;i++)R.cd[i]=Math.max(0,R.cd[i]-dt);refill(dt);R.dash=Math.max(0,R.dash-dt);
  let drain=0;
  if(R.phase==='play'&&!R.demo){
-  drain=drainAt(R.depth)*Math.max(leastAt(R.depth),E.drain*(E.still?.4:1)*(E.ever&&R.combo>=20?.4:1));R.fb=Math.min(10,R.fb+drain*(1-.45*lateAt(R.depth))*dt);
+  drain=drainAt(R.depth)*heat()*Math.max(leastAt(R.depth),E.drain*(E.still?.4:1)*(E.ever&&R.combo>=20?.4:1));R.fb=Math.min(10,R.fb+drain*(BAL.feed-.2*lateAt(R.depth))*dt);R.tb=Math.min(12,R.tb+drainAt(R.depth)*BAL.cards*dt);
   if(!froze&&R.depth>8&&(R.gt-=dt)<=0){R.gt=Math.max(6,20-R.depth*.11);const o=[...R.grid.filter(c=>c&&c.dist===1)];if(o.length){const c=pick(o),r=rnd();gloom(c.x,c.y,R.depth>13&&rnd()<.25&&!R.gl.some(e=>e.k==='wall')?'wall':R.depth>45&&r<.25?'weaver':R.depth>30&&r<.55?'leech':'moth')}}
   if((R.gm-=dt)<=0){R.gm=rnd(26,44)*(1.2-.5*lateAt(R.depth));const c=pick(R.grid.filter(c=>c&&c.dist===1));if(c)gloom(c.x,c.y,'gild')}
   if(E.fall&&(R.ft-=dt)<=0){R.ft=5;const c=pick(R.grid.filter(c=>c&&(c.k==='key'||c.k==='warden')));if(c)starfall(c.x,c.y,R.hp*3.2)}
@@ -2014,7 +2023,7 @@ function hud(full){
  for(let i=0;i<1300;i++){const u=Math.sqrt(rnd()),a=(i%2)*PI+u*7+rnd(-.4,.4),q=u*300;x.fillStyle=pick(['#fff','#bfe9ff','#ffd0f2','#e5cdff']);x.globalAlpha=rnd(.25,1);const z=rnd(.6,2.1);x.fillRect(320+Math.cos(a)*q,320+Math.sin(a)*q,z,z)}x.globalAlpha=1;
  for(let i=0;i<260;i++){x.fillStyle='#ffffffaa';x.fillRect(rnd(640),rnd(640),1.3,1.3)}blob(320,320,75,'#ffe9ffcc');document.documentElement.style.setProperty('--gx',`url(${c.toDataURL('image/jpeg',.85)})`)}
 let hand=[],draftLeft=0;
-const odds=min=>{const w=TI.map((t,i)=>i<min||i===7&&R.pw.length?0:tierP(i,R.depth)*(i>4?(1+(E.luck||0)+R.pity*.04)*(L('fate')?2:1):1)),z=w.reduce((a,b)=>a+b,0);return w.map(q=>q/z)};
+const odds=min=>{const w=TI.map((t,i)=>i<min||i===7&&R.tc[7]?0:tierP(i,R.depth)*(i>4?(1+(E.luck||0)+R.pity*.04)*(L('fate')?2:1):1)),z=w.reduce((a,b)=>a+b,0);return w.map(q=>q/z)};
 function okC(r){const n=r.n,sp=R.sp,mu=Object.values(R.mu);
  const zap=R.tg.some(g=>g.a==='zap')||mu.some(a=>a.includes('zap'))||sp.some(p=>SP[p.type].tr.includes('zap'));
  const boom=R.tg.some(g=>g.a==='boom')||mu.some(a=>a.includes('boom'))||sp.some(p=>SP[p.type].tr.includes('boom'));
@@ -2033,7 +2042,7 @@ function okC(r){const n=r.n,sp=R.sp,mu=Object.values(R.mu);
  if(n==='Chain reaction')return boom;
  if(['Fizz','Big bubbles','Short fuse','Wide fuse'].includes(n))return has('blast');
  return true}
-function roll(min){const o=odds(min);let w=rnd(),t=0;while(t<7&&(w-=o[t])>=0)t++;for(const k of[t,...[0,1,2,3,4,5,6,7].filter(i=>i>=min&&i!==t).reverse(),...[4,3,2,1,0]]){const a=RL.filter(r=>r.t===k&&okC(r)&&!(k===7&&(R.pw.length||E.multi&&hand.some(q=>q.t===7)))&&!hand.includes(r)&&!(uniq(r)&&R.picks.includes(r.id)));if(a.length)return pick(a)}}
+function roll(min){const o=odds(min);let w=rnd(),t=0;while(t<7&&(w-=o[t])>=0)t++;for(const k of[t,...[0,1,2,3,4,5,6,7].filter(i=>i>=min&&i!==t).reverse(),...[4,3,2,1,0]]){const a=RL.filter(r=>r.t===k&&okC(r)&&!(k===7&&(R.tc[7]||E.multi&&hand.some(q=>q.t===7)))&&!hand.includes(r)&&!(uniq(r)&&R.picks.includes(r.id)));if(a.length)return pick(a)}}
 function openDraft(sub){calc();hand=[];const n=L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Spark bloom'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every depth, and it lasts the whole dive. ${TAP} one.`}
  const hi=Math.max(...hand.map(r=>r.t));R.pity=hi>4?0:R.pity+1;if(hi>5)sfx.galaxy();else if(hi>4)sfx.legend();hand.forEach((r,i)=>sfx.card(i,r.t));const D=$('draft');D.classList.toggle('gal',hi===6);D.classList.toggle('drk',hi===7);
  if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Every card is yours. Tap to take them all.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
@@ -2072,7 +2081,7 @@ $('bRes').onclick=()=>{audio();show('play');hud(true)};$('bMute').onclick=()=>{V
 $('bHelp').onclick=()=>{audio();show('hlp');$('gfl').innerHTML=`<p>One waits at depth ${GF1} of every dive. Below it, any depth except a Guardian’s has a small chance to be one too. They belong to no style, and most pay double credits.</p>`+Object.values(GF).map(f=>`<p><b>${f.n}.</b> ${f.t}</p>`).join('');$('leg').innerHTML=Object.keys(KD).filter(k=>KD[k].tip).map(k=>`<dt id="lg-${k}"></dt><dd>${KD[k].tip}</dd>`).join('');for(const k in KD)if(KD[k].tip)$('lg-'+k).append(cvs(52,60,x=>{x.translate(26,26);gem(x,25,KD[k].c,8);deco(x,25,k)}))};
 let tab=0;function coll(){const got=r=>V.seen['r_'+r.id],G=RL.filter(r=>r.t===tab);$('rqs').textContent=`${RL.filter(got).length} of ${RL.length} cards found. Faded cards are still out there.`;
  $('tabs').innerHTML=TI.map((t,i)=>`<button class="t${i}" id="tb${i}" aria-pressed="${i===tab}">${t.n}</button>`).join('');TI.forEach((t,i)=>$('tb'+i).onclick=()=>{tab=i;sfx.ui();coll()});
- $('rq').innerHTML=`<h3>${TI[tab].n}<small>${G.filter(got).length} of ${G.length} found, ${P0[tab]}% per card at depth 1, ${TI[tab].p}% from depth 30</small></h3>`+G.map(r=>`<div class="card t${r.t}${got(r)?'':' no'}">${cardIn(r)}</div>`).join('')}
+ $('rq').innerHTML=`<h3>${TI[tab].n}<small>${G.filter(got).length} of ${G.length} found</small></h3>`+G.map(r=>`<div class="card t${r.t}${got(r)?'':' no'}">${cardIn(r)}</div>`).join('')}
 $('bRel').onclick=()=>{audio();show('reliq');coll()};$('bRqB').onclick=home;
 $('bBack').onclick=home;$('bWipe').onclick=()=>{sfx.ui();show('wipe')};$('bWno').onclick=()=>{sfx.ui();home()};$('bWyes').onclick=()=>{const{mute,mus,shake,imp}=V;V={...fresh(),mute,mus,shake,imp};save();sfx.ui();home()};
 
@@ -2086,7 +2095,7 @@ const TS=[
  ()=>{dist();const o=TU.c,c=R.grid.filter(c=>c&&c.dist===1).sort((a,b)=>Math.hypot(b.x-o.x,b.y-o.y)-Math.hypot(a.x-o.x,a.y-o.y))[0]||edge();return tHold(c,'Holding is how you steer. Hold down over here now. Let go and the shard roams by itself.')},
  ()=>{dist();const c=tPut(edge(),'stone');return{t:`Now you hit one. ${TAP} the lit tile until it pops.`,on:()=>[c],ok:tGone(c)}},
  ()=>{const b=R.broken,n=8;R.light=R.max*.8;return{t:()=>`Your battery is always draining, and at zero the dive ends. Each tile you pop adds a bit back. Pop ${n}: <b>${Math.min(n,R.broken-b)}/${n}</b>`,free:1,lb:1,ok:()=>R.broken-b>=n}},
- ()=>{dist();R.light=TU.L=Math.min(R.light,R.max*.72);const c=tPut(edge(),'charger');return{t:`Charger. ${TAP} it until it pops to refill 12% of your battery.`,on:()=>[c],lb:1,ok:tGone(c)}},
+ ()=>{dist();R.light=TU.L=Math.min(R.light,R.max*.72);const c=tPut(edge(),'charger');return{t:`Charger. ${TAP} it until it pops to refill 7% of your battery.`,on:()=>[c],lb:1,ok:tGone(c)}},
  ()=>{dist();const c=tPut(edge(),'volatile');return{t:`Volatile tile. ${TAP} it until it blows up the tiles around it.`,on:()=>[c],ok:tGone(c)}},
  ()=>{const o=R.sp[0];R.gl=[];gloom(o.x+1.5,o.y,'moth');const e=R.gl[0];e.cd=1e9;return{t:`A bug. It drains your battery until you ${TAP.toLowerCase()} it.`,on:()=>R.gl.includes(e)?[e]:[],ok:()=>e.hp<=0}},
  ()=>{R.cd[0]=0;return{t:TOUCH?'Tap the Nova button to hit everything nearby. It recharges by itself.':'Press Space for Nova. It hits everything nearby, then recharges.',nova:1,on:()=>R.sp.map(p=>[p.x,p.y]),ok:()=>R.cd[0]>0}},
