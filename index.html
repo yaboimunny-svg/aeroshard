@@ -468,7 +468,7 @@ const SP={
  borer:{n:'Borer',d:1.5,v:6.6,c:'#f1d2ff',g:'#c47bff',i:'bore',tr:['pierce'],t:'Drills straight on through what it breaks.'},
  seeker:{n:'Seeker',d:1.8,v:6.2,c:'#d8fff8',g:'#49dcc8',i:'lure',tr:['home'],t:'Hunts for power cores on its own.'},
  splitter:{n:'Splitter',d:1.1,v:6.4,c:'#fff3b8',g:'#f5c542',i:'hydra',tr:['split'],t:'Every kill splits off a copy for five seconds.'},
- vesper:{n:'Vesper',d:1.2,v:6,c:'#fff',g:'#ffe0b0',i:'lamp',tr:['light'],t:'Every kill returns battery.'},
+ vesper:{n:'Cell',d:1.2,v:6,c:'#fff',g:'#ffe0b0',i:'lamp',tr:['light'],t:'Every kill returns battery.'},
  gilt:{n:'Gilt',d:1.4,v:6,c:'#fff1b0',g:'#e8a91c',i:'gold',tr:['gilt'],t:'Its kills pay triple credits.'},
  wraith:{n:'Wraith',d:.9,v:5.6,c:'#e6e9ff',g:'#8f97e8',i:'ghost',tr:['ghost'],t:'Passes through tile, cutting as it goes.'},
  comet:{n:'Comet',d:.8,v:5.5,c:'#ffe3f4',g:'#ff77c2',i:'comet',tr:['ramp'],t:'Gains speed and damage with every hit, all depth long.'},
@@ -476,7 +476,7 @@ const SP={
  reaper:{n:'Reaper',d:1.6,v:7.5,c:'#ffc4d4',g:'#d32f5e',i:'skull',tr:['hunt'],t:'Chases threats and tears them apart.'},
  rime:{n:'Rime',d:1,v:6.4,c:'#f0fdff',g:'#9fe6ff',i:'snow',tr:['frost'],t:'Leaves tiles brittle, so everything hits them 50% harder.'},
  prism:{n:'Prism',d:1.2,v:6.8,c:'#fff',g:'#b7a2ff',i:'prism',tr:['zap','pierce'],t:'Drills like a Borer and jumps like an Arc.'},
- smart:{n:'Smart',d:1.5,v:6.6,c:'#e4fff0',g:'#2fd68a',i:'smart',tr:['smart'],t:'Picks its own targets: chargers when your battery is low, then malware, power cores and coins.'},
+ smart:{n:'Smart',d:1.5,v:6.6,c:'#e4fff0',g:'#2fd68a',i:'smart',tr:['smart'],t:'Picks its own targets, even while you lure: chargers when your battery is low, then malware, power cores and coins.'},
  sol:{n:'Sol',d:4,v:6.6,c:'#fffbe0',g:'#ffd23d',i:'sun',tr:['boom','light'],z:.36,t:'The heart of a star.'}};
 
 /* ───────── Workshop ───────── */
@@ -610,7 +610,7 @@ RL.forEach(r=>r.id=r.n.toLowerCase().replace(/’/g,'').replace(/ /g,'-'));
 const CARD={};RL.forEach(r=>CARD[r.id]=r);
 const uniq=r=>r.t>=2&&!(r.t===3&&!/^Your|\. Your/.test(r.x));
 // cards from earlier versions map onto the new set
-const OLD={"arcS":"arc","blastS":"blast","borerS":"borer","whet":"sharpen-filter","tail":"tailwind","hair":"pinprick","knuck":"double-click","flask":"aa-battery","wick":"power-saver","kind":"solar-cell","greed":"cashback","cool":"quick-breath","keen":"keen-lure","after":"bubble-trail","chain":"static-cling","twin":"spark","glass":"glass-heart","bane":"bug-swatter","splint":"live-nerve","sip":"bright-scar","hunt":"trophy-wall","mom":"deep-pressure","big":"extra-cell","Lsol":"sol-invicta","Lfall":"starfall","Lhydra":"hydra-prism","Lmidas":"midas-touch","Lwick":"endless-battery","Lphx":"phoenix-heart","Lcrown":"crown-of-blades","Lstorm":"stormhand","Lnova":"binary-nova","Ltwin":"hall-of-mirrors","Lhour":"golden-hour","Ghole":"event-horizon","Gbang":"big-bang","Gstill":"heat-death","Gsup":"supernova","Gmulti":"multiverse","Ginf":"infinity-edge","Gcon":"constellation","Ggod":"finger-of-god","whetstone":"sharpen-filter","fine-grit":"smooth-edges","grindstone":"gloss-coat","hairline":"pinprick","loupe":"magnifier","fracture-map":"zoom-lens","iron-knuckles":"double-click","work-gloves":"soft-touch","sledge":"heavy-click","broad-palm":"wide-cursor","trimmed-wick":"power-saver","sealed-lantern":"sealed-battery","oil-flask":"aa-battery","oil-barrel":"extra-cell","matchbook":"quick-charge","kindling":"solar-cell","dry-tinder":"solar-film","greedy-lens":"cashback","ledger":"spreadsheet","fly-swatter":"bug-swatter","candle-trap":"spam-filter","black-powder":"fizz","long-fuse":"big-bubbles","ember":"spark","vein-map":"treasure-map","lucky-pebble":"lucky-clover","whet-and-oil":"tune-up","miners-kit":"starter-pack","night-shift":"dark-mode","prospectors-luck":"lucky-draw","hollow-points":"fine-nibs","hot-wick":"overheat","miser":"eco-mode","blood-money":"pay-to-win","heavy-lantern":"heavy-battery","smoky-oil":"cheap-charger","last-ember":"last-bar","powder-trail":"bubble-trail","wishing-stone":"wishing-tile","drip-feed":"trickle-charge","rich-seam":"jackpot","domino-chalk":"domino-tap","falling-hammer":"falling-star","moth-dust":"bug-spray","gold-rush":"coin-rush","ore-burst":"coin-burst","ember-bloom":"spark-bloom","ember-charge":"spark-charge","ember-storm":"spark-storm","ember-drill":"spark-drill","ember-feast":"spark-feast","ember-instinct":"spark-instinct","ember-frost":"spark-frost","ember-tremor":"spark-tremor","siege-maul":"siege-breaker","blood-bond":"sugar-rush","rainbow-wick":"rainbow-cell","skeleton-ring":"key-ring","wardens-teeth":"guardians-teeth","midas-vein":"midas-touch","everburning-wick":"endless-battery","blood-price":"power-tax","gold-standard":"full-sun","gilded-tongue":"sunny-bonus","emerald-eye":"leaf-pattern","ruby-link":"sugar-rush","royal-court":"northern-lights","hairline-crack":"pinprick"};
+const OLD={"vesper":"cell","arcS":"arc","blastS":"blast","borerS":"borer","whet":"sharpen-filter","tail":"tailwind","hair":"pinprick","knuck":"double-click","flask":"aa-battery","wick":"power-saver","kind":"solar-cell","greed":"cashback","cool":"quick-breath","keen":"keen-lure","after":"bubble-trail","chain":"static-cling","twin":"spark","glass":"glass-heart","bane":"bug-swatter","splint":"live-nerve","sip":"bright-scar","hunt":"trophy-wall","mom":"deep-pressure","big":"extra-cell","Lsol":"sol-invicta","Lfall":"starfall","Lhydra":"hydra-prism","Lmidas":"midas-touch","Lwick":"endless-battery","Lphx":"phoenix-heart","Lcrown":"crown-of-blades","Lstorm":"stormhand","Lnova":"binary-nova","Ltwin":"hall-of-mirrors","Lhour":"golden-hour","Ghole":"event-horizon","Gbang":"big-bang","Gstill":"heat-death","Gsup":"supernova","Gmulti":"multiverse","Ginf":"infinity-edge","Gcon":"constellation","Ggod":"finger-of-god","whetstone":"sharpen-filter","fine-grit":"smooth-edges","grindstone":"gloss-coat","hairline":"pinprick","loupe":"magnifier","fracture-map":"zoom-lens","iron-knuckles":"double-click","work-gloves":"soft-touch","sledge":"heavy-click","broad-palm":"wide-cursor","trimmed-wick":"power-saver","sealed-lantern":"sealed-battery","oil-flask":"aa-battery","oil-barrel":"extra-cell","matchbook":"quick-charge","kindling":"solar-cell","dry-tinder":"solar-film","greedy-lens":"cashback","ledger":"spreadsheet","fly-swatter":"bug-swatter","candle-trap":"spam-filter","black-powder":"fizz","long-fuse":"big-bubbles","ember":"spark","vein-map":"treasure-map","lucky-pebble":"lucky-clover","whet-and-oil":"tune-up","miners-kit":"starter-pack","night-shift":"dark-mode","prospectors-luck":"lucky-draw","hollow-points":"fine-nibs","hot-wick":"overheat","miser":"eco-mode","blood-money":"pay-to-win","heavy-lantern":"heavy-battery","smoky-oil":"cheap-charger","last-ember":"last-bar","powder-trail":"bubble-trail","wishing-stone":"wishing-tile","drip-feed":"trickle-charge","rich-seam":"jackpot","domino-chalk":"domino-tap","falling-hammer":"falling-star","moth-dust":"bug-spray","gold-rush":"coin-rush","ore-burst":"coin-burst","ember-bloom":"spark-bloom","ember-charge":"spark-charge","ember-storm":"spark-storm","ember-drill":"spark-drill","ember-feast":"spark-feast","ember-instinct":"spark-instinct","ember-frost":"spark-frost","ember-tremor":"spark-tremor","siege-maul":"siege-breaker","blood-bond":"sugar-rush","rainbow-wick":"rainbow-cell","skeleton-ring":"key-ring","wardens-teeth":"guardians-teeth","midas-vein":"midas-touch","everburning-wick":"endless-battery","blood-price":"power-tax","gold-standard":"full-sun","gilded-tongue":"sunny-bonus","emerald-eye":"leaf-pattern","ruby-link":"sugar-rush","royal-court":"northern-lights","hairline-crack":"pinprick"};
 for(const k in OLD)if(V.seen['r_'+k]){V.seen['r_'+OLD[k]]=1;delete V.seen['r_'+k]}
 if(V.run)V.run.picks=V.run.picks.map(i=>OLD[i]||i).filter(i=>CARD[i]);
 const cardIn=r=>`<div class="ic">${ic(r.i)}</div><b><small>${TI[r.t].n}</small>${r.n}</b><span>${r.x}</span>`;
@@ -1197,12 +1197,13 @@ function think(p,dt){
  for(const c of R.grid){if(!c||c===worn&&c.k!=='warden')continue;const w=c.k==='charger'?(low?30:R.light<R.max*.85?3:0):c.k==='malware'||c.k==='rootkit'?12:c.k==='star'?10:c.k==='key'?8:c.k==='warden'?14:c.k==='ore'?(c.dist<3?2.5:0):0;if(!w)continue;const v=w/(2+Math.hypot(c.x-p.x,c.y-p.y));if(v>bs){bs=v;best=c}}
  for(const e of R.gl)if(e.hp>0&&(e.on||e.k==='gild')){const v=9/(2+Math.hypot(e.x-p.x,e.y-p.y));if(v>bs){bs=v;best=e;e.gl=1}}
  p.th=5;p.h0=best&&best.hp;return p.tg=best}
+// a Smart shard keeps to its own targets while the rest follow the lure
 function moveS(p,dt){
- const sp=SP[p.type],b=lure();p.lock-=dt;p.slow=Math.max(0,p.slow-dt);p.boost=Math.max(0,p.boost-dt);p.idle+=dt;p.spin+=dt;const da0=p.dash>0,sx0=p.x,sy0=p.y;if(da0)p.dash-=dt;
+ const sp=SP[p.type],own1=p.type==='smart',sm=has(p,'smart')&&!R.demo&&R.phase==='play'&&(own1||!R.beacon)&&think(p,dt),b=own1&&sm?null:lure();p.lock-=dt;p.slow=Math.max(0,p.slow-dt);p.boost=Math.max(0,p.boost-dt);p.idle+=dt;p.spin+=dt;const da0=p.dash>0,sx0=p.x,sy0=p.y;if(da0)p.dash-=dt;
  let v=sp.v*E.spd*(R.over>0?1.9:1)*(R.stop>0?1.8:1)*(1+(p.rp||0)*.4)*(p.boost>0?1.6:1)*(p.slow>0?.5:1)*(p.gl?.35:1);v=da0?Math.max(38,Math.min(v*2,46)):Math.min(v,26);
  let tx,ty,tr=0;if(b){tx=b.x;ty=b.y;tr=7.5*E.turn*(R.lance>0?2:1)}
  else if((has(p,'hunt')||R.gim==='swarm')&&R.gl.length){let bd=1e9;for(const e of R.gl){const d=(e.x-p.x)**2+(e.y-p.y)**2;if(d<bd){bd=d;tx=e.x;ty=e.y}}tr=9}
- else if(has(p,'smart')&&!R.demo&&R.phase==='play'&&think(p,dt)){tx=p.tg.x;ty=p.tg.y;tr=6}
+ else if(sm){tx=p.tg.x;ty=p.tg.y;tr=6}
  else if(has(p,'home')&&!R.demo){let bd=1e9;for(const c of R.grid)if(c&&(c.k==='key'||c.k==='warden')){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;tx=c.x;ty=c.y}}if(bd<1e9)tr=5}
  else if(p.idle>1.1){let bd=1e9;for(const c of R.grid)if(c&&c.dist===1){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;tx=c.x;ty=c.y}}if(bd<1e9)tr=3.5}
  if(R.gim==='maze'&&R.phase==='play'&&(b||p.idle>.5)&&!(has(p,'hunt')&&R.gl.length&&!b)){const q=route(p,b);if(q){tx=q[0];ty=q[1];tr=Math.max(tr,13)}}
@@ -1257,7 +1258,7 @@ function cast(i){if(mode!=='play'||R.phase!=='play'||R.cd[i]>0||!AB[i][4]())retu
 const BZ=2,blitzT=()=>Math.min(E.sup?7:1e9,12*E.cd);
 function refill(v){if(!E.blitz)return;while(v>0&&R.bc<BZ){const m=Math.min(v,R.bt);R.bt-=m;v-=m;if(R.bt>1e-6)break;R.bc++;R.bt=R.bc<BZ?blitzT():0;if(mode==='play')sfx.charge(R.bc)}}
 function blitz(){if(mode!=='play'||R.phase!=='play'||!E.blitz||R.bc<1||R.dash>.08)return;if(R.bc===BZ)R.bt=blitzT();R.bc--;R.dash=.26;R.shake=Math.max(R.shake,8);R.punch=.6;
- for(const p of R.sp){let t=lure();if(!t){let bd=1e9;for(const c of R.grid)if(c&&(c.k==='key'||c.k==='warden')){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;t=c}}}
+ for(const p of R.sp){let t=p.type==='smart'&&p.th>0&&p.tg||lure();if(!t){let bd=1e9;for(const c of R.grid)if(c&&(c.k==='key'||c.k==='warden')){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;t=c}}}
   if(t&&Math.hypot(t.x-p.x,t.y-p.y)>.05)p.a=Math.atan2(t.y-p.y,t.x-p.x);p.dash=.26;p.dh=[];p.last=null;p.slow=0;p.lock=0;if(p.gl){hitG(p.gl,SP[p.type].d*(p.pow||1)*E.dmg*R.xd*3);if(p.gl)p.gl.on=null;p.gl=null}ring(p.x,p.y,1.1,'#8fe9ff')}
  sfx.blitz(R.bc);fire('cast')}
 function novaHit(){const hit=new Set,d=(5+R.hp*.3)*E.nova*Math.sqrt(E.dmg);for(const p of R.sp){ring(p.x,p.y,3,'#ffd9a0');for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(a*a+b*b<6){const c=at(Math.round(p.x)+a,Math.round(p.y)+b);if(c)hit.add(c)}}let w=0;for(const c of hit){if(c.k==='warden'&&w++)continue;hurt(c,d,null,{full:1})}for(const g of R.gl)hitG(g,d)}
@@ -1557,23 +1558,22 @@ const SHD=(()=>{
  arc:{p:[[P(.17,[1.85,.12],[.1,-.9],[.22,-.22],[-1.8,-.32],[-.18,.92],[-.2,.26]),.5],[P(.05,[1.15,.06],[.24,-.5],[.4,-.02],[-1,-.12],[-.3,.5],[-.32,.06]),.2,.42]]},
  blast:{p:[...spin(6,a=>[[C([...pol(a,.9),.36],[...pol(a,1.1),.3]),.3],[C([...pol(a,1.2),.2],[...pol(a,1.5),.19]),.19,.04]]),[B(0,0,[1.1,1.1]),.95,.12],[star(8,.66,.32,.08),.2,.93]],cut:[[(x,y)=>.05-Math.abs(Math.hypot(x,y)-.86),.12,.05]]},
  borer:{p:[[P(.14,[-1.75,-.4],[-1.2,-.55],[-1.2,.55],[-1.75,.4]),.4],[P(.14,[-1.12,-.86],[-.72,-.86],[-.72,.86],[-1.12,.86]),.3,.34],[M(.12,[1.85,0],[-.56,.74]),.72,.12]],cut:[-.32,.12,.56,.98,1.36].map(q=>[C([q-.16,-.95,.075],[q+.16,.95,.075]),.2,.07])},
- seeker:{p:[...two(s=>[[P(.12,[-.2,s*.3],[-1.45,s*1.12],[-1.5,s*.5],[-.95,s*.2]),.3]]),[M(.2,[1.7,0],[.5,.5],[-.9,.42],[-1.15,0]),.62,.15],[B(.42,0,[.44,.44]),.2,.6]],eye:[B(.42,0,[.25,.25])],cut:[-.35,-.68].map(q=>[C([q,-.7,.05],[q,.7,.05]),.16,.05])},
- // a three-headed hydra: one body, three necks, six eyes
- splitter:{p:[[C([-1.72,.3,.06],[-1.45,-.08,.15],[-1,0,.36],[-.6,0,.56]),.5],...two(s=>[[C([-.6,s*.18,.34],[-.2,s*.72,.24],[.3,s*.98,.2]),.27,.12],[P(.2,[.18,s*.8],[.62,s*.72],[1.06,s*.92],[1.02,s*1.06],[.5,s*1.28],[.2,s*1.18]),.36,.32]]),[C([-.6,0,.36],[.6,0,.22]),.32,.26],[M(.22,[1.5,.08],[1.05,.28],[.6,.2]),.4,.5]],
-  eye:[[.98,0],[.56,1],[.56,-1]].flatMap(([a,s])=>two(k=>[B(a,s+k*.21,[.14,.115])])),cut:[-1.05,-.78,-.5,-.22,.06].map(q=>[C([q,-.3,.045],[q-.1,0,.045],[q,.3,.045]),.12,.05])},
- // a firefly: banded tail, two pairs of wings
- vesper:{p:[[C([-1.3,0,.2],[-.85,0,.46],[-.2,0,.42]),.45,.1],...two(s=>[[B(-.35,s*.86,[.8,.36],-s*.5),.3,.1],[B(.12,s*.92,[.78,.32],s*.95),.3,.3]]),[C([.05,0,.34],[.35,0,.34]),.34,.35],[B(.86,0,[.4,.42]),.4,.3],...two(s=>[[C([1.1,s*.14,.07],[1.5,s*.42,.07],[1.62,s*.46,.12]),.1,.2]])],eye:two(s=>[B(.98,s*.24,[.13,.12])]),cut:[-.98,-.62].map(q=>[C([q,-.6,.06],[q,.6,.06]),.2,.06])},
- // a thick coin: milled rim, sunken face, raised bar
+ seeker:{p:[...two(s=>[[P(.12,[-.2,s*.3],[-1.45,s*1.12],[-1.5,s*.5],[-.95,s*.2]),.3]]),[M(.2,[1.7,0],[.5,.5],[-.9,.42],[-1.15,0]),.62,.15],[M(.08,[1.5,0],[.5,.2],[-.02,0]),.2,.58]],cut:[-.35,-.68].map(q=>[C([q,-.7,.05],[q,.7,.05]),.16,.05])},
+ // one stem that splits into three arrowheads
+ splitter:{p:[[C([-1.7,0,.3],[-.7,0,.32]),.3,.1],...two(s=>[[C([-.75,s*.1,.27],[-.25,s*.62,.24],[.4,s*.84,.22]),.26,.08],[P(.13,[.3,s*.5],[1.2,s*.98],[.22,s*1.3]),.34,.22]]),[C([-.8,0,.3],[.8,0,.24]),.3,.18],[M(.13,[1.75,0],[.72,.42]),.4,.32]],cut:[-1.42,-1.08].map(q=>[C([q,-.5,.055],[q,.5,.055]),.18,.055])},
+ // a battery cell, terminal first, with a raised bolt
+ vesper:{p:[[C([1.2,0,.34],[1.42,0,.34]),.3,.05],[P(.3,[-1.35,-.62],[1.0,-.62],[1.0,.62],[-1.35,.62]),.62,.12],...[-1.18,.86].map(q=>[P(.1,[q-.1,-.84],[q+.1,-.84],[q+.1,.84],[q-.1,.84]),.22,.6])],cut:[[P(.11,[.6,.1],[-.14,-.46],[-.06,-.1],[-.9,-.1],[-.16,.46],[-.22,.1]),.3,.12]]},
+ // a thick coin: smooth rim, sunken face, raised bar
  gilt:{up:1,p:[[B(0,0,[1.42,1.54]),.32,.08],[P(.17,[-.17,-.54],[.17,-.54],[.17,.54],[-.17,.54]),.17,.3]],
-  cut:[[(x,y)=>(.76-Math.hypot(x/1.42,y/1.54))*1.4,.24,.1],[(x,y)=>{const m=Math.hypot(x/1.42,y/1.54),a=Math.atan2(y,x)*20/TAU;return m<.86?-1:.1-Math.abs(a-Math.round(a))*.4},.2,.06]],over:1},
+  cut:[[(x,y)=>(.76-Math.hypot(x/1.42,y/1.54))*1.4,.24,.1]],over:1},
  // a little sheet ghost: round head, stub arms, scalloped hem, two tall eyes
  wraith:{up:1,p:[[(()=>{const b=C([0,-.42,1.06],[0,.05,1.07],[0,.36,1.08]),l=[-.74,0,.74].map((q,i)=>C([q,i%2?1.13:1.05,.36],[q,.6,.34]));return(x,y)=>Math.max(b(x,y),...l.map(f=>f(x,y)))})(),.8],...two(s=>[[C([s*.85,.02,.24],[s*1.3,.3,.19]),.24,.2]])],
   eye:two(s=>[B(s*.36,-.42,[.23,.36])]),cut:[-.37,.37].map(q=>[C([q,1.3,.1],[q,.62,.03]),.24,.08])},
  comet:{p:[...[[0,.32,-2],[.62,.24,-1.6],[-.62,.24,-1.6]].map(([y,r,e])=>[C([.1,y*.6,r+.14],[-.8,y*1.05,r*.8],[e,y*1.3,.05]),.3,y?0:.12]),[B(.62,0,[.98,.92]),.85,.2]],cut:[[B(.98,-.3,[.3,.28]),.22,.12],[B(.42,.42,[.17,.16]),.18,.08]]},
  // a boulder split by cracks
  quake:{p:[[P(.22,[1.2,-.35],[1.1,.55],[.35,1.1],[-.6,1.05],[-1.25,.4],[-1.15,-.6],[-.35,-1.1],[.65,-.98]),.55]],cut:[[[.62,.3],[.8,.95]],[[-.4,.42],[-.5,1.3]],[[-.3,-.35],[-1.4,-.3]],[[.35,-.5],[.2,-1.3]]].map(([a,b])=>[C([.1,.05,.13],[...a,.1],[...b,.06]),.42,.11])},
- // a scythe, blade first
- reaper:{p:[[C([-1.4,.9,.15],[.15,-.95,.15]),.15,.1],[C([-1.44,.95,.24],[-1.24,.71,.2]),.18,.18],[arc(-.35,.5,1.5,-1.32,.62,u=>.36*(1-u)**.75+.02,0,14),.4,.2],[C([-.12,-.63,.24],[.2,-1.02,.27]),.26,.5]],cut:[[arc(-.35,.5,1.44,-1.05,.3,u=>.06*(1-u)+.02,0),.18,.05]]},
+ // three curved blades that whirl round a hub
+ reaper:{spin:-9,p:[...spin(3,a=>[[arc(...pol(a+1.35,.78),.86,a+1.35+PI+.25,a+1.35+PI*2-.55,u=>.4*(1-u)**.8+.03,0,12),.4,.12]]),[B(0,0,[.56,.56]),.45,.3]],cut:[[(x,y)=>.06-Math.abs(Math.hypot(x,y)-.3),.14,.05]]},
  rime:{p:[...spin(6,a=>[[C([0,0,.2],[...pol(a,1.45),.19]),.2,.1],...[[.72,.5],[1.1,.32]].flatMap(([r,l])=>two(s=>{const b=pol(a,r),e=pol(a+s*.95,l);return[[C([...b,.16],[b[0]+e[0],b[1]+e[1],.13]),.16]]}))]),[P(.08,...spin(6,a=>[pol(a,.4)],PI/6)),.2,.24]]},
  // three facets meeting in a point
  prism:{p:[[M(.18,[1.6,0],[-1.1,1.2]),.5],[M(.08,[.95,0],[-.75,.74]),.2,.42]],cut:[[1.6,0],[-1.1,1.2],[-1.1,-1.2]].map(b=>[C([-.2,0,.075],[...b,.075]),.24,.07])},
@@ -1581,7 +1581,7 @@ const SHD=(()=>{
  smart:{up:1,p:[[C([0,-1.1,.09],[0,-1.5,.09]),.09],[B(0,-1.62,[.25,.25]),.25,.1],...two(s=>[[C([s*1.3,-.05,.24],[s*1.3,.3,.24]),.24]]),[P(.42,[-.78,-.62],[.78,-.62],[.82,.6],[.42,.86],[-.42,.86],[-.82,.6]),.7,.1],...two(s=>[[B(s*.36,.03,[.19,.25]),.18,.62]])],eye:[P(.24,[-.6,-.24],[.6,-.24],[.6,.3],[-.6,.3])],lit:two(s=>[B(s*.36,.03,[.19,.25])])},
  sol:{p:[...spin(8,(a,i)=>[[P(.09,pol(a-.3,.85),pol(a,i%2?1.5:1.75),pol(a+.3,.85)),.3]]),[B(0,0,[1.02,1.02]),.9,.2],[B(0,0,[.6,.6]),.4,.82]],cut:[[(x,y)=>.05-Math.abs(Math.hypot(x,y)-.8),.12,.05]]}}})();
 const SHG={},SHN=152,SHT=24;let shBake=0;
-function shardArt(t,c,a,z){const k=t+c,N=SHN,U=N/5.2,D=SHD[t]||SHD.ember;let S=SHG[k];
+function shardArt(t,c,a,z){const k=t+c,N=SHN,U=N/5.2,D=SHD[t]||SHD.ember;if(D.spin&&!calm)a+=T*D.spin;let S=SHG[k];
  if(!S){const d=new Float32Array(N*N).fill(-9),e=new Float32Array(N*N),aa=1/U;let h=new Float32Array(N*N);
   // eight by eight patches, each measuring only the parts that reach it
   for(let J=0;J<N;J+=8)for(let I=0;I<N;I+=8){const X=(I+4-N/2)/U,Y=(J+4-N/2)/U,near=(l,q)=>D.over?l:(l||[]).filter(e=>(q?e[0]:e)(X,Y)>-9/U),Dp=near(D.p,1),Dc=near(D.cut||[],1),De=near(D.eye),Dl=near(D.lit);if(!Dp.length)continue;
@@ -1770,7 +1770,7 @@ function draw(dt){
   const ga=g.globalAlpha;g.rotate(-p.a-PI/4);shardArt(p.type,p.slow>0?'#a8dcff':sp.g,p.a+PI/4,z*.95);
   g.globalAlpha=ga;g.rotate(p.a+PI/4);
   if(R.over>0||p.boost>0){g.strokeStyle='#fff';g.lineWidth=1.5;g.globalAlpha=.6;g.beginPath();g.arc(0,0,z*2,-.8,.8);g.stroke()}g.restore()}
- for(const p of R.sp)if(p.tg&&p.th>0&&R.phase==='play'&&!R.beacon&&!R.demo&&has(p,'smart')){const[x,y]=scr(p.tg.x,p.tg.y),q=r*(.78+.08*Math.sin(T*6));g.lineCap='round';for(const[c,w]of[[Z.lt?'#06331f':'#00000099',5],['#4dffa8',2.4]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){g.moveTo(x+a*q,y+b*q*.55);g.lineTo(x+a*q,y+b*q);g.lineTo(x+a*q*.55,y+b*q)}g.stroke()}}
+ for(const p of R.sp)if(p.tg&&p.th>0&&R.phase==='play'&&(!R.beacon||p.type==='smart')&&!R.demo&&has(p,'smart')){const[x,y]=scr(p.tg.x,p.tg.y),q=r*(.78+.08*Math.sin(T*6));g.lineCap='round';for(const[c,w]of[[Z.lt?'#06331f':'#00000099',5],['#4dffa8',2.4]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){g.moveTo(x+a*q,y+b*q*.55);g.lineTo(x+a*q,y+b*q);g.lineTo(x+a*q*.55,y+b*q)}g.stroke()}}
  for(const q of R.rb||[])ghost(q,r);
  for(const e of R.gl)if(e.k==='fort')dome(e);
  for(const e of R.gl)critter(e);
