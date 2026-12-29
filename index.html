@@ -401,7 +401,7 @@ const KD={
  nest:{hp:1.3,g:3,c:'#7a3fa0',tip:`<b>Infected.</b> Pests come out when it breaks.`},
  key:{hp:4,g:12,c:'#5fd400',tip:`<b>Power core.</b> Break them all to go deeper.`},
  star:{hp:5,g:40,c:'#ffc21f',tip:`<b>Star tile.</b> Break it and your next cards are all Aero or better.`},
- maze:{hp:3,g:1,c:'#4a6a86',tip:`<b>Maze wall.</b> Takes at least eight hits. Go around it.`},
+ maze:{hp:3,g:1,c:'#4a6a86',tip:`<b>Maze wall.</b> Nothing breaks it. Go around.`},
  warden:{hp:1,g:0}};
 const SP={
  ember:{n:'Spark',d:1,v:6.4,c:'#fff0cf',g:'#ffb066',i:'shard',tr:[],t:'A quick, honest shard.'},
@@ -871,7 +871,7 @@ const later=(t,f)=>R.q.push({t,f});
 const GF1=10,GFP=.05,BONUS=20;
 const GF={
  dark:{n:'Lights out',b:'Your shards are the only light',t:'The lights are off. You only see what is near your shards, and power cores pulse faintly. Popping a charger or a solar tile lights the room for a moment.',x2:1,f:['Pop a charger to light the room','charger']},
- maze:{n:'Maze',b:'Hold, and your shards follow the paths',t:'Heavy walls and narrow paths. Hold anywhere and your shards find the way there. Walls can break, but it takes a lot of hits.',x2:1,f:['The cores sit at the dead ends','key']},
+ maze:{n:'Maze',b:'Hold, and your shards follow the paths',t:'Narrow paths between walls that nothing can break. Hold anywhere and your shards find the way there.',x2:1,f:['The cores sit at the dead ends','key']},
  bonus:{n:'Bonus room',b:`${BONUS} seconds, all coins`,t:`Nothing but coins for ${BONUS} seconds. Your battery doesn’t drain. Grab what you can.`},
  shop:{n:'Shop',b:'',t:'No fight here. Take one card for free, then spend credits on more cards or a full battery.'},
  mirror:{n:'Mirror',b:'Your shards go to the opposite side',t:'The lure is flipped. Hold on one side and your shards fly to the opposite side. Taps still land where you touch.',x2:1},
@@ -957,16 +957,15 @@ function dist(){R.dirty=false;R.gv=(R.gv||0)+1;R.open=0;const q=[];for(const c o
  for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-2;y++)if(inB(x,y)&&!at(x,y)&&++R.open)for(const[a,b]of DIR){const c=at(x+a,y+b);if(c&&c.dist>1){c.dist=1;q.push(c)}}
  for(let i=0;i<q.length;i++){const c=q[i];if(c.dist<4)for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&e.dist>c.dist+1){e.dist=c.dist+1;q.push(e)}}}}
 function hurt(c,d,src,o={}){
- if(!c||R.phase!=='play'||c.dead)return false;
+ if(!c||R.phase!=='play'||c.dead||c.k==='maze')return false;
  if(c.k==='warden'){const b=R.boss;if(!b)return false;if(b.stag>0)d*=2;b.hp-=d;b.hit=1;num(c.x,c.y,d,o.crit);if(b.hp<=0)slay();return false}
- if(c.k==='maze')d=Math.min(d,c.max/8);
  if(c.sh>0){c.sh-=d;c.hit=1;jelly(c,1);if(c.sh<=0){c.sh=0;ring(c.x,c.y,1.2,'#ff9a3c');burst(c.x,c.y,'#e8703a',5);if(!R.demo)sfx.clink()}return false}
  if(c.k==='plated'&&!o.full)d*=.3;if(c.br)d*=1.5;
  c.hp-=d;c.hit=1;jelly(c,1.5);if(!R.demo)num(c.x,c.y,d,o.crit);
  if(E.exec&&c.hp<c.max*E.exec&&!R.demo)c.hp=Math.min(c.hp,0);
  if(c.hp<=0){const ex=-c.hp;smash(c,src,o);if(E.spill&&ex>.5&&!R.demo)later(.03,()=>{for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&e.k!=='warden'){hurt(e,ex,null,{full:1});break}}});return true}return false}
 function smash(c,src,o={}){
- if(c.dead)return;c.dead=true;R.grid[ix(c.x,c.y)]=null;R.dirty=true;const k=KD[c.k];
+ if(c.dead||c.k==='maze'&&!o.wave)return;c.dead=true;R.grid[ix(c.x,c.y)]=null;R.dirty=true;const k=KD[c.k];
  if(!o.wave){R.combo++;R.ct=E.win;R.bestC=Math.max(R.bestC,R.combo);R.light=Math.min(R.max,R.light+(R.demo?0:.42+E.glow))}
  const mult=(1+Math.min(R.combo,50)*.04)*(o.wave?.35:1),g=k.g*(src&&has(src,'gilt')?3:1)*.32*payAt(R.depth)*mult*E.gold;R.broken++;
  if(!R.demo){V.gold+=g;R.earned+=g;R.score+=Math.round(10*k.g*R.depth*mult)}
@@ -1003,7 +1002,7 @@ function crush(x,y){let w=false;for(let a=Math.floor(x-2.4);a<=x+2.4;a++)for(let
 function bang(){if(R.phase!=='play')return;sfx.bang(impact(10,R.sx,R.sy));R.freeze=Math.max(R.freeze,.12);R.shake=18;ring(R.sx,R.sy,16,'#c58bff');ring(R.sx,R.sy,10,'#8fe9ff');ring(R.sx,R.sy,5,'#fff');
  for(const c of R.grid.filter(c=>c&&c.k!=='key'&&c.k!=='warden'&&c.k!=='star'))if(rnd()<.5&&R.phase==='play')smash(c,null);if(R.boss)hurt(at(R.boss.x,R.boss.y),R.boss.max*.25,null,{full:1})}
 function starfall(x,y,d){sfx.star();R.pt.push({k:'f',x,y,t:.5,m:.5});later(.16,()=>boom(x,y,1.7,d))}
-function zap(x,y,d,skip){const o=[];for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){const c=at(Math.round(x)+a,Math.round(y)+b);if(c&&c!==skip&&c.dist<=1)o.push(c)}
+function zap(x,y,d,skip){const o=[];for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){const c=at(Math.round(x)+a,Math.round(y)+b);if(c&&c!==skip&&c.dist<=1&&c.k!=='maze')o.push(c)}
  if(!o.length)return null;const c=pick(o);R.pt.push({k:'z',x,y,x2:c.x,y2:c.y,t:.16,m:.16,j:rnd(9)});if(!R.demo)sfx.zap();hurt(c,d*E.zapd,null,{full:1});return c}
 function clear(x,y){R.phase='clear';R.pend=2;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared','')}
  for(const c of R.grid)if(c){const d=Math.hypot(c.x-x,c.y-y);R.q.push({t:.25+d*.09,f:()=>smash(c,null,{wave:1})})}
@@ -1113,6 +1112,7 @@ function nudge(p){let b=null,bd=1e9;for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-
 function block(p,x,y,sp){ // true means bounce
  if(!inB(x,y)){p.lock=.12;return true}
  const c=at(x,y);if(!c)return false;if(R.phase!=='play'){p.lock=.1;return true}
+ if(c.k==='maze'){p.lock=.09;p.last=c;spark(p.x,p.y,sp.g);if(!R.demo)sfx.hit('plated');return true}
  const gh=has(p,'ghost'),da0=p.dash>0,ln=R.lance>0||gh||da0;if(ln&&p.last===c)return c.k==='warden'&&(p.last=null,true);
  p.last=c;p.idle=0;const crit=rnd()<E.crit;let d=sp.d*(p.pow||1)*(1+(p.rp||0))*E.dmg*R.xd*(crit?E.critx:1)*(R.over>0?2:1)*(R.beacon?1+E.lure:1)*(R.lance>0?1.6:1)*(da0?5:1);
  spark(p.x,p.y,sp.g);if(!R.demo)sfx.hit(c.k);
@@ -1131,6 +1131,7 @@ function strike(gx,gy){if(mode!=='play'||R.phase!=='play'||R.t-lastT<.07&&R.t>la
  if(g){hitG(g,d*1.5);sfx.strike();ring(g.x,g.y,.9,'#fff');return}
  const c=at(Math.round(gx),Math.round(gy));if(!c)return;
  if(R.dirty)dist();if(c.dist>1&&c.k!=='warden'&&!(R.god>0)){sfx.clink();return}
+ if(c.k==='maze'){sfx.clink();return}
  fire('tap',c.x,c.y);sfx.strike();spark(c.x,c.y,'#fff');ring(c.x,c.y,.8,'#ffe3c0');R.shake=Math.max(R.shake,1.6);
  if(c.k==='warden'){const b=R.boss;if((b.cast==='gulp'||b.cast==='nap')&&++b.taps>=4){b.cast=null;b.stag=3.5;b.t=3;ring(b.x,b.y,5,'#a8ff5a');text(b.x,b.y-1.5,'Staggered','#a8ff5a',2);sfx.stag();sfx.key();speak('stag')}}
  const cr=rnd()<E.crit;hurt(c,(R.god>0)&&c.k==='warden'?R.boss.max*.08/(R.boss.stag>0?2:1):d*(cr?E.critx:1),null,{full:1,crit:cr});
