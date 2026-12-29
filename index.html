@@ -1082,7 +1082,7 @@ function bang(){if(R.phase!=='play')return;sfx.bang(impact(10,R.sx,R.sy));R.free
 function starfall(x,y,d){sfx.star();R.pt.push({k:'f',x,y,t:.5,m:.5});later(.16,()=>boom(x,y,1.7,d))}
 function zap(x,y,d,skip){const o=[];for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){const c=at(Math.round(x)+a,Math.round(y)+b);if(c&&c!==skip&&c.dist<=1&&c.k!=='maze')o.push(c)}
  if(!o.length)return null;const c=pick(o);R.pt.push({k:'z',x,y,x2:c.x,y2:c.y,t:.16,m:.16,j:rnd(9)});if(!R.demo)sfx.zap();hurt(c,d*E.zapd,null,{full:1});return c}
-function clear(x,y){R.phase='clear';R.pend=2;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared',drafts()?'':'Next card after the next depth')}
+function clear(x,y){R.phase='clear';R.pend=2;if(R.combo)R.ct=E.win;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared',drafts()?'':'Next card after the next depth')}
  for(const c of R.grid)if(c){const d=Math.hypot(c.x-x,c.y-y);R.q.push({t:.25+d*.09,f:()=>smash(c,null,{wave:1})})}
  R.light=Math.min(R.max,R.light+(R.demo?0:BAL.clear))}
 // a Guardian has three phases of equal health. b.gd is the damage it takes in full, refilled over time: nothing past that lands, so no build skips the fight. A stagger doubles the refill. Damage never carries over: it shields itself, changes tactics and drops some battery
@@ -1112,7 +1112,8 @@ function step(dt){
  if(R.phase==='dead'){if(!R.dd0){R.dd0=1;sfx.die()}if((R.dd-=dt)<=0)finish();return}
  for(let i=R.q.length;i--;){const e=R.q[i];if((e.t-=dt)<=0){R.q.splice(i,1);e.f();if(!R.q.length)break;i=Math.min(i,R.q.length)}}
  if(R.dirty)dist();calc();powers(dt);const froze=R.stop>0;if(R.gim&&R.phase==='play'&&!froze)glitchStep(dt);
- if(R.combo&&!E.mem&&(R.ct-=dt)<=0)R.combo=0;
+ // the combo waits while a cleared depth pops and while the next one drops in: nothing can be hit then
+ if(R.combo&&!E.mem&&R.phase==='play'&&R.t>.9&&(R.ct-=dt)<=0)R.combo=0;
  if(R.phase==='play'&&!R.demo){for(const t of R.tg)if(t.e==='time'&&(t.c+=dt)>=t.k*(E.quickT?.75:1)){t.c=0;go(t)}if(E.field&&(R.fd=(R.fd||1)-dt)<=0){R.fd=1;for(const p of R.sp)zap(p.x,p.y,SP[p.type].d*E.dmg*R.xd*1.5)}}
  R.over=Math.max(0,R.over-dt);R.lance=Math.max(0,R.lance-dt);for(let i=0;i<3;i++)R.cd[i]=Math.max(0,R.cd[i]-dt);refill(dt);R.dash=Math.max(0,R.dash-dt);
  let drain=0;
