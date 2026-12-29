@@ -1961,7 +1961,6 @@ function warden(b,r,hh,Z){b.vx+=(b.x-b.vx)*.25;b.vy+=(b.y-b.vy)*.25;let[x,y]=scr
  const torn=!calm&&(b.hit>.45||b.hp<b.max*.5&&(T*1.3+Math.sin(T*3))%2<.16),put=(im,al)=>{g.globalAlpha=al;if(!torn)g.drawImage(im,-G,-G,2*G,2*G);else for(let i=0;i<10;i++){const n=im.height/10,o=Math.sin(i*7.3+Math.floor(T*22)*3.1);g.drawImage(im,0,i*n,im.width,n,-G+(Math.abs(o)>.55?o*q*.08:0),-G+i*G*.2,2*G,G*.2+.6)}g.globalAlpha=1};
  if(A){put(A,1);if(B&&f>.02)put(B,f)}
  const cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(B3P),sp=Math.sin(B3P);for(const[ex,ey,ez,er,ty]of M.e){const z=ez*.86,w=z*cy-ex*sy,o=1-Math.abs(Y)*1.3;bossEye(g,(ex*cy+z*sy)*q*1.16,(ey*cp+w*sp+(ez-z)*sp)*q*1.16,er*q*1.1,ty,dx*o,dy,st,M.a)}
- if(saying&&saying.n<saying.l.length){const e=M.e[0],n=Math.abs(Math.sin(T*18)),w=q*(.1+.08*n),v=(e[1]+.24)*cp+(e[2]*cy)*sp;if(ti<24){g.save();g.shadowColor=M.a;g.shadowBlur=q*.1;rr(g,e[2]*sy*q-w,v*q-q*.012*(1+n),w*2,q*.024*(1+n),q*.02,lite(M.a,.6));g.restore()}}
  if(st.stag)for(let i=0;i<3;i++){const t=T*4+i*TAU/3;sparkle(g,Math.cos(t)*q*.55,-q*.72+Math.sin(t)*q*.12,q*.13,'#fff3a8')}
  if(st.nap)for(let i=0;i<3;i++){const u=(T*.4+i/3)%1;g.globalAlpha=1-u;bubble(g,q*(.35+u*.4),-q*(.4+u*.6),q*(.05+u*.07));g.globalAlpha=1}
  g.restore();if(b.cast){const u=clamp(1-b.ct/b.cm,0,1);g.strokeStyle=st.gl?'#ff3d3d':st.nap?'#7fd3ff':'#ffd9a0';g.lineWidth=5;dia(g,q*(1.6-u*.55),x,y);g.stroke()}
