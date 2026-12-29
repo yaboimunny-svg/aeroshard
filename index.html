@@ -312,7 +312,7 @@ html:not(.ph) #combo{top:calc(60px + var(--it,0px));right:calc(18px + var(--ir,0
 <section id="stall" class="scr dim" hidden><div class="in"><div class="hd"><h2>Shop</h2><p id="ssub"></p></div><div class="purse"><span class="g" id="sgold"></span><span id="sbat"></span></div><div id="wares"></div><div class="row"><button class="b" id="bChg"></button><button class="b" id="bStk"></button><button class="b go" id="bLv">Next depth</button></div></div></section>
 <section id="vault" class="scr dim" hidden><div class="in"><div class="hd"><h2>Vaults</h2><p id="vsub"></p></div><div id="vts"></div><div class="row"><button class="b go" id="bVg" hidden></button></div></div></section>
 <section id="hlp" class="scr dim" hidden><div class="in"><div class="hd"><h2>Guide</h2></div>
-  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a threat to delete it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it. Linger on one floor and it burns faster still.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>Clearing a depth lets you pick a <b>card</b>. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Morpho, Aero, Utopia and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
+  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a threat to delete it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it. Linger on one floor and it burns faster still.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>After every second depth, and every Guardian, you pick a <b>card</b>. Breaking a star tile gets you one right away. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Morpho, Aero, Utopia and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
   <h3>Tiles</h3><dl id="leg"></dl>
   <h3>Threats</h3><div class="how"><p><b>Virus</b>, <b>Shovelware</b>, <b>Spyware</b> and <b>Adware</b>, from depth 9, drain your battery until you delete them.</p><p><b>Ransomware</b>, from depth 8, locks tiles under a dome that blocks 60% of the damage. Delete it and the dome is gone.</p><p><b>Firewall</b>, from depth 14, slowly bricks up tiles until you delete it.</p><p><b>Trojan</b>, from depth 31, grabs a shard and slows it.</p><p><b>Worm</b>, from depth 46, seals the open space with new tile.</p><p><b>Cryptominers</b> carry a fortune and flee within seconds.</p><p><b>Guardians</b> always leave an Aero card or better behind. One waits after every five depths, and each style has its own. When the eye flares wide, strike it four times to stagger it. Each one has <b>three phases</b>, and gets faster and meaner with every phase you break. If it falls asleep to heal, strike it four times to wake it.</p></div>
   <h3>Glitch floors</h3><div class="how" id="gfl"></div>
@@ -517,7 +517,7 @@ const afford=n=>openN(n)&&L(n.id)<n.max&&(n.st?V.stones:V.gold)>=cost(n);
    clear, key, slay: battery for a cleared depth, a core, a Guardian. phase, charger: shares of a full battery. boss: how much of the
    tile growth a Guardian feels. heat: seconds past the grace period that double the drain. pay, payUp: credits per tile and per depth.
    rich: credits earned in one dive that halve what comes after */
-const BAL={hp:5.5,grow:1.1,late:60,drain:2.2,climb:.09,feed:.35,cards:.4,clear:3,key:2,slay:20,phase:.2,charger:.07,boss:.65,heat:40,pay:.16,payUp:1.01,rich:5000};
+const BAL={hp:4.8,grow:1.06,late:60,drain:1.9,climb:.09,feed:.35,cards:.4,clear:3,key:2,slay:20,phase:.2,charger:.07,boss:.65,heat:40,pay:.16,payUp:1.01,rich:5000};
 const TI=[{n:'Sunlight',p:25},{n:'Leaf',p:22},{n:'Aqua',p:19},{n:'Candy',p:14},{n:'Morpho',p:10},{n:'Aero',p:6},{n:'Utopia',p:3},{n:'Dark Matter',p:1}];
 // rare finds are scarce at depth 1 and climb to the TI odds by depth 30: P0 is where each tier starts, lateAt how far along the climb a depth is
 // deepP: Morpho (4) and Dark Matter (7) are all but impossible before depth 20, then ease in over eight depths
@@ -1020,7 +1020,7 @@ function vaults(){calc();V.seen.g_vault=1;if(!R.sv)R.sv={o:['card','gold','trap'
  v.o.forEach((k,i)=>{const b=$('vt'+i);if(b)b.onclick=()=>unseal(i)});$('bVg').hidden=!op;$('bVg').textContent=h==='trap'?'Fight':'Continue'}
 function unseal(i){const v=R.sv;if(mode!=='vault'||!v||v.p>=0)return;v.p=i;const h=v.o[i];
  if(h==='card'){hand=[];const r=roll(5);hand=[];if(r){v.c=r.id;apply(r.id);V.seen['r_'+r.id]=1;r.t>5?sfx.galaxy():sfx.legend()}}else if(h==='gold'){v.g=Math.round(300*payAt(R.depth)*E.gold);V.gold+=v.g;R.earned+=v.g;sfx.legend()}else sfx.roar();vaults()}
-$('bVg').onclick=()=>{if(mode!=='vault')return;sfx.ui();if(R.sv.o[R.sv.p]==='trap'){R.re={gim:'swarm'};V.seen.g_swarm=1;show('play');dms();build();document.activeElement.blur()}else openDraft('Depth '+R.depth+' is behind you.')};
+$('bVg').onclick=()=>{if(mode!=='vault')return;sfx.ui();if(R.sv.o[R.sv.p]==='trap'){R.re={gim:'swarm'};V.seen.g_swarm=1;show('play');dms();build();document.activeElement.blur()}else moveOn()};
 
 /* ───────── Damage and breaking ───────── */
 function dist(){R.dirty=false;R.gv=(R.gv||0)+1;R.open=0;const q=[];for(const c of R.grid)if(c)c.dist=9;
@@ -1076,7 +1076,7 @@ function bang(){if(R.phase!=='play')return;sfx.bang(impact(10,R.sx,R.sy));R.free
 function starfall(x,y,d){sfx.star();R.pt.push({k:'f',x,y,t:.5,m:.5});later(.16,()=>boom(x,y,1.7,d))}
 function zap(x,y,d,skip){const o=[];for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){const c=at(Math.round(x)+a,Math.round(y)+b);if(c&&c!==skip&&c.dist<=1&&c.k!=='maze')o.push(c)}
  if(!o.length)return null;const c=pick(o);R.pt.push({k:'z',x,y,x2:c.x,y2:c.y,t:.16,m:.16,j:rnd(9)});if(!R.demo)sfx.zap();hurt(c,d*E.zapd,null,{full:1});return c}
-function clear(x,y){R.phase='clear';R.pend=2;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared','')}
+function clear(x,y){R.phase='clear';R.pend=2;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared',drafts()?'':'Next card after the next depth')}
  for(const c of R.grid)if(c){const d=Math.hypot(c.x-x,c.y-y);R.q.push({t:.25+d*.09,f:()=>smash(c,null,{wave:1})})}
  R.light=Math.min(R.max,R.light+(R.demo?0:BAL.clear))}
 // a Guardian has three phases of equal health. b.gd is the damage it takes in full, refilled over time: nothing past that lands, so no build skips the fight. A stagger doubles the refill. Damage never carries over: it shields itself, changes tactics and drops some battery
@@ -1134,7 +1134,7 @@ function step(dt){
   if(g.k==='gild'){if(g.t0===undefined)g.t0=9;if((g.t0-=dt)<=0){R.gl.splice(i,1);continue}if(g.t0<1)g.a=g.t0}else drain+=(g.k==='wall'||g.k==='fort'?0:g.k==='moth'?1.3:.8)*(1-L('bane')*.15)*(R.gim==='swarm'?.4:1)}
  if(R.phase==='play'&&!R.demo){if(R.t<L('sun')*3||froze||R.hush>0||R.gim==='bonus')drain=0;if(R.gim==='fast')drain*=.75;if(R.gim==='maze')drain*=.6;R.light-=drain*dt;R.drain=drain;
   if(R.light<=0){if(E.phx&&!R.phxUsed){R.phxUsed=true;R.light=R.max;R.shake=16;sfx.bang(impact(11,mx,my));sfx.legend();banner('Phoenix heart','You burn again',2);ring(mx,my,14,'#ffd23d');for(const c of R.grid)if(c&&c.k!=='warden')hurt(c,R.hp*2,null,{full:1});const w=R.boss;if(w)hurt(at(w.x,w.y),R.hp*8,null,{full:1})}else if(L('rise')&&!R.revived){R.revived=true;R.light=R.max/2;R.shake=14;ring(mx,my,9,'#ffb27a');sfx.nova();banner('Restarted','Your battery catches one last charge')}else{R.light=0;return finish()}}}
- if(R.phase==='clear'&&(R.pend-=dt)<=0){if(R.demo){R.depth=R.depth%22+4;if(isBoss(R.depth))R.depth++;build()}else openDraft('Depth '+R.depth+' is behind you.')}
+ if(R.phase==='clear'&&(R.pend-=dt)<=0){if(R.demo){R.depth=R.depth%22+4;if(isBoss(R.depth))R.depth++;build()}else moveOn()}
  for(const c of R.grid)if(c){c.hit=Math.max(0,c.hit-dt*5);if(c.born!==undefined&&(c.born+=dt*4)>=1)delete c.born}
  R.shake=Math.max(0,R.shake-dt*28);
 }
@@ -2153,14 +2153,18 @@ function okC(r){const n=r.n,sp=R.sp,mu=Object.values(R.mu);
  if(['Fizz','Big bubbles','Short fuse','Wide fuse'].includes(n))return has('blast');
  return true}
 function roll(min){const o=odds(min);let w=rnd(),t=0;while(t<7&&(w-=o[t])>=0)t++;for(const k of[t,...[0,1,2,3,4,5,6,7].filter(i=>i!==t&&o[i]>0).sort((a,b)=>o[b]-o[a]),3,2,1,0,4]){const a=RL.filter(r=>r.t===k&&okC(r)&&!(k===7&&(R.tc[7]||E.multi&&hand.some(q=>q.t===7)))&&!hand.includes(r)&&!(uniq(r)&&R.picks.includes(r.id)));if(a.length)return pick(a)}}
-function openDraft(sub){calc();hand=[];const n=E.multi?2:L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:boss?3:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Spark bloom'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every depth, and it lasts the whole dive. ${TAP} one.`}
+// a card comes after every second depth. Guardians always sit on one of those, and a star tile earns a draft on the spot
+const drafts=()=>!!TU||R.depth%2===0||R.star||R.slain;
+function deeper(){const a=R.depth+1,b=a+(R.skip||0);R.depth=isBoss(a)?a:b}
+function moveOn(){if(drafts())return openDraft('Depth '+R.depth+' is behind you.');deeper();show('play');dms();build()}
+function openDraft(sub){calc();hand=[];const n=E.multi?2:L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:boss?3:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Spark bloom'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every second depth, and it lasts the whole dive. ${TAP} one.`}
  const hi=Math.max(...hand.map(r=>r.t));R.pity=hi>4?0:R.pity+1;if(hi>5)sfx.galaxy();else if(hi>4)sfx.legend();hand.forEach((r,i)=>sfx.card(i,r.t));const D=$('draft');D.classList.toggle('gal',hi===6);D.classList.toggle('drk',hi===7);
  if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Both cards are yours. Tap to take them.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
  show('draft');$('dsub').textContent=sub;$('dsub').dataset.s=sub;$('cards').style.setProperty('--n',n);$('cards').innerHTML=hand.map((r,i)=>`<button class="card t${r.t}" id="card${i}" style="animation-delay:${i*.07}s">${cardIn(r)}</button>`).join('');hand.forEach((r,i)=>$('card'+i).onclick=()=>take(i));
  $('bRe').hidden=R.rr<1;$('bRe').textContent=`Reroll (${R.rr} left)`}
 $('bRe').onclick=()=>{if(R.rr<1)return;R.rr--;sfx.ui();openDraft($('dsub').dataset.s)};
 function take(i){const r=hand[i];if(!r||mode!=='draft')return;if(TU){hand=[];sfx.buy();return tutEnd(1)}const all=E.multi?hand:[r],p0=R.pw.length,b0=R.m.blitz;hand=[];for(const q of all){apply(q.id);V.seen['r_'+q.id]=1}R.star=false;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
- if(draftLeft>0){draftLeft--;if(draftLeft>0){openDraft(`${draftLeft} more before you descend.`);return}}else {const a=R.depth+1,b=a+(R.skip||0);R.depth=isBoss(a)?a:b}show('play');dms();build();if(R.m.blitz&&!b0)toast(`<b>New ability: Blitz.</b> ${TOUCH?'Tap its button':'Press Z'}. Hold the lure to aim it`,5);if(R.pw.length>p0){const k=R.pw.length-1;toast(`<b>New power: ${PW[R.pw[k]][0]}.</b> ${TOUCH?'Tap its button':`Press ${PK[k]}`}.`,5)}}
+ if(draftLeft>0){draftLeft--;if(draftLeft>0){openDraft(`${draftLeft} more before you descend.`);return}}else deeper();show('play');dms();build();if(R.m.blitz&&!b0)toast(`<b>New ability: Blitz.</b> ${TOUCH?'Tap its button':'Press Z'}. Hold the lure to aim it`,5);if(R.pw.length>p0){const k=R.pw.length-1;toast(`<b>New power: ${PW[R.pw[k]][0]}.</b> ${TOUCH?'Tap its button':`Press ${PK[k]}`}.`,5)}}
 function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.pw.length>2);$('dms').innerHTML=R.pw.map((j,k)=>`<button id="pw${k}" aria-label="${PW[j][0]}"><b class="key">${PK[k]}</b>${wb(ic(RL.find(r=>r.pw===j).i))}<span>${PW[j][0]}</span><u></u></button>`).join('');R.pw.forEach((j,k)=>$('pw'+k).addEventListener('pointerdown',e=>{e.preventDefault();power(k)}))}
 // starting deeper hands you random cards up front (never Dark Matter), then lets you pick the last few
 const packN=z=>z*PER-Math.min(z,5);
