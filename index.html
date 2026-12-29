@@ -954,7 +954,7 @@ $('bLv').onclick=()=>{if(mode!=='stall')return;sfx.ui();if(!R.sv.f){R.sv.f=0;$('
 
 /* vaults: o is what each one holds, p the one opened. An ambush turns the floor into a swarm */
 function vaults(){calc();V.seen.g_vault=1;if(!R.sv)R.sv={o:['card','gold','trap'].sort(()=>rnd()-.5),p:-1};keep();show('vault');const v=R.sv,op=v.p>=0,h=op&&v.o[v.p],r=v.c&&CARD[v.c];
- $('vsub').textContent=!op?'Open one. They hold a rare card, a pile of credits and an ambush.':h==='card'?'A rare card, and it’s yours.':h==='gold'?`${fmt(v.g)} credits, straight to your purse.`:'An ambush. Swat every pest to get out.';
+ $('vsub').textContent=!op?'Open one. They hold a rare card, a pile of credits and an ambush.':h==='card'?'A rare card, and it’s yours.':h==='gold'?`${fmt(v.g)} credits, straight to your purse.`:'An ambush. Delete every pest to get out.';
  $('vts').innerHTML=v.o.map((k,i)=>op&&i===v.p&&k==='card'&&r?`<div class="card t${r.t}">${cardIn(r)}</div>`:`<button class="vt ${op?i===v.p?'hit':'off':''}" id="vt${i}" ${op?'disabled':''} aria-label="Vault ${i+1}"><em></em><b>${op?{card:'Rare card',gold:i===v.p?`+${fmt(v.g)} credits`:'Credits',trap:'Ambush'}[k]:`Vault ${i+1}`}</b></button>`).join('');
  v.o.forEach((k,i)=>{const b=$('vt'+i);if(b)b.onclick=()=>unseal(i)});$('bVg').hidden=!op;$('bVg').textContent=h==='trap'?'Fight':'Continue'}
 function unseal(i){const v=R.sv;if(mode!=='vault'||!v||v.p>=0)return;v.p=i;const h=v.o[i];
