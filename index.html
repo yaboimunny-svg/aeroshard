@@ -262,9 +262,9 @@ html,body{background:var(--bg)}
 <section id="stall" class="scr dim" hidden><div class="in"><div class="hd"><h2>Shop</h2><p id="ssub"></p></div><div class="purse"><span class="g" id="sgold"></span><span id="sbat"></span></div><div id="wares"></div><div class="row"><button class="b" id="bChg"></button><button class="b" id="bStk"></button><button class="b go" id="bLv">Next depth</button></div></div></section>
 <section id="vault" class="scr dim" hidden><div class="in"><div class="hd"><h2>Vaults</h2><p id="vsub"></p></div><div id="vts"></div><div class="row"><button class="b go" id="bVg" hidden></button></div></div></section>
 <section id="hlp" class="scr dim" hidden><div class="in"><div class="hd"><h2>Guide</h2></div>
-  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a pest to swat it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>Clearing a depth lets you pick a <b>card</b>. Rare cards are scarce at first and turn up more often until depth 30. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Aurora, Aero, Hologram and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
+  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a threat to delete it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>Clearing a depth lets you pick a <b>card</b>. Rare cards are scarce at first and turn up more often until depth 30. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Aurora, Aero, Hologram and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
   <h3>Tiles</h3><dl id="leg"></dl>
-  <h3>Pests</h3><div class="how"><p><b>Bug</b>, from depth 9, eats your battery until swatted.</p><p><b>Fortifier</b>, from depth 8, covers tiles with a dome that blocks 60% of the damage. Swat it and the dome is gone.</p><p><b>Firewall</b>, from depth 14, slowly bricks up tiles until you swat it.</p><p><b>Virus</b>, from depth 31, grabs a shard and slows it.</p><p><b>Worm</b>, from depth 46, seals the open space with new tile.</p><p><b>Golden glitches</b> carry a fortune and flee within seconds.</p><p><b>Guardians</b> always leave an Aero card or better behind. One waits after every five depths, and each style has its own. When the eye flares wide, strike it four times to stagger it. Each one has <b>three phases</b>, and gets faster and meaner with every phase you break. If it falls asleep to heal, strike it four times to wake it.</p></div>
+  <h3>Threats</h3><div class="how"><p><b>Virus</b>, <b>Shovelware</b>, <b>Spyware</b> and <b>Adware</b>, from depth 9, drain your battery until you delete them.</p><p><b>Ransomware</b>, from depth 8, locks tiles under a dome that blocks 60% of the damage. Delete it and the dome is gone.</p><p><b>Firewall</b>, from depth 14, slowly bricks up tiles until you delete it.</p><p><b>Trojan</b>, from depth 31, grabs a shard and slows it.</p><p><b>Worm</b>, from depth 46, seals the open space with new tile.</p><p><b>Cryptominers</b> carry a fortune and flee within seconds.</p><p><b>Guardians</b> always leave an Aero card or better behind. One waits after every five depths, and each style has its own. When the eye flares wide, strike it four times to stagger it. Each one has <b>three phases</b>, and gets faster and meaner with every phase you break. If it falls asleep to heal, strike it four times to wake it.</p></div>
   <h3>Glitch floors</h3><div class="how" id="gfl"></div>
   <div class="row"><button class="b go" id="bBack">Got it</button></div></div></section>
 
@@ -399,7 +399,7 @@ const KD={
  charger:{hp:1,g:1.5,c:'#0a84ff',tip:`<b>Charger.</b> Pop it to refill 12% of your battery.`},
  malware:{hp:1.5,g:4,c:'#2b1030',tip:`<b>Malware.</b> Spreads and drains your battery. Pop this one to cure the rest.`},
  rootkit:{hp:2.2,g:6,c:'#04262c',tip:`<b>Rootkit.</b> Infects tiles around it. They come back after you pop them. Break this and they all pop.`},
- nest:{hp:1.3,g:3,c:'#7a3fa0',tip:`<b>Infected.</b> Pests come out when it breaks.`},
+ nest:{hp:1.3,g:3,c:'#7a3fa0',tip:`<b>Infected.</b> Threats come out when it breaks.`},
  key:{hp:4,g:12,c:'#5fd400',tip:`<b>Power core.</b> Break them all to go deeper.`},
  star:{hp:5,g:40,c:'#ffc21f',tip:`<b>Star tile.</b> Break it and your next cards are all Aero or better.`},
  maze:{hp:3,g:1,c:'#4a6a86',tip:`<b>Maze wall.</b> Nothing breaks it. Go around.`},
@@ -417,7 +417,7 @@ const SP={
  wraith:{n:'Wraith',d:.9,v:5.6,c:'#e6e9ff',g:'#8f97e8',i:'ghost',tr:['ghost'],t:'Passes through tile, cutting as it goes.'},
  comet:{n:'Comet',d:.8,v:5.5,c:'#ffe3f4',g:'#ff77c2',i:'comet',tr:['ramp'],t:'Gains speed and damage with every hit, all depth long.'},
  quake:{n:'Quake',d:1.7,v:5,c:'#f3dcc4',g:'#c4854c',i:'quake',tr:['quake'],z:.3,t:'Every hit shakes the four neighbouring tiles.'},
- reaper:{n:'Reaper',d:1.6,v:7.5,c:'#ffc4d4',g:'#d32f5e',i:'skull',tr:['hunt'],t:'Chases pests and tears them apart.'},
+ reaper:{n:'Reaper',d:1.6,v:7.5,c:'#ffc4d4',g:'#d32f5e',i:'skull',tr:['hunt'],t:'Chases threats and tears them apart.'},
  rime:{n:'Rime',d:1,v:6.4,c:'#f0fdff',g:'#9fe6ff',i:'snow',tr:['frost'],t:'Leaves tiles brittle, so everything hits them 50% harder.'},
  prism:{n:'Prism',d:1.2,v:6.8,c:'#fff',g:'#b7a2ff',i:'prism',tr:['zap','pierce'],t:'Drills like a Borer and jumps like an Arc.'},
  smart:{n:'Smart',d:1.5,v:6.6,c:'#e4fff0',g:'#2fd68a',i:'smart',tr:['smart'],t:'Picks its own targets: chargers when your battery is low, then malware, power cores and coins.'},
@@ -445,7 +445,7 @@ const TR=[
   ['wick','Bigger battery','lamp',30,22,1.55,l=>`+${l*14} maximum battery.`],
   ['burn','Standby mode','slow',6,60,1.8,l=>`Battery drains ${l*5}% slower.`],
   ['glow','Afterglow','ember',5,100,1.85,l=>`Each popped tile restores +${(l*.08).toFixed(2)} battery.`],
-  ['bane','Antivirus','moth',4,160,1.9,l=>`Pests drain ${l*15}% less and take +${l*50}% damage.`],
+  ['bane','Antivirus','moth',4,160,1.9,l=>`Threats drain ${l*15}% less and take +${l*50}% damage.`],
   ['arc','Arc shard','arc',1,1,1,l=>'Begin with an Arc shard.',1],
   ['rise','Auto restart','phoenix',1,3,1,l=>'Once per dive, a dead battery restarts at half.',1],
   ['sun','Grace period','sun',3,6,1,l=>`Battery does not drain for the first ${l*3} seconds of every depth.`,1,1]]],
@@ -467,14 +467,14 @@ const TI=[{n:'Sunlight',p:25},{n:'Leaf',p:22},{n:'Aqua',p:19},{n:'Candy',p:14},{
 const P0=[55,28,11,4,1.4,.45,.12,.03],lateAt=d=>{const u=clamp((d-1)/29,0,1);return u*u*(3-2*u)},tierP=(i,d)=>P0[i]+(TI[i].p-P0[i])*lateAt(d);
 const pc=v=>`${+(Math.abs(v)*100).toFixed(1)}%`,sg=v=>v<0?'−':'+',cap1=t=>t[0].toUpperCase()+t.slice(1),lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // stat: [multiplies?, wording]
-const ST={dmg:[1,v=>`${sg(v)}${pc(v)} shard damage`],spd:[1,v=>`${sg(v)}${pc(v)} shard speed`],crit:[0,v=>`${sg(v)}${pc(v)} critical chance`],critx:[0,v=>`${sg(v)}${Math.abs(v)}× critical damage`],tap:[1,v=>`${sg(v)}${pc(v)} strike damage`],wide:[0,v=>`strikes splash ${pc(v)} more`],drain:[1,v=>`battery drains ${pc(v)} ${v<0?'slower':'faster'}`],glow:[0,v=>`+${v} battery per tile`],gold:[1,v=>`${sg(v)}${pc(v)} credits`],cd:[1,v=>`abilities recharge ${pc(v)} ${v<0?'faster':'slower'}`],turn:[1,v=>`shards obey the lure ${pc(v)} ${v<0?'less':'more'}`],lure:[0,v=>`+${pc(v)} shard damage while luring`],win:[0,v=>`combos last ${Math.abs(v)}s ${v<0?'less':'longer'}`],bane:[1,v=>`+${pc(v)} damage to pests`],nova:[1,v=>`+${pc(v)} Nova damage`],boomd:[1,v=>`${sg(v)}${pc(v)} blast damage`],boomr:[1,v=>`blasts reach ${pc(v)} ${v<0?'less':'farther'}`],zapd:[1,v=>`+${pc(v)} lightning damage`],ore:[1,v=>`coin tiles appear ${pc(v)} more often`],luck:[0,v=>`+${pc(v)} luck for Aero cards and up`],max:[2,v=>`${sg(v)}${Math.abs(v)} maximum battery`],fill:[2,v=>`restore ${v} battery`]};
+const ST={dmg:[1,v=>`${sg(v)}${pc(v)} shard damage`],spd:[1,v=>`${sg(v)}${pc(v)} shard speed`],crit:[0,v=>`${sg(v)}${pc(v)} critical chance`],critx:[0,v=>`${sg(v)}${Math.abs(v)}× critical damage`],tap:[1,v=>`${sg(v)}${pc(v)} strike damage`],wide:[0,v=>`strikes splash ${pc(v)} more`],drain:[1,v=>`battery drains ${pc(v)} ${v<0?'slower':'faster'}`],glow:[0,v=>`+${v} battery per tile`],gold:[1,v=>`${sg(v)}${pc(v)} credits`],cd:[1,v=>`abilities recharge ${pc(v)} ${v<0?'faster':'slower'}`],turn:[1,v=>`shards obey the lure ${pc(v)} ${v<0?'less':'more'}`],lure:[0,v=>`+${pc(v)} shard damage while luring`],win:[0,v=>`combos last ${Math.abs(v)}s ${v<0?'less':'longer'}`],bane:[1,v=>`+${pc(v)} damage to threats`],nova:[1,v=>`+${pc(v)} Nova damage`],boomd:[1,v=>`${sg(v)}${pc(v)} blast damage`],boomr:[1,v=>`blasts reach ${pc(v)} ${v<0?'less':'farther'}`],zapd:[1,v=>`+${pc(v)} lightning damage`],ore:[1,v=>`coin tiles appear ${pc(v)} more often`],luck:[0,v=>`+${pc(v)} luck for Aero cards and up`],max:[2,v=>`${sg(v)}${Math.abs(v)} maximum battery`],fill:[2,v=>`restore ${v} battery`]};
 const say=o=>lst(Object.keys(o).map(k=>ST[k][1](o[k])));
 function giveS(o){for(const k in o){const v=o[k];if(k==='max'){R.max=Math.max(30,R.max+v);R.light=clamp(R.light+Math.max(0,v),1,R.max)}else if(k==='fill')R.light=Math.min(R.max,R.light+v);else if(ST[k][0])R.m[k]*=1+v;else R.m[k]+=v}}
-const CN={c10:['While your combo is 10 or more',()=>R.combo>=10],c15:['While your combo is 15 or more',()=>R.combo>=15],c25:['While your combo is 25 or more',()=>R.combo>=25],low:['Below 40% battery',()=>R.light<R.max*.4],high:['Above 70% battery',()=>R.light>R.max*.7],held:['While you hold the lure',()=>!!R.beacon],free:['While you are not luring',()=>!R.beacon],early:['For the first 12 seconds of a depth',()=>R.t<12],late:['After 15 seconds in a depth',()=>R.t>15],boss:['On Guardian depths',()=>isBoss(R.depth)],bugs:['While a pest is alive',()=>R.gl.length>0],last:['When one power core is left',()=>R.keys===1&&!R.boss],cooling:['While Nova recharges',()=>R.cd[0]>0],ready:['While Nova is ready',()=>R.cd[0]<=0],open:['When 40 or more tiles are open',()=>R.open>=40],tight:['When fewer than 15 tiles are open',()=>R.open<15],few:['With three shards or fewer',()=>R.sp.length<=3],dying:['Below 30% battery',()=>R.light<R.max*.3]};
-const EV={shat:n=>`Every ${n} tiles popped`,hit:n=>`Every ${n} shard hits`,tap:n=>`Every ${n} strikes`,crit:n=>`Every ${n} critical hits`,kill:()=>'Every pest killed',key:()=>'Every power core broken',ore:n=>`Every ${n} coin tiles broken`,combo:n=>`Every ${n} combo`,time:n=>`Every ${n} seconds`,cast:()=>'Every ability used',start:()=>'Start of every depth'};
+const CN={c10:['While your combo is 10 or more',()=>R.combo>=10],c15:['While your combo is 15 or more',()=>R.combo>=15],c25:['While your combo is 25 or more',()=>R.combo>=25],low:['Below 40% battery',()=>R.light<R.max*.4],high:['Above 70% battery',()=>R.light>R.max*.7],held:['While you hold the lure',()=>!!R.beacon],free:['While you are not luring',()=>!R.beacon],early:['For the first 12 seconds of a depth',()=>R.t<12],late:['After 15 seconds in a depth',()=>R.t>15],boss:['On Guardian depths',()=>isBoss(R.depth)],bugs:['While a threat is alive',()=>R.gl.length>0],last:['When one power core is left',()=>R.keys===1&&!R.boss],cooling:['While Nova recharges',()=>R.cd[0]>0],ready:['While Nova is ready',()=>R.cd[0]<=0],open:['When 40 or more tiles are open',()=>R.open>=40],tight:['When fewer than 15 tiles are open',()=>R.open<15],few:['With three shards or fewer',()=>R.sp.length<=3],dying:['Below 30% battery',()=>R.light<R.max*.3]};
+const EV={shat:n=>`Every ${n} tiles popped`,hit:n=>`Every ${n} shard hits`,tap:n=>`Every ${n} strikes`,crit:n=>`Every ${n} critical hits`,kill:()=>'Every threat deleted',key:()=>'Every power core broken',ore:n=>`Every ${n} coin tiles broken`,combo:n=>`Every ${n} combo`,time:n=>`Every ${n} seconds`,cast:()=>'Every ability used',start:()=>'Start of every depth'};
 const AC2={zap:v=>`lightning strikes ${v} tiles`,boom:()=>'an explosion goes off',star:()=>'a star falls on a power core or Guardian',light:v=>`restore ${v} battery`,gold:()=>'a bundle of credits drops',ember:v=>`a bonus Spark flies for ${v}s`,midas:()=>'nearby tiles turn to coins',nova:()=>'one shard bursts in a small nova',haste:v=>`all shards are hastened for ${v}s`,cool:v=>`${v}s comes off every recharge`,chip:()=>'every exposed tile takes damage',still:v=>`battery stops draining for ${v}s, at most once every ${v+10}s`};
-const TRT={zap:'send lightning into two more tiles on every hit',boom:'make every kill explode',pierce:'drill straight through what they break',light:'return battery with every kill',gilt:'earn triple credits from every kill',quake:'shake the four neighbouring tiles on every hit',split:'split off a copy with every kill',home:'hunt for power cores on their own',ghost:'pass through tile, cutting as they go',ramp:'gain speed and damage with every hit',hunt:'chase pests and tear them apart',frost:'leave tiles brittle, so everything hits them 50% harder'};
-const CT={types:['different shard type',()=>new Set(R.sp.map(p=>p.type)).size],shards:['shard',()=>R.sp.length],cards:['card you hold',()=>R.picks.length],gold:['Sunlight card',()=>R.tc[0]],emerald:['Leaf card',()=>R.tc[1]],sapphire:['Aqua card',()=>R.tc[2]],ruby:['Candy card',()=>R.tc[3]],amethyst:['Aurora card',()=>R.tc[4]],tiers:['different tier you hold',()=>R.tc.filter(n=>n).length],combo10:['10 combo',()=>Math.min(20,R.combo/10|0)],depth:['depth reached',()=>R.depth],dark10:['10% of battery missing',()=>(1-R.light/R.max)*10|0],kill:['pest killed',()=>R.n.kill],key:['power core broken',()=>R.n.key],open10:['10 open tiles',()=>(R.open||0)/10|0],ward:['Guardian slain this dive',()=>R.n.ward],max50:['50 maximum battery',()=>R.max/50|0]};
+const TRT={zap:'send lightning into two more tiles on every hit',boom:'make every kill explode',pierce:'drill straight through what they break',light:'return battery with every kill',gilt:'earn triple credits from every kill',quake:'shake the four neighbouring tiles on every hit',split:'split off a copy with every kill',home:'hunt for power cores on their own',ghost:'pass through tile, cutting as they go',ramp:'gain speed and damage with every hit',hunt:'chase threats and tear them apart',frost:'leave tiles brittle, so everything hits them 50% harder'};
+const CT={types:['different shard type',()=>new Set(R.sp.map(p=>p.type)).size],shards:['shard',()=>R.sp.length],cards:['card you hold',()=>R.picks.length],gold:['Sunlight card',()=>R.tc[0]],emerald:['Leaf card',()=>R.tc[1]],sapphire:['Aqua card',()=>R.tc[2]],ruby:['Candy card',()=>R.tc[3]],amethyst:['Aurora card',()=>R.tc[4]],tiers:['different tier you hold',()=>R.tc.filter(n=>n).length],combo10:['10 combo',()=>Math.min(20,R.combo/10|0)],depth:['depth reached',()=>R.depth],dark10:['10% of battery missing',()=>(1-R.light/R.max)*10|0],kill:['threat deleted',()=>R.n.kill],key:['power core broken',()=>R.n.key],open10:['10 open tiles',()=>(R.open||0)/10|0],ward:['Guardian slain this dive',()=>R.n.ward],max50:['50 maximum battery',()=>R.max/50|0]};
 const A=(t,n,i,x,f)=>({t,n,i,x,f});
 const RL=[
  ...[['Sharpen filter','blade',{dmg:.2}],['Smooth edges','blade',{dmg:.12}],['Gloss coat','blade',{dmg:.28}],['Tailwind','wind',{spd:.12}],['Light step','wind',{spd:.08}],['Gale','wind',{spd:.18}],['Pinprick','crit',{crit:.06}],['Magnifier','crit',{crit:.04,critx:.3}],['Zoom lens','crit',{crit:.09}],['Deep cut','crit',{critx:.75}],
@@ -539,7 +539,7 @@ const RL=[
  A(6,'Echo chamber','hydra','Every Aqua trigger fires three times. Gain three random Aqua cards.',()=>{R.m.echo3=1;const s=RL.filter(r=>r.t===2),b=R.picks.length;for(let i=0;i<3;i++){const c=s[(b*7+i*13+5)%s.length];c.f();R.tc[2]++}}),
  A(6,'All is one','twin','Every shard gains the powers of every other shard you carry.',()=>R.m.uni=1),
  A(6,'Blitz','dash','New ability with three charges. Your shards dash at your lure, or at the nearest power core, and cut through everything. Each one deals five times its damage, and at least half a tile’s health.',()=>R.m.blitz=1),
- ...[['Cleave','lance','Split the board in half and delete the side with the most power cores.'],['Event horizon','hole','Open a black hole for six seconds. It follows your lure, or hunts power cores, and eats everything.'],['Finger of God','fist','For five seconds, whatever you touch or drag across is erased. Guardians lose 8% per tap.'],['Orbital strike','star','Fourteen stars fall. The first ones land on the power cores.'],['Stasis','slow','Freeze time for eight seconds. Battery, pests and Guardians stop. Your shards do not.'],['Snap','skull','Half of everything left stops existing. Power cores and Guardians included.'],['Rewind','echo','Refill your battery, reset every ability and erase all pests.'],['Freefall','rope','The floor gives way. Clear this depth and skip the next one.'],['Deathbeam','sun','Fire a beam for four seconds that burns everything from your shards to the edge. Aim with the lure.'],['Legion','hydra','Summon fourteen random shards for ten seconds.']
+ ...[['Cleave','lance','Split the board in half and delete the side with the most power cores.'],['Event horizon','hole','Open a black hole for six seconds. It follows your lure, or hunts power cores, and eats everything.'],['Finger of God','fist','For five seconds, whatever you touch or drag across is erased. Guardians lose 8% per tap.'],['Orbital strike','star','Fourteen stars fall. The first ones land on the power cores.'],['Stasis','slow','Freeze time for eight seconds. Battery, threats and Guardians stop. Your shards do not.'],['Snap','skull','Half of everything left stops existing. Power cores and Guardians included.'],['Rewind','echo','Refill your battery, reset every ability and erase all threats.'],['Freefall','rope','The floor gives way. Clear this depth and skip the next one.'],['Deathbeam','sun','Fire a beam for four seconds that burns everything from your shards to the edge. Aim with the lure.'],['Legion','hydra','Summon fourteen random shards for ten seconds.']
  ].map(([n,i,x],j)=>({...A(7,n,i,'New power. '+x,()=>{R.pw.push(j);R.pcd[j]=0}),pw:j}))
 ];
 RL.forEach(r=>r.id=r.n.toLowerCase().replace(/’/g,'').replace(/ /g,'-'));
@@ -885,9 +885,9 @@ const GF={
  shop:{n:'Shop',b:'',t:'No fight here. Take one card for free, then spend credits on more cards or a full battery.'},
  mirror:{n:'Mirror',b:'Your shards go to the opposite side',t:'The lure is flipped. Hold on one side and your shards fly to the opposite side. Taps still land where you touch.',x2:1},
  float:{n:'Low gravity',b:'Slow shards, triple damage',t:'Your shards drift at half speed and turn lazily, but they hit three times as hard.',x2:1},
- fast:{n:'Overclock',b:'Everything runs twice as fast',t:'Everything runs at double speed: your shards, the pests and your recharges. Your battery drains faster too.',x2:1},
+ fast:{n:'Overclock',b:'Everything runs twice as fast',t:'Everything runs at double speed: your shards, the threats and your recharges. Your battery drains faster too.',x2:1},
  chain:{n:'Chain reaction',b:'Half the tiles explode',t:'Half the tiles are volatile. One good hit can set off the whole floor.',x2:1},
- swarm:{n:'Swarm',b:'Clear out the pests',t:'No power cores, just pests. Swat them all to clear the floor. Your shards chase them too.',x2:1},
+ swarm:{n:'Swarm',b:'Clear out the threats',t:'No power cores, just threats. Delete them all to clear the floor. Your shards chase them too.',x2:1},
  shuffle:{n:'Shuffle',b:'Tiles keep swapping places',t:'Every few seconds tiles trade places, and the power cores move with them.',x2:1},
  vault:{n:'Vaults',b:'',t:'Three sealed vaults, and you open one. They hold a rare card, a pile of credits and an ambush.'}};
 const lure=()=>R.beacon&&R.gim==='mirror'?{x:-R.beacon.x,y:-R.beacon.y}:R.beacon;
@@ -954,7 +954,7 @@ $('bLv').onclick=()=>{if(mode!=='stall')return;sfx.ui();if(!R.sv.f){R.sv.f=0;$('
 
 /* vaults: o is what each one holds, p the one opened. An ambush turns the floor into a swarm */
 function vaults(){calc();V.seen.g_vault=1;if(!R.sv)R.sv={o:['card','gold','trap'].sort(()=>rnd()-.5),p:-1};keep();show('vault');const v=R.sv,op=v.p>=0,h=op&&v.o[v.p],r=v.c&&CARD[v.c];
- $('vsub').textContent=!op?'Open one. They hold a rare card, a pile of credits and an ambush.':h==='card'?'A rare card, and it’s yours.':h==='gold'?`${fmt(v.g)} credits, straight to your purse.`:'An ambush. Swat every pest to get out.';
+ $('vsub').textContent=!op?'Open one. They hold a rare card, a pile of credits and an ambush.':h==='card'?'A rare card, and it’s yours.':h==='gold'?`${fmt(v.g)} credits, straight to your purse.`:'An ambush. Delete every threat to get out.';
  $('vts').innerHTML=v.o.map((k,i)=>op&&i===v.p&&k==='card'&&r?`<div class="card t${r.t}">${cardIn(r)}</div>`:`<button class="vt ${op?i===v.p?'hit':'off':''}" id="vt${i}" ${op?'disabled':''} aria-label="Vault ${i+1}"><em></em><b>${op?{card:'Rare card',gold:i===v.p?`+${fmt(v.g)} credits`:'Credits',trap:'Ambush'}[k]:`Vault ${i+1}`}</b></button>`).join('');
  v.o.forEach((k,i)=>{const b=$('vt'+i);if(b)b.onclick=()=>unseal(i)});$('bVg').hidden=!op;$('bVg').textContent=h==='trap'?'Fight':'Continue'}
 function unseal(i){const v=R.sv;if(mode!=='vault'||!v||v.p>=0)return;v.p=i;const h=v.o[i];
@@ -1032,7 +1032,7 @@ function slay(){const b=R.boss;if(R.phase!=='play')return;b.nm=bossT().n;R.slain
 
 /* ───────── Creatures ───────── */
 const GH={wall:2.2,gild:2.2,moth:.9,leech:1.8,weaver:2.600};
-function gloom(x,y,k){if(R.gl.length>7||R.demo)return;const h=R.hp*GH[k]*Math.sqrt(R.tf||1)*(1+R.depth*.03);R.gl.push({x,y,k,hp:h,max:h,t:rnd(TAU),cd:0,rg:3,hit:0,on:null,a:0});sfx[k]();if(!V.seen[k]){V.seen[k]=1;const e=R.gl[R.gl.length-1];tip({wall:`<b>Firewall.</b> Slowly armors tiles. ${TAP} it to stop it.`,gild:`<b>Golden glitch.</b> ${TAP} it fast for credits.`,moth:`<b>Glitch.</b> Drains your battery. ${TAP} it.`,leech:`<b>Virus glitch.</b> Slows a shard down. ${TAP} it off.`,weaver:`<b>Worm glitch.</b> Fills the gap back in. ${TAP} it.`}[k],3.5,()=>R.gl.includes(e)?[e]:[])}}
+function gloom(x,y,k){if(R.gl.length>7||R.demo)return;const h=R.hp*GH[k]*Math.sqrt(R.tf||1)*(1+R.depth*.03);R.gl.push({x,y,k,hp:h,max:h,t:rnd(TAU),cd:0,rg:3,hit:0,on:null,a:0});sfx[k]();V.seen[k]=1;if(k!=='fort'){const e=R.gl[R.gl.length-1],t=foe(e);if(!V.seen['t_'+t]){V.seen['t_'+t]=1;tip(`<b>${TH[t].n}.</b> `+({wall:`Slowly bricks up tiles. ${TAP} it to stop it.`,gild:`Carries a pile of credits. ${TAP} it before it logs off.`,moth:`Drains your battery. ${TAP} it.`,leech:`Grabs a shard and slows it. ${TAP} it off.`,weaver:`Fills the open space back in. ${TAP} it.`})[k],3.5,()=>R.gl.includes(e)?[e]:[])}}}
 function hitG(g,d){if(g.hp<=0)return;g.hp-=d*E.bane;g.hit=1;num(g.x,g.y,d*E.bane);if(g.hp<=0){sfx.squish();burst(g.x,g.y,g.k==='gild'?'#ffc233':'#9a6cb8',9);if(g.on)g.on.gl=null;R.n.kill++;fire('kill',g.x,g.y);const gi=g.k==='gild';if(gi){sfx.key();for(let i=0;i<14;i++)mote(g.x,g.y);ring(g.x,g.y,3,'#ffd23d')}const a=3+E.baneL,gg=(gi?70:6)*payAt(R.depth)*E.gold;R.light=Math.min(R.max,R.light+a);V.gold+=gg;R.earned+=gg;R.score+=60*R.depth;text(g.x,g.y,gi?`+${fmt(gg)} credits`:`+${a} battery`,'#ffe9b8',gi?1.7:1.1)}}
 const freeCell=(x,y)=>inB(x,y)&&!at(x,y)&&!R.sp.some(p=>Math.abs(p.x-x)<.85&&Math.abs(p.y-y)<.85);
 function regrow(x,y,k){if(!freeCell(x,y))return false;const c=mk(x,y,k);c.born=0;c.hp*=.6;R.grid[ix(x,y)]=c;R.dirty=true;return true}
@@ -1088,10 +1088,10 @@ function rootkits(dt){const src=[];for(const c of R.grid)if(c){if(c.k==='rootkit
   if(regrow(q.x,q.y,'stone')){const e=at(q.x,q.y);e.rk=q.m;e.it=.6;e.nb=1;ring(q.x,q.y,1.1,'#2fffd6');sfx.reboot()}else if(q.n++<10){q.t=.4;continue}R.rb.splice(i,1)}}
 function reboot(c){const i=ix(c.x,c.y),n=R.rc[i]||0;if(n>1||!rkOn(c.rk))return;R.rc[i]=n+1;const t=Math.max(2,3.2-R.depth*.015);R.rb.push({x:c.x,y:c.y,m:c.rk,t,t0:t,n:0})}
 function purge(m){R.rb=R.rb.filter(q=>q.m!==m);const l=R.grid.filter(e=>e&&e.rk===m).sort((a,b)=>Math.hypot(a.x-m.x,a.y-m.y)-Math.hypot(b.x-m.x,b.y-m.y));l.forEach((e,i)=>{e.rk=null;later(.1+i*.06,()=>{if(at(e.x,e.y)===e)smash(e,null)})});ring(m.x,m.y,3.4,'#2fffd6');if(!R.demo&&l.length)text(m.x,m.y,'Purged','#7dffe6',1.4)}
-/* Fortifier: hovers over the edge tile nearest a power core and throws up a dome. Tiles under it take 60% less damage until it dies. */
+/* Ransomware: hovers over the edge tile nearest a power core and throws up a dome. Tiles under it take 60% less damage until it dies. */
 const FTR=2.3;GH.fort=2.4;
 function forts(dt){if(R.depth<8||R.boss||R.gl.some(e=>e.k==='fort'))return;if((R.fo-=dt)>0)return;R.fo=Math.max(14,26-R.depth*.1);const c=pick(R.grid.filter(c=>c&&c.dist===1));if(!c)return;const n=R.gl.length,s=V.seen.fort;V.seen.fort=1;gloom(c.x,c.y,'fort');
- if(R.gl.length===n)V.seen.fort=s;else if(!s){const e=R.gl[n];tip(`<b>Fortifier.</b> Tiles under its dome take 60% less damage. ${TAP} it to break the dome.`,4,()=>R.gl.includes(e)?[e]:[])}}
+ if(R.gl.length===n)V.seen.fort=s;else if(!s){const e=R.gl[n];tip(`<b>Ransomware.</b> Locks tiles under its dome, so they take 60% less damage. ${TAP} it to break the dome.`,4,()=>R.gl.includes(e)?[e]:[])}}
 function fortify(g,dt,mx,my){if((g.rg-=dt)<=0||!g.c){g.rg=1.2;let k=null,kd=1e9,bd=1e9;for(const c of R.grid)if(c&&c.k==='key'){const q=Math.hypot(c.x-mx,c.y-my);if(q<kd){kd=q;k=c}}g.c=null;if(k)for(const c of R.grid)if(c&&c.dist===1&&c.k!=='maze'){const q=Math.hypot(c.x-k.x,c.y-k.y);if(q<bd){bd=q;g.c={x:c.x,y:c.y}}}}
  g.fr=Math.min(1,(g.fr||0)+dt/2.5);const q=FTR*g.fr;for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){const c=at(Math.round(g.x)+a,Math.round(g.y)+b);if(c&&c.k!=='warden'&&c.k!=='maze'&&Math.hypot(c.x-g.x,c.y-g.y)<=q)c.fz=R.t+.15}
  const c=g.c;return c?[c.x,c.y,1.5]:[g.x,g.y,0]}
@@ -1643,7 +1643,7 @@ function draw(dt){
   if(c.k==='charger'){g.globalCompositeOperation='lighter';im('wht',x,y,.08+.1*Math.sin(T*3+c.x));g.globalCompositeOperation='source-over'}
   if(c.k==='volatile'&&c.dist<3){g.globalCompositeOperation='lighter';g.globalAlpha=.15+.15*Math.sin(T*8+c.x);g.fillStyle='#ff5a44';g.beginPath();g.arc(x,y,r*.45,0,TAU);g.fill();g.globalAlpha=1;g.globalCompositeOperation='source-over'}
   if(sw)g.restore()}
- if(R.boss)warden(R.boss,r,hh,Z);else if(!R.demo&&R.t>1.5&&!plainBg)b3bake(themeAt(R.depth),2);
+ if(R.boss)warden(R.boss,r,hh,Z);else if(!R.demo&&R.t>1.5&&foeIdle(2)&&impIdle(2,1)&&!plainBg&&b3bake(themeAt(R.depth),2).n===B3F)impIdle(2);
  // lure
  const gx=!R.demo&&R.tc[6]+R.tc[7]>0;
  if(R.hole){const[x,y]=scr(R.hole.x,R.hole.y),q=s*2.4;const l=g.createRadialGradient(x,y,q*.2,x,y,q);l.addColorStop(0,'#05010d');l.addColorStop(.42,'#12042cee');l.addColorStop(.5,'#c58bffcc');l.addColorStop(.6,'#3fb8ff66');l.addColorStop(1,'#3fb8ff00');g.fillStyle=l;g.beginPath();g.arc(x,y,q,0,TAU);g.fill();g.lineCap='round';for(let i=0;i<9;i++){const u=(T*.9+i/9)%1,a=i*2.4+T*5+u*3,e=q*(1.05-u*.65);g.strokeStyle=i%2?'#ffd0f2':'#8fe9ff';g.globalAlpha=u;g.lineWidth=2.5;g.beginPath();g.arc(x,y,e,a,a+.7);g.stroke()}g.globalAlpha=1}
@@ -1690,38 +1690,11 @@ function draw(dt){
 // a popped tile putting itself back together, pixel by pixel
 function ghost(q,r){const[x,y]=scr(q.x,q.y),u=clamp(1-q.t/q.t0,0,1),n=7,z=r*2/n*.5;g.strokeStyle='#2fffd6';g.lineWidth=2;g.globalAlpha=.35+.5*u;dia(g,r*.9,x,y);g.stroke();
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const k=i*n+j+(q.x*5+q.y*11&31),h=hsh(k,3);if(h>u*1.05)continue;const a=(i-3)*z,b=(j-3)*z,e=clamp((u*1.05-h)*5,0,1),l=(1-e)*r*.9;g.globalAlpha=.25+.6*e;g.fillStyle=k%3?'#19c9ac':'#b8fff0';dia(g,z*.8,x+(a-b)+(hsh(k,8)-.5)*l,y+(a+b)-l);g.fill()}g.globalAlpha=1}
-// the Fortifier's dome, clear in the middle and bright at the rim
+// Ransomware's dome, clear in the middle and bright at the rim
 function dome(e){const[x,y]=scr(e.x,e.y),q=(FTR+.35)*s*(e.fr||0);if(q<2)return;const l=g.createRadialGradient(x,y,q*.55,x,y,q);l.addColorStop(0,'#bfe8ff00');l.addColorStop(.85,'#bfe8ff38');l.addColorStop(1,'#f2fbff80');g.globalAlpha=e.a;g.fillStyle=l;circ(g,x,y,q);g.fill();g.strokeStyle='#28507c90';g.lineWidth=5;g.stroke();g.strokeStyle='#f2fbff';g.lineWidth=2.2;g.stroke();
  g.lineCap='round';g.lineWidth=s*.09;g.globalAlpha=e.a*.85;g.beginPath();g.arc(x,y,q*.9,-2.5,-1.75);g.stroke();g.globalAlpha=1}
 // bricks close around a tile as a Firewall works; a finished shell wears away as it is hit
 function shell(c,x,y,r){const u=c.sh>0?1:c.bl,a=c.sh>0?.45+.55*c.sh/c.shm:.9,n=12;for(let i=0;i<n;i++){if(i/n>=u)break;const k=(i/n*4)|0,f=i/n*4-k,p=[[0,-1],[1,0],[0,1],[-1,0]],A=p[k],B=p[(k+1)%4],q=(f+1/6)*1,X=(A[0]+(B[0]-A[0])*q)*r*.9,Y=(A[1]+(B[1]-A[1])*q)*r*.9;g.save();g.translate(x+X,y+Y);g.rotate(k%2?-PI/4+PI:PI/4);g.globalAlpha=a;g.fillStyle='#4a1c0c';g.fillRect(-r*.24,-r*.13,r*.48,r*.26);g.fillStyle=i%2?'#e8703a':'#c9502a';g.fillRect(-r*.215,-r*.1,r*.43,r*.2);g.fillStyle='#ffffff55';g.fillRect(-r*.215,-r*.1,r*.43,r*.06);g.restore()}g.globalAlpha=1}
-/* Pests: glass pixel creatures with a bad signal. Each map is the left half, mirrored: # body, o spot, a feelers and tips.
-   e: eyes [column from the middle, row, size], l: first row that sways. */
-const PMAP={
- jel:{e:[[0,5.500,2.300]],l:10,m:['...a....','....a...','.....###','...#####','..#o####','a.######','aa######','a.######','..#####o','...#####','...#.#.#','..#..#.#','..a.#..#','.a..a..a']},
- crb:{e:[[0,4,1.700],[-4,5.500,1.500],[4,5.500,1.500]],l:8,m:['a.......','.a......','.a..####','..#o####','.#######','.#######','.#######','..#o####','..#.#.##','.a..#..#','a...a..a']},
- pod:{e:[[-2.500,5,1.500],[2.500,5,1.500]],l:11,m:['..a.....','...a....','....####','...#####','..######','..######','..######','a.#o####','.a######','..####o#','...#####','...##.#.','...a..a.']},
- slb:{e:[[0,3.500,1.600],[0,7,1.900],[0,10.500,1.600]],l:13,m:['....a...','.....a##','...o####','...#####','...#####','...####o','a..#####','.a.#####','..a#####','...o####','...#####','...#####','....####','...##.##','..aa..a.']},
- sqd:{e:[[-2,3.500,1.300],[2,3.500,1.300]],l:7,m:['......##','....####','...#o###','...#####','...#####','....####','.....###','..aa.###','.a..#.##','a..#..#.','a..#..#.','.a..#..#','....a..a']}};
-PMAP.fort={e:[[-2.7,5.5,1.1],[0,5,1.9],[2.7,5.5,1.1]],l:10,m:['...a....','...aa..#','....####','..######','.##o####','########','##.#####','##.#####','##.o####','.a..####','...##.##','...#..#.','..aa..a.']};
-const PKIND={moth:[['jel','#17aef2','#8dffcf'],['pod','#5cc81e','#e9ff6a'],['jel','#12c2a4','#7fe8ff'],['pod','#f04a9c','#ffd0f0']],leech:[['crb','#a04df0','#ff7fe0']],wall:[['slb','#ff7d1a','#ffe45c']],weaver:[['sqd','#2f7df0','#6affc8']],gild:[['crb','#ffb818','#fffbd0']],fort:[['fort','#8fc4ee','#ffffff']]},PSPR={};
-function pestArt(n,c,a){const k=n+c;if(PSPR[k])return PSPR[k];const P=PMAP[n],h=P.m.length,U=12,on=(i,j)=>{const q=P.m[j];if(!q||i<0||i>15)return'.';return q[i<8?i:15-i]},mkc=f=>{const v=document.createElement('canvas');v.width=16*U;v.height=h*U;f(v.getContext('2d'));return v},cells=(x,f)=>{for(let j=0;j<h;j++)for(let i=0;i<16;i++){const q=on(i,j);if(q!=='.')f(i*U,j*U,q,i,j)}};
- const body=mkc(x=>{cells(x,(i,j,q)=>{x.fillStyle=q==='a'?a:c;x.fillRect(i,j,U,U)});x.globalCompositeOperation='source-atop';const H0=h*U;x.fillStyle=grad(x,0,H0,'#ffffff60','#ffffff00','#00184030','#00184038','#ffffff40');x.fillRect(0,0,16*U,H0);
-  glow(x,8*U,H0*.72,6*U,lite(c,.7),'d0');cells(x,(i,j,q)=>{if(q==='o'){x.fillStyle=dim(c,.35)+'b0';x.fillRect(i,j,U,U)}x.fillStyle='#ffffff2a';x.fillRect(i,j,U,1.5);x.fillRect(i,j,1.5,U);x.fillStyle='#00143020';x.fillRect(i,j+U-1.5,U,1.5);x.fillRect(i+U-1.5,j,1.5,U)});
-  x.fillStyle=grad(x,U,H0*.46,'#fffffff0','#ffffff28');x.beginPath();x.ellipse(8*U,U*3.1,5.2*U,2.5*U,0,0,TAU);x.fill();
-  cells(x,(i,j,q,a,b)=>{x.fillStyle='#ffffffb0';if(on(a,b-1)==='.')x.fillRect(i,j,U,2.5);if(on(a-1,b)==='.')x.fillRect(i,j,2.5,U);x.fillStyle=dim(c,.5)+'a0';if(on(a,b+1)==='.')x.fillRect(i,j+U-2.5,U,2.5);if(on(a+1,b)==='.')x.fillRect(i+U-2.5,j,2.5,U)});
-  x.globalCompositeOperation='source-over';for(const[u,v,r]of P.e){const X=(8+u)*U,Y=(v+.5)*U,R=r*U;x.fillStyle=dim(c,.4)+'70';x.beginPath();x.roundRect(X-R-1,Y-R*.8+1,2*R+2,1.6*R+3,U*.6);x.fill();x.fillStyle=grad(x,Y-R*.8,Y+R*.8,'#ffffff','#eafcff','#a8e4fa');x.beginPath();x.roundRect(X-R,Y-R*.8,2*R,1.6*R,U*.5);x.fill()}});
- const flat=k=>mkc(x=>{x.drawImage(body,0,0);x.globalCompositeOperation='source-in';x.fillStyle=k;x.fillRect(0,0,999,999)});
- return PSPR[k]={P,h,U,c,body,C:flat('#19f0ff'),M:flat('#ff2fb4'),W:flat('#ffffff')}}
-function critter(e){const[x,y]=scr(e.x,e.y),z=Math.max(s*.42,15),K=PKIND[e.k];if(e.sk===undefined)e.sk=rnd(K.length)|0;const S=pestArt(...K[e.sk]),u=z*2.9/16,U=S.U,w=16*u,f=calm?0:e.t*11|0,bad=!calm&&(hsh(f>>2,3)<.3||e.hit>.2),row=j=>{let o=j>=S.P.l&&!calm?Math.sin(e.t*7+j*1.1)*u*.8:0;if(!calm){const b=hsh(f+(j>>1)*13,5);if(b<(bad?.5:.1))o+=(hsh(f+(j>>1),9)-.5)*u*(bad?9:4)}return o};
- g.save();g.translate(x,y+Math.sin(e.t*4)*z*.12);g.globalAlpha=e.a;g.scale(1+e.hit*.25,1-e.hit*.2);glow(g,0,0,z*1.9,S.c,'70');g.imageSmoothingEnabled=true;const top=-S.h*u/2,strip=(im,j,o)=>g.drawImage(im,0,j*U,16*U,U,-w/2+o,top+j*u,w,u+.6),sp=u*(bad?1.5:.45);
- for(let j=0;j<S.h;j++){const o=row(j);g.globalAlpha=e.a*(bad?.85:.55);strip(S.C,j,o-sp);strip(S.M,j,o+sp)}
- g.globalAlpha=e.a;for(let j=0;j<S.h;j++)if(!(bad&&hsh(f+j,7)<.07))strip(S.body,j,row(j));
- for(const[a,b,r]of S.P.e){const o=row(b|0),px=Math.sin(e.t*1.3+e.x)*r*.4*u,q=r*u*.44;g.fillStyle='#06203a';g.fillRect(a*u+o+px-q,top+(b+.5)*u-q,2*q,2*q);g.fillStyle=lite(S.c,.35);g.fillRect(a*u+o+px-q*.1,top+(b+.5)*u,q*.8,q*.7);g.fillStyle='#fff';g.fillRect(a*u+o+px-q*.75,top+(b+.5)*u-q*.75,q*.7,q*.7)}
- if(e.hit>.05){g.globalAlpha=e.a*Math.min(.85,e.hit);for(let j=0;j<S.h;j++)strip(S.W,j,row(j))}
- // loose pixels and torn scan lines
- if(!calm)for(let i=0;i<6;i++){const a=hsh((f>>1)+i*17,1),b=hsh((f>>1)+i*17,2);if(a<.45)continue;g.globalAlpha=e.a*.9;g.fillStyle=['#19f0ff','#ff2fb4','#ffffff',S.c][i%4];const q=u*(.6+b*.9);g.fillRect((a-.72)*w*2.3,(b-.5)*S.h*u*1.2,i%3?q:q*3.4,q*(i%3?1:.45))}
- g.restore();if(e.hp<e.max){g.fillStyle="#0009";g.fillRect(x-16,y-z*1.6,32,5);g.fillStyle="#7fe8ff";g.fillRect(x-15,y-z*1.6+1,30*Math.max(0,e.hp/e.max),3)}}
 /* ───────── Guardians ─────────
    One for every style. v: voice pitch. in, sig (first special move), low (half health), stag, die, win: its lines.
    mv: its moves in order; "x:kind" turns nearby tiles into kind. e: eyes [x,y,size], et: eye style, m: mouth [y,width,style].
@@ -1792,6 +1765,8 @@ const b3o=(t,p,a,c,m='g',k=0,r)=>({t,p,a,c,m,k,r}),
  // a chain is rounded off between its points first, so it bends instead of folding
  b3c=P=>P.length>8?P:P.slice(1).flatMap((p,i)=>{const a=P[i-1]||P[i],b=P[i],d=P[i+2]||p,n=3;return[...Array(n)].map((_,j)=>{const t=(j+1)/n;return[0,1,2].map(e=>.5*(2*b[e]+(p[e]-a[e])*t+(2*a[e]-5*b[e]+4*p[e]-d[e])*t*t+(3*b[e]-a[e]-3*p[e]+d[e])*t*t*t))})}),
  bV=(Q,a,b,c,m,k=.05,P=Q.length>8?Q:[Q[0],...b3c(Q)])=>P.slice(1).map((p,i)=>{const n=P.length-1,l=P[i];return bK(l[0],l[1],l[2],a+(b-a)*i/n,p[0],p[1],p[2],a+(b-a)*(i+1)/n,Array.isArray(c)?mix(c[0],c[1],i/n):c,m,i?.014:k)}),
+ // smoother still, for thick or shiny chains
+ bW=(Q,a,b,c,m)=>{const q=[Q[0],...b3c(Q)];return bV(q.length>8?q:[q[0],...b3c(q)],a,b,c,m,0).map(o=>({...o,k:0}))},
  bM=(...L)=>L.flat(4).flatMap(o=>[o,{...o,p:[-o.p[0],o.p[1],o.p[2]],a:o.t===1?[-o.a[0],...o.a.slice(1)]:o.a,r:o.r&&[o.r[0],-o.r[1],-o.r[2]]}]),
  bR=(n,f,o=0)=>[...Array(n)].flatMap((_,i)=>f(i*TAU/n+o,i)),bL=(n,f)=>[...Array(n)].map((_,i)=>f(i/(n-1)));
 // m: the solids. e: eyes as [x, y, z, size, shape]. a: the light it gives off
@@ -1849,7 +1824,7 @@ const B3M=[
  {a:'#9dffe6',e:[[-.2,-.08,.52,.12,'a'],[.2,-.08,.52,.12,'a'],[0,-.3,.5,.08,'d']],m:[bR(8,(a,i)=>[bX(Math.cos(a)*.66,Math.sin(a)*.66,-.06,i%2?.12:.16,i%2?.3:.4,i%2?'#7f9494':'#b8c8c8','m',0,[0,0,a+PI/2])],.39),bE(0,0,0,.56,.56,.46,'#8fa4a4','m'),bO(0,0,.18,.5,.06,'#d0dede','m'),bE(0,0,.16,.45,.45,.34,'#0f2024','p'),bO(0,0,.4,.3,.016,'#7dffe0','l'),b3f(7,.24,.17,.5,.15,'#e8f4f0')]},
  // THE FEELING: something under everything
  {a:'#c2ff5e',e:[[0,-.14,.6,.17,'a'],[-.32,-.04,.5,.09,'a'],[.32,-.04,.5,.09,'a'],[-.17,-.37,.48,.07,'d'],[.17,-.37,.48,.07,'d']],m:[bE(0,-.04,0,.54,.52,.5,'#6a3a94','g'),bR(9,(a,i)=>bV(bL(6,u=>{const r=.4+u*.56,b=a+Math.sin(u*4+i*1.7)*.3;return[Math.cos(b)*r,Math.sin(b)*r,(i%2?.16:-.12)*u+Math.sin(u*5+i)*.05]}),.17,.02,[i%2?'#5a2f86':'#3f1f66','#b87af0'],'g',.1),.2),bE(0,-.08,.12,.5,.42,.4,'#1a0b2a','p',.05),bE(0,.26,.32,.27,.13,.18,'#8a1650','g',.03),b3f(8,.24,.17,.5,.14,'#f0ffe0')]}];
-function b3prep(m,yaw){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(B3P),sp=Math.sin(B3P),vw=([x,y,z])=>{const u=x*cy+z*sy,w=z*cy-x*sy;return[u,y*cp+w*sp,w*cp-y*sp]},ex=vw([1,0,0]),ey=vw([0,1,0]),ez=vw([0,0,1]);
+function b3prep(m,yaw,pt=B3P){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pt),sp=Math.sin(pt),vw=([x,y,z])=>{const u=x*cy+z*sy,w=z*cy-x*sy;return[u,y*cp+w*sp,w*cp-y*sp]},ex=vw([1,0,0]),ey=vw([0,1,0]),ez=vw([0,0,1]);
  return m.map(o=>{const c=vw(o.p),C=[1,3,5].map(i=>parseInt(o.c.slice(i,i+2),16)/255),mx=Math.max(...C)||1,n=C.map(q=>q/mx),v=.35+.65*mx,q={t:o.t,c,a:o.a,m:o.m,k:o.k||0,C,
    dp:n.map((q,i)=>(q**2.1*.6+[0,.02,.07][i])*v),md:n.map(q=>q**1.4*.99*v),pl:n.map(q=>(.36+.64*q**.8)*(.5+.5*v))};
   if(o.t===1){const b=vw(o.a);q.b=[b[0]-c[0],b[1]-c[1],b[2]-c[2]];q.l=q.b[0]**2+q.b[1]**2+q.b[2]**2||1e-6;q.o=[c[0]+q.b[0]/2,c[1]+q.b[1]/2,c[2]+q.b[2]/2];q.R=Math.sqrt(q.l)/2+Math.max(o.a[3],o.a[4])}
@@ -1865,7 +1840,7 @@ function b3d(o,x,y,z){const c=o.c,a=o.a;x-=c[0];y-=c[1];z-=c[2];if(o.t===1){cons
 function b3m(L,x,y,z){let d=9;for(let i=0;i<L.length;i++){const o=L[i],e=b3d(o,x,y,z),k=o.k;if(k){const h=Math.max(k-Math.abs(d-e),0)/k;d=Math.min(d,e)-h*h*k*.25}else if(e<d)d=e}return d}
 const b3s=(e,f,t)=>{t=clamp((t-e)/(f-e),0,1);return t*t*(3-2*t)};
 // paints rows of one turn until the time is up
-function b3row(J,end){const N=B3N,U=B3U,o=J.I.data,px=1/U,T8=12;
+function b3row(J,end){const N=J.v.width,U=N/2/B3S,o=J.I.data,px=1/U,T8=12;
  for(;J.j<N;J.j++){if(performance.now()>end)return false;const j=J.j,Y=(j-N/2+.5)/U;
   if(j%T8===0||!J.S){const y0=(j-j%T8-N/2)/U,y1=y0+T8/U;J.S=[];for(let i=0;i<N;i+=T8){const x0=(i-N/2)/U,x1=x0+T8/U,f=e=>o=>{const R=o.R+o.k+e,dx=Math.max(x0-o.o[0],o.o[0]-x1,0),dy=Math.max(y0-o.o[1],o.o[1]-y1,0);return dx*dx+dy*dy<R*R};J.S.push([J.L.filter(f(.12)),J.G.filter(f(.12)),J.L.filter(f(.6))])}}
   for(let i=0;i<N;i++){const[L,G,F]=J.S[i/T8|0],X=(i-N/2+.5)/U,k=(j*N+i)*4;let r=0,g0=0,b=0,A=0;
@@ -1887,9 +1862,11 @@ function b3row(J,end){const N=B3N,U=B3U,o=J.I.data,px=1/U,T8=12;
     r=V[0];g0=V[1];b=V[2];A=al}
    if(A>0){o[k]=r*255;o[k+1]=g0*255;o[k+2]=b*255;o[k+3]=A*255}}}
  return true}
+// one picture to paint: solids m seen from yaw (and pitch pt), n pixels wide
+function b3job(m,yaw,n,pt){const P=b3prep(m.flat(3),yaw,pt),v=document.createElement('canvas');v.width=v.height=n;const x=v.getContext('2d');return{v,x,j:0,I:x.createImageData(n,n),L:P.filter(q=>q.m!=='c'),G:P.filter(q=>q.m==='c')}}
 const b3yaw=i=>(i/(B3F-1)-.5)*1.1;
 // keeps painting turns of Guardian t for up to ms; the middle one comes first
-function b3bake(t,ms,mid){if(!B3[t])for(const k in B3){for(const v of B3[k].f)if(v)v.width=0;delete B3[k]}const S=B3[t]=B3[t]||{f:[],n:0},end=performance.now()+ms;for(;S.n<(mid?1:B3F);){const h=B3F>>1,i=h+(S.n%2?1:-1)*((S.n+1)>>1);if(!S.J){const P=b3prep(B3M[t].m.flat(3),b3yaw(i)),v=document.createElement('canvas');v.width=v.height=B3N;const x=v.getContext('2d');S.J={v,x,j:0,I:x.createImageData(B3N,B3N),L:P.filter(q=>q.m!=='c'),G:P.filter(q=>q.m==='c')}}
+function b3bake(t,ms,mid){if(!B3[t])for(const k in B3){for(const v of B3[k].f)if(v)v.width=0;delete B3[k]}const S=B3[t]=B3[t]||{f:[],n:0},end=performance.now()+ms;for(;S.n<(mid?1:B3F);){const h=B3F>>1,i=h+(S.n%2?1:-1)*((S.n+1)>>1);if(!S.J)S.J=b3job(B3M[t].m,b3yaw(i),B3N);
   if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[i]=S.J.v;S.J=null;S.n++}return S}
 // the lit part of an eye; wide and red always means "tap me now"
 function bossEye(x,a,b,r,ty,dx,dy,s,c0){const k=Math.sign(a)||1,blink=(T%4.6)<.12&&!s.gl,c=s.gl?'#ff3a4a':s.stag?'#ffb04a':lite(c0,.3),h=s.nap||blink?.1:s.stag?.3+.2*Math.sin(T*31):s.gl?1.25:1;
@@ -1909,7 +1886,7 @@ function warden(b,r,hh,Z){b.vx+=(b.x-b.vx)*.25;b.vy+=(b.y-b.vy)*.25;let[x,y]=scr
  // the head turns to the nearest shard
  const yaw=calm?0:clamp(dx*.5*Math.min(1,Math.abs(px-x)/(q*1.2))+Math.sin(T*.8)*.1,-.54,.54);b.yw=(b.yw||0)+(yaw-(b.yw||0))*.09;const u=(b.yw/1.1+.5)*(B3F-1),i0=Math.floor(u),f=u-i0,mid=B3F>>1,A=S.f[i0]&&S.f[i0+1]?S.f[i0]:S.f[mid],B=S.f[i0]&&S.f[i0+1]?S.f[i0+1]:null,Y=B?b.yw:0,G=q*B3S*1.16;
  g.translate(0,calm?0:Math.sin(T*1.7)*q*.025);g.rotate(st.stag?Math.sin(T*9)*.07:Math.sin(T*1.3)*(calm?0:.018));g.scale(h*(1+br),(2-h)*(1-br));
- // hurt Guardians tear sideways like the pests do
+ // hurt Guardians tear sideways
  const torn=!calm&&(b.hit>.45||b.hp<b.max*.5&&(T*1.3+Math.sin(T*3))%2<.16),put=(im,al)=>{g.globalAlpha=al;if(!torn)g.drawImage(im,-G,-G,2*G,2*G);else for(let i=0;i<10;i++){const n=im.height/10,o=Math.sin(i*7.3+Math.floor(T*22)*3.1);g.drawImage(im,0,i*n,im.width,n,-G+(Math.abs(o)>.55?o*q*.08:0),-G+i*G*.2,2*G,G*.2+.6)}g.globalAlpha=1};
  if(A){put(A,1);if(B&&f>.02)put(B,f)}
  const cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(B3P),sp=Math.sin(B3P);for(const[ex,ey,ez,er,ty]of M.e){const z=ez*.86,w=z*cy-ex*sy,o=1-Math.abs(Y)*1.3;bossEye(g,(ex*cy+z*sy)*q*1.16,(ey*cp+w*sp+(ez-z)*sp)*q*1.16,er*q*1.1,ty,dx*o,dy,st,M.a)}
@@ -1921,58 +1898,136 @@ function warden(b,r,hh,Z){b.vx+=(b.x-b.vx)*.25;b.vy+=(b.y-b.vy)*.25;let[x,y]=scr
  for(let i=0;i<3;i++){const f=clamp(b.hp/b.max*3-i,0,1),X=bx+i*(sw+4);if(f<=0)continue;g.fillStyle=gl;g.beginPath();g.roundRect(X,by,Math.max(bh,sw*f),bh,5);g.fill();g.fillStyle='#ffffff70';g.beginPath();g.roundRect(X+4,by+1.5,Math.max(1,sw*f-8),2.5,2);g.fill()}
  if(b.sh>0){g.globalAlpha=.35+.3*Math.sin(T*20);g.strokeStyle='#fff';g.lineWidth=6;dia(g,q*1.12,x,y);g.stroke();g.globalAlpha=1}}
 
+/* ───────── Threats ─────────
+   Small mascots of what a computer can catch, sculpted and lit like the Guardians. Each has glowing eyes in a dark visor.
+   n: name, a: glow, e: eyes as for a Guardian, m: solids. TK lists which ones each kind of enemy can be. */
+const TH={
+ virus:{n:'Virus',a:'#c9ff5a',e:[[-.2,-.02,.6,.17,'a'],[.2,-.02,.6,.17,'a']],m:[bE(0,0,0,.62,.62,.6,'#5fd01e','g'),[...Array(18)].map((_,i)=>{const y=1-2*(i+.5)/18,r=Math.sqrt(1-y*y),a=i*2.39996+.5,x=Math.cos(a)*r,z=Math.sin(a)*r;return z>.62?[]:[bK(x*.55,y*.55,z*.55,.075,x*.88,y*.88,z*.88,.05,'#4ab514','g',.06),bE(x*.95,y*.95,z*.95,.125,.125,.125,i%2?'#ff4fa8':'#ffd23d','g')]}),b3v(0,-.02,.42,.43,.25,.22)]},
+ shovelware:{n:'Shovelware',a:'#ffe27a',e:[[-.19,-.24,.5,.15,'b'],[.19,-.24,.5,.15,'b']],m:[bQ(0,-.16,-.02,.56,.5,.42,.2,'#ffb01f','g'),b3v(0,-.24,.34,.42,.24,.14),bQ(0,-.72,-.06,.3,.08,.26,.06,'#ffffff','p'),bE(.0,-.86,-.06,.11,.11,.11,'#ff5a3c','g'),bM(bQ(.6,.46,-.05,.17,.26,.46,.16,'#2a3040','p'),bE(.72,.46,.12,.1,.13,.13,'#dfe6ee','m'),bW([[.56,.02,.12],[.86,.12,.3],[.72,.42,.56]],.1,.09,'#dfe6ee','m')),bQ(0,.5,.52,.66,.2,.09,.07,'#e9eef4','m',0,[-.35,0,0]),bL(5,u=>bK((u-.5)*1.08,.64,.6,.075,(u-.5)*1.12,.86,.72,.02,'#ffffff','p'))]},
+ spyware:{n:'Spyware',a:'#6ae0ff',e:[[0,-.02,.72,.36,'r']],m:[bE(0,0,0,.66,.66,.6,'#1f9cf0','g'),bO(0,-.02,.4,.5,.085,'#eef3f8','m'),bE(0,-.02,.34,.46,.46,.3,VI,'p'),bM(bW([[.4,-.5,-.05],[.56,-.8,-.05],[.8,-.96,.02]],.055,.035,'#eef3f8','m'),bE(.84,-.97,.03,.11,.11,.11,'#ff4a5e','g')),bM(bW([[.36,.48,.05],[.6,.7,.12],[.56,.98,.1]],.13,.05,'#1580d6','g')),bW([[0,.55,.12],[0,.8,.22],[0,1.0,.16]],.13,.05,'#1580d6','g')]},
+ adware:{n:'Adware',a:'#ffb0e0',e:[[-.24,.06,.24,.15,'d'],[.24,.06,.24,.15,'d']],m:[bQ(.2,-.22,-.34,.62,.5,.09,.09,'#ffd23d','g',0,[0,0,.08]),bQ(-.16,-.06,-.16,.66,.52,.09,.09,'#3fc4ff','g',0,[0,0,-.05]),bQ(0,.08,.04,.72,.56,.13,.11,'#ff4fae','g'),bQ(0,.17,.15,.6,.36,.07,.05,VI,'p'),bE(.54,-.35,.18,.085,.085,.06,'#ffffff','l'),bL(2,u=>bE(.12+u*.2,-.35,.17,.065,.065,.05,'#ffd0ea','g')),bM(bK(.34,.62,.04,.12,.4,.86,.12,.13,'#d92f8c','g'),bW([[.7,.2,.05],[.96,.1,.12],[1.02,-.18,.16]],.09,.1,'#d92f8c','g'))]},
+ trojan:{n:'Trojan',a:'#ffd27a',e:[[-.2,-.4,.52,.15,'a'],[.2,-.4,.52,.15,'a']],m:[bE(0,-.36,0,.43,.44,.42,'#8a46e8','g'),bK(0,-.12,.3,.25,0,.12,.46,.3,'#c3a0ff','g',.1),bM(bE(.12,.1,.76,.05,.07,.04,VI,'p')),b3v(0,-.4,.27,.37,.18,.2),bM(bX(.3,-.86,0,.12,.27,'#8a46e8','g',0,[0,0,.25])),bL(6,u=>bX(0,-.94+u*.24+u*u*.7,-.02-u*.42,.13,.34-u*.06,u*5%2<1?'#ff4a5e':'#ff8a5a','g',.03,[-.2+u*1.3,0,0])),bO(0,-.03,.12,.4,.05,'#ffd04a','m',0,[1.05,0,0]),bE(0,.44,-.06,.44,.32,.44,'#8a46e8','g'),bQ(0,.76,0,.5,.07,.42,.06,'#ffd04a','m'),bM(bO(.58,.84,.26,.14,.075,'#2a3040','p',0,[0,1.2,0]),bO(.58,.84,-.24,.14,.075,'#2a3040','p',0,[0,1.2,0]),bE(.6,.84,.28,.08,.09,.09,'#ffd04a','m'))]},
+ firewall:{n:'Firewall',a:'#ffe07a',e:[[-.24,.06,.4,.16,'a'],[.24,.06,.4,.16,'a']],m:[[0,1,2,3].map(j=>{const y=-.22+j*.29,o=j%2;return(o?[-.52,0,.52]:[-.31,.31]).map((x,i)=>bQ(x,y,0,o?i===1?.24:.24:.285,.13,.3,.06,(i+j)%2?'#ff7a2a':'#f2542a','g'))}),bQ(0,.2,-.02,.6,.52,.22,.05,'#ffe3c4','p'),bQ(0,.07,.28,.54,.18,.09,.08,VI,'p'),bL(5,u=>{const x=(u-.5)*1.05,h=[.34,.52,.74,.56,.3][u*4|0],t=Math.sin(u*9)*.12;return bW([[x,-.34,0],[x+t,-.36-h*.5,.04],[x+t*.3,-.38-h,0]],.17,.015,['#ff4a1a','#ffd23d'],'g')}),bM(bK(.3,.86,.06,.13,.32,.98,.12,.14,'#8a2a1a','p'))]},
+ worm:{n:'Worm',a:'#b8fff0',e:[[-.18,-.44,.62,.15,'d'],[.18,-.44,.62,.15,'d']],m:[[[.12,.06,.06,.36],[.4,.36,.02,.33],[.16,.62,.12,.31],[-.24,.66,.18,.28],[-.58,.5,.1,.24],[-.8,.2,.0,.19],[-.86,-.1,-.06,.14],[-.8,-.34,-.1,.09]].map(([x,y,z,r],i)=>bE(x,y,z,r,r*.94,r,i%2?'#ffd86a':'#18c4a0','g',.03)),bE(0,-.4,.14,.47,.44,.43,'#18c4a0','g'),b3v(0,-.42,.42,.36,.23,.2),bM(bW([[.2,-.76,.12],[.32,-.96,.14],[.5,-1.02,.2]],.05,.035,'#eef3f8','m'),bE(.53,-1.02,.21,.095,.095,.095,'#ffd86a','g'))]},
+ miner:{n:'Cryptominer',a:'#fff0a0',e:[[-.2,.08,.44,.15,'b'],[.2,.08,.44,.15,'b']],m:[bE(0,.14,0,.68,.68,.34,'#ffc02a','m'),bO(0,.14,.04,.66,.09,'#ffe08a','m'),b3v(0,.1,.26,.44,.25,.16),bE(0,-.34,.0,.52,.34,.44,'#ff8a1f','g'),bO(0,-.3,.02,.52,.06,'#ffffff','p',0,[PI/2-.15,0,0]),bE(0,-.46,.4,.15,.15,.1,'#fffbe0','l'),bO(0,-.46,.42,.17,.04,'#e9eef4','m'),bK(.66,.7,.24,.05,.86,-.2,.28,.05,'#8a4a1f','p'),bW([[.5,-.12,.28],[.86,-.34,.3],[1.16,-.06,.28]],.05,.02,'#e9eef4','m'),bW([[.5,-.12,.28],[.7,-.27,.3],[.86,-.3,.3],[1.0,-.24,.3],[1.16,-.06,.28]],.075,.02,'#e9eef4','m'),bM(bE(.7,.44,.2,.14,.14,.14,'#ffffff','p'),bE(.28,.84,.06,.17,.12,.18,'#2a3040','p'))]},
+ ransomware:{n:'Ransomware',a:'#ff9a9a',e:[[-.21,.16,.44,.16,'a'],[.21,.16,.44,.16,'a']],m:[bO(0,-.38,0,.4,.12,'#eef3f8','m'),bM(bK(.4,-.38,0,.12,.4,0,0,.12,'#eef3f8','m')),bQ(0,.24,0,.66,.54,.34,.2,'#4f8df0','g'),bQ(0,.17,.3,.5,.22,.08,.08,VI,'p'),bE(0,.58,.32,.1,.1,.07,'#ffd04a','m'),bK(0,.6,.34,.045,0,.7,.33,.06,'#ffd04a','m'),bM(bQ(.68,.24,0,.07,.36,.24,.06,'#ffd04a','m'),bW([[.72,.3,.05],[.96,.14,.16],[.98,-.14,.24]],.08,.09,'#2f63c8','g'),bE(.3,.82,.06,.17,.12,.18,'#2f63c8','g'))]}};
+const TK={moth:['virus','shovelware','spyware','adware'],leech:['trojan'],wall:['firewall'],weaver:['worm'],gild:['miner'],fort:['ransomware']},ES={},E3N=176,E3F=5,e3yaw=i=>(i-(E3F-1)/2)*.27;
+function foeBake(k,ms,mid){const S=ES[k]=ES[k]||{f:[],n:0},end=performance.now()+ms,h=E3F>>1;while(S.n<(mid?1:E3F)){const i=h+(S.n%2?1:-1)*((S.n+1)>>1);if(!S.J)S.J=b3job(TH[k].m,e3yaw(i),E3N);if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[i]=S.J.v;S.J=null;S.n++}return S}
+// paints the ones you may meet soon ahead of time; true once they are all done
+function foeIdle(ms){const d=R.depth;for(const[k,n]of[['moth',6],['gild',2],['fort',6],['wall',12],['leech',28],['weaver',43]])if(d>=n)for(const t of TK[k])if(!ES[t]||ES[t].n<E3F){foeBake(t,ms);return false}return true}
+const foe=e=>TK[e.k][e.sk=e.sk===undefined?rnd(TK[e.k].length)|0:e.sk];
+function critter(e){const[x,y]=scr(e.x,e.y),z=Math.max(s*.42,15),k=foe(e),M=TH[k],S=ES[k]&&ES[k].n?foeBake(k,1):foeBake(k,1e4,1),q=z*1.5,G=q*B3S;
+ // it looks at the nearest shard
+ let p=null,b=1e9;for(const o of R.sp){const d=(o.x-e.x)**2+(o.y-e.y)**2;if(d<b){b=d;p=o}}const[px,py]=p?scr(p.x,p.y):[x,y+1],a=Math.atan2(py-y,px-x),dx=Math.cos(a),dy=Math.sin(a),far=Math.min(1,Math.hypot(px-x,py-y)/(q*2));
+ e.yw=(e.yw||0)+((calm?0:clamp(dx*far*.5+Math.sin(e.t*1.1)*.12,-.54,.54))-(e.yw||0))*.1;
+ const u=e.yw/.27+(E3F-1)/2,i=Math.min(E3F-2,Math.floor(u)),f=u-i,two=S.f[i]&&S.f[i+1],A=two?S.f[i]:S.f[E3F>>1],Y=two?e.yw:0;
+ g.save();g.globalAlpha=e.a*.5;g.fillStyle='#04121f';g.beginPath();g.ellipse(x,y+q*1.02,q*.62,q*.2,0,0,TAU);g.fill();g.globalAlpha=e.a;glow(g,x,y,q*1.35,M.a,'50');
+ g.translate(x,y+(calm?0:Math.sin(e.t*4)*z*.1));if(!calm)g.rotate(Math.sin(e.t*2.3)*.06);g.scale(1+e.hit*.2,1-e.hit*.16);
+ // a hit makes it flash and tear, like the Guardians
+ const torn=!calm&&e.hit>.3,put=(im,al)=>{g.globalAlpha=al*e.a;if(!torn)g.drawImage(im,-G,-G,2*G,2*G);else for(let j=0;j<7;j++){const n=im.height/7,o=Math.sin(j*7.3+Math.floor(T*22)*3.1);g.drawImage(im,0,j*n,im.width,n,-G+(Math.abs(o)>.5?o*q*.14:0),-G+j*2*G/7,2*G,2*G/7+.6)}};
+ put(A,1);if(two&&f>.03)put(S.f[i+1],f);if(e.hit>.05){g.globalCompositeOperation='lighter';put(A,Math.min(.7,e.hit*.8));g.globalCompositeOperation='source-over'}
+ g.globalAlpha=e.a;const cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(B3P),sp=Math.sin(B3P),st={gl:e.on||e.k==='gild'&&e.t0<2.5};for(const[ex,ey,ez,er,ty]of M.e){const w=ez*cy-ex*sy;bossEye(g,(ex*cy+ez*sy)*q,(ey*cp+w*sp)*q,er*q,ty,dx*.8,dy*.8,st,M.a)}
+ g.restore();if(e.hp<e.max){const w=Math.max(32,q*1.3),Y=y-q*1.32;g.fillStyle='#0c1424a0';g.beginPath();g.roundRect(x-w/2-1,Y-1,w+2,7,4);g.fill();g.fillStyle='#7fe8ff';g.beginPath();g.roundRect(x-w/2,Y,Math.max(5,w*clamp(e.hp/e.max,0,1)),5,3);g.fill()}}
 /* ───────── Impact frames ─────────
-   Three held drawings on a huge hit: ink on white, white on ink, then ink on the power's own colour.
-   The mine is redrawn as flat silhouettes with speed lines and one big shape for each power.
+   Three held shots on a huge hit: bright, dark, then the power's own colour. The mine turns to gloss and every power has
+   its own 3D sculpture, made and lit exactly like the Guardians. A slain Guardian breaks into pieces of itself.
    They never come closer than 1.2 s apart, which keeps them under three flashes a second. */
-const IMP=.27,IC=['#ff5d6c','#a259ff','#ffd23d','#ffb02e','#62a8ff','#ff4fb4','#4fe0d0','#ff8a3d','#c58bff','#7ff07a','#c58bff','#ff7a2e','#ff6f61'];let impT=-9,SNAP=null;const WIND_UP=.34,snap=()=>{SNAP=SNAP||document.createElement('canvas');if(SNAP.width!==cv.width||SNAP.height!==cv.height){SNAP.width=cv.width;SNAP.height=cv.height}SNAP.getContext('2d').drawImage(cv,0,0)};
-function impact(k,x,y){if(!V.imp||R.demo||T-impT<(k<10?1.2:6)&&T>=impT)return 0;impT=T;snap();R.melt=0;R.imp={k,x,y,t:-WIND_UP,sd:rnd(1e3)};R.freeze=Math.max(R.freeze,WIND_UP+IMP);R.punch=.55;sfx.sting(WIND_UP,IMP);duck(WIND_UP+IMP);return WIND_UP+IMP}
-function impFrame(dt){const m=R.imp;m.t+=dt;if(m.t>=IMP){snap();R.melt=.3;R.ease=.45;R.imp=null;return}
- if(m.t<0){const u=1+m.t/WIND_UP,e=u*u*u,[cx,cy]=scr(m.x,m.y);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+const IMP=.27,IC=['#ff5d6c','#a259ff','#ffc21f','#ffa21f','#4a9aff','#ff4fb4','#2fd6c4','#ff7a2a','#b07aff','#5fe05a','#b07aff','#ff7a2e','#ff6f61'];let impT=-9,SNAP=null;const WIND_UP=.34,snap=()=>{SNAP=SNAP||document.createElement('canvas');if(SNAP.width!==cv.width||SNAP.height!==cv.height){SNAP.width=cv.width;SNAP.height=cv.height}SNAP.getContext('2d').drawImage(cv,0,0)};
+// the sculptures, one per power
+const IH=[
+ // Cleave: a greatsword of red glass
+ [bX(0,.3,0,.2,.92,'#ff4a5e','g'),bK(0,-.4,.13,.03,0,.98,.05,.008,'#ffe3e0','l'),bM(bW([[0,-.56,.02],[.24,-.52,.05],[.44,-.62,.05],[.56,-.84,.02]],.12,.02,'#dfe6ee','m')),bE(0,-.55,.08,.17,.17,.15,'#ffb0a0','g'),bO(0,-.55,.1,.18,.035,'#ffffff','m'),bK(0,-.7,0,.07,0,-1,0,.07,'#8a1a30','p'),bL(4,u=>bO(0,-.72-.24*u,0,.065,.022,'#dfe6ee','m',0,[PI/2,0,0])),bE(0,-1.1,0,.12,.12,.12,'#ff4a5e','g')],
+ // Horizon: a black hole held in chrome rings
+ [bE(0,0,0,.56,.56,.56,'#07040f','p'),bO(0,0,.1,.58,.035,'#e9c8ff','l'),bO(0,0,0,.8,.055,'#ff9ae6','g',0,[1.2,0,-.3]),bO(0,0,0,.95,.075,'#8a3dff','g',0,[1.2,0,-.3]),bO(0,0,0,1.1,.04,'#e4e8f4','m',0,[1.2,0,-.3]),bR(7,(a,i)=>bX(Math.cos(a)*(.84+i%3*.09),Math.sin(a)*(.84+i%2*.12),-.2+i%3*.2,.05+i%3*.02,.13+i%2*.05,i%2?'#c58bff':'#ff9ae6','g',0,[.4*i,0,a]),.5)],
+ // Godhand: an open palm of pearl and gold in front of its halo
+ [bQ(0,.3,0,.37,.34,.15,.14,'#fffaf0','p'),[[-.3,.02,-.46,-.52,.09],[-.11,-.06,-.16,-.8,.098],[.09,-.06,.13,-.78,.098],[.28,.02,.4,-.56,.09]].map(([x,y,u,v,r])=>[bW([[x,y+.1,0],[(x+u)/2-.01,(y+v)/2,.07],[u,v,.02]],r*1.12,r*.92,'#fffaf0','p'),bO(x+(u-x)*.12,y+(v-y)*.12,.03,r*1.09,.03,'#ffc21f','m',0,[PI/2-.1,0,Math.atan2(u-x,y-v)]),bO(x+(u-x)*.55,y+(v-y)*.55,.07,r*1.02,.026,'#ffc21f','m',0,[PI/2,0,Math.atan2(u-x,y-v)])]),bW([[.24,.46,.05],[.5,.24,.14],[.66,-.04,.14]],.14,.1,'#fffaf0','p'),bO(.53,.2,.14,.125,.028,'#ffc21f','m',0,[PI/2,0,.6]),bE(0,.3,.13,.15,.15,.07,'#ffd84a','l'),bO(0,.3,.14,.18,.032,'#ffc21f','m'),bK(0,.6,0,.24,0,.92,-.04,.3,'#ffc21f','m'),bO(0,.68,0,.29,.05,'#fffaf0','p',0,[PI/2,0,0]),bO(0,-.12,-.4,.86,.05,'#ffc21f','m'),bR(16,(a,i)=>bK(Math.cos(a)*.93,Math.sin(a)*.93-.12,-.4,.045,Math.cos(a)*(i%2?1.06:1.18),Math.sin(a)*(i%2?1.06:1.18)-.12,-.4,.004,'#ffd84a','g'))],
+ // Orbital: a spear of amber falling out of the sky
+ [bX(0,.22,0,.2,.98,'#ffae1f','g'),bR(5,(a,i)=>bX(Math.cos(a)*.24,-.5+i%2*.1,Math.sin(a)*.24,.08,.42+i%3*.08,i%2?'#ffd04a':'#ff9a1f','g',0,[Math.sin(a)*-.4,0,Math.cos(a)*.4]),.3),bO(0,-.28,0,.24,.05,'#eef2f8','m',0,[PI/2,0,0]),bK(0,-.2,.2,.03,0,.8,.14,.006,'#fff6d0','l')],
+ // Stasis: a clock frozen solid
+ [bE(0,0,-.03,.8,.8,.16,'#2a6fe0','g'),bO(0,0,0,.86,.1,'#dfe9f4','m'),bO(0,0,.09,.74,.022,'#bfe6ff','l'),bR(12,(a,i)=>bK(Math.cos(a)*.65,Math.sin(a)*.65,.14,i%3?.022:.04,Math.cos(a)*(i%3?.58:.5),Math.sin(a)*(i%3?.58:.5),.16,i%3?.022:.04,'#f2faff',i%3?'p':'m')),bK(0,.08,.2,.05,-.2,-.36,.2,.02,'#ffffff','p'),bK(-.07,.05,.24,.035,.42,-.3,.24,.012,'#ffffff','p'),bE(0,0,.25,.085,.085,.06,'#ffc94a','m'),bR(11,(a,i)=>bX(Math.cos(a)*(.98-i%2*.05),Math.sin(a)*(.98-i%2*.05),.02+i%3*.07,.09+i%3*.03,.2+i%4*.05,i%2?'#a8dcff':'#e2f5ff','g',.02,[.3*(i%3-1),0,a+PI/2+(i%3-1)*.35]),.3),bE(0,-1.02,0,.12,.1,.1,'#dfe9f4','m')],
+ // Snap: a sealed heart of pink glass, split in two when it is drawn
+ [bE(0,0,0,.78,.78,.66,'#ff4fb4','g'),bO(0,0,0,.88,.07,'#e9eef6','m',0,[0,0,0]),bO(0,0,0,.88,.05,'#ffc4e6','g',0,[PI/2-.25,0,.4]),bR(8,(a,i)=>bX(Math.cos(a)*1,Math.sin(a)*1,0,.08,i%2?.14:.21,i%2?'#ffffff':'#ff7acb',i%2?'m':'g',0,[0,0,a+PI/2]),.2),bE(-.2,-.1,.52,.1,.1,.08,'#ffe6f6','l')],
+ // Rewind: an hourglass turning back inside its rings
+ [bK(0,-.5,0,.3,0,-.02,0,.06,'#35d6c6','g',.03),bK(0,.5,0,.3,0,.02,0,.06,'#35d6c6','g',.03),bE(0,.5,.17,.17,.13,.14,'#fff3c0','l'),bQ(0,-.74,0,.38,.06,.38,.05,'#e6eef4','m'),bQ(0,.78,0,.38,.06,.38,.05,'#e6eef4','m'),bM(bK(.32,-.72,.1,.03,.32,.76,.1,.03,'#e6eef4','m')),bO(0,0,-.05,.98,.05,'#e6eef4','m'),bR(3,a=>[bK(Math.cos(a)*.98,Math.sin(a)*.98,-.03,.17,Math.cos(a)*.98+Math.sin(a)*.34,Math.sin(a)*.98-Math.cos(a)*.34,-.03,.01,'#2fd6c4','g')],.6),bO(0,0,0,.8,.035,'#8ff5e6','l',0,[1.1,.3,0])],
+ // Freefall: one frame of the shaft
+ [[[0,-1,1,0],[1,0,0,1],[0,1,-1,0],[-1,0,0,-1]].map(([a,b,c,d])=>[bK(a,b,0,.12,c,d,0,.12,'#ff7a2a','g'),bK(a*.84,b*.84,.05,.022,c*.84,d*.84,.05,.022,'#ffe3b0','l'),bE(a,b,.04,.17,.17,.15,'#eef2f6','m'),bE((a+c)/2,(b+d)/2,.1,.08,.08,.06,'#eef2f6','m')])],
+ // Beam: a lens in a chrome cannon, facing right
+ [bE(-.25,0,0,.56,.5,.5,'#7a3dff','g'),bO(-.05,0,0,.5,.075,'#eef0fa','m',0,[0,1.15,0]),bO(.22,0,.06,.42,.065,'#c9a4ff','g',0,[0,1.15,0]),bO(.44,0,.1,.33,.055,'#eef0fa','m',0,[0,1.15,0]),bE(.36,0,.12,.22,.26,.26,'#fff6ff','l'),bR(4,a=>bW([[-.5,Math.cos(a)*.42,Math.sin(a)*.42],[-.05,Math.cos(a)*.72,Math.sin(a)*.72],[.5,Math.cos(a)*.62,Math.sin(a)*.6],[.86,Math.cos(a)*.42,Math.sin(a)*.42]],.1,.02,'#eef0fa','m'),.5),bL(3,u=>bX(-.72-.13*u,(u-.5)*.8,0,.1,.3,'#c58bff','g',0,[0,0,PI/2+(.5-u)*.9]))],
+ // Legion: one shard of the swarm, facing right
+ [bX(.16,0,0,.36,.96,'#4fd04a','g',0,[0,0,PI/2]),bO(-.34,0,0,.3,.075,'#eef6ee','m',0,[0,1.3,0]),bE(-.62,0,0,.3,.22,.22,'#8ff07a','g'),bO(-.82,0,0,.17,.05,'#eef6ee','m',0,[0,1.3,0]),bE(-1,0,0,.12,.1,.1,'#f0ffe6','l')],
+ // Dark Matter: everything leaving at once
+ [bE(0,0,0,.42,.42,.42,'#08040f','p'),bO(0,0,.12,.44,.035,'#ffffff','l'),[...Array(34)].map((_,i)=>{const y=1-2*(i+.5)/34,r=Math.sqrt(1-y*y),a=i*2.39996,x=Math.cos(a)*r,z=Math.sin(a)*r,l=.86+.32*Math.abs(Math.sin(i*2.7));return bK(x*.36,y*.36,z*.36,.115,x*l,y*l,z*l,.004,['#8a4dff','#4fd6ff','#eceaf8','#ff7ad0'][i%4],i%4===2?'m':'g',.02)})],
+ // Phoenix heart: wings of burning glass
+ [bM([[-1.32,1.12,.13],[-1.0,1.16,.14],[-.68,1.12,.14],[-.36,1.02,.13],[-.04,.88,.12],[.28,.7,.11]].map(([a,l,r],i)=>{const x=Math.cos(a)*l,y=Math.sin(a)*l;return bW([[.12,.08,-.04-i*.02],[.2+x*.4,.02+y*.36,.12-i*.03],[.16+x*.82,.06+y*.86,.06-i*.03],[.12+x*1.02,y*1.04-.02,-.04-i*.03]],r,.012,[i%2?'#ff6a1a':'#ff3d14','#ffc83d'],'g')})),bM(bW([[.1,.02,.12],[.34,-.18,.24],[.46,-.5,.2],[.44,-.78,.1]],.1,.015,'#ffc23a','g')),bE(0,.14,.08,.2,.34,.2,'#ff5a1a','g',.06),bW([[0,-.02,.08],[0,-.22,.14],[0,-.4,.16]],.16,.16,'#ff7a1f','g'),bE(0,-.46,.16,.22,.2,.19,'#ff8a1f','g'),b3v(0,-.45,.24,.17,.1,.13),bM(bK(.04,-.43,.375,.012,.115,-.475,.345,.022,'#fff3b0','l')),bK(0,-.38,.33,.045,0,-.29,.42,.004,'#ffe2a0','m'),bL(3,u=>bW([[0,-.6,.12],[(u-.5)*.2,-.78,.1],[(u-.5)*.5,-.98+Math.abs(u-.5)*.2,.0]],.05,.01,['#ff8a1f','#ffe27a'],'g')),bX(0,.12,.27,.1,.17,'#fff6d0','l'),bL(5,u=>bW([[0,.36,0],[(u-.5)*.3,.66,.05],[(u-.5)*.8,.9-Math.abs(u-.5)*.2,.03],[(u-.5)*1.1,1.12-Math.abs(u-.5)*.5,-.02]],.1,.012,['#ff3d14','#ffc83d'],'g'))]];
+// paints a sculpture's three views and its floor tiles; ones for powers you own are painted ahead, a little per frame
+const IB={},IHN=540;
+function impBake(k,ms,min=5){const S=IB[k]=IB[k]||{f:[],n:0},end=performance.now()+ms,c=IC[k],tl=c=>[bQ(0,0,0,.84,.84,.34,.2,c,'p',0,[0,0,PI/4])];
+ while(S.n<(IH[k]?6:3)&&S.n<min+1){if(!S.J)S.J=S.n<3?b3job(tl(['#1b1424','#f4f6fc',c][S.n]),0,120,-.42):b3job(IH[k],[0,-.42,.42][S.n-3],S.lo?250:IHN);if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[S.n++]=S.J.v;S.J=null}return S}
+function impIdle(ms,own){if(!V.imp)return true;const w=[...R.pw];if(E.phx&&!R.phxUsed)w.push(11);if(!own)w.push(10,12);if(!own)for(const k in IB)if(!w.includes(+k)){IB[k].f.forEach(v=>v.width=0);delete IB[k]}for(const k of w)if(!IB[k]||IB[k].n<(IH[k]?6:3)){impBake(k,ms);return false}return true}
+function impact(k,x,y){if(!V.imp||R.demo||T-impT<(k<10?1.2:6)&&T>=impT)return 0;impT=T;snap();R.melt=0;
+ // not painted yet: a smaller, quicker version now, and the full one later
+ if(!IB[k]||IB[k].n<(IH[k]?4:3)){const S=IB[k]=IB[k]||{f:[],n:0};if(IH[k]){S.lo=1;if(S.n>=3)S.J=null}}
+ R.imp={k,x,y,t:-WIND_UP,sd:rnd(1e3)};R.freeze=Math.max(R.freeze,WIND_UP+IMP);R.punch=.55;sfx.sting(WIND_UP,IMP);duck(WIND_UP+IMP);return WIND_UP+IMP}
+function impFrame(dt){const m=R.imp;m.t+=dt;if(m.t>=IMP){snap();R.melt=.3;R.ease=.45;if(IB[m.k]&&IB[m.k].lo){IB[m.k].f.forEach(v=>v.width=0);delete IB[m.k]}R.imp=null;return}
+ if(m.t<0){impBake(m.k,9);const u=1+m.t/WIND_UP,e=u*u*u,[cx,cy]=scr(m.x,m.y);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
   for(let i=0;i<4;i++){const z=1+e*(.16+i*.035);g.globalAlpha=i?.3*e:1;g.setTransform(z,0,0,z,cx*D*(1-z),cy*D*(1-z));g.drawImage(SNAP,0,0)}
   g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;const R1=Math.hypot(W,H),l=g.createRadialGradient(cx,cy,R1*(.42-.36*e),cx,cy,R1*(.95-.5*e));l.addColorStop(0,'#0b030900');l.addColorStop(1,`rgba(11,3,9,${.8*e})`);g.fillStyle=l;g.fillRect(0,0,W,H);
   g.strokeStyle='#fff';for(let i=0;i<14;i++){const a=i*TAU/14+m.sd,d=R1*(.62-.5*e)*(1+.2*Math.sin(i*5));g.globalAlpha=e*.7;g.lineWidth=1+2*e;g.beginPath();g.moveTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d);g.lineTo(cx+Math.cos(a)*d*1.35,cy+Math.sin(a)*d*1.35);g.stroke()}g.globalAlpha=1;return}
- const b=m.t<.08?0:m.t<.17?1:2,k=m.k,ink=b===1?'#fff':'#0b0309',pap=['#fff','#0b0309',IC[k]][b],acc=b===2?'#fff':IC[k],r=SPR.r,[cx,cy]=scr(m.x,m.y),big=Math.hypot(W,H);
+ // b: which of the three shots. Paper, light and tiles swap; the sculpture turns a little each time
+ const b=m.t<.08?0:m.t<.17?1:2,k=m.k,c=IC[k],S=impBake(k,1e4,3),r=SPR.r,[px,py]=scr(m.x,m.y),big=Math.hypot(W,H),G=Math.min(s*6.4,Math.min(W,H)*.66),cx=k===12?px:clamp(px,Math.min(W/2,G*.62),Math.max(W/2,W-G*.62)),cy=k===12?py:clamp(py,H*.4,H*.62),hero=S.f[3+[0,1,2][b]]||S.f[3];
  let q=m.sd+b*17;const rr=()=>{q=Math.sin(q*12.9898+78.233)*43758.5453;q-=Math.floor(q);return q};
- const blade=(x,y,a,w,c)=>{g.save();g.translate(x,y);g.rotate(a);poly(g,[[-big,0],[0,-w],[big,0],[0,w]],c);g.restore()};
- const spike=(n,a0,a1,j,c)=>{const p=[];for(let i=0;i<n*2;i++){const a=i*PI/n,e=(i%2?a0:a1)*(1-j+rr()*j*2);p.push([cx+Math.cos(a)*e,cy+Math.sin(a)*e])}poly(g,p,c)};
- const kite=(x,y,a,z,c,o)=>{g.save();g.translate(x,y);g.rotate(a);if(o)poly(g,[[z*2.3,0],[0,z*1.2],[-z*1.7,0],[0,-z*1.2]],o);poly(g,[[z*1.75,0],[0,z*.88],[-z*1.25,0],[0,-z*.88]],c);g.restore()};
- g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=pap;g.fillRect(0,0,W,H);
- const z=[1.16,1.05,1.1][b],ti=[-.035,.03,0][b];g.save();g.translate(cx,cy);g.rotate(ti);g.scale(z,z);g.translate(-cx,-cy);
- // speed lines: falling, sideways along a cut, or rushing in to the point of impact
- if(k===3||k===7)for(let i=0;i<60;i++){const x=(rr()*1.4-.2)*W,y=rr()*H*1.2-H*.3,l=H*(.2+rr()*.7),w=1+rr()*7;poly(g,[[x-w,y],[x+w,y],[x,y+l]],ink)}
- else for(let i=0;i<72;i++){const a=rr()*TAU,e=big*(.2+rr()*.28),w=.006+rr()*.03;poly(g,[[cx+Math.cos(a)*e,cy+Math.sin(a)*e],[cx+Math.cos(a-w)*big*1.3,cy+Math.sin(a-w)*big*1.3],[cx+Math.cos(a+w)*big*1.3,cy+Math.sin(a+w)*big*1.3]],ink)}
- // the mine as silhouettes
- const cut=R.cut||{up:true},step=8+b*9;
- for(const c of R.grid){if(!c||c.k==='warden')continue;let[x,y]=scr(c.x,c.y),e=r*.9,hollow=false;
-  if(k===0){const f=cut.up?(c.x-c.y)-(R.sx-R.sy):(c.x+c.y)-(R.sx+R.sy);if(cut.up){x+=Math.sign(f)*step;y+=Math.sign(f)*step*1.6}else{y+=Math.sign(f)*step;x+=Math.sign(f)*step*1.6}}
-  if(k===1){const d=Math.hypot(x-cx,y-cy)||1,pl=Math.min(d*.5,s*2.4*(b+1)*.5);x-=(x-cx)/d*pl;y-=(y-cy)/d*pl;e*=clamp(d/(s*5),.25,1)}
-  if(k===5&&(c.x*7+c.y*13+c.v*5)%2){e*=.8-b*.25;x+=b*7;y-=b*9}
-  if(k===10||k===12){const d=Math.hypot(x-cx,y-cy)||1;x+=(x-cx)/d*step;y+=(y-cy)/d*step}
-  if(k===4)hollow=true;
-  if(c.k==='key'){g.fillStyle=acc;dia(g,r*1.25,x,y);g.fill();g.lineWidth=4;g.strokeStyle=ink;g.stroke()}
-  else if(hollow){g.lineWidth=2.5;g.strokeStyle=ink;dia(g,e*.86,x,y);g.stroke()}
-  else{g.fillStyle=ink;dia(g,e,x,y);g.fill()}}
- if(R.boss){const[x,y]=scr(R.boss.x,R.boss.y),e=r*3.1;g.fillStyle=ink;dia(g,e,x,y);g.fill();g.fillStyle=acc;g.beginPath();g.ellipse(x,y,e*.34,e*.2,0,0,TAU);g.fill();g.fillStyle=ink;g.beginPath();g.arc(x,y,e*.1,0,TAU);g.fill()}
- // the shape of each power
- const S=s*2.6,arc=(e,a,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='butt';g.beginPath();g.arc(cx,cy,e,a,a+TAU*.72);g.stroke()};
- if(k===0){const a=cut.up?PI/2:0;blade(cx,cy,a,s*(1.3-b*.25),ink);blade(cx,cy,a,s*(.95-b*.25),acc);blade(cx,cy,a,s*.35,'#fff')}
- if(k===1){spike(20,S*1.15,S*1.9,.2,ink);g.fillStyle=acc;g.beginPath();g.arc(cx,cy,S*1.12,0,TAU);g.fill();g.fillStyle='#0b0309';g.beginPath();g.arc(cx,cy,S*(.96-b*.05),0,TAU);g.fill();g.save();g.translate(cx,cy);g.rotate(-.35);g.strokeStyle=acc;g.lineWidth=s*.28;g.beginPath();g.ellipse(0,0,S*2,S*.42,0,0,TAU);g.stroke();g.restore()}
- if(k===2){spike(8,S*.5,big*.62,.12,ink);spike(8,S*.34,big*.5,.12,acc);g.strokeStyle=ink;g.lineWidth=s*.2;for(const e of[1.1,1.6]){g.beginPath();g.arc(cx,cy,S*e,0,TAU);g.stroke()}g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,S*.42,0,TAU);g.fill()}
- if(k===3)for(let i=0;i<7;i++){const x=W*(.08+i*.14+rr()*.05),y=H*(.25+rr()*.6),w=s*(.3+rr()*.4);poly(g,[[x-w*1.5,y],[x+w*1.5,y],[x+w*.4,-H*.3],[x-w*.4,-H*.3]],ink);poly(g,[[x-w,y],[x+w,y],[x,-H*.3]],acc);g.fillStyle='#fff';dia(g,w*1.9,x,y);g.fill();g.strokeStyle=ink;g.lineWidth=4;g.stroke()}
- if(k===4){g.fillStyle=pap;g.beginPath();g.arc(cx,cy,S*1.75,0,TAU);g.fill();g.strokeStyle=ink;g.lineWidth=s*.3;g.stroke();for(let i=0;i<12;i++){g.save();g.translate(cx,cy);g.rotate(i*TAU/12);g.fillStyle=ink;g.fillRect(-s*.07,-S*1.55,s*.14,S*(i%3?.16:.32));g.restore()}
-  for(const[a,l,w]of[[-.6,1.25,.13],[.95,.85,.2]]){g.save();g.translate(cx,cy);g.rotate(a);poly(g,[[-s*w,s*.4],[s*w,s*.4],[0,-S*l]],a<0?ink:acc);g.restore()}
-  g.strokeStyle=ink;g.lineWidth=3;for(let i=0;i<9;i++){let a=rr()*TAU,x=cx,y=cy;g.beginPath();g.moveTo(x,y);for(let j=0;j<5;j++){a+=rr()*.8-.4;x+=Math.cos(a)*S*.6;y+=Math.sin(a)*S*.6;g.lineTo(x,y)}g.stroke()}}
- if(k===6){for(let i=0;i<3;i++){const e=S*(.7+i*.55),a=i*2.1-b*.7;arc(e,a,ink,s*.5);arc(e,a,i%2?pap:acc,s*.26);const x=cx+Math.cos(a)*e,y=cy+Math.sin(a)*e;g.save();g.translate(x,y);g.rotate(a);poly(g,[[-s*.75,s*.1],[s*.75,s*.1],[0,-s*1.1]],ink);g.restore()}g.fillStyle=acc;dia(g,s*.6,cx,cy);g.fill()}
- if(k===7)for(let i=6;i>=0;i--){g.fillStyle=i%2?ink:i===0?'#0b0309':i%4?acc:pap;dia(g,s*(.7+i*i*.32+b*.3),cx,cy);g.fill()}
- if(k===8){const a=R.ba,o=(w,c)=>{g.save();g.translate(cx,cy);g.rotate(a);poly(g,[[0,-w*.5],[big*1.4,-w*1.5],[big*1.4,w*1.5],[0,w*.5]],c);g.beginPath();g.arc(0,0,w*.95,0,TAU);g.fill();g.restore()};spike(14,S*.5,S*1.5,.3,ink);o(s*1.7,ink);o(s*1.25,acc);o(s*.6,'#fff')}
- if(k===9)for(let i=0;i<14;i++){const a=i*TAU/14+b*.1,e=S*(1.1+(i%2)*.9+b*.35);kite(cx+Math.cos(a)*e,cy+Math.sin(a)*e,a,s*.62,i%2?acc:'#fff',ink)}
- if(k===10){spike(18,S*1.2,big*.46,.25,ink);spike(18,S,big*.34,.25,acc);spike(12,S*.5,S*1.3,.2,'#fff')}
- if(k===11){for(const d of[-1,1])for(let i=0;i<7;i++){const a=-.95+i*.27,l=S*(3.1-i*.27);g.save();g.translate(cx,cy);g.scale(d,1);g.rotate(a);poly(g,[[0,-s*.42],[l*.7,-s*.5],[l,0],[l*.6,s*.32],[0,s*.42]],i%2?ink:acc);g.restore()}spike(10,S*.4,S*.95,.2,ink);g.fillStyle='#fff';dia(g,s*.85,cx,cy);g.fill()}
- if(k===12){for(let i=0;i<9;i++){const a=i*TAU/9+.2,a2=a+TAU/9*.86,o=s*(.4+b*.45),e=S*1.7;const x=cx+Math.cos(a+.3)*o,y=cy+Math.sin(a+.3)*o;poly(g,[[x,y],[x+Math.cos(a)*e*(.7+rr()*.5),y+Math.sin(a)*e*(.7+rr()*.5)],[x+Math.cos(a2)*e*(.6+rr()*.5),y+Math.sin(a2)*e*(.6+rr()*.5)]],i%3?ink:acc)}spike(9,s*.4,s*1.5,.3,'#fff')}
- for(const p of R.sp){const[x,y]=scr(p.x,p.y);kite(x,y,p.a+PI/4,s*.42,pap,ink)}
+ const wash=(x,y,e,st)=>{const l=g.createRadialGradient(x,y,0,x,y,e);st.forEach(([o,c])=>l.addColorStop(o,c));return l},put=(im,x,y,h,a=0,al=1,hx=h)=>{if(!im)return;g.save();g.globalAlpha=al;g.translate(x,y);if(a)g.rotate(a);g.drawImage(im,-hx,-h,2*hx,2*h);g.restore()},
+  // a soft shaft of light from the middle out
+  ray=(x,y,a,l,w0,w1,f)=>{g.save();g.translate(x,y);g.rotate(a);const t=g.createLinearGradient(0,0,l,0);f.forEach(([o,c])=>t.addColorStop(o,c));poly(g,[[0,-w0],[l,-w1],[l,w1],[0,w0]],t);g.restore()};
+ g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ g.fillStyle=wash(cx,cy,big*.75,b===0?[[0,'#ffffff'],[.35,'#ffffff'],[1,mix(c,'#ffffff',.45)]]:b===1?[[0,mix(c,'#0b0512',.35)],[.4,mix(c,'#0b0512',.78)],[1,'#07030c']]:[[0,lite(c,.55)],[.45,c],[1,mix(c,'#14051c',.5)]]);g.fillRect(0,0,W,H);
+ const z=[1.14,1.04,1.09][b],ti=[-.035,.03,0][b];g.save();g.translate(cx,cy);g.rotate(ti);g.scale(z,z);g.translate(-cx,-cy);
+ // speed lines: falling with you, or rushing in to the point of impact
+ const ink=b===1?lite(c,.75):b===0?'#1b0f26':'#ffffff';
+ if(k===3||k===7){for(let i=0;i<46;i++){const x=(rr()*1.4-.2)*W,y=rr()*H*1.2-H*.3,l=H*(.3+rr()*.7);ray(x,y,PI/2,l,0,1+rr()*6,[[0,ink+'00'],[.8,ink+(b===0?'b0':'90')],[1,ink]])}}
+ else{g.fillStyle=wash(cx,cy,big*.7,[[0,ink+'00'],[.3,ink+'00'],[1,ink+(b===0?'e0':'c8')]]);g.beginPath();for(let i=0;i<72;i++){const a=rr()*TAU,e=big*(.2+rr()*.28),w=.005+rr()*.024;g.moveTo(cx+Math.cos(a)*e,cy+Math.sin(a)*e);g.lineTo(cx+Math.cos(a-w)*big*1.3,cy+Math.sin(a-w)*big*1.3);g.lineTo(cx+Math.cos(a+w)*big*1.3,cy+Math.sin(a+w)*big*1.3)}g.fill()}
+ // the mine, cast in gloss
+ const cut=R.cut||{up:true},step=8+b*9,tile=S.f[b===1?1:0],key=S.f[b===2?1:2],kr=1.25*r/(.84*1.414)*.97;
+ for(const t of R.grid){if(!t||t.k==='warden')continue;let[x,y]=scr(t.x,t.y),e=kr,a=0,al=1;
+  if(k===0){const f=cut.up?(t.x-t.y)-(R.sx-R.sy):(t.x+t.y)-(R.sx+R.sy);if(cut.up){x+=Math.sign(f)*step*1.4;y+=Math.sign(f)*step*1.2}else{y+=Math.sign(f)*step*1.4;x+=Math.sign(f)*step*1.2}}
+  const X=x-cx,Y=y-cy,d=Math.hypot(X,Y)||1;
+  if(k===1){const pl=Math.min(d*.5,s*2.4*(b+1)*.5);x-=X/d*pl;y-=Y/d*pl;e*=clamp(d/(s*5),.25,1);a=(1-clamp(d/(s*7),0,1))*(1+b*.4)}
+  if(k===5&&(t.x*7+t.y*13+t.v*5)%2){e*=.8-b*.22;x+=b*7;y-=b*9;a=b*.25;al=1-b*.2}
+  if(k===6)a=-.12*(b+1)*(1-clamp(d/(s*9),0,1));
+  if(k===7){const u=1-clamp(d/(big*.5),0,1);e*=1-u*.55;al=1-u*.75}
+  if(k===2||k===10||k===12){const u=clamp(1-d/(s*8),0,1);x+=X/d*step*(1+u*1.6);y+=Y/d*step*(1+u*1.6);e*=1-u*.12*b;a=Math.sin(t.x*5+t.y*3)*u*.22*(b+1)}
+  if(k===4)al=.5;
+  put(t.k==='key'?key:tile,x,y,t.k==='key'?e*1.22:e,a,al)}
+ // the light behind the sculpture
+ const halo=(x,y,e,o=1)=>{g.fillStyle=b===1?wash(x,y,e,[[0,lite(c,.6)],[.35,c+'d0'],[1,c+'00']]):b===0?wash(x,y,e,[[0,'#ffffff'],[.5,'#fffffff0'],[1,'#ffffff00']]):wash(x,y,e,[[0,'#ffffff'],[.4,lite(c,.7)+'d0'],[1,c+'00']]);g.globalAlpha=o;g.fillRect(x-e,y-e,2*e,2*e);g.globalAlpha=1};
+ const burst=(n,l,w,o=0)=>{for(let i=0;i<n;i++)ray(cx,cy,i*TAU/n+o+rr()*.08,l*(.7+rr()*.5),w*.2,w*(.6+rr()*.8),[[0,'#ffffff'],[.45,lite(c,b?.6:.25)+'c0'],[1,c+'00']])};
+ // the Guardian looks on, eyes wide
+ if(R.boss){const[x,y]=scr(R.boss.x,R.boss.y),ti=themeAt(R.depth),M=B3M[ti],e=r*3.3,I=b3bake(ti,1e4,1).f[B3F>>1];halo(x,y,e*1.5,.9);put(I,x,y,e*B3S*1.16);g.save();g.translate(x,y);const cp=Math.cos(B3P),sp=Math.sin(B3P);for(const[ex,ey,ez,er,ty]of M.e)bossEye(g,ex*e*1.16,(ey*cp+ez*sp)*e*1.16,er*e*1.35,ty,0,0,{gl:1},M.a);g.restore()}
+ // a sculpture leaves two fainter copies of itself behind, like a camera shake
+ const show=(x,y,h,a=0,im=hero,al=1)=>{if(al===1){put(im,x,y,h*1.13,a,.16);put(im,x,y,h*1.06,a,.26)}put(im,x,y,h,a,al)};
+ if(k===0){const a=cut.up?0:-PI/2,L=cut.up?H:W,h=Math.min(L*.56,s*11);for(const d of[0,PI])ray(cx,cy,a+PI/2+d,big,s*(1.15-b*.2),s*(.5-b*.1),[[0,'#ffffff'],[.5,lite(c,.5)+'f0'],[1,c+'60']]);show(cx+(cut.up?0:(b-1)*h*.12),cy+(cut.up?(b-1)*h*.12:0),h,a)}
+ if(k===1){halo(cx,cy,G*1.35);show(cx,cy,G*(1.02-b*.05),b*.12)}
+ if(k===2){burst(16,big*.8,s*1.5);halo(cx,cy,G*1.1);show(cx,cy,G*(1.02+b*.07))}
+ if(k===3)for(let i=0;i<7;i++){const x=W*(.07+i*.143+(rr()-.5)*.05),y=H*(.24+((i*3)%7)/7*.52+rr()*.08)+b*H*.03,w=G*(.24+((i*5)%7)/7*.34);ray(x,y,-PI/2-.06,H*1.2,w*.3,w*.1,[[0,'#ffffff'],[.25,lite(c,b?.6:.3)+'e0'],[1,c+'00']]);show(x,y,w*1.3,-.06,S.f[3+(i+b)%3]||S.f[3])}
+ if(k===4){halo(cx,cy,G*1.5);show(cx,cy,G)}
+ if(k===6){halo(cx,cy,G*1.4);show(cx,cy,G,-b*.3)}
+ if(k===7){g.fillStyle=wash(cx,cy,G*1.7,[[0,b===1?'#ffffff':'#12041c'],[.25,b===1?c:'#12041cf0'],[1,c+'00']]);g.fillRect(cx-G*1.7,cy-G*1.7,G*3.4,G*3.4);for(let i=0;i<8;i++){const u=(i+b*.33)/8;put(S.f[3+i%2]&&S.f[3],cx,cy,G*(.1+u*u*2.9),0,Math.min(1,.25+u*1.3))}}
+ if(k===8){const a=R.ba,h=G*.72;ray(px,py,a,big*1.5,s*.9,s*2.1,[[0,c],[1,c+'b0']]);ray(px,py,a,big*1.5,s*.66,s*1.5,[[0,'#ffffff'],[1,lite(c,.55)]]);ray(px,py,a,big*1.5,s*.4,s*.85,[[0,'#ffffff'],[1,'#ffffff']]);halo(px,py,h*1.1,.8);show(px-Math.cos(a)*h*.3,py-Math.sin(a)*h*.3,h,a,S.f[3])}
+ if(k===9){halo(cx,cy,G*1.2,.9);for(let i=0;i<14;i++){const a=i*TAU/14+b*.09,o=i%2,e=G*(o?1.12:.6)*(1+b*.09),h=G*(o?.36:.27);const x=cx+Math.cos(a)*e,y=cy+Math.sin(a)*e;ray(x,y,a+PI,e*.8,h*.3,0,[[0,'#ffffff'],[.4,lite(c,.4)+'c0'],[1,c+'00']]);put(S.f[3+i%3]||S.f[3],x,y,h,a)}}
+ if(k===10){burst(22,big*.9,s*1.7);halo(cx,cy,G*1.7);show(cx,cy,G*(1.1+b*.16),b*.1)}
+ if(k===11){burst(12,big*.7,s*1.3,-PI/2);halo(cx,cy,G*1.6);show(cx,cy-G*.05*b,G*(1.06+b*.05),0,S.f[3])}
+ // the slain Guardian: its own body, cut like glass and flying apart around the light inside
+ if(k===12){const e=r*3.3*B3S*1.16*1.25,I=b3bake(themeAt(R.depth),1e4,1).f[B3F>>1],n=11;burst(n,big*.8,s*1.6,.2);halo(px,py,e*1.5);
+  for(let i=0;i<n;i++){const j=u=>Math.sin(u*7.7+m.sd),a=(i+j(i)*.28)*TAU/n+.2,a2=(i+1+j((i+1)%n)*.28)*TAU/n+.2,o=(a+a2)/2;for(const[i0,i1,f]of[[0,.5+j(i*3)*.08,.32],[.5+j(i*3)*.08,1.6,1]]){const t=e*(.1+b*.14)*(f+.25*j(i*5+f));g.save();g.translate(px+Math.cos(o)*t,py+Math.sin(o)*t);g.rotate(j(i*9+f)*.1*(b+1));g.beginPath();[[a,i0],[a,i1],[a2,i1],[a2,i0]].forEach(([w,v],y)=>g[y?'lineTo':'moveTo'](Math.cos(w)*e*v,Math.sin(w)*e*v));g.closePath();g.clip();g.drawImage(I,-e,-e,2*e,2*e);g.restore()}}
+  halo(px,py,e*(.42+b*.1))}
+ if(k!==6)for(const e of R.gl)critter(e);
+ for(const p of R.sp){const[x,y]=scr(p.x,p.y);if(k===9||k===8&&!p.life)continue;g.save();g.translate(x,y);shardArt(p.type,SP[p.type].g,p.a+PI/4,s*.34);g.restore()}
  g.restore();
- if(k===5){g.globalCompositeOperation='difference';poly(g,[[W*.62,0],[W,0],[W,H],[W*.38,H]],'#fff');g.globalCompositeOperation='source-over';poly(g,[[W*.62-3,0],[W*.62+9,0],[W*.38+3,H],[W*.38-9,H]],acc)}}
+ // Snap: the whole picture is cut in two and the halves slide apart
+ if(k===5){const h=G*1.02,o=(6+b*12),L=W*.62,M2=W*.38;const side=d=>{g.save();g.beginPath();d>0?(g.moveTo(L,0),g.lineTo(W+99,0),g.lineTo(W+99,H),g.lineTo(M2,H)):(g.moveTo(L,0),g.lineTo(-99,0),g.lineTo(-99,H),g.lineTo(M2,H));g.closePath();g.clip()};
+  side(1);g.globalCompositeOperation='difference';g.fillStyle=b===2?'#7a3a5e':'#ffffff';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.restore();
+  const X=W/2,Y=H/2;for(const d of[-1,1]){side(d);halo(X,Y,h*1.3,.9);show(X+d*o*.5,Y+d*o,h);g.restore()}
+  const n=Math.atan2(H,M2-L),l=Math.hypot(H,M2-L);for(const w of[s*.5,s*.16])ray(L,0,n,l,w*(.5+b*.4),w*(.5+b*.4),[[0,w>s*.3?c+'a0':'#ffffff'],[1,w>s*.3?c+'a0':'#ffffff']])}}
 
 /* ───────── Interface ───────── */
 const scrs=['tend','wipe','title','draft','shop','pause','over','hlp','reliq','stall','vault','gin'];
@@ -2006,7 +2061,7 @@ function hud(full){
  {const b=$('abz');b.hidden=!E.blitz;if(E.blitz){b.classList.toggle('rdy',R.bc>0);[...b.querySelectorAll('i')].forEach((e,i)=>e.style.setProperty('--f',i<R.bc?1:i===R.bc?clamp(1-R.bt/blitzT(),0,1):0))}}
  R.pw.forEach((j,k)=>{const b=$('pw'+k);if(b){b.classList.toggle('rdy',R.pcd[j]<=0);b.lastElementChild.style.transform=`scale${TOUCH?'Y':'X'}(${Math.min(1,R.pcd[j]/(PW[j][1]*E.cd))})`}});
  const c=$('combo');if(mode==='play'&&R.combo>2){c.style.opacity=1;const t=R.combo+'';if(c.dataset.n!==t){c.dataset.n=t;c.innerHTML=`${t}<small>×${(1+Math.min(R.combo,50)*.04).toFixed(1)} credits</small><i></i>`;if(!calm&&c.animate)c.animate([{transform:'scale(1.25)'},{transform:'none'}],140)}c.lastElementChild.style.transform=`scaleX(${clamp(R.ct/E.win,0,1)})`}else c.style.opacity=0;
- if(full){$('dep').innerHTML=`Depth ${R.depth}<small>${R.gim?'Glitch: '+GF[R.gim].n:look().n}, ${isBoss(R.depth)?'Guardian':(R.depth-1)%PER+1+' of 5'}</small>`;$('keys').innerHTML=Array.from({length:R.kn},(_,i)=>`<i class="${i<R.kn-R.keys?'on':''}"></i>`).join('');if(R.gim==='swarm')$('keys').innerHTML=`<b>${Math.max(0,R.sw-R.n.kill+R.k0)} pests left</b>`}
+ if(full){$('dep').innerHTML=`Depth ${R.depth}<small>${R.gim?'Glitch: '+GF[R.gim].n:look().n}, ${isBoss(R.depth)?'Guardian':(R.depth-1)%PER+1+' of 5'}</small>`;$('keys').innerHTML=Array.from({length:R.kn},(_,i)=>`<i class="${i<R.kn-R.keys?'on':''}"></i>`).join('');if(R.gim==='swarm')$('keys').innerHTML=`<b>${Math.max(0,R.sw-R.n.kill+R.k0)} threats left</b>`}
  const t=`<b>${fmt(V.gold)} credits</b><span>${fmt(R.score)} score</span>`;if(t!==hs){hs=t;$('gs').innerHTML=t}}
 {const c=document.createElement('canvas');c.width=c.height=640;const x=c.getContext('2d');x.fillStyle='#0b0420';x.fillRect(0,0,640,640);x.globalCompositeOperation='lighter';
  const blob=(a,b,q,col)=>{const l=x.createRadialGradient(a,b,0,a,b,q);l.addColorStop(0,col);l.addColorStop(1,'#0000');x.fillStyle=l;x.fillRect(a-q,b-q,q*2,q*2)};
@@ -2088,7 +2143,7 @@ const TS=[
  ()=>{const b=R.broken,n=8;R.light=R.max*.8;return{t:()=>`Your battery is always draining, and at zero the dive ends. Each tile you pop adds a bit back. Pop ${n}: <b>${Math.min(n,R.broken-b)}/${n}</b>`,free:1,lb:1,ok:()=>R.broken-b>=n}},
  ()=>{dist();R.light=TU.L=Math.min(R.light,R.max*.72);const c=tPut(edge(),'charger');return{t:`Charger. ${TAP} it until it pops to refill 12% of your battery.`,on:()=>[c],lb:1,ok:tGone(c)}},
  ()=>{dist();const c=tPut(edge(),'volatile');return{t:`Volatile tile. ${TAP} it until it blows up the tiles around it.`,on:()=>[c],ok:tGone(c)}},
- ()=>{const o=R.sp[0];R.gl=[];gloom(o.x+1.5,o.y,'moth');const e=R.gl[0];e.cd=1e9;return{t:`A bug. It drains your battery until you ${TAP.toLowerCase()} it.`,on:()=>R.gl.includes(e)?[e]:[],ok:()=>e.hp<=0}},
+ ()=>{const o=R.sp[0];R.gl=[];gloom(o.x+1.5,o.y,'moth');const e=R.gl[0];e.cd=1e9;return{t:`${TH[foe(e)].n}! It drains your battery until you ${TAP.toLowerCase()} it.`,on:()=>R.gl.includes(e)?[e]:[],ok:()=>e.hp<=0}},
  ()=>{R.cd[0]=0;return{t:TOUCH?'Tap the Nova button to hit everything nearby. It recharges by itself.':'Press Space for Nova. It hits everything nearby, then recharges.',nova:1,on:()=>R.sp.map(p=>[p.x,p.y]),ok:()=>R.cd[0]>0}},
  ()=>{dist();const l=R.grid.filter(c=>c&&c.dist>1).sort((a,b)=>Math.abs(a.dist-3)-Math.abs(b.dist-3)||Math.hypot(a.x-R.sx,a.y-R.sy)-Math.hypot(b.x-R.sx,b.y-R.sy)),c=tPut(l[0]||mk(R.sx+3,R.sy,'stone'),'key');R.keys=R.kn=1;hud(true);return{t:`Break the green core to clear the depth. Hold to dig toward it, ${TAP.toLowerCase()} to help.`,on:()=>R.phase==='play'?[c]:[],fade:3,free:1,ok:()=>R.phase!=='play'}}];
 function tutStart(first){audio();const{mute,mus,shake,imp}=V;TU={v:JSON.stringify(V),first,i:-1,w:1.3,s:null};V={...fresh(),mute,mus,shake,imp,runs:1};for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;
