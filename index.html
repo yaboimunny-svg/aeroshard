@@ -222,6 +222,7 @@ html,body{background:var(--bg)}
 #toast{text-wrap:balance}
 #toast .tn{font-style:normal;font-weight:700;opacity:.6;margin-right:4px}
 #lb.tl,#abs button.tl{animation:tl .6s infinite alternate}@keyframes tl{to{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--hot)}}
+*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
 </style>
 <section id="title" class="scr"><div class="in">
   <h1>Aeroshard</h1>
@@ -1356,6 +1357,11 @@ $('bTut').onclick=()=>tutStart(0);$('tskip').onclick=()=>{sfx.ui();if(TU)tutEnd(
 $('bGo').onclick=()=>V.runs||V.tut?dive():tutStart(1);
 
 /* ───────── Input ───────── */
+// in play every touch is ours; in menus only the second of two quick taps is, and it still presses the button it lands on
+let tapT=0,tap2=null;document.addEventListener('touchstart',e=>{const b=e.target.closest&&e.target.closest('button'),q=e.timeStamp-tapT<400;tapT=e.timeStamp;tap2=null;if(!e.cancelable)return;
+ if(mode==='play'?!b||b.id!=='pz'&&b.id!=='tskip':q){e.preventDefault();if(mode!=='play'&&b){const t=e.changedTouches[0];tap2={b,x:t.clientX,y:t.clientY}}}},{passive:false});
+document.addEventListener('touchend',e=>{const q=tap2,t=e.changedTouches[0];tap2=null;if(q&&Math.hypot(t.clientX-q.x,t.clientY-q.y)<14&&!q.b.disabled)q.b.click()});
+document.addEventListener('selectstart',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault());
 let pid=null;const setB=e=>{const[x,y]=ptr(e);R.beacon={x,y}};
 cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();audio();const[x,y]=ptr(e);strike(x,y);if(pid===null){pid=e.pointerId;R.beacon={x,y}}});
 addEventListener('pointermove',e=>{if(e.pointerId===pid&&mode==='play')setB(e)});
