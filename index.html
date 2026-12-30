@@ -113,7 +113,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 #det h3{font-size:27px}#det p{min-height:2.8em;font-size:16px;line-height:1.35}#det .row .b{max-width:none}
 .b:disabled{filter:saturate(.35) brightness(.72);cursor:default}
 #st{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin:20px 0 24px;text-align:center}#st b{display:block;font:700 42px/1 var(--disp);color:#ffe3c0}#st span{color:var(--soft)}#st i{font-style:normal;color:var(--stone);font-weight:700}
-#hlp dl{display:grid;grid-template-columns:52px 1fr;gap:12px 14px;margin:0 0 20px;align-items:center}#hlp dt canvas{width:52px;height:60px;display:block}#hlp dd{margin:0;font-size:16px;line-height:1.35}#hlp dd b{font-weight:800}#hlp h3{font-size:28px;margin:0 0 12px;color:#ffe3c0}#hlp .how{margin-bottom:22px;display:grid;gap:8px}
+
 </style>
 <style>
 /* Aeroshard Soft Pane Sleek: the game's own font, built in. It has one weight and no × sign, so × comes from M PLUS Rounded. */
@@ -180,6 +180,100 @@ html,body{background:var(--bg)}
 .ph #st{grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0 14px}.ph #st b{font-size:26px}.ph #st span{font-size:13px;line-height:1.2;display:block}.ph #st i{font-size:13px}
 .ph #tree h3{font-size:17px;padding-bottom:4px}.ph .nd{height:80px}.ph .nd::before{top:-28px;height:40px}.ph #shop .hd{display:none}.ph .purse{font-size:17px}
 .ph #det{padding:8px 16px 10px;grid-template-columns:1fr 1.7fr;align-items:center}.ph #det .row{flex-wrap:nowrap}.ph #det .row .b{flex:0 0 auto;padding:6px 14px;white-space:nowrap;font-size:16px}.ph #det .row{justify-content:flex-end}.ph #det .lnk{white-space:nowrap;font-size:14px;padding:0 4px}.ph #det h3{font-size:20px}.ph #det p{font-size:14px;min-height:0}
+/* ───────── Guide: tabs of jelly glass cards ───────── */
+#hlp .in{max-width:860px}
+#hlp .hd{margin-bottom:10px}
+.gtabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 16px}
+.gtabs button{--a:#2f78ea;--b:#0f3486;min-height:46px;padding:0 18px;border-radius:999px;font:800 17px/1 var(--ui);color:#fff;display:flex;align-items:center;gap:8px;
+ text-shadow:0 0 6px #ffffffa0,0 1px 1px color-mix(in srgb,var(--b) 80%,#000);
+ background:var(--gleam),radial-gradient(ellipse 74% 56% at 50% -4%,#ffffffc0 0,#ffffff55 86%,#fff0 89%) no-repeat,radial-gradient(ellipse 92% 120% at 50% 40%,color-mix(in srgb,var(--a) 80%,#fff) 30%,var(--a) 70%,var(--b) 100%);
+ box-shadow:0 0 0 1.5px var(--b),inset 0 2px 1px #ffffffd0,inset 0 -4px 6px color-mix(in srgb,var(--b) 70%,#0000),0 4px 0 color-mix(in srgb,var(--b) 70%,#000),0 8px 12px #0a284633;transition:transform .12s,filter .12s;filter:saturate(.55) brightness(1.06)}
+.gtabs button svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 0 #0003)}
+.gtabs button[aria-selected=true]{filter:none;transform:translateY(-3px) scale(1.06);outline:3px solid #fff;outline-offset:3px}
+.gtabs button:active{transform:translateY(1px)}
+.gtabs .g0{--a:#2f78ea;--b:#0f3486}.gtabs .g1{--a:#16a06c;--b:#075235}.gtabs .g2{--a:#dc3355;--b:#74102a}.gtabs .g3{--a:#9c4bd6;--b:#481a75}.gtabs .g4{--a:#c9921f;--b:#6a430a}.gtabs .g5{--a:#4b2bb8;--b:#1a0b55}
+
+/* the page: one big inflated Aero panel */
+.gpg{--c1:#7dbdf2;--c2:#f3faff;--ce:#3a8bd8;position:relative;border-radius:30px;padding:22px 22px 24px;color:#07325f;text-shadow:0 1px 0 #ffffff90;
+ background:radial-gradient(ellipse 14px 7px at 26px 15px,#fff 0 40%,#fff0 100%) no-repeat,radial-gradient(ellipse 80% 40px at 50% -8px,#ffffffd8 0,#ffffff70 85%,#fff0 88%) no-repeat,radial-gradient(ellipse 70% 30% at 50% 102%,#fff 0,#fff0 100%) no-repeat,radial-gradient(ellipse 100% 130% at 50% 35%,color-mix(in srgb,var(--c1) 22%,#fff) 45%,color-mix(in srgb,var(--c1) 70%,#fff) 82%,var(--c1) 100%);
+ box-shadow:0 0 0 2px var(--ce),inset 0 2px 1px #fff,inset 0 0 0 6px color-mix(in srgb,var(--c1) 30%,#ffffffa0),inset 0 -6px 12px color-mix(in srgb,var(--ce) 40%,#0000),0 5px 0 color-mix(in srgb,var(--ce) 70%,#000),0 14px 26px #0a28464d}
+.gpg[hidden]{display:none}
+.gpg h3{font:800 24px/1.1 var(--ui);color:#07385c;margin:4px 0 12px;text-shadow:0 1px 0 #fff,0 0 12px #fff}
+.gpg h3:not(:first-child){margin-top:22px}
+.gpg p{font-size:16px;line-height:1.38}
+.gpg b{font-weight:800}
+.glead{font-size:17px!important;margin:-4px 0 14px;color:#1d5f99}
+
+/* steps: three numbered bubbles */
+.gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.gst{position:relative;display:grid;justify-items:center;text-align:center;gap:8px;padding:18px 14px 16px;border-radius:24px}
+.gst .gn{position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 17px/1 var(--ui);color:#0b3a04;text-shadow:0 1px 0 #ffffffa0;background:radial-gradient(ellipse 7px 4px at 10px 8px,#fff 0 45%,#fff0) no-repeat,radial-gradient(circle at 40% 35%,#d6fb9e,#35b626 70%,#1e8d14);box-shadow:0 0 0 1.5px #1e8d14,inset 0 -3px 4px #1e8d1480,0 2px 0 #14660d}
+.gst svg{width:64px;height:64px}
+.gst b{font-size:19px}
+.gst span{font-size:15px;line-height:1.3;color:#1d4f7c}
+
+/* a small glass card: picture on the left, words on the right */
+.gcell,.gst,.gtier,.gbox{background:radial-gradient(ellipse 10px 5px at 18px 11px,#fff 0 40%,#fff0 100%) no-repeat,linear-gradient(#ffffffe6,#ffffffa6 50%,#e7f6ffb0);box-shadow:0 0 0 1.5px #7fc0ee,inset 0 2px 1px #fff,inset 0 -5px 10px #9ed3f566,0 3px 0 #5aa6dd,0 8px 14px #0a28461f}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.gcell{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;align-items:center;padding:10px 14px 10px 10px;border-radius:20px;min-height:76px}
+.gcell>i{grid-row:span 2;width:56px;height:56px;display:grid;place-items:center}
+.gcell>i canvas{width:52px;height:60px;display:block}
+.gcell b{font-size:17px;align-self:end}
+.gcell span{font-size:14.5px;line-height:1.28;color:#1d4f7c;align-self:start}
+.gcell em{font-style:normal;justify-self:start;font:800 12px/1 var(--ui);padding:4px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;color:#fff;text-shadow:none;background:linear-gradient(#ff8aa0,#dc3355);box-shadow:0 0 0 1px #a3163a,inset 0 1px 0 #ffffffa0}
+.gcell em.gx2{background:linear-gradient(#ffe27a,#e0a50c);color:#4a2c00;box-shadow:0 0 0 1px #b07c00,inset 0 1px 0 #fff}
+
+/* jelly gems, used where the game's own tile pictures aren't drawn */
+.gem{width:44px;height:44px;border-radius:12px;transform:rotate(45deg);background:radial-gradient(ellipse 34% 22% at 32% 26%,#fff 0 40%,#fff0 100%) no-repeat,radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--g) 50%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 65%,#000));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--g) 60%,#000),inset 0 -4px 6px #0003,0 3px 4px #0a284640}
+.orb{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(ellipse 30% 18% at 34% 22%,#fff 0 40%,#fff0 100%) no-repeat,radial-gradient(circle at 42% 36%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 60%,color-mix(in srgb,var(--g) 60%,#000));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--g) 55%,#000),inset 0 -5px 7px #0003,0 3px 4px #0a284640}
+.orb svg{width:28px;height:28px;color:#fff;filter:drop-shadow(0 1px 1px #0006)}
+
+/* battery and combo strip */
+.gbat{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center;margin-top:14px;padding:14px 18px;border-radius:22px}
+.gbox{border-radius:22px}
+.gtube{display:flex;gap:3px;width:170px;height:30px;padding:5px;border-radius:99px;background:radial-gradient(ellipse 60% 40% at 50% 0,#ffffffc0 0,#fff0 100%) no-repeat,linear-gradient(#0a3c7026,#ffffff60);box-shadow:0 0 0 1.5px #3a8bd8,inset 0 0 0 2px #ffffffb0,inset 0 3px 5px #0a3c7040,0 1px 0 #fff}
+.gtube i{flex:1;border-radius:6px;background:radial-gradient(ellipse 40% 26% at 35% 22%,#fff 0 45%,#fff0 100%) no-repeat,linear-gradient(#ffb21e,#ffd23f 60%,#ffe98a);box-shadow:0 0 0 1px #d98900}
+.gtube i.o{background:#ffffff50;box-shadow:inset 0 0 0 1px #3a8bd840}
+.gcombo{font:900 34px/1 var(--ui);color:#1583c9;text-shadow:0 2px 0 #fff,0 0 12px #fff;text-align:center;width:170px}
+.gcombo small{display:block;font:800 13px/1.3 var(--ui);color:#1d5f99}
+
+/* more: a jelly fold-out for the finer print */
+.gmore{margin-top:12px}
+.gmore summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:99px;font:800 15px/1 var(--ui);color:#07325f;background:radial-gradient(ellipse 8px 4px at 14px 9px,#fff 0 40%,#fff0) no-repeat,linear-gradient(#ffffffe0,#cfeafbd0);box-shadow:0 0 0 1.5px #7fc0ee,inset 0 2px 1px #fff,0 3px 0 #5aa6dd}
+.gmore summary::-webkit-details-marker{display:none}
+.gmore summary::before{content:"+";font-size:20px;line-height:1;color:#1583c9}
+.gmore[open] summary::before{content:"−"}
+.gmore>div{display:grid;gap:8px;padding:12px 6px 2px;font-size:15px}
+
+/* keys */
+.gkeys{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:4px}
+.gkeys span{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#1d4f7c}
+.gkeys kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:9px;font:800 14px/1 var(--ui);color:#07325f;background:radial-gradient(ellipse 7px 3px at 10px 7px,#fff 0 40%,#fff0) no-repeat,linear-gradient(#fff,#d6ecfa);box-shadow:0 0 0 1.5px #5aa6dd,inset 0 -3px 0 #a9d3f0,0 2px 0 #3a8bd8}
+.touch .gpc{display:none}
+
+/* card tiers: a ladder of glass name pictures */
+.gwhen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:4px}
+.gtiers{display:grid;gap:8px}
+.gtier{--a:#c9921f;--b:#6a430a;display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:14px;align-items:center;padding:6px 16px 6px 12px;border-radius:18px;min-height:56px;box-shadow:0 0 0 1.5px var(--b),inset 0 2px 1px #fff,inset 0 -5px 10px color-mix(in srgb,var(--a) 30%,#0000),0 3px 0 var(--b),0 8px 14px #0a28461f;background:radial-gradient(ellipse 10px 5px at 18px 11px,#fff 0 40%,#fff0 100%) no-repeat,linear-gradient(100deg,color-mix(in srgb,var(--a) 34%,#fff),#fffffff0 46%,#ffffffd0)}
+.gtier img{height:36px;width:auto;max-width:100%;justify-self:start;filter:drop-shadow(0 2px 2px #0002)}
+.gtier span{font-size:14.5px;line-height:1.28;color:#1d4f7c}
+.gtier s{display:flex;gap:3px;text-decoration:none}
+.gtier s i{width:9px;height:9px;border-radius:50%;background:#7fc0ee55;box-shadow:inset 0 0 0 1px #3a8bd855}
+.gtier s i.o{background:radial-gradient(circle at 35% 30%,#fff,var(--a) 60%,var(--b));box-shadow:0 0 0 1px var(--b)}
+.gtier.t0{--a:#c9921f;--b:#6a430a}.gtier.t1{--a:#16a06c;--b:#075235}.gtier.t2{--a:#2f78ea;--b:#0f3486}.gtier.t3{--a:#dc3355;--b:#74102a}.gtier.t4{--a:#1f9e7d;--b:#0b4a3a}.gtier.t5{--a:#3f9cf0;--b:#1b4a63}.gtier.t6{--a:#6a3ee0;--b:#2a1360}
+.gtier.t7{--a:#ff3fd0;--b:#120318;color:#fff;background:radial-gradient(ellipse 10px 5px at 18px 11px,#fff 0 40%,#fff0 100%) no-repeat,radial-gradient(ellipse 60% 140% at 12% 50%,#7a2cff66,#fff0 70%),linear-gradient(100deg,#1a0630,#0a0214);box-shadow:0 0 0 1.5px #fff,inset 0 2px 1px #ffffff80,0 3px 0 #3a0a5a,0 0 18px #ff3fd066,0 8px 14px #0a28461f}
+.gtier.t7 span{color:#f3d9ff;text-shadow:none}
+.gtier .gr{font:800 12px/1 var(--ui);color:#1d5f99;text-align:right}
+
+/* Guardians: phase pips and two moves */
+.gguard{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gph{display:flex;gap:10px;justify-content:center;margin:6px 0 2px}
+.gph i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 15px/1 var(--ui);font-style:normal;color:#5a0022;background:radial-gradient(ellipse 7px 4px at 11px 9px,#fff 0 45%,#fff0) no-repeat,radial-gradient(circle at 40% 35%,#ffd2e0,#e4336a 70%,#b3124a);box-shadow:0 0 0 1.5px #b3124a,inset 0 -3px 4px #8a0a3a80,0 2px 0 #7a0830}
+.gph i:nth-child(2){filter:saturate(1.3) brightness(.92)}.gph i:nth-child(3){filter:saturate(1.6) brightness(.82)}
+.g4x{display:inline-flex;gap:4px;margin-left:4px;vertical-align:-3px}
+.g4x i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#35b626 60%,#1e8d14);box-shadow:0 0 0 1px #1e8d14}
+
+.ph .gpg{padding:14px 14px 16px;border-radius:22px}.ph .gtabs{gap:6px;margin-bottom:10px}.ph .gtabs button{min-height:38px;padding:0 12px;font-size:15px}.ph .gst svg{width:44px;height:44px}.ph .gsteps{gap:8px}.ph .gst{padding:12px 10px}
 </style>
 <style>
 /* Tips: a small label beside the thing it is about */
@@ -467,11 +561,91 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 <section id="stall" class="scr dim" hidden><div class="in"><div class="hd"><h2>Shop</h2><p id="ssub"></p></div><div class="purse"><span class="g" id="sgold"></span><span id="sbat"></span></div><div id="wares"></div><div class="row"><button class="b" id="bChg"></button><button class="b" id="bStk"></button><button class="b go" id="bLv">Next depth</button></div></div></section>
 <section id="vault" class="scr dim" hidden><div class="in"><div class="hd"><h2>Vaults</h2><p id="vsub"></p></div><div id="vts"></div><div class="row"><button class="b go" id="bVg" hidden></button></div></div></section>
 <section id="hlp" class="scr dim" hidden><div class="in"><div class="hd"><h2>Guide</h2></div>
-  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a threat to delete it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it: the burn never drops below 15% of normal at depth 1, rising to half by depth 48 (Heat death halves that floor). Linger on one floor and it burns faster still.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>Battery cards have limits too. Cards that restore battery when they fire share one small store that refills as the depth goes on, and battery from popped tiles, cards included, can’t outpace the burn for long. Stacking many of them adds less each time.</p><p>After every second depth, and every Guardian, you pick a <b>card</b>. Breaking a star tile gets you one right away. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Morpho, Aero, Utopia and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
-  <h3>Tiles</h3><dl id="leg"></dl>
-  <h3>Threats</h3><div class="how"><p><b>Virus</b>, <b>Shovelware</b>, <b>Spyware</b> and <b>Adware</b>, from depth 9, drain your battery until you delete them.</p><p><b>Ransomware</b>, from depth 8, locks tiles under a dome that blocks 60% of the damage. Delete it and the dome is gone.</p><p><b>Firewall</b>, from depth 14, slowly bricks up tiles until you delete it.</p><p><b>Trojan</b>, from depth 31, grabs a shard and slows it.</p><p><b>Worm</b>, from depth 46, seals the open space with new tile.</p><p><b>Cryptominers</b> carry a fortune and flee within seconds.</p><p><b>Guardians</b> always leave an Aero card or better behind. One waits after every five depths, and each style has its own. When the eye flares wide, strike it four times to stagger it. Each one has <b>three phases</b>, and gets faster and meaner with every phase you break. If it falls asleep to heal, strike it four times to wake it.</p></div>
-  <h3>Glitch floors</h3><div class="how" id="gfl"></div>
-  <div class="row"><button class="b go" id="bBack">Got it</button></div></div></section>
+<div class="gtabs" role="tablist">
+ <button class="g0" role="tab" aria-selected="true" data-p="gpB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.6a5 5 0 0 1-4.1-2.2L4.6 15a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg>Basics</button>
+ <button class="g1" role="tab" aria-selected="false" data-p="gpT"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 10-8 10-8-10z"/></svg>Tiles</button>
+ <button class="g2" role="tab" aria-selected="false" data-p="gpH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 7a3.5 3.5 0 0 1 7 0zM7 8.5h10v7.5a5 5 0 0 1-10 0zM6.5 11L3 8.5M6.5 14H2M6.5 17l-3 3M17.5 11L21 8.5M17.5 14H22M17.5 17l3 3"/></svg>Threats</button>
+ <button class="g3" role="tab" aria-selected="false" data-p="gpC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8l3 4-3 4-3-4z" fill="currentColor"/></svg>Cards</button>
+ <button class="g4" role="tab" aria-selected="false" data-p="gpG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><circle cx="12" cy="11" r="2.5" fill="currentColor"/></svg>Guardians</button>
+ <button class="g5" role="tab" aria-selected="false" data-p="gpF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg>Glitch floors</button>
+</div>
+
+<div class="gpg" id="gpB" role="tabpanel">
+ <div class="gsteps">
+  <div class="gst"><span class="gn">1</span><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#5aaef0" stroke-width="3" opacity=".35"/><circle cx="32" cy="32" r="17" fill="none" stroke="#5aaef0" stroke-width="3" opacity=".6"/><circle cx="32" cy="32" r="8" fill="#2f78ea"/><circle cx="29.5" cy="29.5" r="2.6" fill="#fff"/><path d="M10 14l7 3-3 7z" fill="#f2b01e"/><path d="M52 12l-3 7-6-4z" fill="#58b9ff"/><path d="M50 52l-7-2 4-6z" fill="#6fdc63"/></svg><b>Hold</b><span>Hold anywhere and your shards fly there.</span></div>
+  <div class="gst"><span class="gn">2</span><svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="10" transform="rotate(45 32 32)" fill="#a9b4c2" stroke="#6c7684" stroke-width="2"/><path d="M32 14l4 12 12 2-10 6 3 12-9-8-9 8 3-12-10-6 12-2z" fill="#fff" opacity=".9"/></svg><b class="gtap">Tap</b><span><span class="gtap">Tap</span> a tile beside the open space to strike it, or a threat to delete it.</span></div>
+  <div class="gst"><span class="gn">3</span><svg viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" rx="9" transform="rotate(45 32 32)" fill="#5fd400" stroke="#2f8a00" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="#eaffb8"/><ellipse cx="25" cy="22" rx="5" ry="3" fill="#fff" opacity=".8"/></svg><b>Break every core</b><span>Break all the green power cores to go one depth deeper.</span></div>
+ </div>
+ <div class="gbat gbox">
+  <div class="gtube"><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+  <p><b>Your battery always drains.</b> Popping tiles refills it. It drains faster the deeper you go, and faster still if you stay too long on one depth.</p>
+  <div class="gcombo">×3.0<small>combo</small></div>
+  <p><b>Pop fast to build a combo.</b> It multiplies your credits and score.</p>
+ </div>
+ <details class="gmore"><summary>More about the battery</summary><div>
+  <p>Cards can slow the drain but never stop it. It never drops below 15% of normal at depth 1, rising to half by depth 48. Heat death halves that floor.</p>
+  <p>Cards that restore battery when they fire share one small store that refills as the depth goes on. Battery from popped tiles, cards included, can’t outpace the drain for long, and stacking many battery cards adds less each time.</p>
+ </div></details>
+ <div class="gpc"><h3>Keyboard</h3><div class="gkeys">
+  <span><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> move the lure</span><span><kbd>Enter</kbd> strike</span><span><kbd>Space</kbd><kbd>X</kbd><kbd>C</kbd> abilities</span><span><kbd>Z</kbd> Blitz</span><span><kbd>V</kbd> Dark Matter power</span><span><kbd>1</kbd>–<kbd>4</kbd> pick a card</span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> mute</span>
+ </div></div>
+</div>
+
+<div class="gpg" id="gpT" role="tabpanel" hidden>
+ <h3>Good to hit</h3><div class="ggrid" id="legA"></div>
+ <h3>Watch out</h3><div class="ggrid" id="legB"></div>
+</div>
+
+<div class="gpg" id="gpH" role="tabpanel" hidden>
+ <p class="glead">Threats crawl out of the tiles. <span class="gtap">Tap</span> one to delete it.</p>
+ <div class="ggrid">
+  <div class="gcell"><i><span class="orb" style="--g:#d81f3c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg></span></i><b>Ransomware<em>depth 8+</em></b><span>Locks tiles under a dome that blocks 60% of the damage. Delete it and the dome is gone.</span></div>
+  <div class="gcell"><i><span class="orb" style="--g:#9c3fd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8.5 7a3.5 3.5 0 0 1 7 0zM7 8.5h10v7.5a5 5 0 0 1-10 0zM6.5 11L3 8.5M6.5 14H2M17.5 11L21 8.5M17.5 14H22"/></svg></span></i><b>Virus and friends<em>depth 9+</em></b><span>Virus, Shovelware, Spyware and Adware drain your battery until you delete them.</span></div>
+  <div class="gcell"><i><span class="orb" style="--g:#e0682a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 8h18M3 14h18M8 3v5M16 3v5M12 8v6M6 14v6M18 14v6M3 3h18v18H3z"/></svg></span></i><b>Firewall<em>depth 14+</em></b><span>Slowly bricks up tiles until you delete it.</span></div>
+  <div class="gcell"><i><span class="orb" style="--g:#3f6fd8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20l4-12 3 6 3-6 4 12M9 8h6"/></svg></span></i><b>Trojan<em>depth 31+</em></b><span>Grabs a shard and slows it.</span></div>
+  <div class="gcell"><i><span class="orb" style="--g:#1f9e7d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 15c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></span></i><b>Worm<em>depth 46+</em></b><span>Seals the open space with new tile.</span></div>
+  <div class="gcell"><i><span class="orb" style="--g:#e0a50c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg></span></i><b>Cryptominer<em class="gx2">loot</em></b><span>Carries a fortune and flees within seconds. Catch it first.</span></div>
+ </div>
+</div>
+
+<div class="gpg" id="gpC" role="tabpanel" hidden>
+ <h3>When you get a card</h3>
+ <div class="gwhen">
+  <div class="gcell"><i><span class="orb" style="--g:#2f78ea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg></span></i><b>Every second depth</b><span>Pick one of three. It lasts the whole dive.</span></div>
+  <div class="gcell"><i><span class="orb" style="--g:#c9921f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg></span></i><b>After every Guardian</b><span>One card is always Aero or better.</span></div>
+  <div class="gcell"><i><span class="orb" style="--g:#ffc21f"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg></span></i><b>Star tile</b><span>Break one and that depth’s pick is all Aero or better.</span></div>
+ </div>
+ <h3>Eight tiers, rarest last</h3>
+ <div class="gtiers">
+  <div class="gtier t0"><img src="names/tier-sunlight.webp" alt="Sunlight"><span>Common, steady boosts.</span><s><i class="o"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></s></div>
+  <div class="gtier t1"><img src="names/tier-leaf.webp" alt="Leaf"><span>Common, a little stronger.</span><s><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i><i></i><i></i></s></div>
+  <div class="gtier t2"><img src="names/tier-aqua.webp" alt="Aqua"><span>New shards and tricks start here.</span><s><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i><i></i></s></div>
+  <div class="gtier t3"><img src="names/tier-candy.webp" alt="Candy"><span>Uncommon. Builds start to take shape.</span><s><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i><i></i></s></div>
+  <div class="gtier t4"><img src="names/tier-morpho.webp" alt="Morpho"><span>Rare.</span><s><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i><i></i></s></div>
+  <div class="gtier t5"><img src="names/tier-aero.webp" alt="Aero"><span>Very rare. Guardians always leave one.</span><s><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i></s></div>
+  <div class="gtier t6"><img src="names/tier-utopia.webp" alt="Utopia"><span>Dive-changing.</span><s><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i></s></div>
+  <div class="gtier t7"><img src="names/tier-dark-matter.webp" alt="Dark Matter"><span>A brand new power. Only one per dive.</span><s><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></s></div>
+ </div>
+ <p class="glead" style="margin:12px 0 0">Rare tiers are scarce near the top and turn up more the deeper you dive.</p>
+</div>
+
+<div class="gpg" id="gpG" role="tabpanel" hidden>
+ <p class="glead">A Guardian waits after every five depths, and each style has its own.</p>
+ <div class="gguard">
+  <div class="gcell" style="grid-template-columns:1fr;text-align:center;justify-items:center"><b>Three phases</b><div class="gph"><i>1</i><i>2</i><i>3</i></div><span>It gets faster and meaner with every phase you break.</span></div>
+  <div class="gcell" style="grid-template-columns:1fr;text-align:center;justify-items:center"><b>Eye flares wide?</b><span>Strike it four times<span class="g4x"><i></i><i></i><i></i><i></i></span> to stagger it.</span></div>
+  <div class="gcell" style="grid-template-columns:1fr;text-align:center;justify-items:center"><b>Falls asleep to heal?</b><span>Strike it four times<span class="g4x"><i></i><i></i><i></i><i></i></span> to wake it.</span></div>
+  <div class="gcell" style="grid-template-columns:1fr;text-align:center;justify-items:center"><b>Your reward</b><span>A card pick where one card is always Aero or better.</span></div>
+ </div>
+</div>
+
+<div class="gpg" id="gpF" role="tabpanel" hidden>
+ <p class="glead" id="gfl0"></p>
+ <div class="ggrid" id="gfl"></div>
+</div>
+
+<div class="row" style="margin-top:18px"><button class="b go" id="bBack">Got it</button></div>
+</div></section>
 
 <script>
 {
@@ -2794,7 +2968,16 @@ function home(){opts();saying=null;$('say').style.opacity=0;if(!R||!R.demo){newR
 function zones(){const z=$('zs');z.hidden=true;if(!V.zone)return;V.sel=clamp(V.sel,0,V.zone);const n=packN(V.sel)+Math.min(V.sel,5),go=d=>{V.sel=(V.sel+d+V.zone+1)%(V.zone+1);sfx.ui();save();zones()};z.innerHTML=`<button id="zl" aria-label="Shallower">${ic('l')}</button><span>${LOOK[V.sel].n}<small>Start at depth ${V.sel*PER+1}${n?`, with ${n} cards`:''}</small></span><button id="zr" aria-label="Deeper">${ic('r')}</button>`;$('zl').onclick=()=>go(-1);$('zr').onclick=()=>go(1)}
 $('bGo').onclick=$('bAgain').onclick=dive;$('bCont').onclick=resume;$('bShop').onclick=()=>{audio();shop('title')};$('bShop2').onclick=()=>shop('over');$('bHome').onclick=home;
 $('bRes').onclick=()=>{audio();show('play');hud(true)};$('bImp').onclick=()=>{V.imp=!V.imp;opts();save()};$('bBud').onclick=()=>{const o=BUDS.filter(b=>b.got()),i=o.indexOf(budL());V.bud=o[(i+1)%o.length].k;sfx.ui();opts();tbName();save()};$('tbud').onclick=tbPick;$('bEnd').onclick=()=>{if(TU)return tutEnd(0);R.quit=1;finish()};
-$('bHelp').onclick=()=>{audio();show('hlp');$('gfl').innerHTML=`<p>One waits at depth ${GF1} of every dive. Below it, any depth except a Guardian’s has a small chance to be one too. They belong to no style, and most pay double credits.</p>`+Object.values(GF).map(f=>`<p><b>${f.n}.</b> ${f.t}</p>`).join('');$('leg').innerHTML=Object.keys(KD).filter(k=>KD[k].tip).map(k=>`<dt id="lg-${k}"></dt><dd>${KD[k].tip}</dd>`).join('');for(const k in KD)if(KD[k].tip)$('lg-'+k).append(cvs(52,60,x=>{x.translate(26,26);gem(x,25,KD[k].c,8);deco(x,25,k)}))};
+const gTab=b=>{for(const t of document.querySelectorAll('#hlp .gtabs button')){const on=t===b;t.setAttribute('aria-selected',on);$(t.dataset.p).hidden=!on}};
+for(const b of document.querySelectorAll('#hlp .gtabs button'))b.onclick=()=>{sfx.ui();gTab(b);$('hlp').scrollTop=0};
+const GOOD=['key','star','ore','charger','cinder','volatile'];
+$('bHelp').onclick=()=>{audio();show('hlp');gTab(document.querySelector('#hlp .gtabs button'));$('hlp').scrollTop=0;
+ for(const e of document.querySelectorAll('#hlp .gtap'))e.textContent=TAP;
+ const cell=k=>{const m=KD[k].tip.match(/^<b>(.*?)\.?<\/b>\s*(.*)$/);return`<div class="gcell"><i id="lg-${k}"></i><b>${m?m[1]:''}</b><span>${m?m[2]:KD[k].tip}</span></div>`},ks=Object.keys(KD).filter(k=>KD[k].tip);
+ $('legA').innerHTML=ks.filter(k=>GOOD.includes(k)).sort((a,b)=>GOOD.indexOf(a)-GOOD.indexOf(b)).map(cell).join('');$('legB').innerHTML=ks.filter(k=>!GOOD.includes(k)).map(cell).join('');
+ for(const k of ks)$('lg-'+k).append(cvs(52,60,x=>{x.translate(26,26);gem(x,25,KD[k].c,8);deco(x,25,k)}));
+ $('gfl0').textContent=`The first one waits at depth ${GF1} of every dive. Below that, any depth except a Guardian’s has a small chance to be one too.`;
+ $('gfl').innerHTML=Object.values(GF).map(f=>`<div class="gcell" style="grid-template-columns:1fr"><b>${f.n}${f.x2?'<em class="gx2">2× credits</em>':''}</b><span>${f.t}</span></div>`).join('')};
 let tab=0;function coll(){const got=r=>V.seen['r_'+r.id],G=RL.filter(r=>r.t===tab);$('rqs').textContent=`${RL.filter(got).length} of ${RL.length} cards found. Faded cards are still out there.`;
  $('tabs').innerHTML=TI.map((t,i)=>`<button class="t${i}" id="tb${i}" aria-pressed="${i===tab}">${t.n}</button>`).join('');TI.forEach((t,i)=>$('tb'+i).onclick=()=>{tab=i;sfx.ui();coll()});
  $('rq').innerHTML=`<h3>${TI[tab].n}<small>${G.filter(got).length} of ${G.length} found</small></h3>`+G.map(r=>`<div class="card t${r.t}${got(r)?'':' no'}">${cardIn(r)}</div>`).join('')}
