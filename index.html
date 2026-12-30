@@ -669,13 +669,13 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
  </div>
  <div class="gbat gbox">
   <div class="gtube"><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
-  <p><b>Your battery always drains.</b> Popping tiles refills it. It drains faster the deeper you go, and faster still if you stay too long on one depth.</p>
+  <p><b>Your battery always drains.</b> Breaking tiles refills it. It drains faster the deeper you go, and faster still if you stay too long on one depth.</p>
   <div class="gcombo">×3.0<small>combo</small></div>
-  <p><b>Pop fast to build a combo.</b> It multiplies your credits and score.</p>
+  <p><b>Break tiles fast to build a combo.</b> It multiplies your credits and score.</p>
  </div>
  <details class="gmore"><summary>More about the battery</summary><div>
   <p>Cards can slow the drain but never stop it. It never drops below 15% of normal at depth 1, rising to half by depth 48. Heat death halves that floor.</p>
-  <p>Cards that restore battery when they fire share one small store that refills as the depth goes on. Battery from popped tiles, cards included, can’t outpace the drain for long, and stacking many battery cards adds less each time.</p>
+  <p>Cards that restore battery when they fire share one small store that refills as the depth goes on. Battery from broken tiles, cards included, can’t outpace the drain for long, and stacking many battery cards adds less each time.</p>
  </div></details>
  <div class="gpc"><h3>Keyboard</h3><div class="gkeys">
   <span><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> move the lure</span><span><kbd>Enter</kbd> strike</span><span><kbd>Space</kbd><kbd>X</kbd><kbd>C</kbd> abilities</span><span><kbd>Z</kbd> Blitz</span><span><kbd>V</kbd> Dark Matter power</span><span><kbd>1</kbd>–<kbd>4</kbd> pick a card</span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> mute</span>
@@ -718,6 +718,15 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
   <div class="gtier t7"><img src="names/tier-dark-matter.webp" alt="Dark Matter"><span>A brand new power. Only one per dive.</span><s><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></s></div>
  </div>
  <p class="glead" style="margin:12px 0 0">Rare tiers are scarce near the top and turn up more the deeper you dive.</p>
+ <h3>Words on cards</h3>
+ <div class="ggrid gwords">
+  <div class="gcell gword"><b>Break a tile</b><span>Its health runs out. Shards, strikes, explosions, lightning and other cards all count, so “Every 10 tiles broken” counts every tile, whatever broke it.</span></div>
+  <div class="gcell gword"><b>Its own hit</b><span>On a shard card, only tiles that the shard breaks by hitting them itself. Tiles broken by its explosions or lightning don’t count.</span></div>
+  <div class="gcell gword"><b>Delete a threat</b><span>Bring a threat’s health to zero. Threats are the creatures that crawl out of tiles. They aren’t tiles, so they never count as tiles broken.</span></div>
+  <div class="gcell gword"><b>Strike</b><span><span class="gtap">Tap</span> a tile yourself to strike it. Shard hits aren’t strikes.</span></div>
+  <div class="gcell gword"><b>A tile’s health</b><span>How tough a plain tile is on the depth you’re on, so “3× a tile’s health” grows as you dive deeper.</span></div>
+  <div class="gcell gword"><b>Empty spaces</b><span>The open board where tiles used to be.</span></div>
+ </div>
 </div>
 
 <div class="gpg" id="gpG" role="tabpanel" hidden>
@@ -1024,16 +1033,16 @@ const SP={
  ember:{n:'Spark',d:1,v:6.4,c:'#fff0cf',g:'#ffb066',i:'shard',tr:[],t:'A quick, honest shard.'},
  maul:{n:'Maul',d:3.4,v:4.4,c:'#c5ffb0',g:'#6fdc63',i:'maul',tr:[],z:.3,t:'Deals 3.4× a Spark’s damage but flies 31% slower.'},
  arc:{n:'Arc',d:.9,v:7,c:'#d2f1ff',g:'#58b9ff',i:'arc',tr:['zap'],t:'Every hit jumps to two more tiles, for 50% and then 35% of the hit.'},
- blast:{n:'Blast',d:1.2,v:5.8,c:'#ffd0c4',g:'#ff5b4d',i:'blast',tr:['boom'],t:'Tiles it pops explode (1.5 tiles wide, 1.8× its hit).'},
- borer:{n:'Borer',d:1.5,v:6.6,c:'#f1d2ff',g:'#c47bff',i:'bore',tr:['pierce'],t:'Drills straight on through what it breaks.'},
+ blast:{n:'Blast',d:1.2,v:5.8,c:'#ffd0c4',g:'#ff5b4d',i:'blast',tr:['boom'],t:'When its own hit breaks a tile, that tile explodes (1.5 tiles wide, 1.8× its damage).'},
+ borer:{n:'Borer',d:1.5,v:6.6,c:'#f1d2ff',g:'#c47bff',i:'bore',tr:['pierce'],t:'When its hit breaks a tile, it flies on through instead of bouncing.'},
  seeker:{n:'Seeker',d:1.8,v:6.2,c:'#d8fff8',g:'#49dcc8',i:'seeker',tr:['home'],t:'Hunts for power cores on its own.'},
- splitter:{n:'Splitter',d:1.1,v:6.4,c:'#fff3b8',g:'#f5c542',i:'split',tr:['split'],t:'Every kill splits off a copy for five seconds.'},
- vesper:{n:'Cell',d:1.2,v:6,c:'#fff',g:'#ffe0b0',i:'cellb',tr:['light'],t:'Every kill returns 0.6 battery.'},
- gilt:{n:'Gilt',d:1.4,v:6,c:'#fff1b0',g:'#e8a91c',i:'ingot',tr:['gilt'],t:'Its kills pay triple credits.'},
- wraith:{n:'Wraith',d:.9,v:5.6,c:'#e6e9ff',g:'#8f97e8',i:'ghost',tr:['ghost'],t:'Passes through tiles, cutting as it goes.'},
+ splitter:{n:'Splitter',d:1.1,v:6.4,c:'#fff3b8',g:'#f5c542',i:'split',tr:['split'],t:'When its own hit breaks a tile, a copy of it flies for 5 seconds.'},
+ vesper:{n:'Cell',d:1.2,v:6,c:'#fff',g:'#ffe0b0',i:'cellb',tr:['light'],t:'When its own hit breaks a tile, you get 0.6 battery.'},
+ gilt:{n:'Gilt',d:1.4,v:6,c:'#fff1b0',g:'#e8a91c',i:'ingot',tr:['gilt'],t:'Tiles that its own hit breaks pay triple credits.'},
+ wraith:{n:'Wraith',d:.9,v:5.6,c:'#e6e9ff',g:'#8f97e8',i:'ghost',tr:['ghost'],t:'Flies through tiles instead of bouncing, hitting each one it passes.'},
  comet:{n:'Comet',d:.8,v:5.5,c:'#ffe3f4',g:'#ff77c2',i:'comet',tr:['ramp'],t:'Every hit gives it +3% damage and +1.2% speed, up to +400% damage. Resets each depth.'},
  quake:{n:'Quake',d:1.7,v:5,c:'#f3dcc4',g:'#c4854c',i:'quake',tr:['quake'],z:.3,t:'Every hit also deals 40% of its damage to the 4 tiles next to it.'},
- reaper:{n:'Reaper',d:1.6,v:7.5,c:'#ffc4d4',g:'#d32f5e',i:'skull',tr:['hunt'],t:'Chases threats and tears them apart.'},
+ reaper:{n:'Reaper',d:1.6,v:7.5,c:'#ffc4d4',g:'#d32f5e',i:'skull',tr:['hunt'],t:'Chases threats and deals 5× damage to them.'},
  rime:{n:'Rime',d:1,v:6.4,c:'#f0fdff',g:'#9fe6ff',i:'snow',tr:['frost'],t:'Leaves tiles brittle, so everything hits them 50% harder.'},
  prism:{n:'Prism',d:1.2,v:6.8,c:'#fff',g:'#b7a2ff',i:'prism',tr:['zap','pierce'],t:'Drills like a Borer and jumps like an Arc.'},
  smart:{n:'Smart',d:1.5,v:6.6,c:'#e4fff0',g:'#2fd68a',i:'smart',tr:['smart'],t:'Picks its own targets, even while you lure: chargers when your battery is low, then malware, power cores and coins.'},
@@ -1068,14 +1077,14 @@ const deepP=(i,d)=>i!==4&&i!==7?1:d<20?.01:clamp((d-19)/8,0,1);
 const P0=[55,28,11,4,1.4,.45,.12,.03],lateAt=d=>{const u=clamp((d-1)/29,0,1);return u*u*(3-2*u)},tierP=(i,d)=>(P0[i]+(TI[i].p-P0[i])*lateAt(d))*deepP(i,d);
 const pc=v=>`${+(Math.abs(v)*100).toFixed(1)}%`,sg=v=>v<0?'−':'+',cap1=t=>t[0].toUpperCase()+t.slice(1),lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // stat: [multiplies?, wording]
-const ST={dmg:[1,v=>`${sg(v)}${pc(v)} shard damage`],spd:[1,v=>`${sg(v)}${pc(v)} shard speed`],crit:[0,v=>`${sg(v)}${pc(v)} critical chance`],critx:[0,v=>`${sg(v)}${Math.abs(v)}× critical damage`],tap:[1,v=>`${sg(v)}${pc(v)} strike damage`],wide:[0,v=>`strikes also deal ${pc(v)} of their damage to the 4 tiles next to them`],drain:[1,v=>`battery drains ${pc(v)} ${v<0?'slower':'faster'}`],glow:[0,v=>`+${v} battery per tile`],gold:[1,v=>`${sg(v)}${pc(v)} credits`],cd:[1,v=>`abilities recharge ${pc(v)} ${v<0?'faster':'slower'}`],turn:[1,v=>`shards obey the lure ${pc(v)} ${v<0?'less':'more'}`],lure:[0,v=>`+${pc(v)} shard damage while luring`],win:[0,v=>`combos last ${Math.abs(v)}s ${v<0?'less':'longer'}`],bane:[1,v=>`+${pc(v)} damage to threats`],nova:[1,v=>`+${pc(v)} Nova damage`],boomd:[1,v=>`${sg(v)}${pc(v)} blast damage`],boomr:[1,v=>`blasts reach ${pc(v)} ${v<0?'less':'farther'}`],zapd:[1,v=>`+${pc(v)} lightning damage`],ore:[1,v=>`coin tiles appear ${pc(v)} more often`],luck:[0,v=>`Aero, Utopia and Dark Matter cards show up ${pc(v)} more often`],max:[2,v=>`${sg(v)}${Math.abs(v)} maximum battery`],fill:[2,v=>`restore ${v} battery`]};
+const ST={dmg:[1,v=>`${sg(v)}${pc(v)} shard damage`],spd:[1,v=>`${sg(v)}${pc(v)} shard speed`],crit:[0,v=>`${sg(v)}${pc(v)} critical chance`],critx:[0,v=>`${sg(v)}${Math.abs(v)}× critical damage`],tap:[1,v=>`${sg(v)}${pc(v)} strike damage`],wide:[0,v=>`strikes also deal ${pc(v)} of their damage to the 4 tiles next to them`],drain:[1,v=>`battery drains ${pc(v)} ${v<0?'slower':'faster'}`],glow:[0,v=>`+${v} battery per tile broken`],gold:[1,v=>`${sg(v)}${pc(v)} credits`],cd:[1,v=>`abilities recharge ${pc(v)} ${v<0?'faster':'slower'}`],turn:[1,v=>`shards obey the lure ${pc(v)} ${v<0?'less':'more'}`],lure:[0,v=>`+${pc(v)} shard damage while luring`],win:[0,v=>`combos last ${Math.abs(v)}s ${v<0?'less':'longer'}`],bane:[1,v=>`+${pc(v)} damage to threats`],nova:[1,v=>`+${pc(v)} Nova damage`],boomd:[1,v=>`${sg(v)}${pc(v)} blast damage`],boomr:[1,v=>`blasts reach ${pc(v)} ${v<0?'less':'farther'}`],zapd:[1,v=>`+${pc(v)} lightning damage`],ore:[1,v=>`coin tiles appear ${pc(v)} more often`],luck:[0,v=>`Aero, Utopia and Dark Matter cards show up ${pc(v)} more often`],max:[2,v=>`${sg(v)}${Math.abs(v)} maximum battery`],fill:[2,v=>`restore ${v} battery`]};
 const say=o=>lst(Object.keys(o).map(k=>ST[k][1](o[k])));
 function giveS(o){for(const k in o){const v=o[k];if(k==='max'){R.max=Math.max(30,R.max+v);R.light=clamp(R.light+Math.max(0,v),1,R.max)}else if(k==='fill')R.light=Math.min(R.max,R.light+v);else if(v>0&&k in R.ad)R.ad[k]+=v;else if(ST[k][0])R.m[k]*=1+v;else R.m[k]+=v}}
-const CN={c10:['While your combo is 10 or more',()=>R.combo>=10],c15:['While your combo is 15 or more',()=>R.combo>=15],c25:['While your combo is 25 or more',()=>R.combo>=25],low:['Below half battery',()=>R.light<R.max*.5],high:['At half battery or more',()=>R.light>=R.max*.5],held:['While you hold the lure',()=>!!R.beacon],free:['While you are not luring',()=>!R.beacon],early:['For the first 12 seconds of a depth',()=>R.t<12],late:['After 12 seconds in a depth',()=>R.t>12],boss:['On Guardian depths',()=>isBoss(R.depth)],bugs:['While a threat is alive',()=>R.gl.length>0],last:['When one power core is left',()=>R.keys===1&&!R.boss],cooling:['While Nova recharges',()=>R.cd[0]>0],ready:['While Nova is ready',()=>R.cd[0]<=0],open:['When 25 or more tiles are open',()=>R.open>=25],tight:['When fewer than 25 tiles are open',()=>R.open<25],few:['With three shards or fewer',()=>R.sp.length<=3],dying:['Below 25% battery',()=>R.light<R.max*.25]};
-const EV={shat:n=>`Every ${n} tiles popped`,hit:n=>`Every ${n} shard hits`,tap:n=>`Every ${n} strikes`,crit:n=>`Every ${n} critical hits`,kill:()=>'Every threat deleted',key:()=>'Every power core broken',ore:n=>`Every ${n} coin tiles broken`,combo:n=>`Every ${n} combo`,time:n=>`Every ${n} seconds`,cast:()=>'Every ability used',start:()=>'Start of every depth'};
-const AC2={zap:v=>`lightning strikes ${v} tiles`,boom:()=>'an explosion goes off at a shard (1.5 tiles wide, 1.2× a tile’s health)',star:()=>'a star falls on a power core or Guardian for 3× a tile’s health',light:v=>`restore ${v} battery`,gold:()=>'you get the credits of 9 tiles',ember:v=>`a bonus Spark flies for ${v}s`,midas:()=>'the 8 tiles around the last one turn to coins',nova:()=>'a random shard bursts in a nova (1.9 tiles wide, 0.9× a tile’s health)',haste:v=>`all shards fly 60% faster for ${v}s`,cool:v=>`${v}s comes off every recharge`,chip:()=>'every exposed tile takes 25% of a tile’s health',still:v=>`battery stops draining for ${v}s, at most once every ${v+10}s`};
-const TRT={zap:'send lightning into two more tiles on every hit',boom:'make every kill explode',pierce:'drill straight through what they break',light:'return battery with every kill',gilt:'earn triple credits from every kill',quake:'shake the four neighbouring tiles on every hit',split:'split off a copy with every kill',home:'hunt for power cores on their own',ghost:'pass through tile, cutting as they go',ramp:'gain speed and damage with every hit',hunt:'chase threats and tear them apart',frost:'leave tiles brittle, so everything hits them 50% harder'};
-const CT={types:['different shard type',()=>new Set(R.sp.map(p=>p.type)).size],shards:['shard',()=>R.sp.length],cards:['card you hold',()=>R.picks.length],gold:['Sunlight card',()=>R.tc[0]],emerald:['Leaf card',()=>R.tc[1]],sapphire:['Aqua card',()=>R.tc[2]],ruby:['Candy card',()=>R.tc[3]],amethyst:['Morpho card',()=>R.tc[4]],tiers:['different tier you hold',()=>R.tc.filter(n=>n).length],combo10:['10 combo',()=>Math.min(20,R.combo/10|0)],depth:['depth reached',()=>R.depth],dark10:['10% of battery missing',()=>(1-R.light/R.max)*10|0],kill:['threat deleted',()=>R.n.kill],key:['power core broken',()=>R.n.key],open10:['10 open tiles',()=>(R.open||0)/10|0],ward:['Guardian slain this dive',()=>R.n.ward],max50:['50 maximum battery',()=>R.max/50|0]};
+const CN={c10:['While your combo is 10 or more',()=>R.combo>=10],c15:['While your combo is 15 or more',()=>R.combo>=15],c25:['While your combo is 25 or more',()=>R.combo>=25],low:['Below half battery',()=>R.light<R.max*.5],high:['At half battery or more',()=>R.light>=R.max*.5],held:['While you hold the lure',()=>!!R.beacon],free:['While you are not luring',()=>!R.beacon],early:['For the first 12 seconds of a depth',()=>R.t<12],late:['After 12 seconds in a depth',()=>R.t>12],boss:['On Guardian depths',()=>isBoss(R.depth)],bugs:['While a threat is alive',()=>R.gl.length>0],last:['When one power core is left',()=>R.keys===1&&!R.boss],cooling:['While Nova recharges',()=>R.cd[0]>0],ready:['While Nova is ready',()=>R.cd[0]<=0],open:['While 25 or more spaces are empty',()=>R.open>=25],tight:['While fewer than 25 spaces are empty',()=>R.open<25],few:['With three shards or fewer',()=>R.sp.length<=3],dying:['Below 25% battery',()=>R.light<R.max*.25]};
+const EV={shat:n=>`Every ${n} tiles broken`,hit:n=>`Every ${n} shard hits`,tap:n=>`Every ${n} strikes`,crit:n=>`Every ${n} critical hits`,kill:()=>'Every threat deleted',key:()=>'Every power core broken',ore:n=>`Every ${n} coin tiles broken`,combo:n=>`Every ${n} combo`,time:n=>`Every ${n} seconds`,cast:()=>'Every ability used',start:()=>'Start of every depth'};
+const AC2={zap:v=>`lightning strikes ${v} tiles`,boom:()=>'an explosion goes off at a shard (1.5 tiles wide, 1.2× a tile’s health)',star:()=>'a star falls on a power core or Guardian for 3× a tile’s health',light:v=>`restore ${v} battery`,gold:()=>'you get the credits of 9 tiles',ember:v=>`a bonus Spark flies for ${v}s`,midas:()=>'the plain tiles around the last one turn into coin tiles',nova:()=>'a random shard bursts in a nova (1.9 tiles wide, 0.9× a tile’s health)',haste:v=>`all shards fly 60% faster for ${v}s`,cool:v=>`${v}s comes off every recharge`,chip:()=>'every tile at the edge of the open space takes 25% of a tile’s health',still:v=>`battery stops draining for ${v}s, at most once every ${v+10}s`};
+const TRT={zap:'send lightning into two more tiles on every hit',boom:'make tiles their own hit breaks explode',pierce:'fly on through tiles they break',light:'give battery for tiles their own hit breaks',gilt:'earn triple credits from tiles their own hit breaks',quake:'shake the four neighbouring tiles on every hit',split:'split off a copy when their own hit breaks a tile',home:'hunt for power cores on their own',ghost:'fly through tiles, hitting each one they pass',ramp:'gain speed and damage with every hit',hunt:'chase threats and deal 5× damage to them',frost:'leave tiles brittle, so everything hits them 50% harder'};
+const CT={types:['different shard type',()=>new Set(R.sp.map(p=>p.type)).size],shards:['shard',()=>R.sp.length],cards:['card you hold',()=>R.picks.length],gold:['Sunlight card',()=>R.tc[0]],emerald:['Leaf card',()=>R.tc[1]],sapphire:['Aqua card',()=>R.tc[2]],ruby:['Candy card',()=>R.tc[3]],amethyst:['Morpho card',()=>R.tc[4]],tiers:['different tier you hold',()=>R.tc.filter(n=>n).length],combo10:['10 combo',()=>Math.min(20,R.combo/10|0)],depth:['depth reached',()=>R.depth],dark10:['10% of battery missing',()=>(1-R.light/R.max)*10|0],kill:['threat deleted this dive',()=>R.n.kill],key:['power core broken',()=>R.n.key],open10:['10 empty spaces',()=>(R.open||0)/10|0],ward:['Guardian slain this dive',()=>R.n.ward],max50:['50 maximum battery',()=>R.max/50|0]};
 const A=(t,n,i,x,f)=>({t,n,i,x,f});
 const RL=[
  ...[['Sharpen filter','blade',{dmg:.2}],['Tailwind','wind',{spd:.12}],['Magnifier','magnify',{crit:.04,critx:.3}],['Zoom lens','zoom',{crit:.09}],['Deep cut','deepcut',{critx:.75}],
@@ -1101,10 +1110,10 @@ const RL=[
  ].map(([n,i,c,s,v])=>({...A(4,n,i,`${cap1(ST[s][1](v))} for every ${CT[c][0]}.`,()=>R.sc2.push({c,s,v})),fam:'m:'+c})),
  A(4,'Twin triggers','twin','Your Aqua triggers have a 35% chance to fire twice.',()=>R.m.twinT=.35),
  A(4,'Hair triggers','feather','Your Aqua triggers need 25% fewer steps to fire.',()=>R.m.quickT=1),
- A(5,'Sol Invicta','sun','Add a Sol shard. Deals 4× a Spark’s damage, and its kills explode and return 0.6 battery.',()=>addS('sol')),
+ A(5,'Sol Invicta','sun','Add a Sol shard. Deals 4× a Spark’s damage. When its own hit breaks a tile, that tile explodes and you get 0.6 battery.',()=>addS('sol')),
  A(5,'Starfall','starfall','Every 5 seconds a star falls on a power core or Guardian for 3.2× a tile’s health.',()=>R.m.fall=1),
- A(5,'Hydra prism','hydra','Every 12 tiles popped: a bonus Spark flies for 10s.',()=>R.m.hydra=1),
- A(5,'Midas touch','midas','Every 6 tiles popped: the 8 tiles around the last one turn to coins.',()=>R.m.midas=1),
+ A(5,'Hydra prism','hydra','Every 12 tiles broken: a bonus Spark flies for 10s.',()=>R.m.hydra=1),
+ A(5,'Midas touch','midas','Every 6 tiles broken: the plain tiles around the last one turn into coin tiles.',()=>R.m.midas=1),
  A(5,'Endless battery','infbatt','Battery drains 60% slower while your combo is 20 or higher.',()=>R.m.ever=1),
  A(5,'Phoenix heart','phoenix','When your battery dies, it returns full in a blast that hits every tile. Once.',()=>R.m.phx=1),
  A(5,'Crown of blades','crown','×1.5 shard damage, and shards fly 20% faster.',()=>{R.m.dmg*=1.5;R.m.spd*=1.2}),
@@ -1116,28 +1125,28 @@ const RL=[
  A(5,'Hands off','nohand','×3 shard damage, but strikes deal 95% less. Never offered with Bare hands.',()=>{R.m.dmg*=3;R.m.tap*=.05}),
  A(5,'Bare hands','openhand','×6 strike damage, but shards deal 75% less. Never offered with Hands off.',()=>{R.m.tap*=6;R.m.dmg*=.25}),
  A(5,'Locust year','locust','Triple your shards. Each one deals half damage.',()=>{const a=R.sp.filter(p=>!p.life).map(p=>p.type);R.m.dmg*=.5;for(let i=0;i<2;i++)a.forEach(t=>addS(t))}),
- A(5,'Executioner','axe','Any tile below 25% health pops at once.',()=>R.m.exec=.25),
+ A(5,'Executioner','axe','Any tile that a hit leaves below 25% health breaks at once.',()=>R.m.exec=.25),
  A(5,'Cornered animal','claws','Below 25% battery: +200% shard damage and +40% shard speed.',()=>R.cm.push({c:'dying',o:{dmg:2,spd:.4}})),
- A(5,'Overkill','overkill','Damage left over from a kill carries on into the next tile.',()=>R.m.spill=1),
- A(5,'Chain reaction','chainr','Tiles killed by an explosion have a 40% chance to explode too.',()=>R.m.chain=.4),
+ A(5,'Overkill','overkill','When a tile breaks, any damage left over hits a tile next to it.',()=>R.m.spill=1),
+ A(5,'Chain reaction','chainr','Tiles broken by an explosion have a 40% chance to explode too.',()=>R.m.chain=.4),
  A(5,'Static field','field','Every shard throws lightning by itself, once a second.',()=>R.m.field=1),
  A(5,'Power tax','receipt','×2.5 shard damage. Every depth starts by taking 15% of your battery.',()=>{R.m.dmg*=2.5;R.m.price=1}),
  A(6,'Heat death','thermocold','Battery drains 40% slower, and the lowest drain your depth allows is cut in half.',()=>R.m.still=1),
  A(6,'Multiverse','gal','From now on, every draft shows three cards and you take two.',()=>R.m.multi=1),
- A(6,'Infinity edge','inf','Every tile you pop gives your shards +0.5% damage for this dive. No limit.',()=>R.m.inf=.005),
- A(6,'Big bang','bang','Every depth opens with an explosion that destroys a quarter of the tiles and 10% of any Guardian.',()=>R.m.bang=1),
+ A(6,'Infinity edge','inf','Every tile broken gives your shards +0.5% damage for the rest of this dive. No limit.',()=>R.m.inf=.005),
+ A(6,'Big bang','bang','Every depth opens with an explosion that breaks a quarter of the tiles (never power cores) and takes 10% off any Guardian.',()=>R.m.bang=1),
  A(6,'Supernova','supernova','Unlocks Overdrive and Lance if you don’t have them. Every ability, and Blitz, recharges 60% faster.',()=>R.m.sup=1),
- A(7,'Ghost world','ghostworld','Tiles no longer stop your shards. They fly straight through, cutting everything.',()=>R.all.push('ghost')),
+ A(7,'Ghost world','ghostworld','Your shards fly through tiles instead of bouncing, hitting each one they pass.',()=>R.all.push('ghost')),
  A(6,'Skeleton key','key','Every depth has only one power core, and breaking it counts as three cores for your cards.',()=>R.m.skel=1),
  A(6,'Paper world','plane','All tiles have 40% less health for the rest of the dive.',()=>R.m.paper=1),
- A(6,'Domino world','domino','Every tile you pop has a 45% chance to take a neighbour with it.',()=>R.m.domino=.45),
+ A(6,'Domino world','domino','Every tile that breaks has a 45% chance to break a tile next to it too.',()=>R.m.domino=.45),
  A(6,'Golden age','gold','Every ordinary tile is a coin tile.',()=>R.m.gage=1),
  A(6,'Second sunrise','sunrise','Every power core you break restores 20% of your battery.',()=>R.m.rise=1),
  A(6,'Perfect memory','echo','Your combo never ends.',()=>R.m.mem=1),
  A(6,'Echo chamber','echocave','Every Aqua trigger fires twice. Gain three random Aqua cards.',()=>{R.m.echo3=1;const s=RL.filter(r=>r.t===2),b=R.picks.length;for(let i=0;i<3;i++){const c=s[(b*7+i*13+5)%s.length];c.f();R.tc[2]++}}),
  A(6,'All is one','allone','Every shard gains the powers of every other shard you carry.',()=>R.m.uni=1),
- A(6,'Blitz','dash','New ability with two charges. Your shards dash at your lure, or at the nearest power core, and cut through everything. Each one deals triple damage, and at least a fifth of a tile’s health.',()=>R.m.blitz=1),
- ...[['Cleave','lance','Split the board in half and delete the side with the most power cores.'],['Event horizon','hole','Open a black hole for six seconds. It follows your lure, or hunts power cores, and eats everything.'],['Finger of God','finger','For five seconds, whatever you touch or drag across is erased. Guardians lose 8% per tap.'],['Orbital strike','satellite','Fourteen stars fall. The first ones land on the power cores.'],['Stasis','slow','Freeze time for eight seconds. Battery, threats and Guardians stop. Your shards do not.'],['Snap','snaphalf','Half of everything left stops existing. Power cores and Guardians included.'],['Rewind','rewind','Refill your battery, reset every ability and erase all threats.'],['Freefall','parachute','The floor gives way. Clear this depth and skip the next one.'],['Deathbeam','beam','Fire a beam for four seconds that burns everything from your shards to the edge. Aim with the lure.'],['Legion','helmet','Summon fourteen random shards for ten seconds.']
+ A(6,'Blitz','dash','New ability with two charges. Your shards dash at your lure, or at the nearest power core, flying through tiles and hitting each one for triple damage (at least a fifth of a tile’s health).',()=>R.m.blitz=1),
+ ...[['Cleave','lance','Split the board in half. Every tile on the side with the most power cores breaks, and a Guardian loses 35%.'],['Event horizon','hole','Open a black hole for six seconds. It follows your lure, or heads for power cores, and breaks the tiles around it.'],['Finger of God','finger','For five seconds, tiles you touch or drag across break, and threats you touch are deleted. Guardians lose 8% per tap.'],['Orbital strike','satellite','Fourteen stars fall. The first ones land on the power cores.'],['Stasis','slow','Freeze time for eight seconds. Battery, threats and Guardians stop. Your shards do not.'],['Snap','snaphalf','Half the tiles left break, half the power cores too, and a Guardian loses half its health.'],['Rewind','rewind','Refill your battery, reset every ability and remove every threat.'],['Freefall','parachute','The floor gives way. Clear this depth and skip the next one.'],['Deathbeam','beam','Fire a beam for four seconds that burns everything from your shards to the edge. Aim with the lure.'],['Legion','helmet','Summon fourteen random shards for ten seconds.']
  ].map(([n,i,x],j)=>({...A(7,n,i,'New power. '+x,()=>{R.pw.push(j);R.pcd[j]=0}),pw:j}))
 ];
 RL.forEach(r=>r.id=r.n.toLowerCase().replace(/’/g,'').replace(/ /g,'-'));
@@ -3234,7 +3243,7 @@ h1,h2,h3{text-shadow:0 1px 0 color-mix(in srgb,var(--halo) 75%,transparent),0 -1
 /* guide: real models in place of symbols; the depth badge stays on one line; wider cells so long names don't squeeze the text */
 .gcell b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.gcell em{white-space:nowrap;margin-left:0}
 .ggrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.gwhen{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.gcell{grid-template-columns:62px 1fr}.gcell>i{width:62px;height:62px}.gcell>i canvas{width:60px;height:60px;filter:drop-shadow(0 3px 3px #0a284633)}
+.gcell{grid-template-columns:62px 1fr}.gcell.gword{grid-template-columns:1fr;min-height:0;padding:12px 16px;align-content:start}.gword b{align-self:start}.gcell>i{width:62px;height:62px}.gcell>i canvas{width:60px;height:60px;filter:drop-shadow(0 3px 3px #0a284633)}
 #gguardm{display:flex;justify-content:center;gap:18px;margin:4px 0 12px}#gguardm i{width:76px;height:76px}#gguardm canvas{width:76px;height:76px;filter:drop-shadow(0 4px 4px #0a284633)}
 .gfan{position:relative;width:62px;height:62px}:is(#app,body) .gfan .card{--w:4px;--r:13px;position:absolute;left:11px;top:6px;width:40px;height:50px;padding:0;margin:0;display:grid;place-items:center;grid-template-columns:1fr;min-height:0;animation:none;box-shadow:0 3px 5px #0b2c5040;transform:translateY(var(--y)) rotate(var(--r2));transform-origin:50% 130%}:is(#app,body) .gfan .card .ic.ic{width:30px;height:30px;margin:0;grid-row:auto}
 .gst canvas.gsv{width:64px;height:64px;filter:drop-shadow(0 3px 3px #0a284633)}
