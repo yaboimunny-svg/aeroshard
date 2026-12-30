@@ -743,7 +743,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 {
 // touch: finger is the main pointer. ph: phone sized, always played sideways. rot: held upright, so the page is turned.
 const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent)||/[?&]phone\b/.test(location.search);let ROT=false,PH=false;
-const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);
+const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);{const m=/testins=([\d,]+)/.exec(location.search);if(m)PB.style.padding=m[1].split(',').map(v=>v+'px').join(' ')}
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
 function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);
  // inside another page the phone reports nothing, so guess when the game covers the whole screen
@@ -1453,6 +1453,7 @@ function newRun(start,demo){const bd0=V.best.depth,q=tQ();
  R.max=100+q.wick*6;R.light=R.max;
  addS('ember');if(!demo){for(const n of TT)if(n.sh&&KH(n.id))addS(n.sh);if(KH('a1cap'))addS('sol')}
  if(demo){addS('maul');addS('arc');addS('ember')}
+ {const m=/[?&]fx=([\w,]+)/.exec(location.search);if(!demo&&m){R.sp=[];for(const k of m[1].split(','))if(SP[k])addS(k)}}
  calc()}
 // at the shard limit, shards of one type merge into a super shard with their damage and speed added up; only like merges with like
 const SCAP=26,lasting=()=>R.sp.filter(p=>!p.life);
@@ -3390,5 +3391,5 @@ let w=0;new MutationObserver(()=>{if(!w){w=1;requestAnimationFrame(()=>{w=0;scan
 scan();
 }
 </script>
-</body>
+<script>if(/[?&]fx=/.test(location.search))setTimeout(()=>{try{dive()}catch(e){console.log('fxgo',e)}},2500)</script></body>
 </html>
