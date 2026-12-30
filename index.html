@@ -1995,7 +1995,7 @@ const tileCol=c=>c.k==='stone'?look().t[c.v]:(KD[c.k]&&KD[c.k].c)||'#9ad7ff';
 function toHud(f,x,y,id,n,o={}){if(R.demo)return;const[a,b]=scr(x,y),[tx,ty]=hudAt(id);for(let i=0;i<n;i++){const an=-PI/2+(i-(n-1)/2)*.8+rnd(-.2,.2),sp=rnd(70,110);afx(f,a,b,.62+i*.09,{ss:1,x0:a,y0:b,tx,ty,vx0:Math.cos(an)*sp,vy0:Math.sin(an)*sp,id,sp0:rnd(TAU),...o})}}
 // screen-space effects
 function afxS(p,u){const e=1-u;
- if(p.f==='coin'||p.f==='orb'){const k=e*e*(3-2*e),ox=p.x0+p.vx0*e*.55*(1-e)*2.2,oy=p.y0+p.vy0*e*.55*(1-e)*2.2,x=ox+(p.tx-ox)*k,y=oy+(p.ty-oy)*k,z=s*(p.f==='coin'?.24:.27)*(1-k*.35)*(e<.12?ezB(e/.12):1);
+ if(p.f==='coin'||p.f==='orb'){const k=e*e*(3-2*e),ox=p.x0+p.vx0*e*.55*(1-e)*2.2,oy=p.y0+p.vy0*e*.55*(1-e)*2.2,x=ox+(p.tx-ox)*k,y=oy+(p.ty-oy)*k,z=s*(p.f==='coin'?.32:.3)*(1-k*.35)*(e<.12?ezB(e/.12):1);
   if(p.f==='coin'){g.save();g.translate(x,y);g.scale(.55+.45*Math.abs(Math.cos(p.sp0+e*9)),1);stamp(AB_.coin(),0,0,z);g.restore()}
   else{for(let j=1;j<4;j++){const q=Math.max(0,k-j*.06);stamp(AB_.spark('#ffd890'),ox+(p.tx-ox)*q,oy+(p.ty-oy)*q,z*(.55-j*.1),.5-j*.12)}stamp(AB_.orb(),x,y,z*1.15)}
   if(u<=.06&&!p.done){p.done=1;hudPop(p.id)}}
@@ -2006,7 +2006,7 @@ function afxB(p,x,y,u,r){const e=1-u,f=p.f;
  else if(f==='maul'){// the tile squashes, wobbles back, then bursts
   const sq=e<.42?Math.sin(e/.42*PI/2):e<.72?1-((e-.42)/.3)*1.35:-.35*(1-(e-.72)/.28),k=1-e*.08,sp=SPR[p.sp];
   if(sp&&e<.8){g.save();g.translate(x,y);g.scale(k*(1+sq*.32),k*(1-sq*.36));g.globalAlpha=e<.62?1:1-(e-.62)/.18;g.drawImage(sp,-r-1,-r-1,r*2+2,sp.height/D);g.restore()}
-  if(e>.55)jring(g,x,y,r*(.7+(e-.55)*2.4),r*.16*(1-e)+1,'#6fdc63',(1-e)*2)}
+  if(e>.55)jring(g,x,y,r*(.7+(e-.55)*2.4),r*.26*(1-e)+1.5,'#6fdc63',Math.min(1,(1-e)*2.4))}
  else if(f==='mdent'){jring(g,x,y,r*(.45+e*.5),r*.1*u+1,'#6fdc63',u)}
  else if(f==='bloom'){// a red jelly dome swells over the blast, wobbles, and pops
   const R1=r*2.15,q=e<.5?ezB(e/.5):1+.05*Math.sin((e-.5)*40)*(1-e),rad=R1*q*(e>.82?1+(e-.82)*1.2:1),a=e>.82?1-(e-.82)/.18:1;if(rad<2)return;
@@ -2040,7 +2040,7 @@ function afxB(p,x,y,u,r){const e=1-u,f=p.f;
 function chaseMarks(r){if(R.demo)return;const seen=new Set;
  for(const p of R.sp){const q=p.ht;if(!q||R.t-(p.hT||0)>.3||seen.has(q))continue;seen.add(q);
   if(p.type==='seeker'){if(q.dead)continue;const[x,y]=scr(q.x,q.y);glow(g,x,y,r*1.5,'#49dcc8','50');for(let i=0;i<3;i++){const k=(T*.85+i/3)%1;jring(g,x,y,r*(.7+k*1.7),r*.14*(1-k)+1,'#49dcc8',(1-k)*.95)}}
-  else if(p.type==='reaper'){if(q.hp<=0)continue;const[x,y]=scr(q.x,q.y),rad=r*(.95+.06*Math.sin(T*8)),a=T*1.4;jring(g,x,y,rad,r*.12,'#ff4f7b',.95);g.lineCap='round';
+  else if(p.type==='reaper'){if(q.hp<=0||!R.gl.includes(q))continue;const[x,y]=scr(q.x,q.y),rad=r*(.95+.06*Math.sin(T*8)),a=T*1.4;jring(g,x,y,rad,r*.12,'#ff4f7b',.95);g.lineCap='round';
    for(const[w,c]of[[r*.2,'#7a0f2e'],[r*.12,'#ff4f7b'],[r*.05,'#ffe0e8']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<4;i++){const an=a+i*PI/2;g.moveTo(x+Math.cos(an)*rad*.72,y+Math.sin(an)*rad*.72);g.lineTo(x+Math.cos(an)*rad*1.26,y+Math.sin(an)*rad*1.26)}g.stroke()}}}
  g.globalAlpha=1}
 // Comet's heat: pink, then rose, then white-hot as its damage ramps up
