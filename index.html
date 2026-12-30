@@ -574,6 +574,11 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 .touch #abs #pz .i{filter:drop-shadow(0 1.5px 0 #ffffffd0) drop-shadow(0 2px 2px #0006)}
 /* HUD and sliders: clear glass too */
 #dp,#lb,#gs{background:radial-gradient(ellipse 12px 6px at 22px 13px,#fff 0 40%,#fff0 100%) no-repeat,radial-gradient(ellipse 80% 30px at 50% -6px,#ffffffd0 0,#ffffff60 85%,#fff0 88%) no-repeat,radial-gradient(ellipse 70% 40% at 50% 104%,#ffffffd0 0,#fff0 100%) no-repeat,radial-gradient(ellipse 100% 140% at 50% 35%,#ffffff70 35%,#7dbdf270 80%,#3a8bd8b0 100%);-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4)}
+/* the HUD pills keep their size with a thick see-through border, so an inset shadow would hug the square inner box and show as a bar
+   behind the text. Keep only the outer shadows on the pill and draw the inner shine on a layer that follows the round outer edge. */
+#dp,#lb,#gs{box-shadow:0 0 0 2px var(--ce),0 5px 0 color-mix(in srgb,var(--ce) 70%,#000),0 14px 26px #0a28464d}
+#dp::before,#lb::before,#gs::before{content:'';position:absolute;inset:-22px;border-radius:22px;z-index:-1;pointer-events:none;box-shadow:inset 0 2px 1px #fff,inset 0 0 0 5px color-mix(in srgb,var(--c1) 30%,#ffffffa0),inset 0 -6px 10px color-mix(in srgb,var(--ce) 55%,#0000)}
+#lb::before,#gs::before{inset:-23px;border-radius:23px}
 .sli input::-webkit-slider-thumb{background:radial-gradient(ellipse 7px 4px at 11px 8px,#fff 0 50%,#fff0) no-repeat,radial-gradient(ellipse 60% 25% at 50% 88%,#ffffffc0 0,#fff0 100%) no-repeat,radial-gradient(circle at 50% 50%,#9fdcff50 0,#3d97ee90 62%,#1664c4e0 100%)}
 .sli input::-moz-range-thumb{background:radial-gradient(ellipse 7px 4px at 11px 8px,#fff 0 50%,#fff0) no-repeat,radial-gradient(ellipse 60% 25% at 50% 88%,#ffffffc0 0,#fff0 100%) no-repeat,radial-gradient(circle at 50% 50%,#9fdcff50 0,#3d97ee90 62%,#1664c4e0 100%)}
 </style>
@@ -603,6 +608,32 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 #gear{width:84px;height:84px;right:calc(22px + var(--ir,0px));top:calc(8px + var(--it,0px))}
 /* soft corners: the upgrade detail box sits inside the panel as its own rounded jelly glass card */
 #det{margin:8px 0 10px!important;bottom:10px;border-radius:26px;background:linear-gradient(170deg,#ffffffd9,#d9f1fdcc 55%,#b9e3f8cc);border:1.5px solid #ffffffcc;box-shadow:inset 0 2px 1px #fff,inset 0 -6px 12px #6fb8e044,0 8px 22px #0a3a5c2a;backdrop-filter:blur(10px)}
+</style>
+<style>
+/* phones: the settings box is laid out wide and short so every slider and both buttons fit on the sideways screen without scrolling */
+.ph #setp{inset:0 auto auto 0;width:var(--w);height:var(--h);box-sizing:border-box;padding:calc(10px + var(--it,0px)) calc(96px + var(--ir,0px)) 10px calc(12px + var(--il,0px));align-items:center;justify-content:center}
+.ph #setp .box{width:min(100%,620px);gap:8px;padding:12px 20px 14px}
+.ph #setp h2{font-size:22px}
+.ph #ssl{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.ph .sli{font-size:14px}
+.ph .sli input{height:28px}
+.ph #setp .row{display:flex;gap:10px}
+.ph #setp .row .b{min-height:40px;font-size:15px;padding:6px 12px}
+</style>
+<style>
+/* Inflate recharge: a used ability shrinks to a small pale bubble and puffs back up to full size and colour as it recharges, wobbling while it fills, then pops when it's ready. Blitz keeps its second charge as a small bubble tucked behind it that inflates the same way. */
+.touch :is(#abs,#dms) button>.wb{-webkit-mask:none;mask:none;background:none;scale:calc(.62 + .38*var(--l,1));transition:scale .12s linear}
+.touch :is(#abs,#dms) .wb em{display:none}
+.touch :is(#abs,#dms) .wb::after{filter:grayscale(.85) brightness(1.3) saturate(.6);opacity:1}
+.touch :is(#abs,#dms) .wb::before{-webkit-mask:none!important;mask:none!important;opacity:calc(var(--l,1)*var(--l,1))}
+.touch :is(#abs,#dms) button:not(.rdy)>.wb{animation:gwob 1.1s ease-in-out infinite}
+.touch :is(#abs,#dms) button.rdy>.wb{animation:gpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gwob{0%,100%{transform:scale(1.05,.95)}50%{transform:scale(.95,1.05)}}
+@keyframes gpop{0%{transform:scale(.9)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
+.touch #abz s{position:absolute;inset:auto;right:-18%;top:-18%;width:56%;height:56%;z-index:-1;display:block;pointer-events:none}
+.touch #abz s i:first-child{display:none}
+.touch #abz s i:last-child{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:var(--ji) center/contain no-repeat;scale:calc(.62 + .38*var(--f,0));opacity:min(1,calc(var(--f,0)*3));filter:grayscale(calc(.85 - .85*var(--f,0))) brightness(calc(1.3 - .3*var(--f,0)));transition:scale .12s linear}
+.touch #abz.two s i:last-child{animation:gpop .5s cubic-bezier(.3,1.6,.5,1)}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pT" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/><feDiffuseLighting in="h" surfaceScale="9" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feGaussianBlur in="d" stdDeviation="1.2" result="d"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceGraphic" operator="arithmetic" k2=".7" k3=".3" result="v"/><feSpecularLighting in="h" surfaceScale="9" specularConstant="1.25" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feGaussianBlur in="sp" stdDeviation="1.2" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="v" in2="sp2" operator="arithmetic" k2="1" k3="1" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="ol"/><feFlood flood-color="#2d8a06"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="SourceAlpha" stdDeviation="4.9" result="sb"/><feOffset in="sb" dy="6" result="so"/><feFlood flood-color="#04507a66"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="olc"/><feMergeNode in="body"/></feMerge></filter></defs></svg>
 <button id="gear" aria-label="Settings" title="Settings"><svg viewBox="-6 -6 112 118" aria-hidden="true"><defs><filter id="pG" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/><feDiffuseLighting in="h" surfaceScale="11" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feGaussianBlur in="d" stdDeviation="1.1" result="d"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceGraphic" operator="arithmetic" k2=".7" k3=".3" result="v"/><feSpecularLighting in="h" surfaceScale="11" specularConstant="1.25" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feGaussianBlur in="sp" stdDeviation="1.1" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="v" in2="sp2" operator="arithmetic" k2="1" k3="1" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="ol"/><feFlood flood-color="#4f1bb8"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="SourceAlpha" stdDeviation="4.2" result="sb"/><feOffset in="sb" dy="5" result="so"/><feFlood flood-color="#3a128f66"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="olc"/><feMergeNode in="body"/></feMerge></filter><linearGradient id="gjA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7434ee"/><stop offset=".5" stop-color="#9d63ff"/><stop offset="1" stop-color="#dcc2ff"/></linearGradient><radialGradient id="gjR" cx=".5" cy=".82" r=".5"><stop offset="0" stop-color="#ffd6ff" stop-opacity=".9"/><stop offset="1" stop-color="#ffd6ff" stop-opacity="0"/></radialGradient></defs><g filter="url(#pG)"><path d="M82.6 40.3 L93.1 41.3 L93.1 58.7 L82.6 59.7 L79.9 66.2 L86.7 74.3 L74.3 86.7 L66.2 79.9 L59.7 82.6 L58.7 93.1 L41.3 93.1 L40.3 82.6 L33.8 79.9 L25.7 86.7 L13.3 74.3 L20.1 66.2 L17.4 59.7 L6.9 58.7 L6.9 41.3 L17.4 40.3 L20.1 33.8 L13.3 25.7 L25.7 13.3 L33.8 20.1 L40.3 17.4 L41.3 6.9 L58.7 6.9 L59.7 17.4 L66.2 20.1 L74.3 13.3 L86.7 25.7 L79.9 33.8ZM64.5 50a14.5 14.5 0 1 0-29 0a14.5 14.5 0 1 0 29 0Z" fill="url(#gjA)" fill-rule="evenodd"/><path d="M82.6 40.3 L93.1 41.3 L93.1 58.7 L82.6 59.7 L79.9 66.2 L86.7 74.3 L74.3 86.7 L66.2 79.9 L59.7 82.6 L58.7 93.1 L41.3 93.1 L40.3 82.6 L33.8 79.9 L25.7 86.7 L13.3 74.3 L20.1 66.2 L17.4 59.7 L6.9 58.7 L6.9 41.3 L17.4 40.3 L20.1 33.8 L13.3 25.7 L25.7 13.3 L33.8 20.1 L40.3 17.4 L41.3 6.9 L58.7 6.9 L59.7 17.4 L66.2 20.1 L74.3 13.3 L86.7 25.7 L79.9 33.8ZM64.5 50a14.5 14.5 0 1 0-29 0a14.5 14.5 0 1 0 29 0Z" fill="url(#gjR)" fill-rule="evenodd"/></g><ellipse cx="33" cy="27" rx="5" ry="2.6" fill="#fff" opacity=".95" transform="rotate(-38 33 27)"/></svg></button>
@@ -1370,10 +1401,10 @@ function music(dt){if(!AC||AC.state!=='running')return;const now=AC.currentTime,
   glide(MF.frequency,mode==='draft'?1300:play&&R.stop>0?420:low<.3?900+low*14000:7000+h*6000,k);
   const on=play&&R.phase==='play',set=(q,v)=>{if(q.on!==v){q.on=v;glide(q.g,v,.07)}};set(HUM.hole,on&&R.hole?.5:0);set(HUM.beam,on&&R.beam>0?.075:0)}
  // cave air and small sounds that belong to each zone
- if((mu.gust-=dt)<=0){mu.gust=rnd(2,5);const z=group();glide(WIND.f,[900,340,520,240,200,150][z]*rnd(.6,1.6),1.4);glide(WIND.g,(play||mode==='title'?.2:.07)*rnd(.5,1.2),1.4)}
+ // the cave wind loop is off: it read as a looping hiss under the soundtrack
  if(play&&(mu.amb-=dt)<=0){mu.amb=rnd(1.6,5);const v=rnd(.5,1);[()=>{if(rnd()<.5)for(let i=0;i<4;i++)tone(2600+rnd(900),.07,'sine',.018*v,3600,i*.11);else for(let i=0;i<3;i++)tone(320+rnd(300),.09,'sine',.03*v,900,i*rnd(.05,.11))},
    ()=>{tone(1900+rnd(500),.09,'sine',.03*v,900);tone(1500+rnd(300),.12,'sine',.015,800,.16)},()=>{const n=rnd(10)|0;tone(note(n,5),1.6,'sine',.014*v);tone(note(n+2,5),1.6,'sine',.01*v,0,.12)},
-   ()=>noise(1.6,300+rnd(300),.12*v,140,1.5,0,1),()=>{tone(90+rnd(60),1.4,'sine',.05*v,60);tone(1200+rnd(900),.5,'sine',.012*v)},()=>{noise(1.5,500+rnd(500),.07*v,1300,6,0,1);tone(note(0,1),2.5,'sine',.05*v,note(0,1)*.94)}][group()]()}
+   ()=>{},()=>{tone(90+rnd(60),1.4,'sine',.05*v,60);tone(1200+rnd(900),.5,'sine',.012*v)},()=>tone(note(0,1),2.5,'sine',.05*v,note(0,1)*.94)][group()]()}
  // heartbeat when the light is nearly gone
  if(low<.25&&low>0){if((mu.hb=(mu.hb||0)-dt)<=0){mu.hb=.5+low*2;tone(74,.16,'sine',.42,40);tone(66,.18,'sine',.3,36,.17)}}else mu.hb=0}
 // drop the music out for d seconds, then let it swell back
@@ -2282,7 +2313,9 @@ function jic(k){if(JIM[k])return JIM[k];const q=JIC[k],S=shSculpt(q.d,q.c,240,6)
 // the candy jelly icons, made ahead of time as pictures in icons/. An icon in more than one piece has one picture per piece, so each piece can bob on its own beat.
 const JNEW={nova:2,over:1,lance:1,dash:2,gear:1,pw0:2,pw1:1,pw2:1,pw3:1,pw4:1,pw5:2,pw6:1,pw7:1,pw8:1,pw9:1};
 const jnu=k=>Array.from({length:JNEW[k]},(_,i)=>`url(icons/${k}-${i+1}.webp)`).join(',');
-function jset(el,k){if(JNEW[k]){el.style.setProperty('--ji',jnu(k));el.style.setProperty('--jb','jb'+JNEW[k])}else el.style.setProperty('--ji',jic(k))}
+// ability buttons are pre-rendered Gumdrop bubbles: a milky candy glass ball in a pastel of the ability's colour with its jelly icon inside
+const JBTN=new Set(['nova','over','lance','dash','pw0','pw1','pw2','pw3','pw4','pw5','pw6','pw7','pw8','pw9']);
+function jset(el,k){if(JBTN.has(k)){el.style.setProperty('--ji',`url(icons/btn-${k}.webp)`);el.style.setProperty('--jb','none')}else if(JNEW[k]){el.style.setProperty('--ji',jnu(k));el.style.setProperty('--jb','jb'+JNEW[k])}else el.style.setProperty('--ji',jic(k))}
 function jgear(){if(JIM.g2)return JIM.g2;jic('gear');const F=JIM.gear_c,z=F.width,cv=()=>{const c=document.createElement('canvas');c.width=c.height=z;return c},
  dk=(col,k)=>{const c=cv(),x=c.getContext('2d');x.drawImage(F,0,0);x.globalCompositeOperation='source-atop';x.globalAlpha=k;x.fillStyle=col;x.fillRect(0,0,z,z);return c},
  D1=dk('#0c3a8c',.5),D2=dk('#06205e',.68),W=Math.round(z*1.8),o=document.createElement('canvas');o.width=o.height=W;const x=o.getContext('2d');
@@ -2927,7 +2960,7 @@ let hs='',lfs='';
 function hud(full){
  if(!R||R.demo)return;const bn=R.gim==='bonus'&&R.phase==='play',f=bn?clamp(R.bl/BONUS,0,1):clamp(R.light/R.max,0,1);const cl=(f*10).toFixed(1);if(cl!==lfs){lfs=cl;[...$('lf').children].forEach((e,i)=>{const v=clamp(cl-i,0,1);e.style.opacity=v&&.25+.75*v})}const lt=bn?Math.ceil(Math.max(0,R.bl))+'s':Math.ceil(R.light)+'';if($('lt').textContent!==lt){$('lt').textContent=lt;$('ln').textContent=bn?'Bonus':'Battery'}$('lb').classList.toggle('low',f<.25&&R.phase==='play');
  AB.forEach((a,i)=>{const b=$('ab'+i);b.hidden=!a[4]();const r=R.cd[i]<=0;b.classList.toggle('rdy',r);const w=clamp(1-R.cd[i]/cdOf(i),0,1);lvl(b,w);b.lastElementChild.style.transform=`scaleX(${w})`});
- {const b=$('abz');b.hidden=!E.blitz;if(E.blitz){b.classList.toggle('rdy',R.bc>0);lvl(b,R.bc>0?1:clamp(1-R.bt/blitzT(),0,1));[...b.querySelectorAll('i')].forEach((e,i)=>e.style.setProperty('--f',i<R.bc?1:i===R.bc?clamp(1-R.bt/blitzT(),0,1):0))}}
+ {const b=$('abz');b.hidden=!E.blitz;if(E.blitz){b.classList.toggle('rdy',R.bc>0);b.classList.toggle('two',R.bc>=2);lvl(b,R.bc>0?1:clamp(1-R.bt/blitzT(),0,1));[...b.querySelectorAll('i')].forEach((e,i)=>e.style.setProperty('--f',i<R.bc?1:i===R.bc?clamp(1-R.bt/blitzT(),0,1):0))}}
  R.pw.forEach((j,k)=>{const b=$('pw'+k);if(b){b.classList.toggle('rdy',R.pcd[j]<=0);const w=clamp(1-R.pcd[j]/(PW[j][1]*E.cd),0,1);lvl(b,w);b.lastElementChild.style.transform=`scaleX(${w})`}});
  const c=$('combo');if(mode==='play'&&R.combo>2){c.style.opacity=1;const t=R.combo+'';if(c.dataset.n!==t){c.dataset.n=t;c.innerHTML=`<b>${t}</b><small>×${(1+Math.min(R.combo,50)*.04).toFixed(1)} credits</small><i></i>`;if(!calm&&c.animate&&!(R.cpop&&performance.now()-R.cpop<650))c.animate([{transform:'scale(1.25)'},{transform:'none'}],140)}c.lastElementChild.style.transform=`scaleX(${clamp(R.ct/E.win,0,1)})`}else c.style.opacity=0;
  if(full){const bs=isBoss(R.depth),k=bs?PER-1:(R.depth-1)%PER+1;$('dep').innerHTML=`Depth ${R.depth}<small>${R.gim==='swarm'?Math.max(0,R.sw-R.n.kill+R.k0)+' threats left':R.gim?'Glitch: '+GF[R.gim].n:Array.from({length:PER-1},(_,i)=>`<i${i<k?' class="on"':''}></i>`).join('')+(bs?'Guardian':k+' of '+(PER-1))}</small>`;$('keys').innerHTML='<i></i>'.repeat(R.gim==='swarm'?0:Math.max(0,R.keys))}
