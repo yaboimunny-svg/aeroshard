@@ -1983,6 +1983,8 @@ const AB_={
 // a jelly ring: deep rim, colour, a white gleam on the top left
 function jring(q,x,y,rad,w,c,a=1){if(rad<1)return;q.globalAlpha=a*.55;q.strokeStyle=dim(c,.5);q.lineWidth=w*1.5;circ(q,x,y+w*.25,rad);q.stroke();q.globalAlpha=a;q.strokeStyle=c;q.lineWidth=w;circ(q,x,y,rad);q.stroke();
  q.strokeStyle=lite(c,.55);q.lineWidth=w*.45;circ(q,x,y,rad);q.stroke();q.strokeStyle='#ffffff';q.lineWidth=w*.3;q.beginPath();q.arc(x-w*.12,y-w*.12,rad,PI*1.05,PI*1.55);q.stroke()}
+// a soft glow, drawn once per colour and stamped, so no gradient is built each frame
+const sglow=(x,y,r,c,o='80')=>{const S=afs('gl'+c,(q,R0)=>{const l=q.createRadialGradient(0,0,0,0,0,R0);l.addColorStop(0,c);l.addColorStop(1,c+'00');q.fillStyle=l;q.fillRect(-R0,-R0,R0*2,R0*2)},64);stamp(S,x,y,r,parseInt(o,16)/255);g.globalAlpha=1};
 const stamp=(c,x,y,z,a=1,t=0)=>{if(z<.5||a<=.01)return;g.globalAlpha=Math.min(1,a);if(t){g.save();g.translate(x,y);g.rotate(t);g.drawImage(c,-z,-z,z*2,z*2);g.restore()}else g.drawImage(c,x-z,y-z,z*2,z*2)};
 function afx(f,x,y,t,o){if(R.pt.length>200)return null;const p={k:'a',f,x,y,t,m:t};if(o)Object.assign(p,o);R.pt.push(p);return p}
 // jelly droplets that fly out and shrink
@@ -2022,7 +2024,7 @@ function afxB(p,x,y,u,r){const e=1-u,f=p.f;
   const d=r*(.95+e*.35),a=p.a;g.lineCap='round';for(const[w,c,o]of[[r*.2,'#7a4a1e',.5],[r*.12,'#e0a46a',.95],[r*.05,'#fff0dc',1]]){g.globalAlpha=u*o;g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const off of[-.5,.5]){g.moveTo(x+Math.cos(a+off)*d,y+Math.sin(a+off)*d);g.lineTo(x+Math.cos(a+off*.4)*(d+r*.32),y+Math.sin(a+off*.4)*(d+r*.32))}g.stroke()}}
  else if(f==='qring'){jring(g,x,y,r*(.6+e*1.1),r*.14*u+1,'#c4854c',u)}
  else if(f==='arc'){// the tile's outline crackles with jelly lightning; on a break a bolt badge pops up inside it
-  const a=Math.min(1,u*3),R1=r*1.04,N=40,sd=Math.floor(T*24)+(p.a||0)*97,V=[[0,-R1],[R1,0],[0,R1],[-R1,0]],P=[];glow(g,x,y,r*1.45,'#58b9ff',p.full?'78':'44');
+  const a=Math.min(1,u*3),R1=r*1.04,N=32,sd=Math.floor(T*24)+(p.a||0)*97,V=[[0,-R1],[R1,0],[0,R1],[-R1,0]],P=[];sglow(x,y,r*1.45,'#58b9ff',p.full?'78':'44');
   for(let i=0;i<N;i++){const k=i/N*4,s0=k|0,f0=k-s0,A=V[s0],B=V[(s0+1)%4],j=(i%2?1:-1)*r*(.04+.08*Math.abs(Math.sin(sd*12.9898+i*78.233)*43758.5453%1)),m=Math.SQRT1_2,nx=(A[0]+B[0])*m/R1,ny=(A[1]+B[1])*m/R1;P.push([x+A[0]+(B[0]-A[0])*f0+nx*j,y+A[1]+(B[1]-A[1])*f0+ny*j])}
   g.globalAlpha=a;g.lineJoin=g.lineCap='round';
   for(const[w,c]of[[r*.22,'#1d5fa8'],[r*.12,'#58b9ff'],[r*.05,'#f2fbff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();P.forEach(([px,py],i)=>g[i?'lineTo':'moveTo'](px,py));g.closePath();g.stroke()}
@@ -2032,24 +2034,24 @@ function afxB(p,x,y,u,r){const e=1-u,f=p.f;
   const rad=r*.62*(e<.25?ezB(e/.25):1);g.globalAlpha=u*.8;const l=g.createRadialGradient(x,y,0,x,y,rad);l.addColorStop(0,'#1a0630');l.addColorStop(.75,'#3b1268');l.addColorStop(1,'#c47bff00');g.fillStyle=l;circ(g,x,y,rad);g.fill();
   jring(g,x,y,rad,r*.12,'#c47bff',u);const n=p.full?4:2;for(let i=0;i<n;i++){const an=p.a+e*4+i*TAU/n;stamp(AB_.spark('#e2b8ff'),x+Math.cos(an)*rad,y+Math.sin(an)*rad,r*.26*(p.full?1:.75),u)}}
  else if(f==='sflash'){// the flash where a copy splits off
-  glow(g,x,y,r*1.8*(.6+.4*e),'#fff3b8',(Math.round(u*200)).toString(16).padStart(2,'0'));jring(g,x,y,r*(.4+e*1.2),r*.16*u+1,'#f5c542',u)}
+  sglow(x,y,r*1.8*(.6+.4*e),'#fff3b8',(Math.round(u*200)).toString(16).padStart(2,'0'));jring(g,x,y,r*(.4+e*1.2),r*.16*u+1,'#f5c542',u)}
  else if(f==='blades'){// three crescent blades spin out of the threat
   for(let i=0;i<3;i++){const an=p.a+i*TAU/3+e*5,d=r*(.35+e*.95),bx=x+Math.cos(an)*d,by=y+Math.sin(an)*d;stamp(AB_.blade(),bx,by,r*.42*(e<.2?ezB(e/.2):1),u*1.4,an+PI/2);stamp(AB_.spark('#ffd0dc'),bx+Math.cos(an)*r*.3,by+Math.sin(an)*r*.3,r*.16,u)}}
  g.globalAlpha=1}
 // marks that sit on a target while a shard chases it: Seeker's core beacon, Reaper's target mark
 function chaseMarks(r){if(R.demo)return;const seen=new Set;
  for(const p of R.sp){const q=p.ht;if(!q||R.t-(p.hT||0)>.3||seen.has(q))continue;seen.add(q);
-  if(p.type==='seeker'){if(q.dead)continue;const[x,y]=scr(q.x,q.y);glow(g,x,y,r*1.5,'#49dcc8','50');for(let i=0;i<3;i++){const k=(T*.85+i/3)%1;jring(g,x,y,r*(.7+k*1.7),r*.14*(1-k)+1,'#49dcc8',(1-k)*.95)}}
+  if(p.type==='seeker'){if(q.dead)continue;const[x,y]=scr(q.x,q.y);sglow(x,y,r*1.5,'#49dcc8','50');for(let i=0;i<3;i++){const k=(T*.85+i/3)%1;jring(g,x,y,r*(.7+k*1.7),r*.14*(1-k)+1,'#49dcc8',(1-k)*.95)}}
   else if(p.type==='reaper'){if(q.hp<=0||!R.gl.includes(q))continue;const[x,y]=scr(q.x,q.y),rad=r*(.95+.06*Math.sin(T*8)),a=T*1.4;jring(g,x,y,rad,r*.12,'#ff4f7b',.95);g.lineCap='round';
    for(const[w,c]of[[r*.2,'#7a0f2e'],[r*.12,'#ff4f7b'],[r*.05,'#ffe0e8']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<4;i++){const an=a+i*PI/2;g.moveTo(x+Math.cos(an)*rad*.72,y+Math.sin(an)*rad*.72);g.lineTo(x+Math.cos(an)*rad*1.26,y+Math.sin(an)*rad*1.26)}g.stroke()}}}
  g.globalAlpha=1}
 // Comet's heat: pink, then rose, then white-hot as its damage ramps up
-const cometC=p=>{const k=Math.min(1,Math.sqrt((p.rp||0)/4));return k<.5?mix('#ff77c2','#ffb4dc',k*2):mix('#ffb4dc','#fff0f8',(k-.5)*2)};
+const cometC=p=>{const k=Math.round(Math.min(1,Math.sqrt((p.rp||0)/4))*8)/8;return k<.5?mix('#ff77c2','#ffb4dc',k*2):mix('#ffb4dc','#fff0f8',(k-.5)*2)};
 // drawn with each shard: Ghost's afterimages, Drill's twisting sparkles, Comet's heat, a split copy's ghost ring
 function shardFx(p,x,y,z,dt){const t=p.tr;
  if(p.type==='wraith'&&p.ph>0){p.ph-=dt;const a=Math.min(1,p.ph/.2);for(const[k,o]of[[4,.42],[8,.26],[12,.14]]){const i=t.length-2-k;if(i<0)break;const[a1,b1]=scr(t[i],t[i+1]);g.save();g.translate(a1,b1);g.globalAlpha=o*a;shardArt(p.type,SP.wraith.g,p.a+PI/4,z*.95);g.restore()}g.globalAlpha=1}
  if(p.type==='borer'&&p.bt>0){p.bt-=dt;const a=Math.min(1,p.bt/.25),c=Math.cos(p.a),d=Math.sin(p.a),ux=(c-d)*Q,uy=(c+d)*Q;for(let i=0;i<5;i++){const an=T*13+i*TAU/5,o=Math.cos(an)*z*1.5,w=-i*z*.8;stamp(AB_.spark('#e2b8ff'),x+ux*w-uy*o,y+uy*w+ux*o,z*(.55-i*.06)*(.7+.3*Math.sin(an)),a*(1-i*.15))}g.globalAlpha=1}
- if(p.type==='comet'&&p.rp>0){const k=Math.min(1,Math.sqrt(p.rp/4));glow(g,x,y,z*(2.4+k*2),cometC(p),k>.5?'a0':'80')}
+ if(p.type==='comet'&&p.rp>0){const k=Math.min(1,Math.sqrt(p.rp/4));sglow(x,y,z*(2.4+k*2),cometC(p),k>.5?'a0':'80')}
  if(p.type==='splitter'&&p.life&&p.b0!==undefined){const e=clamp((R.t-p.b0)/.55,0,1);if(e<1){g.setLineDash([z*.35,z*.3]);g.lineDashOffset=T*30;jring(g,x,y,z*(3.4-e*1.6),z*.32,'#f5c542',1-e);g.setLineDash([])}g.globalAlpha=1}}
 // a hit that lands: the small version when the tile lives, the full one when it breaks
 function abHit(p,c,x,y,dead){const t=p.type;
