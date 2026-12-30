@@ -1988,7 +1988,7 @@ function afx(f,x,y,t,o){if(R.pt.length>200)return null;const p={k:'a',f,x,y,t,m:
 // jelly droplets that fly out and shrink
 function jdrops(x,y,c,n,v=4){if(pcap())return;for(let i=0;i<n;i++){const a=rnd(TAU),w=rnd(v*.5,v);afx('drop',x,y,rnd(.35,.55),{vx:Math.cos(a)*w,vy:Math.sin(a)*w,c,z:rnd(.1,.2)})}}
 // where a HUD piece sits on the canvas
-function hudAt(id){const e=$(id),cr=cv.getBoundingClientRect();if(!e||!cr.width)return[W/2,40];const b=e.getBoundingClientRect();return[(b.left+b.width/2-cr.left)*W/cr.width,(b.top+b.height/2-cr.top)*H/cr.height]}
+function hudAt(id){const e=$(id),cr=cv.getBoundingClientRect();if(!e||!cr.width)return[W/2,40];const b=e.getBoundingClientRect(),sx=b.left+b.width/2,sy=b.top+b.height/2;return ROT?[(sy-cr.top)*W/cr.height,(cr.right-sx)*H/cr.width]:[(sx-cr.left)*W/cr.width,(sy-cr.top)*H/cr.height]}
 function hudPop(id){const e=$(id);if(e&&!calm&&e.animate)e.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})}
 const tileCol=c=>c.k==='stone'?look().t[c.v]:(KD[c.k]&&KD[c.k].c)||'#9ad7ff';
 // something with a screen path (coins, battery orbs): pops out, then curves into its HUD piece
