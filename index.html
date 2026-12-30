@@ -2825,6 +2825,7 @@ const impH=k=>k===13?12:k,impSet=k=>[pix('t',13),pix('t',14),pix('t',k===13?15:k
 function impIdle(){if(!V.imp)return true;const w=[...R.pw,10,13];if(E.phx&&!R.phxUsed)w.push(11);for(const n in PIX)if(n[0]==='h'&&!w.some(k=>impH(k)===parseInt(n.slice(1)))||n[0]==='b'&&!R.boss)delete PIX[n];w.forEach(impSet);return true}
 // impact frames use every pixel of the screen; the rest of the game draws at up to 2 per point
 const baseD=()=>Math.min(window.devicePixelRatio||1,2),setD=d=>{if(D===d)return;D=d;cv.width=W*D;cv.height=H*D};
+window.__num=()=>{for(let i=0;i<6;i++)text(rnd(-3,3),rnd(-3,3),String(10+i*37),i%2?'#ffef9e':'#ffffffcc',i%2?1.35:.72)};window.__imp=k=>{V.imp=true;impT=-9;const c=R.sp[0]||{x:0,y:0};return impact(k,c.x,c.y)};
 function impact(k,x,y){if(!V.imp||R.demo||T-impT<(k<10?1.2:6)&&T>=impT)return 0;impT=T;snap();R.melt=0;
  R.imp={k,x,y,t:-WIND_UP,sd:rnd(1e3)};R.freeze=Math.max(R.freeze,WIND_UP+IMP);R.punch=.55;sfx.sting(WIND_UP,IMP);duck(WIND_UP+IMP);return WIND_UP+IMP}
 function impFrame(dt){const m=R.imp;m.t+=dt;if(m.t>=IMP){snap();R.melt=.3;R.ease=.45;R.imp=null;setD(baseD());return}
@@ -3226,7 +3227,7 @@ setInterval(()=>{if(mode==='play')save()},5000);
 let last=0;
 /* plainBg: a device that can't hold 24 frames a second keeps the still backdrop */
 let plainBg=false,slowMs=16;
-function frame(t){requestAnimationFrame(frame);if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0);last=t;if(!R||!R.grid)return;
+function frame(t){requestAnimationFrame(frame);if(/testimp/.test(location.search)&&mode==='play'&&R&&!R.demo){const q=+(/testimp=(\d+)/.exec(location.search)||[0,10])[1];window.__f=window.__f||{};if(R.t>2&&R.t<3.3&&R.t-(__f.nt||0)>.45){__f.nt=R.t;__num()}if(R.t>3.5&&R.t<12&&!R.imp&&R.t-(__f.it||0)>.3){__f.it=R.t;__imp(q)}}if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0);last=t;if(!R||!R.grid)return;
  if(mode==='play'){keys(dt);if(TU)tutTick(dt);{let k=1;if(R.ease>0){R.ease-=dt;k=1-.75*clamp(R.ease/.45,0,1)}for(let i=R.gim==='fast'?2:1;i--&&mode==='play';)step(dt*k)}if(mode==='play')hud()}else if(R.demo)step(dt*.8);
  music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x')draw(dt)}
 screen0();home();
