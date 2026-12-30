@@ -36,7 +36,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 #bud{position:fixed;width:124px;height:124px;pointer-events:none;opacity:0;left:0;top:0}
 #budsay,#tbs{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;font:800 13px/1.2 var(--ui);color:var(--ink);background:var(--pa);border:1px solid var(--line);border-radius:12px;padding:5px 10px;box-shadow:0 3px 10px #0004,inset 0 1px 0 #fff8;z-index:5}
 #tbud{display:flex;align-items:center;gap:10px;margin:6px auto 10px;padding:4px 16px 4px 4px;border-radius:999px;background:radial-gradient(circle at 30% 25%,#ffffffb0,#ffffff26 45%,#ffffff12 70%),var(--pb);border:1px solid var(--line);box-shadow:inset 0 2px 6px #fff8,inset 0 -6px 14px #0002,0 4px 14px #0003;cursor:pointer;color:var(--ink);font:800 15px/1.1 var(--ui);text-align:left}
-#tbud canvas{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff70,#ffffff10 60%)}
+#tbw{flex:none;display:block;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff70,#ffffff10 60%)}#tbc{display:block;width:100%;height:100%}
 #tbud small{display:block;font:700 12px/1.2 var(--ui);opacity:.75}
 #combo{position:fixed;right:16px;top:104px;text-align:right;pointer-events:none;font:800 44px/.8 var(--ui);color:var(--hot);text-shadow:0 3px 0 #5a1c25,0 0 18px #000;transition:opacity .2s;opacity:0}
 #combo small{text-shadow:0 1px 4px #000;display:block;font:800 15px/1.5 var(--ui);color:var(--ink)}#combo i{display:block;height:4px;border-radius:2px;background:var(--hot);transform-origin:100% 0;margin-top:3px}
@@ -171,7 +171,7 @@ html,body{background:var(--bg)}
 .ph #toast{bottom:calc(10px + var(--ib));left:calc(118px + var(--il));right:calc(118px + var(--ir));padding:7px 14px;font-size:15px}
 .ph .scr{padding:calc(12px + var(--it)) calc(16px + var(--ir)) calc(14px + var(--ib)) calc(16px + var(--il))}.ph #shop{padding-bottom:0}.ph #det{padding-bottom:calc(10px + var(--ib))!important}
 .touch:not(.ph) #abs{padding-bottom:calc(16px + var(--ib))}.touch:not(.ph) #dms{bottom:calc(100px + var(--ib))}.ph .hd{margin-bottom:8px}.ph .hd h2{font-size:27px}
-.ph #title .in{gap:8px}.ph #title h1{font-size:calc(var(--h)*.155)}.ph #title p{font-size:15px;line-height:1.3;max-width:42em}.ph #title p.rec{font-size:14px!important}
+.ph #title{overflow:hidden}.ph #title .in{gap:8px}.ph #tbud{margin:0 auto;padding:2px 14px 2px 2px}.ph #tbw{width:88px;height:88px}.ph #title h1{font-size:calc(var(--h)*.155)}.ph #title p{font-size:15px;line-height:1.3;max-width:42em}.ph #title p.rec{font-size:14px!important}
 .ph .row{gap:8px}.ph .b{min-height:44px;padding:6px 12px}.ph .row .b.go{min-height:46px;font-size:20px}
 .ph #title .tri .b.go{flex:1 1 40%;max-width:none}.ph #title .tri #bCont{flex:1 1 40%;max-width:none;font-size:16px}.ph .lnk{min-height:36px}
 .ph #cards{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:9px}
@@ -312,7 +312,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
   <h1>Aeroshard</h1>
   <p>Your shards bounce, the tiles pop. Break every power core before your battery dies, and go deeper.</p>
   <div id="zs"></div>
-  <button id="tbud" aria-label="Switch your combo buddy"><canvas id="tbc"></canvas><span><span id="tbn"></span><small>Your buddy. Tap to switch</small></span></button><div id="tbs" aria-hidden="true"></div>
+  <button id="tbud" aria-label="Switch your combo buddy"><span id="tbw"><canvas id="tbc"></canvas></span><span><span id="tbn"></span><small>Your buddy. Tap to switch</small></span></button><div id="tbs" aria-hidden="true"></div>
   <div class="row tri"><button class="b go" id="bGo">Dive</button><button class="b" id="bCont" hidden></button><button class="b" id="bShop">Control Panel</button><button class="b" id="bRel">Cards</button><button class="b" id="bTut">Tutorial</button><button class="b" id="bHelp">Guide</button></div>
   <p class="rec" id="rec"></p>
   <div class="row"><button class="lnk" id="bMus2"></button><button class="lnk" id="bWipe">Restart</button></div>
@@ -338,7 +338,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 <script>
 {
 // touch: finger is the main pointer. ph: phone sized, always played sideways. rot: held upright, so the page is turned.
-const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent);let ROT=false,PH=false;
+const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent)||/[?&]phone\b/.test(location.search);let ROT=false,PH=false;
 const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
 function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);
@@ -1498,7 +1498,7 @@ function budPaint(g,S,q,lk,dt,o){const M=bud3()[lk.k],mo=!calm,S3=BS[lk.k]&&BS[l
  let u=B.yw/.27+(E3F-1)/2,i=Math.min(E3F-2,Math.max(0,Math.floor(u))),f=u-i,two=S3.f[i]&&S3.f[i+1],A=two?S3.f[i]:S3.f[E3F>>1],Z=two?S3.f[i+1]:null,Y=two?B.yw:0;
  // a real turn: step through the baked views all the way round, blending each into the next
  if(spin){const v=a/(TAU/NSP);i=Math.floor(v)%NSP;f=v-Math.floor(v);A=SP.f[i];Z=SP.f[(i+1)%NSP];two=1;Y=a}
- g.save();g.translate(S/2,S/2+4*q/19-(mo?Math.sin(o.t*2.2)*2*q/19+Math.sin(o.tw*PI)*q*.25:0));
+ g.save();g.translate(S/2,S/2+(o.oy??4*q/19)-(mo?Math.sin(o.t*2.2)*2*q/19+Math.sin(o.tw*PI)*q*.25:0));
  if(o.L>1&&!dz){g.globalCompositeOperation='lighter';glow(g,0,0,q*(o.L===3?1.6:1.3),lk.c,o.L===3?'70':'48');g.globalCompositeOperation='source-over'}
  if(dz&&mo)g.rotate(Math.sin(o.t*14)*.2);const sx=1;
  if(A){g.drawImage(A,-G,-G,2*G,2*G);if(two&&Z&&f>.03){g.globalAlpha=f;g.drawImage(Z,-G,-G,2*G,2*G);g.globalAlpha=1}}
@@ -1511,10 +1511,13 @@ function budPaint(g,S,q,lk,dt,o){const M=bud3()[lk.k],mo=!calm,S3=BS[lk.k]&&BS[l
 // the home screen bubble: your buddy floats in its own glass bubble; tap it to switch
 const TB={t:0,tw:0,yw:0,ch:null,nt:8};
 function tbud(dt){const cv3=$('tbc');if(!cv3||$('title').hidden)return;const B=TB;B.t+=dt;B.tw=Math.max(0,B.tw-dt*1.5);B.st=Math.max(0,(B.st||0)-dt);B.nt-=dt;if(B.nt<=0){B.nt=14+rnd(10);if(!B.ch){const l=pick(BUDT[budL().k].h);B.ch={s:l,n:0,t:0,h:1.6+l.length/30}}}
- const dp=Math.min(2,devicePixelRatio||1),S=150;if(cv3.width!==S*dp){cv3.width=cv3.height=S*dp}const g=cv3.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
- budPaint(g,S,56,budL(),dt,{L:1,dz:false,st:B.st>0,tw:calm?0:B.tw,yw:calm?0:Math.sin(B.t*.9)*.2,t:B.t,B});if(!B.tw)budIdle(3);
+ B.fz=(B.fz||0)-dt;if(B.fz<=0){B.fz=.5;tfit()}
+ const dp=Math.min(2,devicePixelRatio||1),w=cv3.clientWidth||150,h=cv3.clientHeight||w,S=Math.min(w,h),bw=Math.round(w*dp),bh=Math.round(h*dp);if(cv3.width!==bw||cv3.height!==bh){cv3.width=bw;cv3.height=bh}const g=cv3.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);g.translate((w-S)/2,(h-S)/2);
+ budPaint(g,S,S*.37,budL(),dt,{L:1,dz:false,oy:0,st:B.st>0,tw:calm?0:B.tw,yw:calm?0:Math.sin(B.t*.9)*.2,t:B.t,B});if(!B.tw)budIdle(3);
  const r=cv3.getBoundingClientRect();budBubble($('tbs'),B,dt,r.left+12,r.top-6)}
 function budIdle(ms){const c=budL();for(const b of[c,...BUDS.filter(x=>x!==c)]){if(!b.got())continue;const k=b.k;if(!(BS[k]&&BS[k].n>=E3F)){budBake(k,ms);return}if(!(BSP[k]&&BSP[k].n>=NSP)){budSpin(k,ms);return}}}
+// phones: the home page always fits one screen, so if it would scroll, shrink it to fit
+function tfit(){const T=$('title'),I=T&&T.firstElementChild;if(!I)return;I.style.zoom='';if(!PH||T.hidden)return;const c=getComputedStyle(T),av=T.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),hh=I.offsetHeight;if(hh>av+1)I.style.zoom=Math.max(.6,av/hh).toFixed(3)}
 function tbPick(){audio();const o=BUDS.filter(b=>b.got()),i=o.indexOf(budL());V.bud=o[(i+1)%o.length].k;sfx.ui();TB.tw=1;TB.st=.8;const l=pick(BUDT[V.bud].h);TB.ch={s:l,n:0,t:0,h:1.6+l.length/30};tbName();opts();save()}
 function tbName(){if($('tbn'))$('tbn').textContent=budL().n}
 function twk(g,x,y,r){g.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.35:r,a=i*PI/4;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
