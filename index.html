@@ -75,6 +75,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 @keyframes rise{from{transform:translateY(26px);opacity:0}}
 .card .ic{grid-row:span 2;width:52px;height:52px;display:grid;place-items:center;background:#ffb27a;color:#3b111b;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .card b{font:700 27px/1 var(--disp)}.card span{font-weight:500;font-size:16px;line-height:1.3;color:#f0d3c6;align-self:start}
+.card .mw{grid-column:1/-1;justify-self:stretch;font:700 13px/1.25 var(--ui);font-style:normal;color:#fff;background:#b8304a;border-radius:8px;padding:5px 8px;margin-top:6px;text-align:center;text-shadow:none}
 
 @media(min-width:660px){#cards{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}.card{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:230px;align-content:center}.card .ic{grid-row:auto;width:74px;height:74px;font-size:22px}}
 .card small{font:800 14px/1 var(--ui);color:#a6e3da;display:block;margin-bottom:3px}
@@ -886,7 +887,14 @@ function newRun(start,demo){
  if(L('blast'))addS('blast');if(L('arc'))addS('arc');if(L('borer'))addS('borer');for(let i=0;i<L('sol');i++)addS('sol');
  if(demo){addS('maul');addS('arc');addS('ember')}
  calc()}
-function addS(type){if(R.m.one){const f=R.sp[0];f.pow+=SP[type].d*1.5/SP[f.type].d;SP[type].tr.forEach(t=>f.tr2.add(t));return}if(R.sp.length>=26){R.ad.dmg+=.06;return}R.sp.push({type,x:R.sx||0,y:R.sy||0,a:rnd(TAU),tr:[],lock:0,slow:0,boost:0,idle:0,last:null,gl:null,spin:0})}
+// at the shard limit, shards of one type merge into a super shard with their damage and speed added up; only like merges with like
+const SCAP=26,lasting=()=>R.sp.filter(p=>!p.life);
+function superS(g,extra){const f=g[0];let n=extra,pw=extra;for(const p of g){n+=p.n||1;pw+=p.pow||1}for(const p of g.slice(1))if(p.gl){p.gl.on=null;p.gl=null}const gone=new Set(g.slice(1));R.sp=R.sp.filter(p=>!gone.has(p));f.n=n;f.pow=pw;f.vs=n;if(!R.demo){ring(f.x,f.y,1.8,SP[f.type].g);burst(f.x,f.y,SP[f.type].g,7)}return f}
+function addS(type){if(R.m.one){const f=R.sp[0];f.pow+=SP[type].d*1.5/SP[f.type].d;SP[type].tr.forEach(t=>f.tr2.add(t));return}const P=lasting();if(P.length>=SCAP){const g=P.filter(p=>p.type===type);if(g.length){superS(g,1);return}const c={};for(const p of P)c[p.type]=(c[p.type]||0)+1;const big=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];if(!big||c[big]<2){R.ad.dmg+=.06;return}superS(P.filter(p=>p.type===big),0)}R.sp.push({type,x:R.sx||0,y:R.sy||0,a:rnd(TAU),tr:[],lock:0,slow:0,boost:0,idle:0,last:null,gl:null,spin:0})}
+// which shards a card would add, and the line that warns before a pick merges them
+const SPN={};for(const k in SP)SPN[SP[k].n]=k;
+function adds(r){const P=lasting();if(r.n==='Hall of mirrors')return P.map(p=>p.type);if(r.n==='Locust year')return[...P,...P].map(p=>p.type);if(r.n==='Constellation')return['sol','sol'];const m=/^Add an? (\w+)/.exec(r.x);return m&&SPN[m[1]]?[SPN[m[1]]]:[]}
+function mergeWarn(r){if(!R||R.demo||R.m.one)return'';const a=adds(r);if(!a.length)return'';const c={},w={};for(const p of lasting()){c[p.type]=(c[p.type]||0)+1;w[p.type]=(w[p.type]||0)+(p.n||1)}const hit=new Map;for(const t of a){const tot=Object.values(c).reduce((x,y)=>x+y,0);if(tot>=SCAP){if(c[t]){w[t]++;c[t]=1;hit.set(t,w[t]);continue}const big=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];if(big&&c[big]>1){c[big]=1;hit.set(big,w[big])}else continue}c[t]=(c[t]||0)+1;w[t]=(w[t]||0)+1}if(!hit.size)return'';const pl=k=>SP[k].n+(SP[k].n.endsWith('s')?'es':'s');if(hit.size===1){const[k,n]=[...hit][0];return`<em class="mw">Shard limit: your ${n} ${pl(k)} merge into one super ${SP[k].n}.</em>`}return`<em class="mw">Shard limit: shards of the same type merge into super shards (${[...hit.keys()].map(k=>SP[k].n).join(', ')}).</em>`}
 function build(){glitch();
  const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);R.phase='play';R.q=[];R.gl=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=R.hot=0;if(R.combo)R.ct=E.win;R.dirty=true;R.over=R.lance=0;
  R.rb=[];R.rc={};R.fo=V.seen.fort?rnd(8,14):6;if(gk==='bonus'||gk==='swarm')R.gt=R.fo=1e9;
@@ -1012,7 +1020,7 @@ const keep=()=>{Object.assign(V.run,{light:R.light,rr:R.rr,sv:R.sv});save()},onw
 function stock(){hand=[];for(let i=0;i<4;i++){const r=roll(i===3?2:0);if(r)hand.push(r)}const w=hand.sort((a,b)=>a.t-b.t).map(r=>({id:r.id,s:0}));hand=[];return w}
 function stall(){calc();V.seen.g_shop=1;if(!R.sv)R.sv={w:stock(),f:0,n:0};keep();show('stall');const v=R.sv,re=price(80*(v.n+1)),ch=price(70);
  $('ssub').textContent=v.f?'Spend credits on anything else you like.':'Take one card for free. After that, everything costs credits.';$('sgold').textContent=`${fmt(V.gold)} credits`;$('sbat').textContent=`Battery ${Math.ceil(R.light)} / ${Math.round(R.max)}`;
- $('wares').innerHTML=v.w.map((o,i)=>{const r=CARD[o.id],p=price(PRICE[r.t]);return`<button class="card t${r.t} ${o.s?'sold':v.f&&V.gold<p?'poor':''}" id="wr${i}" ${o.s?'disabled':''}>${cardIn(r)}<i>${o.s?'Taken':v.f?fmt(p)+' credits':`<s>${fmt(p)}</s>Free`}</i></button>`}).join('');v.w.forEach((o,i)=>$('wr'+i).onclick=()=>ware(i));
+ $('wares').innerHTML=v.w.map((o,i)=>{const r=CARD[o.id],p=price(PRICE[r.t]);return`<button class="card t${r.t} ${o.s?'sold':v.f&&V.gold<p?'poor':''}" id="wr${i}" ${o.s?'disabled':''}>${cardIn(r)}${o.s?'':mergeWarn(r)}<i>${o.s?'Taken':v.f?fmt(p)+' credits':`<s>${fmt(p)}</s>Free`}</i></button>`}).join('');v.w.forEach((o,i)=>$('wr'+i).onclick=()=>ware(i));
  const full=R.light>=R.max-.5;$('bChg').textContent=full?'Battery is full':`Fill battery: ${fmt(ch)}`;$('bChg').disabled=full||V.gold<ch;$('bChg').onclick=()=>{V.gold-=ch;R.light=R.max;sfx.buy();stall()};
  $('bStk').textContent=`New cards: ${fmt(re)}`;$('bStk').disabled=V.gold<re;$('bStk').onclick=()=>{V.gold-=re;v.n++;v.w=stock();sfx.ui();stall()}}
 function ware(i){const v=R.sv,o=v&&v.w&&v.w[i];if(!o||o.s||mode!=='stall')return;const r=CARD[o.id],p=price(PRICE[r.t]);if(v.f){if(V.gold<p)return sfx.clink();V.gold-=p}v.f=1;o.s=1;apply(r.id);V.seen['r_'+r.id]=1;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
@@ -1200,7 +1208,7 @@ function think(p,dt){
 // a Smart shard keeps to its own targets while the rest follow the lure
 function moveS(p,dt){
  const sp=SP[p.type],own1=p.type==='smart',sm=has(p,'smart')&&!R.demo&&R.phase==='play'&&(own1||!R.beacon)&&think(p,dt),b=own1&&sm?null:lure();p.lock-=dt;p.slow=Math.max(0,p.slow-dt);p.boost=Math.max(0,p.boost-dt);p.idle+=dt;p.spin+=dt;const da0=p.dash>0,sx0=p.x,sy0=p.y;if(da0)p.dash-=dt;
- let v=sp.v*E.spd*(R.over>0?1.9:1)*(R.stop>0?1.8:1)*(1+(p.rp||0)*.4)*(p.boost>0?1.6:1)*(p.slow>0?.5:1)*(p.gl?.35:1);v=da0?Math.max(38,Math.min(v*2,46)):Math.min(v,26);
+ let v=sp.v*(p.vs||1)*E.spd*(R.over>0?1.9:1)*(R.stop>0?1.8:1)*(1+(p.rp||0)*.4)*(p.boost>0?1.6:1)*(p.slow>0?.5:1)*(p.gl?.35:1);v=da0?Math.max(38,Math.min(v*2,46)):Math.min(v,26);
  let tx,ty,tr=0;if(b){tx=b.x;ty=b.y;tr=7.5*E.turn*(R.lance>0?2:1)}
  else if((has(p,'hunt')||R.gim==='swarm')&&R.gl.length){let bd=1e9;for(const e of R.gl){const d=(e.x-p.x)**2+(e.y-p.y)**2;if(d<bd){bd=d;tx=e.x;ty=e.y}}tr=9}
  else if(sm){tx=p.tg.x;ty=p.tg.y;tr=6}
@@ -1763,13 +1771,14 @@ function draw(dt){
  if(R.beacon&&R.gim==='mirror'){const[x,y]=scr(R.beacon.x,R.beacon.y);g.strokeStyle=Z.lt?'#0a3350':'#ffffff';g.globalAlpha=.55;g.lineWidth=2;dia(g,16,x,y);g.stroke();const[a,b]=scr(-R.beacon.x,-R.beacon.y);g.setLineDash([4,8]);g.globalAlpha=.3;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke();g.setLineDash([]);g.globalAlpha=1}
  if(R.beacon){const m=lure(),[x,y]=scr(m.x,m.y);g.strokeStyle='#ffe3c0';g.lineWidth=2.5;for(let i=0;i<2;i++){const u=1-((T*1.4+i/2)%1);g.globalAlpha=1-u*.9;dia(g,14+u*36,x,y);g.stroke()}g.globalAlpha=1}
  // shards of light
- shBake=0;for(const p of R.sp){const sp=SP[p.type],t=p.tr,z=s*(sp.z||.23)*(p.pow?1.5:1)*(s<34?1.2:1);g.lineCap='round';
+ shBake=0;for(const p of R.sp){const sp=SP[p.type],t=p.tr,z=s*(sp.z||.23)*(p.n>1?1.3+Math.min(.5,p.n*.03):p.pow?1.5:1)*(s<34?1.2:1);g.lineCap='round';
   for(let i=2;i<t.length;i+=2){const a=scr(t[i-2],t[i-1]),b=scr(t[i],t[i+1]),u=i/t.length;g.strokeStyle=R.lance>0?'#a8ff5a':Z.lt&&!gx?mix(sp.g,'#08283d',.25):gx?`hsl(${190+((T*90+i*9)%140)} 100% 72%)`:sp.g;g.globalAlpha=u*(gx?.9:.6);g.lineWidth=z*u*1.1;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.globalAlpha=1;
   const[x,y]=scr(p.x,p.y);g.save();g.translate(x,y);g.rotate(p.a+PI/4);
   if(p.type==='sol')glow(g,0,0,z*3,'#ffd23d','c0');if(p.life&&p.life<2)g.globalAlpha=.35+.35*Math.sin(T*20);
   const ga=g.globalAlpha;g.rotate(-p.a-PI/4);shardArt(p.type,p.slow>0?'#a8dcff':sp.g,p.a+PI/4,z*.95);
   g.globalAlpha=ga;g.rotate(p.a+PI/4);
-  if(R.over>0||p.boost>0){g.strokeStyle='#fff';g.lineWidth=1.5;g.globalAlpha=.6;g.beginPath();g.arc(0,0,z*2,-.8,.8);g.stroke()}g.restore()}
+  if(R.over>0||p.boost>0){g.strokeStyle='#fff';g.lineWidth=1.5;g.globalAlpha=.6;g.beginPath();g.arc(0,0,z*2,-.8,.8);g.stroke()}g.restore();
+   if(p.n>1){const f=Math.max(12,Math.round(z*.85));g.font=`800 ${f}px "M PLUS Rounded 1c","Varela Round",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle='#04101c';g.strokeText('×'+p.n,x+z*1.1,y-z*1.1);g.fillStyle='#fff';g.fillText('×'+p.n,x+z*1.1,y-z*1.1)}}
  for(const p of R.sp)if(p.tg&&p.th>0&&R.phase==='play'&&(!R.beacon||p.type==='smart')&&!R.demo&&has(p,'smart')){const[x,y]=scr(p.tg.x,p.tg.y),q=r*(.78+.08*Math.sin(T*6));g.lineCap='round';for(const[c,w]of[[Z.lt?'#06331f':'#00000099',5],['#4dffa8',2.4]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){g.moveTo(x+a*q,y+b*q*.55);g.lineTo(x+a*q,y+b*q);g.lineTo(x+a*q*.55,y+b*q)}g.stroke()}}
  for(const q of R.rb||[])ghost(q,r);
  for(const e of R.gl)if(e.k==='fort')dome(e);
@@ -2239,7 +2248,7 @@ function moveOn(){if(drafts())return openDraft('Depth '+R.depth+' is behind you.
 function openDraft(sub){calc();hand=[];const n=E.multi?2:L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:boss?3:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Spark bloom'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every second depth, and it lasts the whole dive. ${TAP} one.`}
  const hi=Math.max(...hand.map(r=>r.t));R.pity=hi>4?0:R.pity+1;if(hi>5)sfx.galaxy();else if(hi>4)sfx.legend();hand.forEach((r,i)=>sfx.card(i,r.t));const D=$('draft');D.classList.toggle('gal',hi===6);D.classList.toggle('drk',hi===7);
  if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Both cards are yours. Tap to take them.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
- show('draft');$('dsub').textContent=sub;$('dsub').dataset.s=sub;$('cards').style.setProperty('--n',n);$('cards').innerHTML=hand.map((r,i)=>`<button class="card t${r.t}" id="card${i}" style="animation-delay:${i*.07}s">${cardIn(r)}</button>`).join('');hand.forEach((r,i)=>$('card'+i).onclick=()=>take(i));
+ show('draft');$('dsub').textContent=sub;$('dsub').dataset.s=sub;$('cards').style.setProperty('--n',n);$('cards').innerHTML=hand.map((r,i)=>`<button class="card t${r.t}" id="card${i}" style="animation-delay:${i*.07}s">${cardIn(r)}${mergeWarn(r)}</button>`).join('');hand.forEach((r,i)=>$('card'+i).onclick=()=>take(i));
  $('bRe').hidden=R.rr<1;$('bRe').textContent=`Reroll (${R.rr} left)`}
 $('bRe').onclick=()=>{if(R.rr<1)return;R.rr--;sfx.ui();openDraft($('dsub').dataset.s)};
 function take(i){const r=hand[i];if(!r||mode!=='draft')return;if(TU){hand=[];sfx.buy();return tutEnd(1)}const all=E.multi?hand:[r],p0=R.pw.length,b0=R.m.blitz;hand=[];for(const q of all){apply(q.id);V.seen['r_'+q.id]=1}R.star=false;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
