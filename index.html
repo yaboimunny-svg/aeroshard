@@ -33,7 +33,12 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 <canvas id="cv" aria-label="Game board"></canvas>
 
 <style>
-#combo{position:fixed;right:16px;top:104px;text-align:right;pointer-events:none;font:700 44px/.8 var(--disp);color:var(--hot);text-shadow:0 3px 0 #5a1c25,0 0 18px #000;transition:opacity .2s;opacity:0}
+#bud{position:fixed;width:64px;height:64px;pointer-events:none;opacity:0;left:0;top:0}
+#budsay,#tbs{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;font:800 13px/1.2 var(--ui);color:var(--ink);background:var(--pa);border:1px solid var(--line);border-radius:12px;padding:5px 10px;box-shadow:0 3px 10px #0004,inset 0 1px 0 #fff8;z-index:5}
+#tbud{display:flex;align-items:center;gap:10px;margin:6px auto 10px;padding:4px 16px 4px 4px;border-radius:999px;background:radial-gradient(circle at 30% 25%,#ffffffb0,#ffffff26 45%,#ffffff12 70%),var(--pb);border:1px solid var(--line);box-shadow:inset 0 2px 6px #fff8,inset 0 -6px 14px #0002,0 4px 14px #0003;cursor:pointer;color:var(--ink);font:800 15px/1.1 var(--ui);text-align:left}
+#tbud canvas{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff70,#ffffff10 60%)}
+#tbud small{display:block;font:700 12px/1.2 var(--ui);opacity:.75}
+#combo{position:fixed;right:16px;top:104px;text-align:right;pointer-events:none;font:800 44px/.8 var(--ui);color:var(--hot);text-shadow:0 3px 0 #5a1c25,0 0 18px #000;transition:opacity .2s;opacity:0}
 #combo small{text-shadow:0 1px 4px #000;display:block;font:800 15px/1.5 var(--ui);color:var(--ink)}#combo i{display:block;height:4px;border-radius:2px;background:var(--hot);transform-origin:100% 0;margin-top:3px}
 #toast{position:fixed;left:16px;right:16px;bottom:112px;margin:auto;max-width:430px;width:fit-content;text-align:center;padding:10px 18px;border-radius:6px;background:#2a101bee;box-shadow:0 0 0 1px var(--line),0 6px 20px #0008;pointer-events:none;opacity:0;transition:opacity .3s}
 #ban{position:fixed;inset:max(112px,15%) 12px auto;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s;text-shadow:0 3px 0 #000,0 0 30px #000,0 0 12px #000}#ban h2{font-size:clamp(42px,11vw,76px)}#ban p{font-size:19px;font-weight:700}
@@ -49,7 +54,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
   <div id="lb"><b id="ln">Battery</b><div id="lf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="lt"></b></div>
   <div id="gs"></div>
 </div>
-<div id="combo" aria-hidden="true"></div>
+<div id="combo" aria-hidden="true"></div><div id="budsay" aria-hidden="true"></div><canvas id="bud" aria-hidden="true"></canvas>
 <div id="ban"></div>
 <div id="toast" role="status"></div>
 <div id="say" role="status"></div>
@@ -75,6 +80,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 @keyframes rise{from{transform:translateY(26px);opacity:0}}
 .card .ic{grid-row:span 2;width:52px;height:52px;display:grid;place-items:center;background:#ffb27a;color:#3b111b;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .card b{font:700 27px/1 var(--disp)}.card span{font-weight:500;font-size:16px;line-height:1.3;color:#f0d3c6;align-self:start}
+.card .mw{grid-column:1/-1;justify-self:stretch;font:700 13px/1.25 var(--ui);font-style:normal;color:#fff;background:#b8304a;border-radius:8px;padding:5px 8px;margin-top:6px;text-align:center;text-shadow:none}
 
 @media(min-width:660px){#cards{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}.card{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:230px;align-content:center}.card .ic{grid-row:auto;width:74px;height:74px;font-size:22px}}
 .card small{font:800 14px/1 var(--ui);color:#a6e3da;display:block;margin-bottom:3px}
@@ -304,6 +310,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
   <h1>Aeroshard</h1>
   <p>Your shards bounce, the tiles pop. Break every power core before your battery dies, and go deeper.</p>
   <div id="zs"></div>
+  <button id="tbud" aria-label="Switch your combo buddy"><canvas id="tbc"></canvas><span><span id="tbn"></span><small>Your buddy. Tap to switch</small></span></button><div id="tbs" aria-hidden="true"></div>
   <div class="row tri"><button class="b go" id="bGo">Dive</button><button class="b" id="bCont" hidden></button><button class="b" id="bShop">Control Panel</button><button class="b" id="bRel">Cards</button><button class="b" id="bTut">Tutorial</button><button class="b" id="bHelp">Guide</button></div>
   <p class="rec" id="rec"></p>
   <div class="row"><button class="lnk" id="bMus2"></button><button class="lnk" id="bWipe">Restart</button></div>
@@ -313,7 +320,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 <section id="wipe" class="scr dim" hidden><div class="in"><div class="hd"><h2>Restart from zero?</h2><p>This erases your credits, upgrades, cards, records and any dive in progress. It can’t be undone.</p></div><div class="row two"><button class="b" id="bWno">Cancel</button><button class="b bad" id="bWyes">Yes, restart</button></div></div></section>
 <section id="draft" class="scr dim" hidden><div class="in"><div class="hd"><h2>Pick a card</h2><p id="dsub"></p></div><div id="cards"></div><div class="row" style="margin-top:14px"><button class="lnk" id="bRe"></button></div></div></section>
 <section id="shop" class="scr dim" hidden><div class="in"><div class="hd" style="margin-bottom:6px"><h2>Control Panel</h2></div><div class="purse" id="purse"></div><div id="tree"></div><div id="det"></div></div></section>
-<section id="pause" class="scr dim" hidden><div class="in"><div class="hd"><h2>Paused</h2><p id="psub"></p></div><div id="pr"></div><div class="row"><button class="b go" id="bRes">Resume</button><button class="b" id="bMute"></button><button class="b" id="bMus"></button><button class="b" id="bShake"></button><button class="b" id="bImp"></button><button class="b" id="bEnd">End dive</button></div></div></section>
+<section id="pause" class="scr dim" hidden><div class="in"><div class="hd"><h2>Paused</h2><p id="psub"></p></div><div id="pr"></div><div class="row"><button class="b go" id="bRes">Resume</button><button class="b" id="bMute"></button><button class="b" id="bMus"></button><button class="b" id="bShake"></button><button class="b" id="bImp"></button><button class="b" id="bBud"></button><button class="b" id="bEnd">End dive</button></div></div></section>
 <section id="over" class="scr dim" hidden><div class="in"><div class="hd"><h2 id="oh"></h2><p id="op"></p></div><div id="st"></div><div class="row"><button class="b go" id="bAgain">Dive again</button><button class="b" id="bShop2">Control Panel</button><button class="b" id="bHome">Title</button></div></div></section>
 <section id="reliq" class="scr dim" hidden><div class="in"><div class="hd"><h2>Card collection</h2><p id="rqs"></p></div><div id="tabs"></div><div id="rq"></div><div class="row"><button class="b go" id="bRqB">Back</button></div></div></section>
 <section id="gin" class="scr dim" hidden><div class="in"><div class="hd"><small id="gk"></small><h2 id="gn"></h2><p id="gp"></p><p id="gx"></p></div><div class="row"><button class="b go" id="bGin">Enter</button></div></div></section>
@@ -669,7 +676,7 @@ const afford=n=>openN(n)&&L(n.id)<n.max&&(n.st?V.stones:V.gold)>=cost(n);
    clear, key, slay: battery for a cleared depth, a core, a Guardian. phase, charger: shares of a full battery. boss: how much of the
    tile growth a Guardian feels. heat: seconds past the grace period that double the drain. pay, payUp: credits per tile and per depth.
    rich: credits earned in one dive that halve what comes after */
-const BAL={hp:4.8,grow:1.06,late:60,drain:1.9,climb:.09,feed:.35,cards:.4,clear:3,key:2,slay:20,phase:.2,charger:.07,boss:.65,heat:40,pay:.16,payUp:1.01,rich:5000};
+const BAL={hp:4.8,grow:1.06,late:60,drain:1.9,climb:.09,feed:.35,cards:.4,clear:3,key:2,slay:20,phase:.2,fight:60,charger:.07,boss:.65,heat:40,pay:.16,payUp:1.01,rich:5000};
 const TI=[{n:'Sunlight',p:25},{n:'Leaf',p:22},{n:'Aqua',p:19},{n:'Candy',p:14},{n:'Morpho',p:10},{n:'Aero',p:6},{n:'Utopia',p:3},{n:'Dark Matter',p:1}];
 // rare finds are scarce at depth 1 and climb to the TI odds by depth 30: P0 is where each tier starts, lateAt how far along the climb a depth is
 // deepP: Morpho (4) and Dark Matter (7) are all but impossible before depth 20, then ease in over eight depths
@@ -859,7 +866,7 @@ const u=group(),b=u===5?.5:1;tone(f*.55*b,.075,'sine',.3,f*2.5*b);noise(.018,320
   else if(k==='charger')[0,4,7].forEach((n,i)=>tone(f*2**(n/12),.22,'sine',.1,0,i*.06));
   else if(k==='cinder')tone(f*1.5,.4,'sine',.06,f*3)},
  strike(){noise(.03,3600,.16);tone(340,.08,'sine',.16,820);tone(2300,.1,'sine',.03)},
- talk(v){tone(330*2**(v/12)*(1+rnd(-.06,.06)),.045,v<0?'sawtooth':'square',v<0?.05:.035)},
+ talk(b){const f=330*2**(b.v/12)*(1+rnd(-.06,.06)),st=VOX[b.n];if(st&&VS[st])VS[st](f);else tone(f,.045,b.v<0?'sawtooth':'square',b.v<0?.05:.035)},
  clink(){tone(1500,.04,'square',.025)},
  boom(){const n=performance.now();if(n-lastBoom<40)return;lastBoom=n;if(group()<3){noise(.5,1300,.35,240,.8);tone(140,.3,'sine',.35,48);for(let i=0;i<4;i++)tone(300+rnd(500),.09,'sine',.05,1200,.08+i*.05);return}noise(.45,420,.5,70,.6);tone(110,.4,'sine',.4,32)},
  zap(){noise(.09,5200,.1,1800,2);tone(1400,.08,'sawtooth',.025,300)},
@@ -1061,7 +1068,14 @@ function newRun(start,demo){
  if(L('blast'))addS('blast');if(L('arc'))addS('arc');if(L('borer'))addS('borer');for(let i=0;i<L('sol');i++)addS('sol');
  if(demo){addS('maul');addS('arc');addS('ember')}
  calc()}
-function addS(type){if(R.m.one){const f=R.sp[0];f.pow+=SP[type].d*1.5/SP[f.type].d;SP[type].tr.forEach(t=>f.tr2.add(t));return}if(R.sp.length>=26){R.ad.dmg+=.06;return}R.sp.push({type,x:R.sx||0,y:R.sy||0,a:rnd(TAU),tr:[],lock:0,slow:0,boost:0,idle:0,last:null,gl:null,spin:0})}
+// at the shard limit, shards of one type merge into a super shard with their damage and speed added up; only like merges with like
+const SCAP=26,lasting=()=>R.sp.filter(p=>!p.life);
+function superS(g,extra){const f=g[0];let n=extra,pw=extra;for(const p of g){n+=p.n||1;pw+=p.pow||1}for(const p of g.slice(1))if(p.gl){p.gl.on=null;p.gl=null}const gone=new Set(g.slice(1));R.sp=R.sp.filter(p=>!gone.has(p));f.n=n;f.pow=pw;f.vs=n;if(!R.demo){ring(f.x,f.y,1.8,SP[f.type].g);burst(f.x,f.y,SP[f.type].g,7)}return f}
+function addS(type){if(R.m.one){const f=R.sp[0];f.pow+=SP[type].d*1.5/SP[f.type].d;SP[type].tr.forEach(t=>f.tr2.add(t));return}const P=lasting();if(P.length>=SCAP){const g=P.filter(p=>p.type===type);if(g.length){superS(g,1);return}const c={};for(const p of P)c[p.type]=(c[p.type]||0)+1;const big=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];if(!big||c[big]<2){R.ad.dmg+=.06;return}superS(P.filter(p=>p.type===big),0)}R.sp.push({type,x:R.sx||0,y:R.sy||0,a:rnd(TAU),tr:[],lock:0,slow:0,boost:0,idle:0,last:null,gl:null,spin:0})}
+// which shards a card would add, and the line that warns before a pick merges them
+const SPN={};for(const k in SP)SPN[SP[k].n]=k;
+function adds(r){const P=lasting();if(r.n==='Hall of mirrors')return P.map(p=>p.type);if(r.n==='Locust year')return[...P,...P].map(p=>p.type);if(r.n==='Constellation')return['sol','sol'];const m=/^Add an? (\w+)/.exec(r.x);return m&&SPN[m[1]]?[SPN[m[1]]]:[]}
+function mergeWarn(r){if(!R||R.demo||R.m.one)return'';const a=adds(r);if(!a.length)return'';const c={},w={};for(const p of lasting()){c[p.type]=(c[p.type]||0)+1;w[p.type]=(w[p.type]||0)+(p.n||1)}const hit=new Map;for(const t of a){const tot=Object.values(c).reduce((x,y)=>x+y,0);if(tot>=SCAP){if(c[t]){w[t]++;c[t]=1;hit.set(t,w[t]);continue}const big=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];if(big&&c[big]>1){c[big]=1;hit.set(big,w[big])}else continue}c[t]=(c[t]||0)+1;w[t]=(w[t]||0)+1}if(!hit.size)return'';const pl=k=>SP[k].n+(SP[k].n.endsWith('s')?'es':'s');if(hit.size===1){const[k,n]=[...hit][0];return`<em class="mw">Shard limit: your ${n} ${pl(k)} merge into one super ${SP[k].n}.</em>`}return`<em class="mw">Shard limit: shards of the same type merge into super shards (${[...hit.keys()].map(k=>SP[k].n).join(', ')}).</em>`}
 function build(){glitch();
  const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);R.phase='play';R.q=[];R.gl=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=R.hot=0;if(R.combo)R.ct=E.win;R.dirty=true;R.over=bare?0:R.hc||0;if(!bare)R.hc=0;R.lance=0;
  R.rb=[];R.rc={};R.fo=V.seen.fort?rnd(8,14):6;if(gk==='bonus'||gk==='swarm')R.gt=R.fo=1e9;
@@ -1079,7 +1093,7 @@ function build(){glitch();
   if(gk==='bonus'){const c=mk(x,y,'ore');c.hp=c.max=c.max*.45;R.grid[ix(x,y)]=c;all.push(c);continue}
   let kd='stone',r=rnd();for(const[n,p]of chance){if(r<p){kd=n;break}r-=p}
   if(E.gage&&kd==='stone')kd='ore';const c=mk(x,y,kd);R.grid[ix(x,y)]=c;all.push(c)}
- if(boss){const b=-Math.round(R.B*.2),m=hp*tf**BAL.boss*(18+th*1.3)*bossX(d);R.boss={x:b,y:b,vx:b,vy:b,z:R.zi,hp:m,max:m,t:th<4?7:5,cast:null,ct:0,taps:0,stag:0,hit:0,ph:1,sh:0,gd:m*.08};
+ if(boss){const b=-Math.round(R.B*.2),m=bossHP(d,hp*tf**BAL.boss*(18+th*1.3)*bossX(d));R.boss={x:b,y:b,vx:b,vy:b,z:R.zi,hp:m,max:m,t:th<4?7:5,cast:null,ct:0,taps:0,stag:0,hit:0,ph:1,sh:0};
   for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)if(inB(b+x,b+y))R.grid[ix(b+x,b+y)]=mk(b+x,b+y,'warden');R.keys=0;R.kn=0}
  else if(bare||gk==='bonus'||gk==='swarm')R.keys=R.kn=0;
  else{const n=R.kn=E.skel?1:Math.min(4,1+(d>7)+(d>18)+(d>36));const far=c=>Math.hypot((c.x-c.y)/R.A,(c.x+c.y)/R.B),ks=[];
@@ -1104,6 +1118,7 @@ const heat=()=>1+Math.max(0,R.t-(R.boss?60:40))/BAL.heat;
 // leastAt: the share of a depth's drain that no card or upgrade can remove. feed: battery from popped tiles, which can't outpace the drain for long
 const leastAt=d=>.15+.35*clamp((d-1)/47,0,1),feed=v=>{if(R.demo)return;v=Math.min(v,R.fb,R.max-R.light);if(v>0){R.fb-=v;R.light+=v}};
 // bossX: Guardian health on top of the tile curve
+function bossHP(d,base){if(TU)return base;const bh=V.bh||(V.bh={});if(bh[d])return bh[d];const ps=R.dmT>8?R.dmg/R.dmT:0;if(!ps)return base;return bh[d]=clamp(ps*BAL.fight,base*.25,base*20)}
 const bossX=d=>1.7+Math.min(d,24)*.16+Math.max(0,d-24)*.08;
 const toughAt=d=>BAL.grow**Math.min(d-1,BAL.late)*(1+Math.max(0,d-20)/12)**1.6*1.035**Math.max(0,d-90);
 const mk=(x,y,k)=>{const h=(R.hp||5)*(R.tf||1)*KD[k].hp*(E.paper?.6:1);return{x,y,k,hp:h,max:h,v:(x*7+y*13+x*y&3),cr:rnd(3)|0,lit:0,hit:0,dist:9}};
@@ -1125,14 +1140,14 @@ const GF={
  maze:{n:'Maze',b:'Hold, and your shards follow the paths',t:'Narrow paths between walls that nothing can break. Hold anywhere and your shards find the way there.',x2:1,f:['The cores sit at the dead ends','key']},
  bonus:{n:'Bonus room',b:`${BONUS} seconds, all coins`,t:`Nothing but coins for ${BONUS} seconds. Your battery doesn’t drain. Grab what you can.`},
  shop:{n:'Shop',b:'',t:'No fight here. Take one card for free, then spend credits on more cards or a full battery.'},
- mirror:{n:'Mirror',b:'Your shards go to the opposite side',t:'The lure is flipped. Hold on one side and your shards fly to the opposite side. Taps still land where you touch.',x2:1},
+ mirror:{n:'Repel',b:'Your shards flee your finger',t:'Hold anywhere and every shard flies away from that spot. Herd them into a corner to break through. Taps still land where you touch.',x2:1},
  float:{n:'Low gravity',b:'Slow shards, triple damage',t:'Your shards drift at half speed and turn lazily, but they hit three times as hard.',x2:1},
  fast:{n:'Overclock',b:'Everything runs twice as fast',t:'Everything runs at double speed: your shards, the threats and your recharges. Your battery drains faster too.',x2:1},
  chain:{n:'Chain reaction',b:'Half the tiles explode',t:'Half the tiles are volatile. One good hit can set off the whole floor.',x2:1},
  swarm:{n:'Swarm',b:'Clear out the threats',t:'No power cores, just threats. Delete them all to clear the floor. Your shards chase them too.',x2:1},
  shuffle:{n:'Shuffle',b:'Tiles keep swapping places',t:'Every few seconds tiles trade places, and the power cores move with them.',x2:1},
  vault:{n:'Vaults',b:'',t:'Three sealed vaults, and you open one. They hold a rare card, a pile of credits and an ambush.'}};
-const lure=()=>R.beacon&&R.gim==='mirror'?{x:-R.beacon.x,y:-R.beacon.y}:R.beacon;
+const lure=()=>R.beacon,rep=()=>R.gim==='mirror';
 // decides what this depth is; a resumed dive gets back the floor it left
 function glitch(){const d=R.depth,o=R.re;R.re=null;R.gim=R.sv=null;R.fl=R.na=0;R.fk={};if(R.demo||TU)return;
  if(o&&o.gim!==undefined&&(!o.gim||GF[o.gim])){R.gim=o.gim;R.sv=o.sv||null}
@@ -1154,11 +1169,15 @@ function glitchStep(dt){const k=R.gim;
  if(k==='shuffle'&&(R.gw-=dt)<=0){R.gw=4;const o=R.grid.filter(c=>c&&!c.dead&&c.k!=='warden'),ks=o.filter(c=>c.k==='key'),r=o.filter(c=>c.k!=='key').sort(()=>rnd()-.5),m=[...ks,...r.slice(0,ks.length+Math.ceil(r.length*.4))].sort(()=>rnd()-.5);
   if(m.length>1){const at0=m.map(c=>[c.x,c.y]);m.forEach((c,i)=>{const[x,y]=at0[(i+1)%m.length];c.mv={x:c.x,y:c.y,t:.45};c.x=x;c.y=y;R.grid[ix(x,y)]=c});R.dirty=true;sfx.blitz(1)}}}
 // a maze over the board: rooms on even cells, joined into one tree with a few loops; e holds the dead ends
-function carve(){const w=new Set,e=new Set,open=new Set,node=(x,y)=>inB(x,y)&&Math.abs(x)<O-2&&Math.abs(y)<O-2,st=[[0,0]],deg={};open.add(ix(0,0));
- const join=(x,y,a,b)=>{open.add(ix(x+a,y+b));for(const i of[ix(x,y),ix(x+2*a,y+2*b)])deg[i]=(deg[i]||0)+1};
- while(st.length){const[x,y]=st[st.length-1],o=DIR.filter(([a,b])=>node(x+2*a,y+2*b)&&!open.has(ix(x+2*a,y+2*b)));if(!o.length){st.pop();continue}const[a,b]=pick(o);join(x,y,a,b);open.add(ix(x+2*a,y+2*b));st.push([x+2*a,y+2*b])}
- for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-2;y++){if(!inB(x,y))continue;const i=ix(x,y);if(!(x&1)&&!(y&1)){if(rnd()<.12){const[a,b]=pick(DIR);if(node(x+2*a,y+2*b)&&!open.has(ix(x+a,y+b)))join(x,y,a,b)}}}
- for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-2;y++){if(!inB(x,y))continue;const i=ix(x,y);if(!open.has(i))w.add(i);else if(deg[i]===1&&(x||y))e.add(i)}
+// paths are two tiles wide: each maze room is a 2x2 block of tiles, rooms sit three apart, and a one-tile wall stands between them
+function carve(){const w=new Set,e=new Set,open=new Set,ok=(x,y)=>inB(x,y)&&Math.abs(x)<O-2&&Math.abs(y)<O-2,K=(i,j)=>i+','+j,deg={},seen=new Set,st=[[0,0]],
+ room=(i,j)=>[[3*i,3*j],[3*i+1,3*j],[3*i,3*j+1],[3*i+1,3*j+1]],node=(i,j)=>room(i,j).every(([x,y])=>ok(x,y)),opn=(i,j)=>{seen.add(K(i,j));for(const[x,y]of room(i,j))open.add(ix(x,y))},
+ gap=(i,j,a,b)=>[0,1].map(k=>[a?3*i+(a>0?2:-1):3*i+k,b?3*j+(b>0?2:-1):3*j+k]),
+ join=(i,j,a,b)=>{for(const[x,y]of gap(i,j,a,b))open.add(ix(x,y));for(const q of[K(i,j),K(i+a,j+b)])deg[q]=(deg[q]||0)+1};opn(0,0);
+ while(st.length){const[i,j]=st[st.length-1],o=DIR.filter(([a,b])=>node(i+a,j+b)&&!seen.has(K(i+a,j+b)));if(!o.length){st.pop();continue}const[a,b]=pick(o);join(i,j,a,b);opn(i+a,j+b);st.push([i+a,j+b])}
+ for(const q of[...seen]){const[i,j]=q.split(',').map(Number);if(rnd()<.12){const[a,b]=pick(DIR),[x,y]=gap(i,j,a,b)[0];if(node(i+a,j+b)&&!open.has(ix(x,y)))join(i,j,a,b)}}
+ for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-2;y++)if(inB(x,y)&&!open.has(ix(x,y)))w.add(ix(x,y));
+ for(const q of seen)if(deg[q]===1&&q!=='0,0'){const[i,j]=q.split(',').map(Number);for(const[x,y]of room(i,j))e.add(ix(x,y))}
  return{w,e}}
 // steps from every open cell to the nearest source, around the walls; kept until the board or the sources change
 function field(id,src){const k=R.gv+':'+src.map(c=>ix(c[0],c[1])).join();if(R.fk[id]&&R.fk[id].k===k)return R.fk[id].f;const f=new Int16Array(N*N).fill(-1),q=[];for(const[x,y]of src){f[ix(x,y)]=0;q.push([x,y])}
@@ -1187,7 +1206,7 @@ const keep=()=>{Object.assign(V.run,{light:R.light,rr:R.rr,sv:R.sv});save()},onw
 function stock(){hand=[];for(let i=0;i<4;i++){const r=roll(i===3?2:0);if(r)hand.push(r)}const w=hand.sort((a,b)=>a.t-b.t).map(r=>({id:r.id,s:0}));hand=[];return w}
 function stall(){calc();V.seen.g_shop=1;if(!R.sv)R.sv={w:stock(),f:0,n:0};keep();show('stall');const v=R.sv,re=price(80*(v.n+1)),ch=price(70);
  $('ssub').textContent=v.f?'Spend credits on anything else you like.':'Take one card for free. After that, everything costs credits.';$('sgold').textContent=`${fmt(V.gold)} credits`;$('sbat').textContent=`Battery ${Math.ceil(R.light)} / ${Math.round(R.max)}`;
- $('wares').innerHTML=v.w.map((o,i)=>{const r=CARD[o.id],p=price(PRICE[r.t]);return`<button class="card t${r.t} ${o.s?'sold':v.f&&V.gold<p?'poor':''}" id="wr${i}" ${o.s?'disabled':''}>${cardIn(r)}<i>${o.s?'Taken':v.f?fmt(p)+' credits':`<s>${fmt(p)}</s>Free`}</i></button>`}).join('');v.w.forEach((o,i)=>$('wr'+i).onclick=()=>ware(i));
+ $('wares').innerHTML=v.w.map((o,i)=>{const r=CARD[o.id],p=price(PRICE[r.t]);return`<button class="card t${r.t} ${o.s?'sold':v.f&&V.gold<p?'poor':''}" id="wr${i}" ${o.s?'disabled':''}>${cardIn(r)}${o.s?'':mergeWarn(r)}<i>${o.s?'Taken':v.f?fmt(p)+' credits':`<s>${fmt(p)}</s>Free`}</i></button>`}).join('');v.w.forEach((o,i)=>$('wr'+i).onclick=()=>ware(i));
  const full=R.light>=R.max-.5;$('bChg').textContent=full?'Battery is full':`Fill battery: ${fmt(ch)}`;$('bChg').disabled=full||V.gold<ch;$('bChg').onclick=()=>{V.gold-=ch;R.light=R.max;sfx.buy();stall()};
  $('bStk').textContent=`New cards: ${fmt(re)}`;$('bStk').disabled=V.gold<re;$('bStk').onclick=()=>{V.gold-=re;v.n++;v.w=stock();sfx.ui();stall()}}
 function ware(i){const v=R.sv,o=v&&v.w&&v.w[i];if(!o||o.s||mode!=='stall')return;const r=CARD[o.id],p=price(PRICE[r.t]);if(v.f){if(V.gold<p)return sfx.clink();V.gold-=p}v.f=1;o.s=1;apply(r.id);V.seen['r_'+r.id]=1;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
@@ -1209,11 +1228,11 @@ function dist(){R.dirty=false;R.gv=(R.gv||0)+1;R.open=0;const q=[];for(const c o
  for(let i=0;i<q.length;i++){const c=q[i];if(c.dist<4)for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&e.dist>c.dist+1){e.dist=c.dist+1;q.push(e)}}}}
 function hurt(c,d,src,o={}){
  if(!c||R.phase!=='play'||c.dead||c.k==='maze')return false;
- if(c.k==='warden'){const b=R.boss;if(!b)return false;if(b.sh>0)return false;if(b.stag>0)d*=2;if(!o.pct){d=Math.min(d,b.gd);b.gd-=d}b.hit=1;if(d>b.max*1e-4)num(c.x,c.y,d,o.crit);const low=b.ph<3?b.max*(3-b.ph)/3:0;b.hp=Math.max(low,b.hp-d);if(b.hp<=low){if(b.ph<3)nextPhase(b);else slay()}return false}
+ if(c.k==='warden'){const b=R.boss;if(!b)return false;if(b.sh>0)return false;if(b.stag>0)d*=2;b.hit=1;if(d>b.max*1e-4)num(c.x,c.y,d,o.crit);const low=b.ph<3?b.max*(3-b.ph)/3:0;b.hp=Math.max(low,b.hp-d);if(b.hp<=low){if(b.ph<3)nextPhase(b);else slay()}return false}
  if(c.fz>R.t&&!(R.god>0))d*=.4;
  if(c.sh>0){c.sh-=d;c.hit=1;jelly(c,1);if(c.sh<=0){c.sh=0;ring(c.x,c.y,1.2,'#ff9a3c');burst(c.x,c.y,'#e8703a',5);if(!R.demo)sfx.clink()}return false}
  if(c.k==='plated'&&!o.full)d*=.3;if(c.br)d*=1.5;
- c.hp-=d;c.hit=1;jelly(c,1.5);if(!R.demo)num(c.x,c.y,d,o.crit);
+ if(!R.demo&&!R.boss)R.dmg=(R.dmg||0)+Math.min(d,Math.max(0,c.hp));c.hp-=d;c.hit=1;jelly(c,1.5);if(!R.demo)num(c.x,c.y,d,o.crit);
  if(E.exec&&c.hp<c.max*E.exec&&!R.demo)c.hp=Math.min(c.hp,0);
  if(c.hp<=0){const ex=-c.hp;smash(c,src,o);if(E.spill&&ex>.5&&!R.demo)later(.03,()=>{for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&e.k!=='warden'){hurt(e,ex,null,{full:1});break}}});return true}return false}
 function smash(c,src,o={}){
@@ -1260,7 +1279,7 @@ function zap(x,y,d,skip){const o=[];for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){c
 function clear(x,y){R.phase='clear';R.pend=2;if(R.combo)R.ct=E.win;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared',drafts()?'':'Next card after the next depth')}
  for(const c of R.grid)if(c){const d=Math.hypot(c.x-x,c.y-y);R.q.push({t:.25+d*.09,f:()=>smash(c,null,{wave:1})})}
  R.light=Math.min(R.max,R.light+(R.demo?0:BAL.clear))}
-// a Guardian has three phases of equal health. b.gd is the damage it takes in full, refilled over time: nothing past that lands, so no build skips the fight. A stagger doubles the refill. Damage never carries over: it shields itself, changes tactics and drops some battery
+// a Guardian has three phases of equal health and no cap on the damage it takes; its health is set the first time a player reaches it (bossHP), so the first fight lasts about a minute and later runs get quicker. Damage never carries over: it shields itself, changes tactics and drops some battery
 function nextPhase(b){b.ph++;b.sh=1.8;b.cast=null;b.stag=0;b.t=1;b.n=0;const v=R.max*BAL.phase;R.light=Math.min(R.max,R.light+v);R.shake=16;R.freeze=Math.max(R.freeze,.14);sfx.roar();ring(b.x,b.y,8,'#fff');ring(b.x,b.y,5,PHC[b.ph-1]);for(let i=0;i<4;i++)burst(b.x+rnd(-1,1),b.y+rnd(-1,1),PHC[b.ph-1],10);
  text(b.x,b.y-2,`+${Math.round(v)} battery`,'#8fe9ff',1.6);banner(`Phase ${b.ph}`,b.ph===2?'It calls for help and moves faster':'Last stand: it attacks twice in a row',2);later(1.9,()=>{if(R.boss===b)speak(b.ph===2?'low':'last')});
  later(.5,()=>{if(R.boss!==b)return;for(let i=0;i<b.ph-(R.th<2);i++)gloom(b.x+rnd(-1,1),b.y+rnd(-1,1),i===2&&R.th>5?'leech':'moth')});later(.9,()=>{if(R.boss===b)bossMove(b,'shell')})}
@@ -1286,6 +1305,7 @@ function step(dt){
  if(R.freeze>0){R.freeze-=dt;return}
  if(R.phase==='dead'){if(!R.dd0){R.dd0=1;sfx.die()}if((R.dd-=dt)<=0)finish();return}
  for(let i=R.q.length;i--;){const e=R.q[i];if((e.t-=dt)<=0){R.q.splice(i,1);e.f();if(!R.q.length)break;i=Math.min(i,R.q.length)}}
+ if(R.phase==='play'&&!R.boss&&!R.demo&&!TU){const k=Math.exp(-dt/45);R.dmg=(R.dmg||0)*k;R.dmT=(R.dmT||0)*k+dt}
  if(R.dirty)dist();calc();powers(dt);const froze=R.stop>0;if(R.gim&&R.phase==='play'&&!froze)glitchStep(dt);
  // the combo only runs down in active play. It waits while a cleared depth pops, until the first tile of the next one breaks,
  // while a Guardian is shielded between phases, and on swarm floors, where the job is threats and not tiles
@@ -1345,7 +1365,7 @@ function malware(dt){let n=0;const src=[];for(const c of R.grid)if(c){if(c.k==='
  for(const m of src){n++;m.sp=(m.sp===undefined?3:m.sp)-dt;if(m.sp<=0){m.sp=Math.max(3.5,8-R.depth*.04);const mine=[m,...R.grid.filter(c=>c&&c.inf===m)];if(mine.length<=malCap()){const o=[];for(const c of mine)for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&!e.inf&&!e.rk&&!['malware','rootkit','key','star','warden','charger','maze'].includes(e.k))o.push([e,c])}
   if(o.length){const[e,c]=pick(o);e.inf=m;e.it=0;jelly(e,2);R.pt.push({k:'z',x:c.x,y:c.y,x2:e.x,y2:e.y,t:.3,m:.3,j:rnd(9)});sfx.infect()}}}}
  return n*.22*(1+R.depth/50)}
-function bossStep(dt){const b=R.boss,B=bossT();b.hit=Math.max(0,b.hit-dt*5);b.gd=Math.min(b.max*.08,b.gd+b.max*(b.stag>0?.15:.075)*dt);if(b.sh>0){b.sh-=dt;return}if(b.stag>0){b.stag-=dt;return}
+function bossStep(dt){const b=R.boss,B=bossT();b.hit=Math.max(0,b.hit-dt*5);if(b.sh>0){b.sh-=dt;return}if(b.stag>0){b.stag-=dt;return}
  if(b.cast){b.ct-=dt;if(b.ct<=0){const k=b.cast,l=bossMoves(b).filter(m=>m!=='gulp'&&m!=='nap'&&m!==k);b.cast=null;b.t=Math.max(2.8,6.4-R.th*.16)*[1,.78,.62][b.ph-1];bossMove(b,k);if(b.ph>2&&k!=='gulp'&&l.length)later(.6,()=>{if(R.boss===b&&!(b.sh>0)&&b.stag<=0)bossMove(b,pick(l))})}}
  else if((b.t-=dt)<=0){const mv=bossMoves(b);b.n=(b.n||0)+1;b.cast=mv[(b.n-1)%mv.length];b.cm=b.ct=b.cast==='gulp'?2:b.cast==='nap'?3.2:.9;b.taps=0;sfx.bad();if(b.cast==='nap'&&!V.seen.nap){V.seen.nap=1;tip(`Asleep and healing. ${TAP} it 4 times to wake it`,3,()=>R.boss?[{x:R.boss.x,y:R.boss.y,z:3.2}]:[])}}}
 // phase 2 adds a wall of fresh tile around the Guardian, phase 3 a shockwave that slows every shard
@@ -1375,8 +1395,8 @@ function think(p,dt){
 // a Smart shard keeps to its own targets while the rest follow the lure
 function moveS(p,dt){
  const sp=SP[p.type],own1=p.type==='smart',sm=has(p,'smart')&&!R.demo&&R.phase==='play'&&(own1||!R.beacon)&&think(p,dt),b=own1&&sm?null:lure();p.lock-=dt;p.slow=Math.max(0,p.slow-dt);p.boost=Math.max(0,p.boost-dt);p.idle+=dt;p.spin+=dt;const da0=p.dash>0,sx0=p.x,sy0=p.y;if(da0)p.dash-=dt;
- let v=sp.v*E.spd*(R.over>0?1.9:1)*(R.stop>0?1.8:1)*(1+(p.rp||0)*.4)*(p.boost>0?1.6:1)*(p.slow>0?.5:1)*(p.gl?.35:1);v=da0?Math.max(38,Math.min(v*2,46)):Math.min(v,26);
- let tx,ty,tr=0;if(b){tx=b.x;ty=b.y;tr=7.5*E.turn*(R.lance>0?2:1)}
+ const ab=(R.over>0?1.9:1)*(R.stop>0?1.8:1)*(p.boost>0?1.6:1);let v=sp.v*(p.vs||1)*E.spd*(1+(p.rp||0)*.4)*(p.slow>0?.5:1)*(p.gl?.35:1);v=da0?Math.max(38,Math.min(v*ab*2,46)):Math.min(v,26)*ab;
+ let tx,ty,tr=0;if(b){if(rep()){tx=2*p.x-b.x;ty=2*p.y-b.y}else{tx=b.x;ty=b.y}tr=7.5*E.turn*(R.lance>0?2:1)}
  else if((has(p,'hunt')||R.gim==='swarm')&&R.gl.length){let bd=1e9;for(const e of R.gl){const d=(e.x-p.x)**2+(e.y-p.y)**2;if(d<bd){bd=d;tx=e.x;ty=e.y}}tr=9}
  else if(sm){tx=p.tg.x;ty=p.tg.y;tr=6}
  else if(has(p,'home')&&!R.demo){let bd=1e9;for(const c of R.grid)if(c&&(c.k==='key'||c.k==='warden')){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;tx=c.x;ty=c.y}}if(bd<1e9)tr=5}
@@ -1411,6 +1431,79 @@ function block(p,x,y,sp){ // true means bounce
  if(c.k!=='warden'&&(ln||dead&&has(p,'pierce')))return false;
  p.lock=.09;return true}
 
+/* ───────── Combo buddy ───────── */
+// a little glass buddy beside the combo: it wakes at 3, glows from 10, chats now and then, twirls at each milestone and every so often after, and gets dizzy when the combo breaks.
+// every look is unlocked for now; got() is where an unlock task can go later
+const BUDS=[{k:'pebble',n:'Pebble',c:'#7fd6ff'},{k:'star',n:'Star',c:'#ffd54a'},{k:'heart',n:'Heart',c:'#ff7a9c'},{k:'drop',n:'Drop',c:'#6ff0d0'},{k:'gem',n:'Gem',c:'#b58cff'}].map(b=>({got:()=>true,...b}));
+const budL=()=>BUDS.find(b=>b.k===V.bud&&b.got())||BUDS[0];
+const BU={pc:0,diz:0,a:0,t:0,tw:0,blink:2,st:0,sp:[],x:0,y:0,ch:null};
+// each look is a small sculpture, built and lit exactly like the Guardians and threats; e: eyes as for a Guardian
+// made on first use, since the solids are defined further down
+let BUD3=null;const bv2=(x,y,z,a,b,d)=>bE(x,y,z,a,b,d,'#16213e','p');const bud3=()=>BUD3||(BUD3={
+ pebble:{e:[[-.2,.02,.6,0.23,'e'],[.2,.02,.6,0.23,'e']],m:[bE(0,.04,0,.62,.54,.56,'#3aa8f0','g'),bE(-.22,-.36,.16,.2,.12,.15,'#a8e6ff','g',.2),bO(0,.08,0,.76,.04,'#eef3fa','m',0,[1.2,0,.25]),bv2(0,.04,.44,.4,.21,.14)]},
+ star:{e:[[-.15,.06,.5,0.20,'e'],[.15,.06,.5,0.20,'e']],m:[bE(0,.06,0,.46,.46,.42,'#ffb81f','g'),bR(5,a=>[bK(0,.06,0,.3,Math.cos(a)*.82,.06+Math.sin(a)*.82,0,.12,'#ffd54a','g',.16)],-PI/2),bO(0,.07,.3,.34,.04,'#f2f5fa','m'),bv2(0,.07,.34,.31,.17,.12)]},
+ heart:{e:[[-.18,0,.54,0.20,'e'],[.18,0,.54,0.20,'e']],m:[bM(bE(.29,-.18,0,.37,.35,.36,'#ff4f86','g',.1),bK(.26,-.08,0,.34,0,.64,0,.07,'#ff4f86','g',.12)),bO(0,-.68,0,.26,.035,'#ffd048','m',0,[1.25,0,0]),bv2(0,.01,.36,.36,.18,.13)]},
+ drop:{e:[[-.19,.2,.56,0.22,'e'],[.19,.2,.56,0.22,'e']],m:[bE(0,.2,0,.54,.5,.5,'#1fc8b6','g'),bK(0,-.08,0,.42,0,-.82,0,.05,'#4fe8d4','g',.2),bO(0,.42,0,.6,.04,'#eef3fa','m',0,[1.3,0,0]),bv2(0,.2,.4,.38,.2,.14)]},
+ gem:{e:[[-.17,.04,.56,0.20,'e'],[.17,.04,.56,0.20,'e']],m:[bX(0,.02,0,.52,.7,'#8a4aff','g',0,[0,.52,0]),bM(bX(.48,.3,-.12,.15,.3,'#c49aff','g',0,[0,.3,.42])),bO(0,-.44,0,.32,.04,'#ffd048','m',0,[1.57,0,0]),bQ(0,.04,.47,.33,.13,.06,.05,'#16213e','p')]}});
+const BS={};
+// the buddy's own voice: soft, bright blips, a little higher for the smaller looks
+const BUP={pebble:520,star:660,heart:600,drop:560,gem:720};
+const budV={
+ talk:(f,at=0)=>{tone(f,.07,'sine',.07,f*1.35,at);tone(f*2,.05,'triangle',.025,f*2.6,at)},
+ cheer:(f,m)=>{const n=m>=50?4:m>=25?3:2;for(let i=0;i<n;i++)budV.talk(f*(1+i*.12),i*.085);
+  const at=n*.085+.02,up=m>=50?[1,1.26,1.5,2]:m>=25?[1,1.26,1.5]:[1,1.5];up.forEach((u,i)=>tone(f*2*u,.16,'sine',.05,0,at+i*.06));if(m>=50)noise(.3,6000,.025,9000,2,at+.2);if(m>=1000)[1,1.26,1.5,2,2.52].forEach((u,i)=>tone(f*4*u,.1,'sine',.03,0,at+.32+i*.05))},
+ dizzy:f=>{tone(f*1.2,.42,'triangle',.06,f*.45);for(let i=0;i<4;i++)tone(f*(1.1-i*.12),.08,'sine',.04,f*(.95-i*.12),.08+i*.09);tone(f*.6,.18,'sine',.05,f*1.1,.48)}};
+const budSay=(k,m)=>{if(!AC||V.mute)return;const f=BUP[budL().k]||600;k==='dizzy'?budV.dizzy(f):budV.cheer(f,m)};
+function budBake(k,ms,mid){const S=BS[k]=BS[k]||{f:[],n:0},end=performance.now()+ms,h=E3F>>1;while(S.n<(mid?1:E3F)){const i=h+(S.n%2?1:-1)*((S.n+1)>>1);if(!S.J)S.J=b3job(bud3()[k].m,e3yaw(i),E3N);if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[i]=S.J.v;S.J=null;S.n++}return S}
+// what each look says: a: while the combo grows, m: at 10, 25 and 50, o: when it breaks, h: when picked on the home screen
+const BUDT={
+ pebble:{a:['Steady...','Rock solid.','Nice and easy.','Keep it rolling.','I like this pace.'],m:['Solid!','Now we roll!','Unbreakable!'],M:['{n}. Still rolling.','{n}! A whole mountain.','{n}. Nothing moves us.'],o:['Oof. We roll on.','Pebbles bounce back.'],h:['Hey, I’m Pebble.','Slow and steady.','Ready when you are.']},
+ star:{a:['Let’s go!','You’re shining!','Again! Again!','So bright!','Look at us go!'],m:['Superstar!','We’re glowing!','Supernova!!'],M:['{n}!! We’re a galaxy!','{n}! Brighter than ever!','{n}! Can’t stop shining!'],o:['Aw, my sparkle!','Shine again?'],h:['Star here! Hi!','Let’s get loud!','Pick me pick me!']},
+ heart:{a:['You’ve got this!','So proud of you!','Aww, nice hit!','Big love!','You’re doing great!'],m:['Lovely!','My heart!','I love you!!'],M:['{n}! I’m so proud!','{n}! You’re amazing!','{n}! Best run ever!'],o:['It’s okay!','Hug, then again?'],h:['Hi friend!','I’ll cheer for you.','Heart, at your side.']},
+ drop:{a:['Go with the flow.','Smooth...','Splish.','Cool and calm.','Ripples...'],m:['Splash!','Making waves!','Tidal wave!'],M:['{n}. A whole ocean.','{n}. Still flowing.','{n}! The tide is ours.'],o:['Whoosh... gone.','Just a puddle.'],h:['Drop. Chill.','Stay cool.','Flowing your way.']},
+ gem:{a:['Flawless.','Exquisite.','Polished.','How refined.','Do go on.'],m:['Brilliant.','Dazzling!','Priceless!!'],M:['{n}. Simply priceless.','{n}. A crown jewel.','{n}. Legendary cut.'],o:['A tiny crack.','Unpolished.'],h:['Gem. Charmed.','Only the finest.','Shall we sparkle?']}};
+// milestones: 10, 25, 50, 100, 250, 500, then every 500 (combos often pass 2000)
+const budMs=(a,b)=>{let h=0;for(const m of[10,25,50,100,250,500])if(a<m&&b>=m)h=m;const k=Math.floor(b/500)*500;if(k>500&&a<k)h=k;return h};
+// it types its line into its own bubble with little blips
+function budChat(k,m){const B=BU,lk=budL(),T0=BUDT[lk.k]||BUDT.pebble,l=k==='m'?(m>=100?pick(T0.M).replace('{n}',m):T0.m[m>=50?2:m>=25?1:0]):pick(T0[k]);B.ch={s:l,n:0,t:0,h:1.6+l.length/30};if(k==='m')budSay('cheer',m)}
+function budBubble(el,B,dt,x,y){const c=B.ch;if(!el)return;if(!c){el.style.opacity=0;return}c.t+=dt;const n=Math.min(c.s.length,c.t*30|0);if(n>c.n){if(n%2&&/\w/.test(c.s[n-1])&&AC&&!V.mute&&(n<2||c.s!==B.ch0))budV.talk((BUP[budL().k]||600)*(1+(n%3)*.06));c.n=n;el.textContent=c.s.slice(0,n)}
+ if(c.t>c.h+c.s.length/30){B.ch=null;B.ch0=c.s;el.style.opacity=0;return}el.style.opacity=1;el.style.transform=`translate(${(x-el.offsetWidth)|0}px,${y|0}px)`}
+function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&R&&!R.demo,c=on?R.combo:0;
+ if(on){if(B.pc>=3&&c<B.pc){B.diz=1.6;B.sp=[];budSay('dizzy');if(B.pc>=10)budChat('o')}{const m=budMs(B.pc,c);if(m){B.st=1.2;B.tw=1;B.ms=1;budChat('m',m)}}if(c<3)B.ms=0;B.pc=c}else{B.pc=0;B.ch=null;B.ms=0}
+ const show=on&&(c>2||B.diz>0);B.a+=((show?(B.diz>0?Math.min(1,B.diz/.5):1):0)-B.a)*Math.min(1,dt*8);
+ B.diz=Math.max(0,B.diz-dt);B.tw=Math.max(0,(B.tw||0)-dt*1.5);B.st=Math.max(0,B.st-dt);B.t+=dt;B.blink-=dt;if(B.blink<-.12)B.blink=2+rnd(2.5);
+ // now and then it chats, and once a milestone is passed it twirls every so often
+ if(show&&B.diz<=0){B.nc=(B.nc??6+rnd(6))-dt;if(B.nc<=0){B.nc=12+rnd(10);if(!B.ch&&c>=5)budChat('a')}if(B.ms){B.nt=(B.nt??16+rnd(10))-dt;if(B.nt<=0){B.nt=18+rnd(14);B.tw=1}}}
+ cv2.style.opacity=B.a.toFixed(3);if(B.a<.01){budBubble($('budsay'),B,dt,0,0);if($('budsay'))$('budsay').style.opacity=0;return}
+ const cb=$('combo').getBoundingClientRect();if(cb.width>0){B.x=cb.left-70;B.y=cb.top-6}cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
+ const dp=Math.min(2,devicePixelRatio||1),S=64;if(cv2.width!==S*dp){cv2.width=cv2.height=S*dp}const g=cv2.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
+ const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=19;
+ if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-26,26),y:rnd(-26,20),t:.6});
+ budPaint(g,S,q,lk,dt,{L,dz,st:B.st>0,tw:mo?B.tw:0,yw:calm?.12:dz?Math.sin(B.t*14)*.4:.14+Math.sin(B.t*1.3)*.12,t:B.t,B});
+ g.fillStyle='#fff';for(const q of B.sp){q.t-=dt;g.globalAlpha=Math.max(0,q.t/.6);twk(g,S/2+q.x,S/2+q.y,3)}B.sp=B.sp.filter(q=>q.t>0);g.globalAlpha=1}
+// draws one look: the baked turns, then the eyes. tw: a twirl from 1 down to 0
+function budPaint(g,S,q,lk,dt,o){const M=bud3()[lk.k],mo=!calm,S3=BS[lk.k]&&BS[lk.k].n?budBake(lk.k,2):budBake(lk.k,1e4,1),G=q*B3S,B=o.B,dz=o.dz;
+ B.yw=(B.yw||0)+(clamp(o.yw,-.54,.54)-(B.yw||0))*Math.min(1,dt*10);
+ const u=B.yw/.27+(E3F-1)/2,i=Math.min(E3F-2,Math.max(0,Math.floor(u))),f=u-i,two=S3.f[i]&&S3.f[i+1],A=two?S3.f[i]:S3.f[E3F>>1],Y=two?B.yw:0;
+ g.save();g.translate(S/2,S/2+4*q/19-(mo?Math.sin(o.t*2.2)*2*q/19+Math.sin(o.tw*PI)*q*.25:0));
+ if(o.L>1&&!dz){g.globalCompositeOperation='lighter';glow(g,0,0,q*(o.L===3?1.6:1.3),lk.c,o.L===3?'70':'48');g.globalCompositeOperation='source-over'}
+ if(dz&&mo)g.rotate(Math.sin(o.t*14)*.2);const sx=o.tw>0?Math.cos((1-o.tw)*TAU):1;g.scale(Math.abs(sx)<.06?.06*Math.sign(sx||1):sx,1);
+ if(A){g.drawImage(A,-G,-G,2*G,2*G);if(two&&f>.03){g.globalAlpha=f;g.drawImage(S3.f[i+1],-G,-G,2*G,2*G);g.globalAlpha=1}}
+ const cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(B3P),sp=Math.sin(B3P);
+ if(sx>0)for(const[ex,ey,ez,er,ty]of M.e){const w=ez*cy-ex*sy,X=(ex*cy+ez*sy)*q,Yy=(ey*cp+w*sp)*q,R0=er*q;
+  if(dz){g.strokeStyle=lite(lk.c,.5);g.lineWidth=1.6*q/19;g.beginPath();for(let n=0;n<14;n++){const t=n*.9+o.t*8*Math.sign(ex||1),r0=n*R0*.07;g.lineTo(X+Math.cos(t)*r0,Yy+Math.sin(t)*r0)}g.stroke()}
+  else if(o.st){g.save();g.strokeStyle=lite(lk.c,.4);g.shadowColor=lk.c;g.shadowBlur=R0*.8*D;g.lineWidth=R0*.36;g.lineCap='round';g.beginPath();g.arc(X,Yy+R0*.35,R0*.62,PI*1.15,PI*1.85);g.stroke();g.restore()}
+  else bossEye(g,X,Yy,R0,ty,.6,.15,{},lk.c)}
+ g.restore()}
+// the home screen bubble: your buddy floats in its own glass bubble; tap it to switch
+const TB={t:0,tw:0,yw:0,ch:null,nt:8};
+function tbud(dt){const cv3=$('tbc');if(!cv3||$('title').hidden)return;const B=TB;B.t+=dt;B.tw=Math.max(0,B.tw-dt*1.5);B.st=Math.max(0,(B.st||0)-dt);B.nt-=dt;if(B.nt<=0){B.nt=14+rnd(10);if(!B.ch){const l=pick(BUDT[budL().k].h);B.ch={s:l,n:0,t:0,h:1.6+l.length/30}}}
+ const dp=Math.min(2,devicePixelRatio||1),S=96;if(cv3.width!==S*dp){cv3.width=cv3.height=S*dp}const g=cv3.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
+ budPaint(g,S,28,budL(),dt,{L:1,dz:false,st:B.st>0,tw:calm?0:B.tw,yw:calm?0:Math.sin(B.t*.9)*.2,t:B.t,B});
+ const r=cv3.getBoundingClientRect();budBubble($('tbs'),B,dt,r.left+12,r.top-6)}
+function tbPick(){audio();const o=BUDS.filter(b=>b.got()),i=o.indexOf(budL());V.bud=o[(i+1)%o.length].k;sfx.ui();TB.tw=1;TB.st=.8;const l=pick(BUDT[V.bud].h);TB.ch={s:l,n:0,t:0,h:1.6+l.length/30};tbName();opts();save()}
+function tbName(){if($('tbn'))$('tbn').textContent=budL().n}
+function twk(g,x,y,r){g.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.35:r,a=i*PI/4;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
 /* ───────── Player actions ───────── */
 let lastT=0;
 function strike(gx,gy){if(mode!=='play'||R.phase!=='play'||R.t-lastT<.07&&R.t>lastT)return;lastT=R.t;const d=(R.god>0)?R.hp*50:2.2*E.tap*(1+(E.dmg-1)*.25);
@@ -1435,8 +1528,8 @@ function cast(i){if(mode!=='play'||R.phase!=='play'||R.cd[i]>0||!AB[i][4]())retu
 const BZ=2,blitzT=()=>12*E.cd*(E.sup?.4:1);
 function refill(v){if(!E.blitz)return;while(v>0&&R.bc<BZ){const m=Math.min(v,R.bt);R.bt-=m;v-=m;if(R.bt>1e-6)break;R.bc++;R.bt=R.bc<BZ?blitzT():0;if(mode==='play')sfx.charge(R.bc)}}
 function blitz(){if(mode!=='play'||R.phase!=='play'||!E.blitz||R.bc<1||R.dash>.08)return;if(R.bc===BZ)R.bt=blitzT();R.bc--;R.dash=.26;R.shake=Math.max(R.shake,8);R.punch=.6;
- for(const p of R.sp){let t=p.type==='smart'&&p.th>0&&p.tg||lure();if(!t){let bd=1e9;for(const c of R.grid)if(c&&(c.k==='key'||c.k==='warden')){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;t=c}}}
-  if(t&&Math.hypot(t.x-p.x,t.y-p.y)>.05)p.a=Math.atan2(t.y-p.y,t.x-p.x);p.dash=.26;p.dh=[];p.last=null;p.slow=0;p.lock=0;if(p.gl){hitG(p.gl,SP[p.type].d*(p.pow||1)*E.dmg*R.xd*3);if(p.gl)p.gl.on=null;p.gl=null}ring(p.x,p.y,1.1,'#8fe9ff')}
+ for(const p of R.sp){const t=p.type==='smart'&&p.th>0&&p.tg||lure(); // with no finger down a shard dashes straight ahead
+  if(t&&Math.hypot(t.x-p.x,t.y-p.y)>.05)p.a=rep()&&t===R.beacon?Math.atan2(p.y-t.y,p.x-t.x):Math.atan2(t.y-p.y,t.x-p.x);p.dash=.26;p.dh=[];p.last=null;p.slow=0;p.lock=0;if(p.gl){hitG(p.gl,SP[p.type].d*(p.pow||1)*E.dmg*R.xd*3);if(p.gl)p.gl.on=null;p.gl=null}ring(p.x,p.y,1.1,'#8fe9ff')}
  sfx.blitz(R.bc);fire('cast')}
 function novaHit(){const hit=new Set,d=(5+R.hp*.3)*E.nova*Math.sqrt(E.dmg);for(const p of R.sp){ring(p.x,p.y,3,'#ffd9a0');for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(a*a+b*b<6){const c=at(Math.round(p.x)+a,Math.round(p.y)+b);if(c)hit.add(c)}}let w=0;for(const c of hit){if(c.k==='warden'&&w++)continue;hurt(c,d,null,{full:1})}for(const g of R.gl)hitG(g,d)}
 
@@ -1937,16 +2030,17 @@ function draw(dt){
  const gx=!R.demo&&R.tc[6]+R.tc[7]>0;
  if(R.hole){const[x,y]=scr(R.hole.x,R.hole.y),q=s*2.4;const l=g.createRadialGradient(x,y,q*.2,x,y,q);l.addColorStop(0,'#05010d');l.addColorStop(.42,'#12042cee');l.addColorStop(.5,'#c58bffcc');l.addColorStop(.6,'#3fb8ff66');l.addColorStop(1,'#3fb8ff00');g.fillStyle=l;g.beginPath();g.arc(x,y,q,0,TAU);g.fill();g.lineCap='round';for(let i=0;i<9;i++){const u=(T*.9+i/9)%1,a=i*2.4+T*5+u*3,e=q*(1.05-u*.65);g.strokeStyle=i%2?'#ffd0f2':'#8fe9ff';g.globalAlpha=u;g.lineWidth=2.5;g.beginPath();g.arc(x,y,e,a,a+.7);g.stroke()}g.globalAlpha=1}
  if(R.beam>0){const o=beamO(),a=scr(o.x,o.y),b=scr(o.x+Math.cos(R.ba)*60,o.y+Math.sin(R.ba)*60);g.lineCap='round';[[1.5,'#7a2cff55'],[1,'#c58bffaa'],[.45,'#fff']].forEach(([w,c])=>{g.strokeStyle=c;g.lineWidth=s*w*(.9+.15*Math.sin(T*50));g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()})}
- if(R.beacon&&R.gim==='mirror'){const[x,y]=scr(R.beacon.x,R.beacon.y);g.strokeStyle=Z.lt?'#0a3350':'#ffffff';g.globalAlpha=.55;g.lineWidth=2;dia(g,16,x,y);g.stroke();const[a,b]=scr(-R.beacon.x,-R.beacon.y);g.setLineDash([4,8]);g.globalAlpha=.3;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+ if(R.beacon&&rep()){const[x,y]=scr(R.beacon.x,R.beacon.y);g.strokeStyle=Z.lt?'#0a3350':'#ffffff';g.lineWidth=2;for(let i=0;i<2;i++){const u=(T*1.2+i/2)%1;g.globalAlpha=.5*(1-u);g.beginPath();g.arc(x,y,12+u*40,0,PI*2);g.stroke()}g.globalAlpha=1}
  if(R.beacon){const m=lure(),[x,y]=scr(m.x,m.y);g.strokeStyle='#ffe3c0';g.lineWidth=2.5;for(let i=0;i<2;i++){const u=1-((T*1.4+i/2)%1);g.globalAlpha=1-u*.9;dia(g,14+u*36,x,y);g.stroke()}g.globalAlpha=1}
  // shards of light
- shBake=0;for(const p of R.sp){const sp=SP[p.type],t=p.tr,z=s*(sp.z||.23)*(p.pow?1.5:1)*(s<34?1.2:1);g.lineCap='round';
+ shBake=0;for(const p of R.sp){const sp=SP[p.type],t=p.tr,z=s*(sp.z||.23)*(p.n>1?1.3+Math.min(.5,p.n*.03):p.pow?1.5:1)*(s<34?1.2:1);g.lineCap='round';
   for(let i=2;i<t.length;i+=2){const a=scr(t[i-2],t[i-1]),b=scr(t[i],t[i+1]),u=i/t.length;g.strokeStyle=R.lance>0?'#a8ff5a':Z.lt&&!gx?mix(sp.g,'#08283d',.25):gx?`hsl(${190+((T*90+i*9)%140)} 100% 72%)`:sp.g;g.globalAlpha=u*(gx?.9:.6);g.lineWidth=z*u*1.1;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.globalAlpha=1;
   const[x,y]=scr(p.x,p.y);g.save();g.translate(x,y);g.rotate(p.a+PI/4);
   if(p.type==='sol')glow(g,0,0,z*3,'#ffd23d','c0');if(p.life&&p.life<2)g.globalAlpha=.35+.35*Math.sin(T*20);
   const ga=g.globalAlpha;g.rotate(-p.a-PI/4);shardArt(p.type,p.slow>0?'#a8dcff':sp.g,p.a+PI/4,z*.95);
   g.globalAlpha=ga;g.rotate(p.a+PI/4);
-  if(R.over>0||p.boost>0){g.strokeStyle='#fff';g.lineWidth=1.5;g.globalAlpha=.6;g.beginPath();g.arc(0,0,z*2,-.8,.8);g.stroke()}g.restore()}
+  if(R.over>0||p.boost>0){g.strokeStyle='#fff';g.lineWidth=1.5;g.globalAlpha=.6;g.beginPath();g.arc(0,0,z*2,-.8,.8);g.stroke()}g.restore();
+   if(p.n>1){const f=Math.max(12,Math.round(z*.85));g.font=`800 ${f}px "M PLUS Rounded 1c","Varela Round",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle='#04101c';g.strokeText('×'+p.n,x+z*1.1,y-z*1.1);g.fillStyle='#fff';g.fillText('×'+p.n,x+z*1.1,y-z*1.1)}}
  for(const p of R.sp)if(p.tg&&p.th>0&&R.phase==='play'&&(!R.beacon||p.type==='smart')&&!R.demo&&has(p,'smart')){const[x,y]=scr(p.tg.x,p.tg.y),q=r*(.78+.08*Math.sin(T*6));g.lineCap='round';for(const[c,w]of[[Z.lt?'#06331f':'#00000099',5],['#4dffa8',2.4]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){g.moveTo(x+a*q,y+b*q*.55);g.lineTo(x+a*q,y+b*q);g.lineTo(x+a*q*.55,y+b*q)}g.stroke()}}
  for(const q of R.rb||[])ghost(q,r);
  for(const e of R.gl)if(e.k==='fort')dome(e);
@@ -2021,7 +2115,7 @@ const BOSS_T=[
   mv:['gulp','brood','x:moss','x:ore']},
  {n:'Mimi Encore',v:11,in:['Hiii! Are you here for an autograph or a beating?','This stage is mine! So is that one! So is the floor!'],sig:['Backup dancers! Five, six, seven, eight!'],low:['My voice is fine! It’s FINE!'],stag:['Not the FACE! It’s insured!'],die:['One... more... encore...','Love you... goodnight...'],win:['Thank you! You were a terrible audience!'],
   mv:['gulp','brood','hop','x:charger']},
- {n:'Flatsy',v:12,in:['Hello! I have no back! Do not walk behind me!','I am 100% surface! Ha ha! Ha.'],sig:['Now you see me! Now you see me sideways!'],low:['Is there... more to me? Please say yes.'],stag:['You found my edge!'],die:['I felt... depth... for a second...','Peel me off gently.'],win:['You fell flat! That’s my joke! Mine!'],
+ {n:'Flatsy',v:12,in:['Gloss? In MY level? How 2007.','Flat is timeless, darling. You are... shiny.','Drop shadows are a crime. I have none.'],sig:['Simplify! Remove! Flatten!'],low:['Is that... a gradient on me?'],stag:['Stop it! You’re adding depth!','Ew, a highlight.'],die:['No... a bevel... I’m going 3D...','Fine. Add your little reflections.'],win:['Clean. Simple. Flat. Like your run.'],
   mv:['hop','gulp','x:volatile','hop']},
  {n:'Glowstick Rick',v:4,in:['BRO. BRO! You made it! ...Do I know you, bro?','I have not slept since 2008!'],sig:['LIGHTS OUT! GLOW UP!'],low:['Bro... are my hands always this many?'],stag:['Whoa! Strobe warning, bro!'],die:['Tell the DJ... he was... my best friend...','Is that... the sun? Gross.'],win:['EPIC! Same time tomorrow, bro?'],
   mv:['dark','gulp','wind','brood']},
@@ -2354,10 +2448,43 @@ let banT,toT;
 function banner(a,b,t=1.3){$('ban').innerHTML=`<h2>${a}</h2><p>${b}</p>`;$('ban').style.opacity=1;clearTimeout(banT);banT=setTimeout(()=>$('ban').style.opacity=0,t*1000)}
 // what each Guardian says as its last phase begins
 ["Compost bin... is NOT... an option!","Final question. It’s worth all the points.","Switching to unhelpful mode!","I remember you now. I remember EVERYTHING. Who are you?","Then let the finale be terrible.","Your reservation is cancelled. Permanently.","The still pond... is BOILING.","Okay. NOW I’m erupting.","Rip me again. I dare you.","NO MORE BREAKS. NO MORE LUNCH.","The cards said one of us falls. I reshuffled!","Full speed! I never learned to stop!","Last song! It’s a LOUD one!","ENCORE! Nobody leaves!","I’m folding! I’m folding into something WORSE!","The drop, bro. THE DROP IS HERE.","I’m calling Daddy AND security!","Bass all the way up. No more talking.","Cover blown. Plan red.","Fine. Total dark.","Critical... error... of... yours.","If I crack, you’ll see your own face in every piece.","Revised theory: brute force!","Force quit? Force THIS.","ALL PROCESSES. ALL AT ONCE.","deeper. deeper. deeper."].forEach((l,i)=>BOSS_T[i].last=[l]);
+// each Guardian talks with its own blip, played every few letters while its line types out (all made here with Web Audio)
+const VOX={'Sprout':'chirp','Professor Globe':'hoot','Welcome Assistant':'drip','Gil':'blub','Lady Borealis':'chime','The Concierge':'bell','Master Pebble':'knock','Vince Lava':'lava','Mr. Stitches':'creak','Foreman DORF':'boom','Madame Flourish':'trill','Captain Swoosh':'zip','DJ Sunflower':'boop','Mimi Encore':'sing','Flatsy':'flat','Glowstick Rick':'buzz','Princess Blingsley':'sparkle','Big Grille':'scratch','Agent Red':'snap','Night Mode':'hiss','Frostbyte':'glitch','Chromia':'metal','Dr. Wireframe':'robot','Shut Down':'dial','KERNEL':'crunch','THE FEELING':'deep'};
+// each boss's talking sound, picked to fit who they are
+let VSn=0;
+const VS={
+ chirp:f=>tone(f*1.2,.05,'triangle',.06,f*1.8),
+ hoot:f=>tone(f,.08,'triangle',.07,f*.82),
+ beep:f=>tone(f*1.5,.04,'square',.03),
+ drip:f=>{const d=1+((VSn++)%3)*.09;tone(f*2*d,.045,'sine',.08,f*3.6*d);tone(f*2.6*d,.03,'sine',.025,f*4.2*d,.055)},
+ blub:f=>{const b=(VSn++)%2?1.3:.85;tone(f*.5*b,.06,'sine',.11,f*1.05*b);tone(f*1.3*b,.03,'sine',.035,f*2.1*b,.035)},
+ chime:f=>{tone(f*2,.14,'triangle',.04);tone(f*3,.09,'sine',.02)},
+ bell:f=>tone(f*1.5,.07,'sine',.06),
+ knock:f=>{noise(.04,f*1.4,.14,0,7);tone(f*.6,.04,'triangle',.04)},
+ lava:f=>{tone(f*.6,.08,'sawtooth',.04,f*.42);noise(.05,1300,.04,400,1)},
+ creak:f=>tone(f,.07,'sawtooth',.03,f*.78),
+ boom:f=>tone(f*.5,.09,'sawtooth',.05,f*.33),
+ trill:f=>{tone(f*1.3,.04,'triangle',.05);tone(f*1.6,.04,'triangle',.05,0,.04)},
+ zip:f=>tone(f*.8,.045,'sawtooth',.03,f*2.4),
+ scratch:f=>{const w=(VSn++)%2;noise(.045,w?1500:550,.055,w?550:1500,2.5);noise(.035,w?600:1300,.035,w?1300:600,2.5,.045);tone(f*.9,.07,'triangle',.03,w?f*.6:f*1.2)},
+ boop:f=>{tone(f*1.2,.06,'triangle',.06,f*1.65);noise(.02,7000,.02,0,1,.025)},
+ sing:f=>tone(f*1.6,.08,'sine',.06,f*1.9),
+ // Flatsy: a crisp, clean click and a smug little two-note tick, nothing round about it
+ flat:f=>{const u=VSn++%2?1.335:1;tone(880*u,.035,'triangle',.04,620*u);noise(.012,4200,.02,4200,4)},
+ buzz:f=>{tone(f,.06,'sawtooth',.035);tone(f*1.02,.06,'sawtooth',.03)},
+ sparkle:f=>{tone(f*2.4,.05,'sine',.035,f*3.1);tone(f*3.6,.03,'sine',.02,0,.03)},
+ snap:f=>{noise(.02,3500,.08,0,2);tone(f,.03,'square',.03)},
+ hiss:f=>noise(.07,f*5,.06,f*3,4),
+ glitch:f=>{if(rnd()<.3)return;tone(f*(rnd()<.5?1:1.5),.03,'square',.03);if(rnd()<.25)noise(.03,4000,.05,0,1,.03)},
+ metal:f=>{tone(f*1.5,.09,'square',.02);tone(f*1.5*2.76,.07,'sine',.03)},
+ robot:f=>{tone(f,.05,'square',.025);tone(f*1.5,.05,'square',.02)},
+ dial:f=>{tone(f,.05,'sine',.05);tone(f*1.26,.05,'sine',.05,0,.05)},
+ crunch:f=>{tone(f*.4,.08,'sawtooth',.05);noise(.06,700,.08,200,1)},
+ deep:f=>{tone(f*.45,.16,'sine',.08,f*.36);noise(.12,500,.025,200,2)}};
 const bossT=()=>BOSS_T[themeAt(R.depth)];let saying=null;
 // types a boss line out without stopping play; ev is a key of BOSS_T
 function speak(ev){if(!R||R.demo)return;const b=bossT();if(!b[ev])return;const k='q'+b.n+ev,l=b[ev],i=(V.seen[k]||0)%l.length;V.seen[k]=i+1;saying={b,l:l[i],t:0,n:0};const e=$('say');e.innerHTML='<b></b><span></span>';e.firstChild.textContent=b.n;e.style.opacity=1}
-function talk(dt){if(!saying)return;const q=saying;q.t+=dt;const n=Math.min(q.l.length,q.t*38|0);if(n>q.n){if(n%3===0&&/\w/.test(q.l[n-1]))sfx.talk(q.b.v);q.n=n;$('say').lastChild.textContent=q.l.slice(0,n)}if(q.t>q.l.length/38+2.4){saying=null;$('say').style.opacity=0}}
+function talk(dt){if(!saying)return;const q=saying;q.t+=dt;const n=Math.min(q.l.length,q.t*38|0);if(n>q.n){if(n%3===0&&/\w/.test(q.l[n-1]))sfx.talk(q.b);q.n=n;$('say').lastChild.textContent=q.l.slice(0,n)}if(q.t>q.l.length/38+2.4){saying=null;$('say').style.opacity=0}}
 let tp=null;
 // a tip dims the board, leaves the tiles it is about lit, and sits next to the first one; it fades by itself
 function tip(a,t,find){$('toast').innerHTML=a;tp={d:t,t:0,find,p:null,a:0}}
@@ -2413,7 +2540,7 @@ function moveOn(){if(drafts())return openDraft('Depth '+R.depth+' is behind you.
 function openDraft(sub){calc();hand=[];const n=L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:boss?3:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Maul'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every second depth, and it lasts the whole dive. ${TAP} one.`}
  const hi=Math.max(...hand.map(r=>r.t));R.pity=hi>4?0:R.pity+1;if(hi>5)sfx.galaxy();else if(hi>4)sfx.legend();hand.forEach((r,i)=>sfx.card(i,r.t));const D=$('draft');D.classList.toggle('gal',hi===6);D.classList.toggle('drk',hi===7);
  if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Take two of these.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
- show('draft');$('dsub').textContent=sub;$('dsub').dataset.s=sub;$('cards').style.setProperty('--n',n);$('cards').innerHTML=hand.map((r,i)=>`<button class="card t${r.t}" id="card${i}" style="animation-delay:${i*.07}s">${cardIn(r)}</button>`).join('');hand.forEach((r,i)=>$('card'+i).onclick=()=>take(i));
+ show('draft');$('dsub').textContent=sub;$('dsub').dataset.s=sub;$('cards').style.setProperty('--n',n);$('cards').innerHTML=hand.map((r,i)=>`<button class="card t${r.t}" id="card${i}" style="animation-delay:${i*.07}s">${cardIn(r)}${mergeWarn(r)}</button>`).join('');hand.forEach((r,i)=>$('card'+i).onclick=()=>take(i));
  $('bRe').hidden=R.rr<1;$('bRe').textContent=`Reroll (${R.rr} left)`}
 $('bRe').onclick=()=>{if(R.rr<1)return;R.rr--;sfx.ui();openDraft($('dsub').dataset.s)};
 function take(i){const r=hand[i];if(!r||mode!=='draft')return;if(TU){hand=[];sfx.buy();return tutEnd(1)}
@@ -2435,7 +2562,7 @@ function finish(){if(R.phase!=='dead')sfx.die();const nb={s:R.score>V.best.score
  if(R.boss){const l=bossT().win;$('op').textContent=`${bossT().n}: “${pick(l)}”`}const S=[[R.depth,'depth reached',R.depth>=V.best.depth],[fmt(R.score),'score',nb.s],[fmt(R.earned),'credits earned'],[R.bestC,'best combo',nb.c],[fmt(R.broken),'tiles popped'],[R.stones,'memory chips']];
  $('st').innerHTML=S.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span>${a[2]?' <i>record</i>':''}</div>`).join('');$('bAgain').className=can?'b':'b go';$('bShop2').className=can?'b go':'b';show('over')}
 function pause(){if(mode!=='play'||R.phase==='dead')return;show('pause');$('bEnd').textContent=TU?'Leave tutorial':'End dive';$('psub').textContent=`Depth ${R.depth}, ${R.sp.length} shard${R.sp.length>1?'s':''}, ${R.picks.length} card${R.picks.length==1?'':'s'}`;$('pr').innerHTML=R.picks.map(id=>CARD[id]).sort((a,b)=>b.t-a.t).map(r=>`<i class="t${r.t}" title="${r.n}">${ic(r.i)}</i>`).join('');opts();save()}
-function opts(){$('bMute').textContent=V.mute?'Effects: off':'Effects: on';$('bMus').textContent=$('bMus2').textContent=V.mus?'Music: '+(MVN[V.mv|0]||MVN[1]):'Music: off';$('bShake').textContent=V.shake?'Shake: on':'Shake: off';$('bImp').textContent=V.imp?'Impact frames: on':'Impact frames: off'}
+function opts(){$('bMute').textContent=V.mute?'Effects: off':'Effects: on';$('bMus').textContent=$('bMus2').textContent=V.mus?'Music: '+(MVN[V.mv|0]||MVN[1]):'Music: off';$('bShake').textContent=V.shake?'Shake: on':'Shake: off';$('bImp').textContent=V.imp?'Impact frames: on':'Impact frames: off';$('bBud').textContent='Buddy: '+budL().n;tbName()}
 function vols(){if(AC){glide(SB.gain,FX_V(),.03);glide(MM.gain,MU_V(),.05)}opts();save()}
 function mute(){const on=!V.mute||V.mus;V.mute=on;V.mus=!on;vols()}
 let selN='edge',from='title';
@@ -2450,7 +2577,7 @@ function home(){opts();saying=null;$('say').style.opacity=0;if(!R||!R.demo){newR
  $('rec').innerHTML=V.best.depth?`Deepest <b>${V.best.depth}</b>, best score <b>${fmt(V.best.score)}</b>, best combo <b>${V.best.combo}</b>`:'Best with sound on'}
 function zones(){const z=$('zs');z.hidden=true;if(!V.zone)return;V.sel=clamp(V.sel,0,V.zone);const n=packN(V.sel)+Math.min(V.sel,5),go=d=>{V.sel=(V.sel+d+V.zone+1)%(V.zone+1);sfx.ui();save();zones()};z.innerHTML=`<button id="zl" aria-label="Shallower">${ic('l')}</button><span>${LOOK[V.sel].n}<small>Start at depth ${V.sel*PER+1}${n?`, with ${n} cards`:''}</small></span><button id="zr" aria-label="Deeper">${ic('r')}</button>`;$('zl').onclick=()=>go(-1);$('zr').onclick=()=>go(1)}
 $('bGo').onclick=$('bAgain').onclick=dive;$('bCont').onclick=resume;$('bShop').onclick=()=>{audio();shop('title')};$('bShop2').onclick=()=>shop('over');$('bHome').onclick=home;
-$('bRes').onclick=()=>{audio();show('play');hud(true)};$('bMute').onclick=()=>{V.mute=!V.mute;vols()};$('bMus').onclick=$('bMus2').onclick=()=>{audio();if(!V.mus){V.mus=true;V.mv=0}else if((V.mv|0)<2)V.mv=(V.mv|0)+1;else V.mus=false;vols()};$('bImp').onclick=()=>{V.imp=!V.imp;opts();save()};$('bShake').onclick=()=>{V.shake=!V.shake;opts();save()};$('bEnd').onclick=()=>TU?tutEnd(0):finish();
+$('bRes').onclick=()=>{audio();show('play');hud(true)};$('bMute').onclick=()=>{V.mute=!V.mute;vols()};$('bMus').onclick=$('bMus2').onclick=()=>{audio();if(!V.mus){V.mus=true;V.mv=0}else if((V.mv|0)<2)V.mv=(V.mv|0)+1;else V.mus=false;vols()};$('bImp').onclick=()=>{V.imp=!V.imp;opts();save()};$('bBud').onclick=()=>{const o=BUDS.filter(b=>b.got()),i=o.indexOf(budL());V.bud=o[(i+1)%o.length].k;sfx.ui();opts();tbName();save()};$('tbud').onclick=tbPick;$('bShake').onclick=()=>{V.shake=!V.shake;opts();save()};$('bEnd').onclick=()=>TU?tutEnd(0):finish();
 $('bHelp').onclick=()=>{audio();show('hlp');$('gfl').innerHTML=`<p>One waits at depth ${GF1} of every dive. Below it, any depth except a Guardian’s has a small chance to be one too. They belong to no style, and most pay double credits.</p>`+Object.values(GF).map(f=>`<p><b>${f.n}.</b> ${f.t}</p>`).join('');$('leg').innerHTML=Object.keys(KD).filter(k=>KD[k].tip).map(k=>`<dt id="lg-${k}"></dt><dd>${KD[k].tip}</dd>`).join('');for(const k in KD)if(KD[k].tip)$('lg-'+k).append(cvs(52,60,x=>{x.translate(26,26);gem(x,25,KD[k].c,8);deco(x,25,k)}))};
 let tab=0;function coll(){const got=r=>V.seen['r_'+r.id],G=RL.filter(r=>r.t===tab);$('rqs').textContent=`${RL.filter(got).length} of ${RL.length} cards found. Faded cards are still out there.`;
  $('tabs').innerHTML=TI.map((t,i)=>`<button class="t${i}" id="tb${i}" aria-pressed="${i===tab}">${t.n}</button>`).join('');TI.forEach((t,i)=>$('tb'+i).onclick=()=>{tab=i;sfx.ui();coll()});
@@ -2512,7 +2639,7 @@ let last=0;
 let plainBg=false,slowMs=16;
 function frame(t){requestAnimationFrame(frame);if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0);last=t;if(!R||!R.grid)return;
  if(mode==='play'){keys(dt);if(TU)tutTick(dt);{let k=1;if(R.ease>0){R.ease-=dt;k=1-.75*clamp(R.ease/.45,0,1)}for(let i=R.gim==='fast'?2:1;i--&&mode==='play';)step(dt*k)}if(mode==='play')hud()}else if(R.demo)step(dt*.8);
- music(dt);if(mode==='play')talk(dt);if(R.phase!=='x')draw(dt)}
+ music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x')draw(dt)}
 screen0();home();
 requestAnimationFrame(frame);
 }
