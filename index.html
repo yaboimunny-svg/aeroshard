@@ -342,7 +342,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ───────── Save data ───────── */
 const KEY='hollowlight-v1';
-const fresh=()=>({v:1,gold:0,stones:0,lv:{},best:{depth:0,score:0,combo:0},zone:0,sel:0,th:1,mute:false,mus:true,imp:!calm,shake:!calm,runs:0,seen:{},run:null,won:false});
+const fresh=()=>({v:1,gold:0,stones:0,lv:{},best:{depth:0,score:0,combo:0},zone:0,sel:0,th:1,mute:false,mus:true,mv:1,imp:!calm,shake:!calm,runs:0,seen:{},run:null,won:false});
 let V=fresh();
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1){V={...V,...o};if(o.mus===undefined&&o.mute)V.mus=false;if(!o.th){V.zone=Math.max(0,Math.min(25,Math.max((o.zone||0)*5,((o.best||{}).depth||1)-1)));V.sel=Math.min(V.zone,(o.sel||0)*5)}}}catch(e){}
 let TU=null;const save=()=>{if(TU)return;try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
@@ -672,7 +672,7 @@ const beamO=()=>{let x=0,y=0,n=0;for(const p of R.sp)if(!p.life){x+=p.x;y+=p.y;n
    both also feed RV, a generated cave reverb */
 let AC,MG,SB,RV,NB,BN,MF,MV,LF,DK,MM,ECHO,LY={},HUM={},WIND,lastHit=0,lastSm=0,lastBoom=0;
 const SC=[0,3,5,7,10];
-const FX_V=()=>V.mute?0:1,MU_V=()=>V.mus?1.25:0;
+const FX_V=()=>V.mute?0:1,MVL=[.2,.34,.52],MVN=['quiet','medium','loud'],MU_V=()=>V.mus?MVL[V.mv|0]||MVL[1]:0;
 const gn=(v,to)=>{const g=AC.createGain();g.gain.value=v;if(to)g.connect(to);return g};
 const glide=(p,v,k=.08)=>p.setTargetAtTime(v,AC.currentTime,k);
 function audio(){if(AC){if(AC.state!=='running'&&!document.hidden)AC.resume().catch(()=>{});return}
@@ -683,7 +683,7 @@ function audio(){if(AC){if(AC.state!=='running'&&!document.hidden)AC.resume().ca
  BN=AC.createBuffer(1,sr*5,sr);{const d=BN.getChannelData(0);let q=0;for(let i=0;i<d.length;i++){q=(q+.02*(Math.random()*2-1))/1.02;d[i]=q*3.5}const n=sr*.5|0;for(let i=0;i<n;i++)d[d.length-n+i]=d[d.length-n+i]*(1-i/n)+d[i]*0+d[0]*(i/n)}
  const ir=AC.createBuffer(2,sr*2.2,sr);for(let h=0;h<2;h++){const d=ir.getChannelData(h);let lp=0;for(let i=0;i<d.length;i++){const u=i/d.length;lp+=(Math.random()*2-1-lp)*(.55-.45*u);d[i]=lp*(1-u)**3}}
  RV=AC.createConvolver();RV.buffer=ir;RV.connect(gn(.9,MG));SB.connect(gn(.16,RV));
- MM=gn(MU_V(),MG);MM.connect(gn(.3,RV));DK=gn(1,MM);LF=gn(1,DK);MV=gn(0,LF);MF=AC.createBiquadFilter();MF.type='lowpass';MF.frequency.value=9000;MF.Q.value=.4;MF.connect(MV);
+ MM=gn(MU_V(),MG);DK=gn(1,MM);LF=gn(1,DK);MV=gn(1,LF);MF=AC.createBiquadFilter();MF.type='lowpass';MF.frequency.value=9000;MF.Q.value=.4;MF.connect(MV);
  for(const k of['pad','bass','arp','lead','drum'])LY[k]=gn(1,MF);
  {const w=AC.createWaveShaper(),q=new Float32Array(1024),b=AC.createBiquadFilter();for(let i=0;i<1024;i++)q[i]=Math.tanh((i/511.5-1)*9);w.curve=q;b.type='lowpass';b.frequency.value=3600;LY.gtr=gn(.5,w);w.connect(b);b.connect(LY.gout=gn(.2,MF))} // guitars run through distortion
  ECHO=AC.createDelay(1.5);ECHO.delayTime.value=.5;const fb=gn(.34,ECHO);ECHO.connect(fb);ECHO.connect(gn(.5,MF));LY.arp.connect(gn(.4,ECHO));LY.lead.connect(gn(.35,ECHO));
@@ -852,15 +852,13 @@ function playStep(S,n,t){const sd=15/S.bpm,st=n%16,bar=n/16|0,sec=(bar>>3)%6,[cr
  for(const k in S.d){const x=S.d[k][st];if(x&&x!=='.')DRUM[k==='c'?(x==='h'?'h':'c'):x](t,st)}
  if(!calm&&bar%8===7&&st>12)DRUM.t(t)}
 function music(dt){if(!AC||AC.state!=='running')return;const now=AC.currentTime,play=mode==='play'&&!R.demo,low=play&&R.phase==='play'?R.light/R.max:1;
- // pick the song and fade between songs
- const[key,S]=songNow();if(key!==mu.key){if(mu.s&&mu.fade<=0){mu.fade=key.startsWith('boss')?.25:.7;glide(MV.gain,0,mu.fade/4)}mu.fade-=dt;if(mu.fade<=0){mu.key=key;mu.s=S;mu.step=0;mu.next=now+.08;mu.fade=0;MV.gain.cancelScheduledValues(now);glide(MV.gain,S.v,.12);ECHO.delayTime.setValueAtTime(45/S.bpm,now)}}
- else if(mu.fade>0){mu.fade=0;glide(MV.gain,S.v,.12)}
- if(mu.s&&mu.key===key){if(mu.next<now)mu.next=now+.03;while(mu.next<now+.22){if(V.mus)playStep(mu.s,mu.step,mu.next);mu.step++;mu.next+=15/mu.s.bpm}}
+ // the soundtrack: pick this screen's track and crossfade to it (an audio problem only costs the music, never the game)
+ try{tracks(now)}catch(e){if(!SNDQ.err){SNDQ.err=1;console.warn('soundtrack',e)}}
  // the mix follows the dive: combos bring in the drums, a dying lantern muffles everything
  mu.heat+=((play?clamp(R.combo/22+(R.over>0||R.god>0||R.beam>0||R.hole?.5:0)+(R.boss?1:0),0,1):0)-mu.heat)*Math.min(1,dt*1.5);
  if((mu.beat-=dt)<=0){mu.beat=.12;const h=mu.heat,k=.15,D0=mode==='draft'||mode==='pause';glide(LY.drum.gain,D0?.12:.42+h*.6,k);glide(LY.arp.gain,.7+h*.5,k);glide(LY.lead.gain,.85+h*.25,k);glide(LY.bass.gain,.8+h*.25,k);
-  if(mode!=='pause')glide(LF.gain,low<.25?.15+.85*clamp((low-.04)/.21,0,1):1,low<.25?.5:.35);
-  glide(MF.frequency,mode==='pause'?450:mode==='draft'?1300:play&&R.stop>0?420:low<.3?900+low*14000:7000+h*6000,k);
+  glide(LF.gain,low<.25?.15+.85*clamp((low-.04)/.21,0,1):1,low<.25?.5:.35);
+  glide(MF.frequency,mode==='draft'?1300:play&&R.stop>0?420:low<.3?900+low*14000:7000+h*6000,k);
   const on=play&&R.phase==='play',set=(q,v)=>{if(q.on!==v){q.on=v;glide(q.g,v,.07)}};set(HUM.hole,on&&R.hole?.5:0);set(HUM.beam,on&&R.beam>0?.075:0)}
  // cave air and small sounds that belong to each zone
  if((mu.gust-=dt)<=0){mu.gust=rnd(2,5);const z=group();glide(WIND.f,[900,340,520,240,200,150][z]*rnd(.6,1.6),1.4);glide(WIND.g,(play||mode==='title'?.2:.07)*rnd(.5,1.2),1.4)}
@@ -871,6 +869,36 @@ function music(dt){if(!AC||AC.state!=='running')return;const now=AC.currentTime,
  if(low<.25&&low>0){if((mu.hb=(mu.hb||0)-dt)<=0){mu.hb=.5+low*2;tone(74,.16,'sine',.42,40);tone(66,.18,'sine',.3,36,.17)}}else mu.hb=0}
 // drop the music out for d seconds, then let it swell back
 function duck(d){if(!AC)return;const p=DK.gain,t=AC.currentTime;p.cancelScheduledValues(t);p.setTargetAtTime(0,t,.008);p.setTargetAtTime(1,t+d+.3,.4)}
+
+/* ───────── Soundtrack ─────────
+   Recorded tracks in music/: a main track and a Guardian track for each of the 26 levels, and four calm menu loops.
+   Each track is written to loop seamlessly, so it plays on repeat; moving between screens crossfades.
+   Only the track in use and the next likely one are kept in memory. */
+const LVN=['frutiger-eco','rcu','frutiger-aero','helvetica-aqua-aero','frutiger-aurora','high-cleancore','technozen','bright-tertiaries','skeuomorphism','dorfic','vectorflourish','frutiger-metro','funky-seasons','musica-metro','superflat-pop','electropop-08','mcbling','urbling','vectorheart','fotonight-web','cyber-glacier','cybercore','abstract-tech','dark-aero','metalheart','xpiritualism'];
+const lvTrack=(i,b)=>String(i+1).padStart(2,'0')+'-'+LVN[i]+(b?'-boss':'-main');
+const SNDC={},SNDQ={cur:null,use:[],pos:{},bad:{}};
+function trackNow(){if(!V.mus)return'';const run=R&&!R.demo;
+  if(mode==='pause'||mode==='over'||run&&mode==='play'&&R.phase==='dead')return'menu-pause';
+  if(mode==='shop'||mode==='stall')return'menu-skill-tree';
+  if(mode==='hlp'||mode==='reliq'||mode==='wipe')return'menu-settings';
+  if(run&&(mode==='play'||mode==='draft'||mode==='vault'||mode==='gin')){const i=themeAt(R.depth);return lvTrack(i,isBoss(R.depth)&&mode!=='draft'&&(R.boss||R.phase==='clear'))}
+  return'menu-main'}
+// where a track's samples really start and end, so the loop skips the silent padding mp3 files carry
+function loopPts(b){const d=b.getChannelData(0),e=b.numberOfChannels>1?b.getChannelData(1):d,n=d.length,on=i=>Math.abs(d[i])>1e-6||Math.abs(e[i])>1e-6,m=Math.min(n>>2,8192);let a=0,z=n;while(a<m&&!on(a))a++;if(a>=m)a=0;while(z>n-m&&!on(z-1))z--;if(z<=n-m)z=n;return[a/b.sampleRate,z/b.sampleRate]}
+function tLoad(n){let p=SNDC[n];if(!p){p=SNDC[n]=fetch('music/'+n+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no))).then(b=>{p.b=b;p.lp=loopPts(b)});p.catch(()=>{if(SNDC[n]===p)delete SNDC[n];SNDQ.bad[n]=AC.currentTime})}
+  SNDQ.use=SNDQ.use.filter(x=>x!==n);SNDQ.use.push(n);
+  for(let i=0;SNDQ.use.length>3&&i<SNDQ.use.length;){const o=SNDQ.use[i];if(o===n||SNDQ.cur&&SNDQ.cur.n===o)i++;else{SNDQ.use.splice(i,1);delete SNDC[o]}}
+  return p}
+function tStart(n,p,fi){const now=AC.currentTime,[a,z]=p.lp,L=z-a,s=AC.createBufferSource(),g=AC.createGain(),r=SNDQ.pos[n],off=r&&now-r.t<90?r.p%L:0;
+  s.buffer=p.b;s.loop=true;s.loopStart=a;s.loopEnd=z;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(1,now+fi);s.connect(g);g.connect(MF);s.start(now,a+off);return{n,s,g,t0:now,off,L}}
+function tStop(c,fo){const now=AC.currentTime;SNDQ.pos[c.n]={p:(now-c.t0+c.off)%c.L,t:now};const g=c.g.gain;g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+fo);try{c.s.stop(now+fo+.05)}catch(e){}}
+function tracks(now){const n=trackNow(),c=SNDQ.cur,boss=/-boss$/.test(n);
+  if(c&&c.n!==n){tStop(c,boss?.5:1.2);SNDQ.cur=null}
+  if(!n)return;
+  if(!SNDQ.cur){if(SNDQ.bad[n]&&now-SNDQ.bad[n]<10)return;const p=tLoad(n);if(p.b)SNDQ.cur=tStart(n,p,boss?.4:1.2);return}
+  // get the next likely track ready: a level's Guardian, the level after a Guardian, or level 1 from the title
+  const nx=/-main$/.test(n)&&/^\d/.test(n)?n.replace(/-main$/,'-boss'):boss?lvTrack(Math.min(25,+n.slice(0,2)),0):n==='menu-main'?lvTrack(0,0):'';
+  if(nx&&!SNDC[nx]&&!(SNDQ.bad[nx]&&now-SNDQ.bad[nx]<10))tLoad(nx)}
 
 /* ───────── Run state and level building ───────── */
 const N=80,O=40,ix=(x,y)=>(y+O)*N+x+O;
@@ -2258,7 +2286,7 @@ function finish(){if(R.phase!=='dead')sfx.die();const nb={s:R.score>V.best.score
  if(R.boss){const l=bossT().win;$('op').textContent=`${bossT().n}: “${pick(l)}”`}const S=[[R.depth,'depth reached',R.depth>=V.best.depth],[fmt(R.score),'score',nb.s],[fmt(R.earned),'credits earned'],[R.bestC,'best combo',nb.c],[fmt(R.broken),'tiles popped'],[R.stones,'memory chips']];
  $('st').innerHTML=S.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span>${a[2]?' <i>record</i>':''}</div>`).join('');$('bAgain').className=can?'b':'b go';$('bShop2').className=can?'b go':'b';show('over')}
 function pause(){if(mode!=='play'||R.phase==='dead')return;show('pause');$('bEnd').textContent=TU?'Leave tutorial':'End dive';$('psub').textContent=`Depth ${R.depth}, ${R.sp.length} shard${R.sp.length>1?'s':''}, ${R.picks.length} card${R.picks.length==1?'':'s'}`;$('pr').innerHTML=R.picks.map(id=>CARD[id]).sort((a,b)=>b.t-a.t).map(r=>`<i class="t${r.t}" title="${r.n}">${ic(r.i)}</i>`).join('');opts();save()}
-function opts(){$('bMute').textContent=V.mute?'Effects: off':'Effects: on';$('bMus').textContent=$('bMus2').textContent=V.mus?'Music: on':'Music: off';$('bShake').textContent=V.shake?'Shake: on':'Shake: off';$('bImp').textContent=V.imp?'Impact frames: on':'Impact frames: off'}
+function opts(){$('bMute').textContent=V.mute?'Effects: off':'Effects: on';$('bMus').textContent=$('bMus2').textContent=V.mus?'Music: '+(MVN[V.mv|0]||MVN[1]):'Music: off';$('bShake').textContent=V.shake?'Shake: on':'Shake: off';$('bImp').textContent=V.imp?'Impact frames: on':'Impact frames: off'}
 function vols(){if(AC){glide(SB.gain,FX_V(),.03);glide(MM.gain,MU_V(),.05)}opts();save()}
 function mute(){const on=!V.mute||V.mus;V.mute=on;V.mus=!on;vols()}
 let selN='edge',from='title';
@@ -2273,7 +2301,7 @@ function home(){opts();saying=null;$('say').style.opacity=0;if(!R||!R.demo){newR
  $('rec').innerHTML=V.best.depth?`Deepest <b>${V.best.depth}</b>, best score <b>${fmt(V.best.score)}</b>, best combo <b>${V.best.combo}</b>`:'Best with sound on'}
 function zones(){const z=$('zs');z.hidden=true;if(!V.zone)return;V.sel=clamp(V.sel,0,V.zone);const n=packN(V.sel)+Math.min(V.sel,5),go=d=>{V.sel=(V.sel+d+V.zone+1)%(V.zone+1);sfx.ui();save();zones()};z.innerHTML=`<button id="zl" aria-label="Shallower">${ic('l')}</button><span>${LOOK[V.sel].n}<small>Start at depth ${V.sel*PER+1}${n?`, with ${n} cards`:''}</small></span><button id="zr" aria-label="Deeper">${ic('r')}</button>`;$('zl').onclick=()=>go(-1);$('zr').onclick=()=>go(1)}
 $('bGo').onclick=$('bAgain').onclick=dive;$('bCont').onclick=resume;$('bShop').onclick=()=>{audio();shop('title')};$('bShop2').onclick=()=>shop('over');$('bHome').onclick=home;
-$('bRes').onclick=()=>{audio();show('play');hud(true)};$('bMute').onclick=()=>{V.mute=!V.mute;vols()};$('bMus').onclick=$('bMus2').onclick=()=>{audio();V.mus=!V.mus;vols()};$('bImp').onclick=()=>{V.imp=!V.imp;opts();save()};$('bShake').onclick=()=>{V.shake=!V.shake;opts();save()};$('bEnd').onclick=()=>TU?tutEnd(0):finish();
+$('bRes').onclick=()=>{audio();show('play');hud(true)};$('bMute').onclick=()=>{V.mute=!V.mute;vols()};$('bMus').onclick=$('bMus2').onclick=()=>{audio();if(!V.mus){V.mus=true;V.mv=0}else if((V.mv|0)<2)V.mv=(V.mv|0)+1;else V.mus=false;vols()};$('bImp').onclick=()=>{V.imp=!V.imp;opts();save()};$('bShake').onclick=()=>{V.shake=!V.shake;opts();save()};$('bEnd').onclick=()=>TU?tutEnd(0):finish();
 $('bHelp').onclick=()=>{audio();show('hlp');$('gfl').innerHTML=`<p>One waits at depth ${GF1} of every dive. Below it, any depth except a Guardian’s has a small chance to be one too. They belong to no style, and most pay double credits.</p>`+Object.values(GF).map(f=>`<p><b>${f.n}.</b> ${f.t}</p>`).join('');$('leg').innerHTML=Object.keys(KD).filter(k=>KD[k].tip).map(k=>`<dt id="lg-${k}"></dt><dd>${KD[k].tip}</dd>`).join('');for(const k in KD)if(KD[k].tip)$('lg-'+k).append(cvs(52,60,x=>{x.translate(26,26);gem(x,25,KD[k].c,8);deco(x,25,k)}))};
 let tab=0;function coll(){const got=r=>V.seen['r_'+r.id],G=RL.filter(r=>r.t===tab);$('rqs').textContent=`${RL.filter(got).length} of ${RL.length} cards found. Faded cards are still out there.`;
  $('tabs').innerHTML=TI.map((t,i)=>`<button class="t${i}" id="tb${i}" aria-pressed="${i===tab}">${t.n}</button>`).join('');TI.forEach((t,i)=>$('tb'+i).onclick=()=>{tab=i;sfx.ui();coll()});
