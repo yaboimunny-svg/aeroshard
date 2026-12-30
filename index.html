@@ -1173,7 +1173,7 @@ let E={},SUM={};
 const mod=(k,v)=>{if(v>0&&k in SUM)SUM[k]+=v;else if(ST[k][0])E[k]*=1+v;else E[k]+=v};
 function calc(){E={...R.m};SUM={...R.ad};for(const c of R.cm)if(CN[c.c][1]())for(const k in c.o)mod(k,c.o[k]);for(const c of R.sc2)mod(c.s,c.v*CT[c.c][1]());for(const k in SUM)E[k]*=1+SUM[k];E.gold/=1+R.earned/BAL.rich;if(R.gim&&GF[R.gim].x2)E.gold*=2;if(!R.demo&&KH('a7cap')&&R.depth>1&&isBoss(R.depth-1))E.gold*=2;if(R.gim==='float'){E.spd*=.5;E.dmg*=3;E.turn*=.6}E.drain=Math.max(.15,E.drain);E.cd=Math.max(.15,E.cd);E.crit=Math.max(0,E.crit);
  const u=new Set(R.all);if(E.uni)for(const p of R.sp)for(const t of[...SP[p.type].tr,...(R.mu[p.type]||[])])u.add(t);R.tr={};for(const k in SP)R.tr[k]=new Set([...SP[k].tr,...(R.mu[k]||[]),...u])}
-const HUNT=12,HUNTB=5; // Reaper damage: 12× to threats (was 5×), 5× to Guardians (was 1×)
+const FXD=(p,v)=>{(window.__dm||(window.__dm={}))['threat '+p.type]=(SP[p.type].d*(has(p,'hunt')?HUNT:1)).toFixed(1);return v};const HUNT=12,HUNTB=5; // Reaper damage: 12× to threats (was 5×), 5× to Guardians (was 1×)
 const has=(p,t)=>R.tr[p.type].has(t)||p.tr2&&(p.tr2.has(t));
 function fuse(){const a=R.sp.filter(p=>!p.life),f=a[0];if(!f)return;R.m.one=1;let d=0;f.tr2=new Set;for(const p of a){d+=SP[p.type].d*(p.pow||1);for(const t of[...SP[p.type].tr,...(R.mu[p.type]||[])])f.tr2.add(t)}f.pow=d*1.5/SP[f.type].d;R.sp=[f]}
 /* sapphire triggers */
@@ -1739,7 +1739,7 @@ function step(dt){
   if(g.k==='weaver'){v=1.3;if((g.rg-=dt)<=0){g.rg=2.4;const x=Math.round(g.x),y=Math.round(g.y);for(let n=0,j=0;j<14&&n<2;j++)if(regrow(x+(rnd(5)|0)-2,y+(rnd(5)|0)-2,'stone'))n++}}
   if(g.k==='fort')[tx,ty,v]=fortify(g,dt,mx,my);
   if(!g.on){const d=Math.hypot(tx-g.x,ty-g.y)||1,m=Math.min(d,v*dt);g.x+=(tx-g.x)/d*m;g.y+=(ty-g.y)/d*m;
-   if(g.cd<=0)for(const p of R.sp)if(Math.hypot(p.x-g.x,p.y-g.y)<.5){if(p.type==='reaper')afx('blades',g.x,g.y,.42,{a:rnd(TAU)});hitG(g,SP[p.type].d*(p.pow||1)*E.dmg*(has(p,'hunt')?HUNT:1)*(R.gim==='swarm'?R.xd*(rnd()<E.crit?E.critx:1):1));g.cd=.25;break}}
+   if(g.cd<=0)for(const p of R.sp)if(Math.hypot(p.x-g.x,p.y-g.y)<.5){if(p.type==='reaper')afx('blades',g.x,g.y,.42,{a:rnd(TAU)});hitG(g,FXD(p,1)*SP[p.type].d*(p.pow||1)*E.dmg*(has(p,'hunt')?HUNT:1)*(R.gim==='swarm'?R.xd*(rnd()<E.crit?E.critx:1):1));g.cd=.25;break}}
   if(g.k==='gild'){if(g.t0===undefined)g.t0=9;if((g.t0-=dt)<=0){R.gl.splice(i,1);continue}if(g.t0<1)g.a=g.t0}else drain+=(g.k==='wall'||g.k==='fort'?0:g.k==='moth'?1.3:.8)*(g.shd?0:1)*(1-R.tq.bane*.04)*(R.gim==='swarm'?.4:1)}
  if(R.phase==='play'&&!R.demo){if(R.t<(KH('a5C')?6:0)||froze||R.hush>0||R.gim==='bonus')drain=0;if(R.gim==='fast')drain*=.75;if(R.gim==='maze')drain*=.6;R.light-=drain*dt;R.drain=drain;if(KH('a6C')&&!R.kt.spc&&R.light>0&&R.light<R.max*.25){R.kt.spc=1;R.rr++;toast('<b>Spare charge.</b> A free reroll for your next draft.',3)}
   if(R.light<=0){if(E.phx&&!R.phxUsed){R.phxUsed=true;R.light=R.max;R.shake=16;sfx.bang(impact(11,mx,my));sfx.legend();banner('Phoenix heart','You burn again',2);ring(mx,my,14,'#ffd23d');for(const c of R.grid)if(c&&c.k!=='warden')hurt(c,R.hp*2,null,{full:1});const w=R.boss;if(w)hurt(at(w.x,w.y),R.hp*8,null,{full:1})}else if(KH('a3C')&&!R.revived){R.revived=true;R.light=R.max/2;R.shake=14;ring(mx,my,9,'#ffb27a');sfx.nova();banner('Restarted','Your battery catches one last charge')}else return lose(mx,my)}}
@@ -1983,7 +1983,7 @@ p.lock-=dt;p.slow=Math.max(0,p.slow-dt);p.boost=Math.max(0,p.boost-dt);p.idle+=d
   gx=Math.round(p.x);dy=Math.sin(p.a)*h;gy=Math.round(p.y+dy+Math.sign(dy)*.17);
   if((gy!==Math.round(p.y))&&block(p,gx,gy,sp))p.a=-p.a+rnd(-.13,.13);else p.y+=dy;
   if(!inB(Math.round(p.x),Math.round(p.y)))nudge(p)}
- if(da0){R.pt.push({k:'h',x:sx0,y:sy0,x2:p.x,y2:p.y,c:sp.g,t:.32,m:.32});if(!R.demo)for(const e of R.gl)if(e.hp>0&&!p.dh.includes(e)&&Math.hypot(e.x-p.x,e.y-p.y)<1){p.dh.push(e);if(p.type==='reaper')afx('blades',e.x,e.y,.42,{a:rnd(TAU)});hitG(e,sp.d*(p.pow||1)*E.dmg*R.xd*3*(has(p,'hunt')?HUNT:1))}}
+ if(da0){R.pt.push({k:'h',x:sx0,y:sy0,x2:p.x,y2:p.y,c:sp.g,t:.32,m:.32});if(!R.demo)for(const e of R.gl)if(e.hp>0&&!p.dh.includes(e)&&Math.hypot(e.x-p.x,e.y-p.y)<1){p.dh.push(e);if(p.type==='reaper')afx('blades',e.x,e.y,.42,{a:rnd(TAU)});hitG(e,FXD(p,sp.d*(p.pow||1)*E.dmg*R.xd*3*(has(p,'hunt')?HUNT:1)))}}
  if(R.boss&&R.bx&&R.bx.length)bxP(p,sx0,sy0);p.tr.push(p.x,p.y);if(p.tr.length>24)p.tr.splice(0,2)}
 function nudge(p){let b=null,bd=1e9;for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-2;y++)if(inB(x,y)&&!at(x,y)){const d=(x-p.x)**2+(y-p.y)**2;if(d<bd){bd=d;b=[x,y]}}if(b){p.x=b[0];p.y=b[1]}}
 function block(p,x,y,sp){ // true means bounce
@@ -1991,7 +1991,7 @@ function block(p,x,y,sp){ // true means bounce
  const c=at(x,y);if(!c)return false;if(R.phase!=='play'){p.lock=.1;return true}
  if(c.k==='maze'){p.lock=.09;p.last=c;spark(p.x,p.y,sp.g);if(!R.demo)sfx.hit('plated');return true}
  const gh=has(p,'ghost'),da0=p.dash>0,ln=R.lance>0||gh||da0;if(ln&&p.last===c)return c.k==='warden'&&(p.last=null,true);
- p.last=c;p.idle=0;const crit=rnd()<E.crit;let d=sp.d*(p.pow||1)*(1+(p.rp||0))*E.dmg*R.xd*(crit?E.critx:1)*(R.over>0?2:1)*(R.beacon?1+E.lure:1)*(R.lance>0?1.6:1)*(da0?3:1)*tDmg(1);if(c.mk){c.mk=0;d*=2}if(c.k==='warden'&&has(p,'hunt'))d*=HUNTB;
+ p.last=c;p.idle=0;const crit=rnd()<E.crit;let d=sp.d*(p.pow||1)*(1+(p.rp||0))*E.dmg*R.xd*(crit?E.critx:1)*(R.over>0?2:1)*(R.beacon?1+E.lure:1)*(R.lance>0?1.6:1)*(da0?3:1)*tDmg(1);if(c.mk){c.mk=0;d*=2}if(c.k==='warden'&&has(p,'hunt'))d*=HUNTB;if(c.k==='warden')(window.__dm||(window.__dm={}))['Guardian '+p.type]=(d/(E.dmg*R.xd)).toFixed(1);
  spark(p.x,p.y,sp.g);if(!R.demo)sfx.hit(c.k);
  if(!R.demo){fire('hit',x,y);if(crit)fire('crit',x,y)}if(has(p,'ramp'))p.rp=Math.min(4,(p.rp||0)+.03);if(has(p,'frost')){if(!c.br&&c.k!=='warden'){c.brT=R.t;afx('flake',c.x,c.y,.36)}c.br=1}
  if(has(p,'quake')){if(p.type==='quake')afx('qring',x,y,.3);for(const[a,b]of DIR){const e=at(x+a,y+b);if(e&&e!==c&&e.k!=='warden'){if(p.type==='quake'){e.jo=R.t+.3;jelly(e,(a+b>0?1:-1)*2.6);afx('jolt',e.x,e.y,.3,{a:Math.atan2((a+b)*Q,(a-b)*Q)})}hurt(e,d*.4,null,{full:1})}}}
@@ -3322,7 +3322,7 @@ function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.p
 // starting deeper hands you random cards up front (never Dark Matter), then lets you pick the last few
 const packN=z=>z*PER-Math.min(z,5);
 function packed(z){hand=[];for(let i=packN(z);i--;){let b=null;for(let k=0;k<3;k++){const r=roll(0);if(r&&r.t<7&&(!b||r.t>b.t))b=r}if(b)apply(b.id)}R.light=R.max}
-function dive(){audio();const z=0;V.runs++;newRun(z*PER+1);R.zi=Math.min(4,z/5|0);packed(z);draftLeft=Math.min(z,5)+(KH('a2C')?1:0);if(draftLeft)openDraft(draftLeft>1?`Pack for the descent: ${draftLeft} cards.`:'One for the road.');else{show('play');dms();build()}document.activeElement.blur()}
+function dive(){audio();const z=0;V.runs++;newRun(+(/fxd=(\d+)/.exec(location.search)||[0,z*PER+1])[1]);R.zi=Math.min(4,z/5|0);packed(z);draftLeft=Math.min(z,5)+(KH('a2C')?1:0);if(draftLeft)openDraft(draftLeft>1?`Pack for the descent: ${draftLeft} cards.`:'One for the road.');else{show('play');dms();build()}document.activeElement.blur()}
 function resume(){audio();const o=V.run;if(!o)return;
  // Continue replays this depth from its start, so what it had already paid is taken back, or reloading would farm it
  if(o.now){V.gold=Math.max(0,V.gold-Math.max(0,o.now.e-o.earned));V.stones=Math.max(0,V.stones-Math.max(0,o.now.s-o.stones));delete o.now;save()}newRun(o.start);if(o.kt)Object.assign(R.kt,o.kt);R.depth=o.depth;o.picks.forEach(apply);Object.assign(R,{n:{...R.n,...o.n},light:Math.min(R.max,o.light),score:o.score,rr:o.rr,revived:o.rev,earned:o.earned,broken:o.broken,bestC:o.bestC,stones:o.stones,time:o.time,xd:o.xd||1,phxUsed:o.phx,pity:o.pity||0,gd:o.gd,re:{gim:o.gim,sv:o.sv}});if(o.bd0!==undefined)R.bd0=o.bd0;draftLeft=0;show('play');dms();build();document.activeElement.blur()}
@@ -3507,7 +3507,7 @@ let plainBg=false,slowMs=16;
 /* where the combo badge and the home buddy sit, read once at the very start of a frame, before anything on the page
    changes, so reading them never makes the phone lay the page out a second time in the middle of a frame */
 let CBR=null,TBR=null;
-function frame(t){requestAnimationFrame(frame);if(/fxfps/.test(location.search)){const F=window.FXF||(window.FXF={n:0,t0:t,el:Object.assign(document.createElement('div'),{style:'position:fixed;left:50%;top:70px;z-index:99999;background:#000c;color:#0f0;font:13px monospace;padding:4px 8px;border-radius:8px'})});if(!F.el.isConnected)document.body.append(F.el);if(++F.n>=30){F.el.textContent=(30000/(t-F.t0)).toFixed(0)+' fps  pt '+(R&&R.pt?R.pt.length:0)+'  sh '+(R&&R.sp?R.sp.length:0)+(plainBg?'  plainBg':'');F.n=0;F.t0=t}}CBR=TBR=null;if(mode==='play'&&R&&!R.demo)CBR=$('combo').getBoundingClientRect();else if($('tbc')&&!$('title').hidden)TBR=$('tbc').getBoundingClientRect();if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0)*(+(/fxslow=([\d.]+)/.exec(location.search)||[0,1])[1]);last=t;if(!R||!R.grid)return;
+function frame(t){requestAnimationFrame(frame);if(/fxfps/.test(location.search)){const F=window.FXF||(window.FXF={n:0,t0:t,el:Object.assign(document.createElement('div'),{style:'position:fixed;left:50%;top:70px;z-index:99999;background:#000c;color:#0f0;font:13px monospace;padding:4px 8px;border-radius:8px'})});if(!F.el.isConnected)document.body.append(F.el);if(++F.n>=30){F.el.textContent=JSON.stringify(window.__dm||{})+' '+(30000/(t-F.t0)).toFixed(0)+' fps  pt '+(R&&R.pt?R.pt.length:0)+'  sh '+(R&&R.sp?R.sp.length:0)+(plainBg?'  plainBg':'');F.n=0;F.t0=t}}CBR=TBR=null;if(mode==='play'&&R&&!R.demo)CBR=$('combo').getBoundingClientRect();else if($('tbc')&&!$('title').hidden)TBR=$('tbc').getBoundingClientRect();if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0)*(+(/fxslow=([\d.]+)/.exec(location.search)||[0,1])[1]);last=t;if(!R||!R.grid)return;
  if(mode==='play'){keys(dt);if(TU)tutTick(dt);{let k=1;if(R.ease>0){R.ease-=dt;k=1-.75*clamp(R.ease/.45,0,1)}for(let i=R.gim==='fast'?2:1;i--&&mode==='play';)step(dt*k)}if(mode==='play')hud()}else if(R.demo)step(dt*.8);
  music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x')draw(dt)}
 screen0();home();
