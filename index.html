@@ -524,7 +524,7 @@ const afford=n=>openN(n)&&L(n.id)<n.max&&(n.st?V.stones:V.gold)>=cost(n);
    clear, key, slay: battery for a cleared depth, a core, a Guardian. phase, charger: shares of a full battery. boss: how much of the
    tile growth a Guardian feels. heat: seconds past the grace period that double the drain. pay, payUp: credits per tile and per depth.
    rich: credits earned in one dive that halve what comes after */
-const BAL={hp:4.8,grow:1.06,late:60,drain:1.9,climb:.09,feed:.35,cards:.4,clear:3,key:2,slay:20,phase:.2,charger:.07,boss:.65,heat:40,pay:.16,payUp:1.01,rich:5000};
+const BAL={hp:4.8,grow:1.06,late:60,drain:1.9,climb:.09,feed:.35,cards:.4,clear:3,key:2,slay:20,phase:.2,fight:60,charger:.07,boss:.65,heat:40,pay:.16,payUp:1.01,rich:5000};
 const TI=[{n:'Sunlight',p:25},{n:'Leaf',p:22},{n:'Aqua',p:19},{n:'Candy',p:14},{n:'Morpho',p:10},{n:'Aero',p:6},{n:'Utopia',p:3},{n:'Dark Matter',p:1}];
 // rare finds are scarce at depth 1 and climb to the TI odds by depth 30: P0 is where each tier starts, lateAt how far along the climb a depth is
 // deepP: Morpho (4) and Dark Matter (7) are all but impossible before depth 20, then ease in over eight depths
@@ -912,7 +912,7 @@ function build(){glitch();
   if(gk==='bonus'){const c=mk(x,y,'ore');c.hp=c.max=c.max*.45;R.grid[ix(x,y)]=c;all.push(c);continue}
   let kd='stone',r=rnd();for(const[n,p]of chance){if(r<p){kd=n;break}r-=p}
   if(E.gage&&kd==='stone')kd='ore';const c=mk(x,y,kd);R.grid[ix(x,y)]=c;all.push(c)}
- if(boss){const b=-Math.round(R.B*.2),m=hp*tf**BAL.boss*(18+th*1.3)*bossX(d);R.boss={x:b,y:b,vx:b,vy:b,z:R.zi,hp:m,max:m,t:th<4?7:5,cast:null,ct:0,taps:0,stag:0,hit:0,ph:1,sh:0,gd:m*.08};
+ if(boss){const b=-Math.round(R.B*.2),m=bossHP(d,hp*tf**BAL.boss*(18+th*1.3)*bossX(d));R.boss={x:b,y:b,vx:b,vy:b,z:R.zi,hp:m,max:m,t:th<4?7:5,cast:null,ct:0,taps:0,stag:0,hit:0,ph:1,sh:0};
   for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)if(inB(b+x,b+y))R.grid[ix(b+x,b+y)]=mk(b+x,b+y,'warden');R.keys=0;R.kn=0}
  else if(bare||gk==='bonus'||gk==='swarm')R.keys=R.kn=0;
  else{const n=R.kn=E.skel?1:Math.min(4,1+(d>7)+(d>18)+(d>36));const far=c=>Math.hypot((c.x-c.y)/R.A,(c.x+c.y)/R.B),ks=[];
@@ -937,6 +937,7 @@ const heat=()=>1+Math.max(0,R.t-(R.boss?60:40))/BAL.heat;
 // leastAt: the share of a depth's drain that no card or upgrade can remove. feed: battery from popped tiles, which can't outpace the drain for long
 const leastAt=d=>.15+.35*clamp((d-1)/47,0,1),feed=v=>{if(R.demo)return;v=Math.min(v,R.fb,R.max-R.light);if(v>0){R.fb-=v;R.light+=v}};
 // bossX: Guardian health on top of the tile curve
+function bossHP(d,base){if(TU)return base;const bh=V.bh||(V.bh={});if(bh[d])return bh[d];const ps=R.dmT>8?R.dmg/R.dmT:0;if(!ps)return base;return bh[d]=clamp(ps*BAL.fight,base*.25,base*20)}
 const bossX=d=>1.7+Math.min(d,24)*.16+Math.max(0,d-24)*.08;
 const toughAt=d=>BAL.grow**Math.min(d-1,BAL.late)*(1+Math.max(0,d-20)/12)**1.6*1.035**Math.max(0,d-90);
 const mk=(x,y,k)=>{const h=(R.hp||5)*(R.tf||1)*KD[k].hp*(E.paper?.75:1);return{x,y,k,hp:h,max:h,v:(x*7+y*13+x*y&3),cr:rnd(3)|0,lit:0,hit:0,dist:9}};
@@ -1046,11 +1047,11 @@ function dist(){R.dirty=false;R.gv=(R.gv||0)+1;R.open=0;const q=[];for(const c o
  for(let i=0;i<q.length;i++){const c=q[i];if(c.dist<4)for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&e.dist>c.dist+1){e.dist=c.dist+1;q.push(e)}}}}
 function hurt(c,d,src,o={}){
  if(!c||R.phase!=='play'||c.dead||c.k==='maze')return false;
- if(c.k==='warden'){const b=R.boss;if(!b)return false;if(b.sh>0)return false;if(b.stag>0)d*=2;if(!o.pct){d=Math.min(d,b.gd);b.gd-=d}b.hit=1;if(d>b.max*1e-4)num(c.x,c.y,d,o.crit);const low=b.ph<3?b.max*(3-b.ph)/3:0;b.hp=Math.max(low,b.hp-d);if(b.hp<=low){if(b.ph<3)nextPhase(b);else slay()}return false}
+ if(c.k==='warden'){const b=R.boss;if(!b)return false;if(b.sh>0)return false;if(b.stag>0)d*=2;b.hit=1;if(d>b.max*1e-4)num(c.x,c.y,d,o.crit);const low=b.ph<3?b.max*(3-b.ph)/3:0;b.hp=Math.max(low,b.hp-d);if(b.hp<=low){if(b.ph<3)nextPhase(b);else slay()}return false}
  if(c.fz>R.t&&!(R.god>0))d*=.4;
  if(c.sh>0){c.sh-=d;c.hit=1;jelly(c,1);if(c.sh<=0){c.sh=0;ring(c.x,c.y,1.2,'#ff9a3c');burst(c.x,c.y,'#e8703a',5);if(!R.demo)sfx.clink()}return false}
  if(c.k==='plated'&&!o.full)d*=.3;if(c.br)d*=1.5;
- c.hp-=d;c.hit=1;jelly(c,1.5);if(!R.demo)num(c.x,c.y,d,o.crit);
+ if(!R.demo&&!R.boss)R.dmg=(R.dmg||0)+Math.min(d,Math.max(0,c.hp));c.hp-=d;c.hit=1;jelly(c,1.5);if(!R.demo)num(c.x,c.y,d,o.crit);
  if(E.exec&&c.hp<c.max*E.exec&&!R.demo)c.hp=Math.min(c.hp,0);
  if(c.hp<=0){const ex=-c.hp;smash(c,src,o);if(E.spill&&ex>.5&&!R.demo)later(.03,()=>{for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&e.k!=='warden'){hurt(e,ex,null,{full:1});break}}});return true}return false}
 function smash(c,src,o={}){
@@ -1097,7 +1098,7 @@ function zap(x,y,d,skip){const o=[];for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){c
 function clear(x,y){R.phase='clear';R.pend=2;if(R.combo)R.ct=E.win;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared',drafts()?'':'Next card after the next depth')}
  for(const c of R.grid)if(c){const d=Math.hypot(c.x-x,c.y-y);R.q.push({t:.25+d*.09,f:()=>smash(c,null,{wave:1})})}
  R.light=Math.min(R.max,R.light+(R.demo?0:BAL.clear))}
-// a Guardian has three phases of equal health. b.gd is the damage it takes in full, refilled over time: nothing past that lands, so no build skips the fight. A stagger doubles the refill. Damage never carries over: it shields itself, changes tactics and drops some battery
+// a Guardian has three phases of equal health and no cap on the damage it takes; its health is set the first time a player reaches it (bossHP), so the first fight lasts about a minute and later runs get quicker. Damage never carries over: it shields itself, changes tactics and drops some battery
 function nextPhase(b){b.ph++;b.sh=1.8;b.cast=null;b.stag=0;b.t=1;b.n=0;const v=R.max*BAL.phase;R.light=Math.min(R.max,R.light+v);R.shake=16;R.freeze=Math.max(R.freeze,.14);sfx.roar();ring(b.x,b.y,8,'#fff');ring(b.x,b.y,5,PHC[b.ph-1]);for(let i=0;i<4;i++)burst(b.x+rnd(-1,1),b.y+rnd(-1,1),PHC[b.ph-1],10);
  text(b.x,b.y-2,`+${Math.round(v)} battery`,'#8fe9ff',1.6);banner(`Phase ${b.ph}`,b.ph===2?'It calls for help and moves faster':'Last stand: it attacks twice in a row',2);later(1.9,()=>{if(R.boss===b)speak(b.ph===2?'low':'last')});
  later(.5,()=>{if(R.boss!==b)return;for(let i=0;i<b.ph-(R.th<2);i++)gloom(b.x+rnd(-1,1),b.y+rnd(-1,1),i===2&&R.th>5?'leech':'moth')});later(.9,()=>{if(R.boss===b)bossMove(b,'shell')})}
@@ -1123,6 +1124,7 @@ function step(dt){
  if(R.freeze>0){R.freeze-=dt;return}
  if(R.phase==='dead'){if(!R.dd0){R.dd0=1;sfx.die()}if((R.dd-=dt)<=0)finish();return}
  for(let i=R.q.length;i--;){const e=R.q[i];if((e.t-=dt)<=0){R.q.splice(i,1);e.f();if(!R.q.length)break;i=Math.min(i,R.q.length)}}
+ if(R.phase==='play'&&!R.boss&&!R.demo&&!TU){const k=Math.exp(-dt/45);R.dmg=(R.dmg||0)*k;R.dmT=(R.dmT||0)*k+dt}
  if(R.dirty)dist();calc();powers(dt);const froze=R.stop>0;if(R.gim&&R.phase==='play'&&!froze)glitchStep(dt);
  // the combo only runs down in active play. It waits while a cleared depth pops, until the first tile of the next one breaks,
  // while a Guardian is shielded between phases, and on swarm floors, where the job is threats and not tiles
@@ -1182,7 +1184,7 @@ function malware(dt){let n=0;const src=[];for(const c of R.grid)if(c){if(c.k==='
  for(const m of src){n++;m.sp=(m.sp===undefined?3:m.sp)-dt;if(m.sp<=0){m.sp=Math.max(3.5,8-R.depth*.04);const mine=[m,...R.grid.filter(c=>c&&c.inf===m)];if(mine.length<=malCap()){const o=[];for(const c of mine)for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&!e.inf&&!e.rk&&!['malware','rootkit','key','star','warden','charger','maze'].includes(e.k))o.push([e,c])}
   if(o.length){const[e,c]=pick(o);e.inf=m;e.it=0;jelly(e,2);R.pt.push({k:'z',x:c.x,y:c.y,x2:e.x,y2:e.y,t:.3,m:.3,j:rnd(9)});sfx.infect()}}}}
  return n*.22*(1+R.depth/50)}
-function bossStep(dt){const b=R.boss,B=bossT();b.hit=Math.max(0,b.hit-dt*5);b.gd=Math.min(b.max*.08,b.gd+b.max*(b.stag>0?.15:.075)*dt);if(b.sh>0){b.sh-=dt;return}if(b.stag>0){b.stag-=dt;return}
+function bossStep(dt){const b=R.boss,B=bossT();b.hit=Math.max(0,b.hit-dt*5);if(b.sh>0){b.sh-=dt;return}if(b.stag>0){b.stag-=dt;return}
  if(b.cast){b.ct-=dt;if(b.ct<=0){const k=b.cast,l=bossMoves(b).filter(m=>m!=='gulp'&&m!=='nap'&&m!==k);b.cast=null;b.t=Math.max(2.8,6.4-R.th*.16)*[1,.78,.62][b.ph-1];bossMove(b,k);if(b.ph>2&&k!=='gulp'&&l.length)later(.6,()=>{if(R.boss===b&&!(b.sh>0)&&b.stag<=0)bossMove(b,pick(l))})}}
  else if((b.t-=dt)<=0){const mv=bossMoves(b);b.n=(b.n||0)+1;b.cast=mv[(b.n-1)%mv.length];b.cm=b.ct=b.cast==='gulp'?2:b.cast==='nap'?3.2:.9;b.taps=0;sfx.bad();if(b.cast==='nap'&&!V.seen.nap){V.seen.nap=1;tip(`Asleep and healing. ${TAP} it 4 times to wake it`,3,()=>R.boss?[{x:R.boss.x,y:R.boss.y,z:3.2}]:[])}}}
 // phase 2 adds a wall of fresh tile around the Guardian, phase 3 a shockwave that slows every shard
