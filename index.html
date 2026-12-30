@@ -1952,6 +1952,8 @@ function mood(x,i,Z,cx,cy,M){const m=(Z.lt?MOOD:MOODD)[i];if(m){x.save();x.globa
  if(i===5)beams(x,cx,cy,M*1.3,18,Z.a+'88');const l=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.hypot(W,H)*.56);l.addColorStop(0,'#00000000');l.addColorStop(1,i===5?'#14041e99':i===4?'#04082a70':'#00102030');x.fillStyle=l;x.fillRect(0,0,W,H)}
 /* ───────── Drawing ───────── */
 const cv=$('cv'),g=cv.getContext('2d');let bg,brd,PX=0,PY=0,SPR={};
+// if the browser drops its canvas memory (graphics reset), the saved board pictures come back blank: build them again
+cv.addEventListener('contextrestored',()=>{if(R&&R.grid)fit()});
 const scr=(x,y)=>[ox+(x-y)*s*Q,oy+(x+y)*s*Q],inv=(px,py)=>{const a=(px-ox)/(s*Q),b=(py-oy)/(s*Q);return[(a+b)/2,(b-a)/2]};
 function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
 function cvs(w,h,f){const c=document.createElement('canvas');c.width=Math.ceil(w*D);c.height=Math.ceil(h*D);const x=c.getContext('2d');x.scale(D,D);f(x);return c}
