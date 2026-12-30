@@ -316,7 +316,7 @@ html.dead :is(#hud,#abs,#dms,#combo){opacity:0!important;transition:opacity .45s
 </style>
 <style>
 /* Glass: buttons, sliders and panels are panes of tinted glass, like the cards. Text is etched into the glass on light looks and glows on dark looks. The cards, the skill tree and the board are left as they are. */
-:root{--te:0 1px 0 #ffffffd9,0 -1px 0 #0000002e;--rim:#ffffffc4;--shine:radial-gradient(ellipse 40% 30% at 20% 6%,#fff 0,#ffffffd0 32%,#fff0 72%),linear-gradient(#ffffff8c,#ffffff26 47%,#fff0 53%)}
+:root{--rshine:radial-gradient(ellipse 44% 30% at 34% 19%,#fff 0,#ffffffd0 34%,#fff0 72%),radial-gradient(ellipse 62% 30% at 50% 104%,#ffffff70,#fff0 70%);--te:0 1px 0 #ffffffd9,0 -1px 0 #0000002e;--rim:#ffffffc4;--shine:radial-gradient(ellipse 40% 30% at 20% 6%,#fff 0,#ffffffd0 32%,#fff0 72%),linear-gradient(#ffffff8c,#ffffff26 47%,#fff0 53%)}
 .b,#abs button,#dms button,#zs button,#tabs button,#gear,#setX,.lnk,.sli,#setp h2,#toast,#say,#gin .hd{text-shadow:var(--te)}
 .b,#abs button,#zs button,#gear,.lnk{color:color-mix(in srgb,var(--bi) 90%,#0000);background:var(--shine),linear-gradient(165deg,color-mix(in srgb,var(--ba) 78%,#0000),color-mix(in srgb,var(--bb) 92%,#0000));border:1px solid var(--rim);box-shadow:inset 0 1px 1px #fff,inset 0 -3px 5px #ffffff66,inset 0 -12px 18px color-mix(in srgb,var(--bb) 75%,#0000),inset 0 0 0 1px #ffffff38,0 6px 16px #0a28462e;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
 .b.go,#abs button.rdy{color:color-mix(in srgb,var(--gi) 92%,#0000);background:var(--shine),linear-gradient(165deg,color-mix(in srgb,var(--ga) 82%,#0000),color-mix(in srgb,var(--gb) 94%,#0000));border-color:var(--rim);box-shadow:inset 0 1px 1px #fff,inset 0 -3px 5px #ffffff66,inset 0 -12px 18px color-mix(in srgb,var(--gb) 80%,#0000),inset 0 0 0 1px #ffffff40,0 0 18px color-mix(in srgb,var(--gb) 45%,#0000),0 6px 16px #0a28462e}
@@ -331,20 +331,20 @@ html.dead :is(#hud,#abs,#dms,#combo){opacity:0!important;transition:opacity .45s
 .pc #dms button{background:var(--shine),linear-gradient(160deg,#a25cf5b0,#2a0a63c4)}
 .pc #abs button.rdy,.pc #dms button.rdy{box-shadow:inset 0 1px 1px #fff,0 0 0 1px var(--rim),0 0 12px color-mix(in srgb,var(--wa) 70%,#0000)}
 /* phones and tablets: round glass bubbles, no metal ring */
-.touch :is(#abs,#dms) button:not(#pz)::after{inset:4%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 36% 22% at 31% 17%,#fffffff2,#fff0 72%),radial-gradient(ellipse 60% 30% at 50% 108%,#ffffff70,#fff0 70%);box-shadow:inset 0 0 0 1.5px #ffffffd9,inset 0 3px 4px #ffffffb3,inset 0 -7px 12px color-mix(in srgb,var(--wd) 45%,#0000),0 0 0 1px color-mix(in srgb,var(--wz) 50%,#0000)}
+.touch :is(#abs,#dms) button:not(#pz)::after{inset:4%;border-radius:50%;pointer-events:none;background:var(--rshine);box-shadow:inset 0 0 0 1.5px #ffffffd9,inset 0 3px 4px #ffffffb3,inset 0 -7px 12px color-mix(in srgb,var(--wd) 45%,#0000),0 0 0 1px color-mix(in srgb,var(--wz) 50%,#0000)}
 .touch :is(#abs,#dms) button>.wb{background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--wa) 34%,#ffffff8c),color-mix(in srgb,var(--wm) 40%,#ffffff2e));-webkit-backdrop-filter:blur(6px) saturate(1.6);backdrop-filter:blur(6px) saturate(1.6)}
 .wb em{background:linear-gradient(color-mix(in srgb,var(--wa) 88%,#0000),color-mix(in srgb,var(--wm) 88%,#0000) 50%,color-mix(in srgb,var(--wz) 92%,#0000))}
 .wb::after{display:none}
 .wb>.i,.wb>.bl{filter:drop-shadow(0 1px 0 #ffffffb0) drop-shadow(0 0 5px #ffffff80)}
 .touch :is(#abs,#dms) button:nth-child(n){-webkit-backdrop-filter:none;backdrop-filter:none}
-.touch #abs button#pz:nth-child(n){border-radius:50%;color:var(--bi);background:var(--shine),linear-gradient(160deg,color-mix(in srgb,var(--ba) 80%,#0000),color-mix(in srgb,var(--bb) 72%,#0000));box-shadow:inset 0 0 0 1.5px var(--rim),inset 0 1px 2px #fff,inset 0 -7px 12px color-mix(in srgb,var(--bb) 60%,#0000),0 4px 12px #0a28462e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.touch #abs button#pz:nth-child(n){border-radius:50%;color:var(--bi);background:var(--rshine),linear-gradient(160deg,color-mix(in srgb,var(--ba) 80%,#0000),color-mix(in srgb,var(--bb) 72%,#0000));box-shadow:inset 0 0 0 1.5px var(--rim),inset 0 1px 2px #fff,inset 0 -7px 12px color-mix(in srgb,var(--bb) 60%,#0000),0 4px 12px #0a28462e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .touch #abs #pz .i{display:block;position:absolute;inset:0;margin:auto;width:46%;height:46%;filter:drop-shadow(0 1px 0 #ffffffc0)}
 /* panels */
 #toast,#say,#gin .hd,#setp .box{background:var(--shine),linear-gradient(165deg,color-mix(in srgb,var(--pa) 74%,#0000),color-mix(in srgb,var(--pb) 66%,#0000));border:1px solid var(--rim);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
 #toast,#gin .hd,#setp .box{box-shadow:inset 0 1px 1px #fff,inset 0 -14px 24px #ffffff1f,0 12px 30px #0a28463d}
 #say{box-shadow:0 0 0 1.5px var(--hot),inset 0 1px 1px #fff,0 10px 26px #0a284640}
 /* the gear and its settings box */
-#gear{border-radius:50%;color:var(--bi)}#gear svg{width:26px;height:26px;filter:drop-shadow(0 1px 0 #ffffffb0)}
+#gear{border-radius:50%;color:var(--bi);background:var(--rshine),linear-gradient(165deg,color-mix(in srgb,var(--ba) 78%,#0000),color-mix(in srgb,var(--bb) 92%,#0000))}#gear svg{width:26px;height:26px;filter:drop-shadow(0 1px 0 #ffffffb0)}
 #setp{background:color-mix(in srgb,var(--bg) 30%,#00000059);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #setp .box{border-radius:max(16px,var(--rad));padding:14px 18px 18px}
 #setp h2{color:var(--ink)}#setX{color:var(--bi);border-radius:50%;background:var(--shine),color-mix(in srgb,var(--ba) 45%,#0000);border:1px solid var(--rim)}
