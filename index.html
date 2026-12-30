@@ -3070,8 +3070,8 @@ function tPaint(){const sel=tSel&&KB[tSel];
  $('tcx').onclick=()=>{sfx.ui();tSel=null;tPaint()};if(can)$('tBuy').onclick=()=>tBuy(sel)}
 function tBuy(n){if(!tCan(n))return;V.gold-=n.c;V.tree[n.id]=1;sfx.buy();save();tPaint();const e=$('tn-'+n.id);e.classList.add('kpop');setTimeout(()=>e.classList.remove('kpop'),500)}
 // the view: x and y place the world's corner on screen, z is its scale. It never lets the whole web drift out of sight
-const tMinZ=()=>{const v=$('tv');return Math.min(v.clientWidth,v.clientHeight)/3000};
-function tPos(){const v=$('tv'),W=v.clientWidth,H=v.clientHeight;if(!tVW){tVW=W;tVH=H}TVW.z=clamp(TVW.z,tMinZ(),2);const S=2800*TVW.z;TVW.x=clamp(TVW.x,W/2-S,W/2);TVW.y=clamp(TVW.y,H/2-S,H/2);$('tw').style.transform=`translate(${TVW.x}px,${TVW.y}px) scale(${TVW.z})`}
+const tMinZ=()=>{const v=$('tv');return Math.max(v.clientWidth,v.clientHeight)/2800};
+function tPos(){const v=$('tv'),W=v.clientWidth,H=v.clientHeight;if(!tVW){tVW=W;tVH=H}TVW.z=clamp(TVW.z,tMinZ(),2);const S=2800*TVW.z;TVW.x=S>W?clamp(TVW.x,W-S,0):(W-S)/2;TVW.y=S>H?clamp(TVW.y,H-S,0):(H-S)/2;$('tw').style.transform=`translate(${TVW.x}px,${TVW.y}px) scale(${TVW.z})`}
 function tLook(x,y,z){const v=$('tv');TVW.z=z;TVW.x=v.clientWidth/2-x*z;TVW.y=v.clientHeight/2-y*z;tPos()}
 const tFit=()=>{const v=$('tv');tLook(1400,1400,clamp(Math.min(v.clientWidth,v.clientHeight)/1250,tMinZ(),1.2))};
 function tZoom(f,cx,cy){const r=$('tv').getBoundingClientRect(),px=cx-r.left,py=cy-r.top,wx=(px-TVW.x)/TVW.z,wy=(py-TVW.y)/TVW.z;TVW.z=clamp(TVW.z*f,tMinZ(),2);TVW.x=px-wx*TVW.z;TVW.y=py-wy*TVW.z;tPos()}
