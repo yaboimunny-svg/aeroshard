@@ -1802,17 +1802,17 @@ function budChat(k,m){const B=BU,lk=budL(),T0=BUDT[lk.k]||BUDT.pebble,l=k==='m'?
 function budBubble(el,B,dt,x,y){const c=B.ch;if(!el)return;if(!c){el.style.opacity=0;return}if(el.id==='budsay'&&$('ban').style.opacity==='1'){el.style.opacity=0;return}c.t+=dt;const n=Math.min(c.s.length,c.t*30|0);if(n>c.n){if(n%2&&/\w/.test(c.s[n-1])&&AC&&!V.mute&&(n<2||c.s!==B.ch0))budV.talk((BUP[budL().k]||600)*(1+(n%3)*.06));c.n=n;el.textContent=c.s.slice(0,n)}
  if(c.t>c.h+c.s.length/30){B.ch=null;B.ch0=c.s;el.style.opacity=0;return}el.style.opacity=1;el.style.transform=`translate(${(x-el.offsetWidth)|0}px,${y|0}px)`}
 function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&R&&!R.demo,c=on?R.combo:0;
- if(on){if(B.pc>=3&&c<B.pc){B.diz=1.6;B.sp=[];budSay('dizzy');if(B.pc>=10)budChat('o')}{const m=budMs(B.pc,c);if(m){B.st=1.2;B.tw=1;B.ms=1;budChat('m',m)}}if(c<3)B.ms=0;B.pc=c}else{B.pc=0;B.ch=null;B.ms=0}
+ if(on){if(B.pc>=10&&c<B.pc){B.diz=1;B.sp=[];budSay('dizzy');if(B.pc>=10)budChat('o')}{const m=budMs(B.pc,c);if(m){B.st=1.2;B.tw=1;B.ms=1;budChat('m',m)}}if(c<3)B.ms=0;B.pc=c}else{B.pc=0;B.ch=null;B.ms=0}
  const show=on;B.a=show?1:0;
  B.diz=Math.max(0,B.diz-dt);B.tw=Math.max(0,(B.tw||0)-dt*1.5);B.st=Math.max(0,B.st-dt);B.t+=dt;B.blink-=dt;if(B.blink<-.12)B.blink=2+rnd(2.5);
  // now and then it chats, and once a milestone is passed it twirls every so often
  if(show&&B.diz<=0){B.nc=(B.nc??6+rnd(6))-dt;if(B.nc<=0){B.nc=12+rnd(10);if(!B.ch&&c>=5)budChat('a')}if(B.ms){B.nt=(B.nt??16+rnd(10))-dt;if(B.nt<=0){B.nt=18+rnd(14);B.tw=1}}}
  cv2.style.opacity=B.a.toFixed(3);if(B.a<.01){budIdle(3);budBubble($('budsay'),B,dt,0,0);if($('budsay'))$('budsay').style.opacity=0;return}
- const cb=$('combo').getBoundingClientRect(),ir=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ir'))||0;B.x=innerWidth-184-14-ir;B.y=(cb.height>0?cb.bottom:150)+14;cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
- const dp=Math.min(3,devicePixelRatio||1),S=184;if(cv2.width!==Math.round(S*dp)){cv2.width=cv2.height=Math.round(S*dp)}const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
- const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=68;
- if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-82,82),y:rnd(-82,64),t:.6});
- budPaint(g,S,q,lk,dt,{L,dz,st:B.st>0,tw:mo?B.tw:0,yw:calm?.12:dz?Math.sin(B.t*14)*.4:.14+Math.sin(B.t*1.3)*.12,t:B.t,B});if(!B.tw)budIdle(1);
+ const S=PH?Math.round(clamp(H*.26,92,140)):184;if(cv2.style.width!==S+'px')cv2.style.width=cv2.style.height=S+'px';const cb=$('combo').getBoundingClientRect(),ir=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ir'))||0;B.x=(ROT?W:innerWidth)-S-(PH?8:14)-ir;B.y=(cb.height>0?(ROT?H-cb.left:cb.bottom):150)+(PH?6:14);cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
+ const dp=Math.min(3,devicePixelRatio||1);if(cv2.width!==Math.round(S*dp)){cv2.width=cv2.height=Math.round(S*dp)}const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
+ const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=68*S/184;
+ if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-.45,.45)*S,y:rnd(-.45,.35)*S,t:.6});
+ budPaint(g,S,q,lk,dt,{L,dz,st:B.st>0,tw:mo?B.tw:0,yw:0,t:B.t,B});if(!B.tw)budIdle(1);
  g.fillStyle='#fff';for(const q of B.sp){q.t-=dt;g.globalAlpha=Math.max(0,q.t/.6);twk(g,S/2+q.x,S/2+q.y,3)}B.sp=B.sp.filter(q=>q.t>0);g.globalAlpha=1}
 // draws one look: the baked turns, then the eyes. tw: a twirl from 1 down to 0
 function budPaint(g,S,q,lk,dt,o){const M=bud3()[lk.k],mo=!calm,S3=BS[lk.k]&&BS[lk.k].n?budBake(lk.k,2):budBake(lk.k,1e4,1),G=q*B3S,B=o.B,dz=o.dz;
@@ -1826,11 +1826,11 @@ function budPaint(g,S,q,lk,dt,o){const M=bud3()[lk.k],mo=!calm,S3=BS[lk.k]&&BS[l
  if(spin){const v=a/(TAU/NSP);i=Math.floor(v)%NSP;f=v-Math.floor(v);A=SP.f[i];Z=SP.f[(i+1)%NSP];two=1;Y=a}
  g.save();g.translate(S/2,S/2+(o.oy??4*q/19)-(mo?Math.sin(o.t*2.2)*2*q/19+Math.sin(o.tw*PI)*q*.25:0));
  if(o.L>1&&!dz){g.globalCompositeOperation='lighter';glow(g,0,0,q*(o.L===3?1.6:1.3),lk.c,o.L===3?'70':'48');g.globalCompositeOperation='source-over'}
- if(dz&&mo)g.rotate(Math.sin(o.t*14)*.2);const sx=1;
+ if(dz&&mo)g.rotate(Math.sin(o.t*9)*.07*Math.min(1,B.diz||0));const sx=1;
  if(A){g.drawImage(A,-G,-G,2*G,2*G);if(two&&Z&&f>.03){g.globalAlpha=f;g.drawImage(Z,-G,-G,2*G,2*G);g.globalAlpha=1}}
  const cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(B3P),sp=Math.sin(B3P);
  const ea=spin?clamp((cy-.15)*3,0,1):1;if(sx>0&&ea>0){g.globalAlpha=ea;for(const[ex,ey,ez,er,ty]of M.e){const w=ez*cy-ex*sy,X=(ex*cy+ez*sy)*q,Yy=(ey*cp+w*sp)*q,R0=er*q;
-  if(dz){g.strokeStyle=lite(lk.c,.5);g.lineWidth=1.6*q/19;g.beginPath();for(let n=0;n<14;n++){const t=n*.9+o.t*8*Math.sign(ex||1),r0=n*R0*.07;g.lineTo(X+Math.cos(t)*r0,Yy+Math.sin(t)*r0)}g.stroke()}
+  if(dz&&0){g.strokeStyle=lite(lk.c,.5);g.lineWidth=1.6*q/19;g.beginPath();for(let n=0;n<14;n++){const t=n*.9+o.t*8*Math.sign(ex||1),r0=n*R0*.07;g.lineTo(X+Math.cos(t)*r0,Yy+Math.sin(t)*r0)}g.stroke()}
   else if(o.st){g.save();g.strokeStyle=lite(lk.c,.4);g.shadowColor=lk.c;g.shadowBlur=R0*.8*D;g.lineWidth=R0*.36;g.lineCap='round';g.beginPath();g.arc(X,Yy+R0*.35,R0*.62,PI*1.15,PI*1.85);g.stroke();g.restore()}
   else bossEye(g,X,Yy,R0,ty,.6,.15,{},lk.c)}g.globalAlpha=1}
  g.restore()}
@@ -1839,7 +1839,7 @@ const TB={t:0,tw:0,yw:0,ch:null,nt:8};
 function tbud(dt){const cv3=$('tbc');if(!cv3||$('title').hidden)return;const B=TB;B.t+=dt;B.tw=Math.max(0,B.tw-dt*1.5);B.st=Math.max(0,(B.st||0)-dt);B.nt-=dt;if(B.nt<=0){B.nt=14+rnd(10);if(!B.ch){const l=pick(BUDT[budL().k].h);B.ch={s:l,n:0,t:0,h:1.6+l.length/30}}}
  B.fz=(B.fz||0)-dt;if(B.fz<=0){B.fz=.5;tfit()}
  const dp=Math.min(3,devicePixelRatio||1),w=cv3.clientWidth||150,h=cv3.clientHeight||w,S=Math.min(w,h),bw=Math.round(w*dp),bh=Math.round(h*dp);if(cv3.width!==bw||cv3.height!==bh){cv3.width=bw;cv3.height=bh}const g=cv3.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);g.translate((w-S)/2,(h-S)/2);
- budPaint(g,S,S*.42,budL(),dt,{L:1,dz:false,oy:0,st:B.st>0,tw:calm?0:B.tw,yw:calm?0:Math.sin(B.t*.9)*.2,t:B.t,B});if(!B.tw)budIdle(3);
+ budPaint(g,S,S*.42,budL(),dt,{L:1,dz:false,oy:0,st:B.st>0,tw:calm?0:B.tw,yw:0,t:B.t,B});if(!B.tw)budIdle(3);
  const r=cv3.getBoundingClientRect();budBubble($('tbs'),B,dt,r.left+12,r.top-6)}
 function budIdle(ms){const c=budL();for(const b of[c,...BUDS.filter(x=>x!==c)]){if(!b.got())continue;const k=b.k;if(!(BS[k]&&BS[k].n>=E3F)){budBake(k,ms);return}if(!(BSP[k]&&BSP[k].n>=NSP)){budSpin(k,ms);return}}}
 // phones: the home page always fits one screen, so if it would scroll, shrink it to fit
@@ -3096,6 +3096,10 @@ h1,h2,h3{text-shadow:0 1px 0 color-mix(in srgb,var(--halo) 75%,transparent),0 -1
 :is(#app,body) .card b img.g3n{display:inline-block;vertical-align:top;width:auto;max-width:100%;object-fit:contain;object-position:center;margin:-.16em 0 -.14em;filter:drop-shadow(0 2px 2px #0b2c5040)}
 :is(#app,body) .card small img.g3s{display:inline-block;vertical-align:top;width:auto;max-width:100%;object-fit:contain;margin:-.14em 0 -.1em;filter:drop-shadow(0 1px 1px #0b2c5033)}
 :is(#app,body) .card small:has(img){opacity:1}
+/* the title fits the screen: a smaller logo, and a snug buddy pill */
+#title h1{font-size:min(clamp(44px,8.6vw,104px),13vh)}.ph #title h1{font-size:calc(var(--h)*.105)}
+#tbud{gap:8px;padding:3px 16px 3px 3px;margin:4px auto 8px}#tbw{width:96px;height:96px}#tbud b,#tbn{font-size:17px}
+.ph #tbud{padding:2px 12px 2px 2px;margin:0 auto}.ph #tbw{width:58px;height:58px}.ph #tbud small{font-size:11px}
 /* guide: real models in place of symbols; the depth badge stays on one line; wider cells so long names don't squeeze the text */
 .gcell b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.gcell em{white-space:nowrap;margin-left:0}
 .ggrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.gwhen{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
