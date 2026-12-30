@@ -417,6 +417,21 @@ html.dead :is(#hud,#abs,#dms,#combo){opacity:0!important;transition:opacity .45s
 .sli input::-webkit-slider-thumb{background:radial-gradient(ellipse 7px 4px at 11px 8px,#fff 0 50%,#fff0) no-repeat,radial-gradient(ellipse 60% 25% at 50% 88%,#ffffffc0 0,#fff0 100%) no-repeat,radial-gradient(circle at 50% 50%,#9fdcff50 0,#3d97ee90 62%,#1664c4e0 100%)}
 .sli input::-moz-range-thumb{background:radial-gradient(ellipse 7px 4px at 11px 8px,#fff 0 50%,#fff0) no-repeat,radial-gradient(ellipse 60% 25% at 50% 88%,#ffffffc0 0,#fff0 100%) no-repeat,radial-gradient(circle at 50% 50%,#9fdcff50 0,#3d97ee90 62%,#1664c4e0 100%)}
 </style>
+<style>
+/* the controls are the shapes themselves: gel sculpted and lit like the shards, with no circle or frame behind them. While one recharges, its colour fills the shape from the bottom with a wave on top; the rest of it stays pale and clear. */
+.touch :is(#abs,#dms) button:nth-child(n),.touch :is(#abs,#dms) button.rdy:nth-child(n){background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;filter:drop-shadow(0 5px 4px #0a28464d)}
+.touch :is(#abs,#dms) button:nth-child(n)::after,.touch :is(#abs,#dms) button:nth-child(n)::before{display:none}
+.touch :is(#abs,#dms) button>.wb{inset:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:var(--ji) center/contain no-repeat;mask:var(--ji) center/contain no-repeat}
+.touch :is(#abs,#dms) .wb::after{display:block;content:"";position:absolute;inset:0;border-radius:0;transform:none;z-index:0;background:var(--ji) center/contain no-repeat;filter:grayscale(.8) brightness(1.4) opacity(.5)}
+.touch :is(#abs,#dms) .wb::before{content:"";position:absolute;inset:0;z-index:1;background:var(--ji) center/contain no-repeat;-webkit-mask:linear-gradient(0deg,#000 calc(var(--l,1)*100%),#0000 0);mask:linear-gradient(0deg,#000 calc(var(--l,1)*100%),#0000 0)}
+.touch :is(#abs,#dms) .wb em{z-index:2;background:linear-gradient(#ffffff38,#fff0 30%)}
+.touch :is(#abs,#dms) .wb em::before,.touch :is(#abs,#dms) .wb em::after{background:color-mix(in srgb,var(--wa) 70%,#fff)}
+.touch :is(#abs,#dms) .wb>:is(.i,.bl){display:none}
+.touch :is(#abs,#dms) button.rdy:nth-child(n){filter:drop-shadow(0 5px 4px #0a28464d) drop-shadow(0 0 6px color-mix(in srgb,var(--wa) 85%,#0000))}
+.touch #abs button#pz:nth-child(n){background:var(--ji) center/contain no-repeat;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;filter:drop-shadow(0 4px 3px #0a28464d)}
+.touch #abs #pz .i{display:none}
+#gear{width:64px;height:64px;background:var(--jg) center/contain no-repeat;filter:drop-shadow(0 5px 4px #0a28465a)}#gear svg{display:none}
+</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pT" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/><feDiffuseLighting in="h" surfaceScale="9" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feGaussianBlur in="d" stdDeviation="1.2" result="d"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceGraphic" operator="arithmetic" k2=".7" k3=".3" result="v"/><feSpecularLighting in="h" surfaceScale="9" specularConstant="1.25" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feGaussianBlur in="sp" stdDeviation="1.2" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="v" in2="sp2" operator="arithmetic" k2="1" k3="1" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="ol"/><feFlood flood-color="#2d8a06"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="SourceAlpha" stdDeviation="4.9" result="sb"/><feOffset in="sb" dy="6" result="so"/><feFlood flood-color="#04507a66"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="olc"/><feMergeNode in="body"/></feMerge></filter></defs></svg>
 <button id="gear" aria-label="Settings" title="Settings"><svg viewBox="-6 -6 112 118" aria-hidden="true"><defs><filter id="pG" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/><feDiffuseLighting in="h" surfaceScale="11" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feGaussianBlur in="d" stdDeviation="1.1" result="d"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceGraphic" operator="arithmetic" k2=".7" k3=".3" result="v"/><feSpecularLighting in="h" surfaceScale="11" specularConstant="1.25" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feGaussianBlur in="sp" stdDeviation="1.1" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="v" in2="sp2" operator="arithmetic" k2="1" k3="1" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="ol"/><feFlood flood-color="#4f1bb8"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="SourceAlpha" stdDeviation="4.2" result="sb"/><feOffset in="sb" dy="5" result="so"/><feFlood flood-color="#3a128f66"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="olc"/><feMergeNode in="body"/></feMerge></filter><linearGradient id="gjA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7434ee"/><stop offset=".5" stop-color="#9d63ff"/><stop offset="1" stop-color="#dcc2ff"/></linearGradient><radialGradient id="gjR" cx=".5" cy=".82" r=".5"><stop offset="0" stop-color="#ffd6ff" stop-opacity=".9"/><stop offset="1" stop-color="#ffd6ff" stop-opacity="0"/></radialGradient></defs><g filter="url(#pG)"><path d="M82.6 40.3 L93.1 41.3 L93.1 58.7 L82.6 59.7 L79.9 66.2 L86.7 74.3 L74.3 86.7 L66.2 79.9 L59.7 82.6 L58.7 93.1 L41.3 93.1 L40.3 82.6 L33.8 79.9 L25.7 86.7 L13.3 74.3 L20.1 66.2 L17.4 59.7 L6.9 58.7 L6.9 41.3 L17.4 40.3 L20.1 33.8 L13.3 25.7 L25.7 13.3 L33.8 20.1 L40.3 17.4 L41.3 6.9 L58.7 6.9 L59.7 17.4 L66.2 20.1 L74.3 13.3 L86.7 25.7 L79.9 33.8ZM64.5 50a14.5 14.5 0 1 0-29 0a14.5 14.5 0 1 0 29 0Z" fill="url(#gjA)" fill-rule="evenodd"/><path d="M82.6 40.3 L93.1 41.3 L93.1 58.7 L82.6 59.7 L79.9 66.2 L86.7 74.3 L74.3 86.7 L66.2 79.9 L59.7 82.6 L58.7 93.1 L41.3 93.1 L40.3 82.6 L33.8 79.9 L25.7 86.7 L13.3 74.3 L20.1 66.2 L17.4 59.7 L6.9 58.7 L6.9 41.3 L17.4 40.3 L20.1 33.8 L13.3 25.7 L25.7 13.3 L33.8 20.1 L40.3 17.4 L41.3 6.9 L58.7 6.9 L59.7 17.4 L66.2 20.1 L74.3 13.3 L86.7 25.7 L79.9 33.8ZM64.5 50a14.5 14.5 0 1 0-29 0a14.5 14.5 0 1 0 29 0Z" fill="url(#gjR)" fill-rule="evenodd"/></g><ellipse cx="33" cy="27" rx="5" ry="2.6" fill="#fff" opacity=".95" transform="rotate(-38 33 27)"/></svg></button>
 <div id="setp" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Settings"><div class="sh"><h2>Settings</h2><button id="setX" aria-label="Close settings">×</button></div><div class="sl" id="ssl"></div><div class="row"><button class="b" id="bImp"></button><button class="b bad" id="bWipe">Restart</button></div></div></div>
@@ -1686,6 +1701,7 @@ ART.Aeroshard=ART['Frutiger Aero'];
 /* Shards are soft, puffy gel, sculpted from parts. Nose along +x, except the upright ones (SUP), which keep their feet down and lean into the turn.
    Each is one colour of gel: all the detail is relief. A part is [shape, roundness, lift]; cut: grooves [shape, depth, width];
    eye: hollows that show the gel's deep tone. Shapes return how far inside a point is. */
+let SHH;
 const SHD=(()=>{
  const C=(...p)=>(x,y)=>{let m=-9;for(let i=0;i<Math.max(1,p.length-1);i++){const a=p[i],b=p[i+1]||a,ex=b[0]-a[0],ey=b[1]-a[1],l=ex*ex+ey*ey,u=l?clamp(((x-a[0])*ex+(y-a[1])*ey)/l,0,1):0;m=Math.max(m,a[2]+(b[2]-a[2])*u-Math.hypot(x-a[0]-ex*u,y-a[1]-ey*u))}return m},
   P=(r,...p)=>(x,y)=>{let m=1e9,inn=false;for(let q=0,l=p.length-1;q<p.length;l=q++){const[ax,ay]=p[l],[bx,by]=p[q],ex=bx-ax,ey=by-ay,u=clamp(((x-ax)*ex+(y-ay)*ey)/(ex*ex+ey*ey),0,1);m=Math.min(m,(x-ax-ex*u)**2+(y-ay-ey*u)**2);if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inn=!inn}return r+(inn?1:-1)*Math.sqrt(m)},
@@ -1695,6 +1711,7 @@ const SHD=(()=>{
   spin=(n,f,o=0)=>Array.from({length:n},(_,i)=>f(o+i*TAU/n,i)).flat(),pol=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r],
   star=(n,R,r,f=.03,o=0,sx=1)=>P(f,...Array.from({length:n*2},(_,i)=>{const q=pol(o+i*PI/n,i%2?r:R);return[q[0]*sx,q[1]]})),
   two=f=>[1,-1].flatMap(f);
+ SHH={C,P,M,B,arc,spin,pol,star,two};
  return{
  ember:{p:[[star(4,1.5,.55,.22,0,1.12),.75],[star(4,.8,.3,.12,0,1.12),.3,.5]]},
  maul:{p:[[C([-1.75,0,.2],[.2,0,.2]),.2,.05],[C([-1.68,0,.32],[-1.4,0,.29]),.28,.15],[P(.24,[.12,-1.12],[1.02,-1.12],[1.02,1.12],[.12,1.12]),.5,.25],...two(s=>[[P(.12,[.0,s*.55],[1.14,s*.55],[1.14,s*.76],[.0,s*.76]),.2,.68]])]},
@@ -1724,8 +1741,8 @@ const SHD=(()=>{
  smart:{up:1,p:[[C([0,-1.1,.09],[0,-1.5,.09]),.09],[B(0,-1.62,[.25,.25]),.25,.1],...two(s=>[[C([s*1.3,-.05,.24],[s*1.3,.3,.24]),.24]]),[P(.42,[-.78,-.62],[.78,-.62],[.82,.6],[.42,.86],[-.42,.86],[-.82,.6]),.7,.1],...two(s=>[[B(s*.36,.03,[.19,.25]),.18,.62]])],eye:[P(.24,[-.6,-.24],[.6,-.24],[.6,.3],[-.6,.3])],lit:two(s=>[B(s*.36,.03,[.19,.25])])},
  sol:{p:[...spin(8,(a,i)=>[[P(.09,pol(a-.3,.85),pol(a,i%2?1.5:1.75),pol(a+.3,.85)),.3]]),[B(0,0,[1.02,1.02]),.9,.2],[B(0,0,[.6,.6]),.4,.82]],cut:[[(x,y)=>.05-Math.abs(Math.hypot(x,y)-.8),.12,.05]]}}})();
 const SHG={},SHN=152,SHT=24;let shBake=0;
-function shardArt(t,c,a,z){const k=t+c,N=SHN,U=N/5.2,D=SHD[t]||SHD.ember;if(D.spin&&!calm)a+=T*D.spin;let S=SHG[k];
- if(!S){const d=new Float32Array(N*N).fill(-9),e=new Float32Array(N*N),aa=1/U;let h=new Float32Array(N*N);
+// sculpts a shape into its height, depth and deep-tone maps, N pixels across
+function shSculpt(D,c,N=SHN,sm=0){const U=N/5.2;const d=new Float32Array(N*N).fill(-9),e=new Float32Array(N*N),aa=1/U;let h=new Float32Array(N*N);
   // eight by eight patches, each measuring only the parts that reach it
   for(let J=0;J<N;J+=8)for(let I=0;I<N;I+=8){const X=(I+4-N/2)/U,Y=(J+4-N/2)/U,near=(l,q)=>D.over?l:(l||[]).filter(e=>(q?e[0]:e)(X,Y)>-9/U),Dp=near(D.p,1),Dc=near(D.cut||[],1),De=near(D.eye),Dl=near(D.lit);if(!Dp.length)continue;
   for(let j=J;j<J+8;j++)for(let i=I;i<I+8;i++){const x=(i-N/2+.5)/U,y=(j-N/2+.5)/U,n=j*N+i,F=l=>{let v=0;for(const f of l||[])v=Math.max(v,clamp(f(x,y)/aa+.5,0,1));return v},top=([f,r,l=0])=>{const v=f(x,y),u=clamp(v/r,0,1);if(v>d[n])d[n]=v;return v>-aa*2?(v>0?l:0)+Math.sqrt(1-(1-u)**2)*r*.95:0},m=D.over?Dp.length-1:Dp.length;
@@ -1733,20 +1750,50 @@ function shardArt(t,c,a,z){const k=t+c,N=SHN,U=N/5.2,D=SHD[t]||SHD.ember;if(D.sp
    for(const[f,p,r]of Dc){const v=clamp(f(x,y)/r,0,1);H-=p*v;K=Math.max(K,v*(D.over?.16:.45))}
    if(D.over){const v=top(Dp[m]);if(v>H){H=v;K=0}}
    const o=F(De)*(1-F(Dl));d[n]+=aa*.5;h[n]=Math.max(0,H-o*.1);e[n]=Math.max(K,o)}}
-  for(let r=0;r<2;r++)for(const p of[1,N]){const o=h.slice();for(let i=N;i<N*N-N;i++)o[i]=(h[i-p]+2*h[i]+h[i+p])/4;h=o}
-  S=SHG[k]={d,h,e,f:[],c:[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255)}}
+  for(let r=0;r<Math.round(2*N/SHN)+sm;r++)for(const p of[1,N]){const o=h.slice();for(let i=N;i<N*N-N;i++)o[i]=(h[i-p]+2*h[i]+h[i+p])/4;h=o}
+  return{d,h,e,f:[],N,c:[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255)}}
+function shardArt(t,c,a,z){const k=t+c,D=SHD[t]||SHD.ember;if(D.spin&&!calm)a+=T*D.spin;let S=SHG[k];
+ if(!S)S=SHG[k]=shSculpt(D,c);
  const st=TAU/SHT,n=D.up?0:((Math.round(a/st)%SHT)+SHT)%SHT;let m=n;
  if(!S.f[n]){if(shBake<2||!S.f.some(q=>q)){shBake++;S.f[n]=blow(S,n*st)}else for(let i=1;i<=SHT/2;i++){if(S.f[(n+i)%SHT]){m=(n+i)%SHT;break}if(S.f[(n-i+SHT)%SHT]){m=(n-i+SHT)%SHT;break}}}
  const q=z*2.6;g.save();g.rotate(D.up?.2*Math.cos(a):a-m*st);g.drawImage(S.f[m],-q,-q,2*q,2*q);g.restore()}
-function blow(S,a){const N=SHN,U=N/5.2,v=document.createElement('canvas');v.width=v.height=N;const x=v.getContext('2d'),I=x.createImageData(N,N),o=I.data,co=Math.cos(a),si=Math.sin(a),[r,gr,b]=S.c,mx=Math.max(r,gr,b)||1,
+function blow(S,a,G=0){if(G&&!S.hm)S.hm=S.h.reduce((m,v)=>v>m?v:m,0)||1;const N=S.N||SHN,U=N/5.2,v=document.createElement('canvas');v.width=v.height=N;const x=v.getContext('2d'),I=x.createImageData(N,N),o=I.data,co=Math.cos(a),si=Math.sin(a),[r,gr,b]=S.c,mx=Math.max(r,gr,b)||1,
   // the glass runs from a deep, saturated tone through its own colour to a pale one
-  C=[r,gr,b].map(q=>q/mx),deep=C.map((q,i)=>q**2.1*.66+[0,.02,.07][i]),mid=C.map(q=>q**1.45*.99),pale=C.map(q=>.36+.64*q**.8),ss=(e,f,t)=>{t=clamp((t-e)/(f-e),0,1);return t*t*(3-2*t)};
+  C=[r,gr,b].map(q=>q/mx),deep=C.map((q,i)=>q**2.1*.66+[0,.02,.07][i]),mid=C.map(q=>q**1.45*.99),pale=C.map(q=>.36+.64*q**.8),GW=S.gw?[1,3,5].map(i=>parseInt(S.gw.slice(i,i+2),16)/255):pale.map(q=>Math.min(1,q*1.1)),ss=(e,f,t)=>{t=clamp((t-e)/(f-e),0,1);return t*t*(3-2*t)};
  const at=(F,u,w)=>{const i=u|0,j=w|0;if(i<1||j<1||i>N-3||j>N-3)return 0;const p=u-i,q=w-j,k=j*N+i;return(F[k]*(1-p)+F[k+1]*p)*(1-q)+(F[k+N]*(1-p)+F[k+N+1]*p)*q};
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const X=i-N/2+.5,Y=j-N/2+.5,u=X*co+Y*si+N/2-.5,w=-X*si+Y*co+N/2-.5,d=at(S.d,u,w)*U;if(d<=0)continue;const E=at(S.e,u,w);
   const gx=(at(S.h,u+1,w)-at(S.h,u-1,w))*U/2,gy=(at(S.h,u,w+1)-at(S.h,u,w-1))*U/2,l=1/Math.hypot(gx,gy,1),nx=-(gx*co-gy*si)*l,ny=-(gx*si+gy*co)*l,nz=l,y=Y/U,X1=X/U,rim=1-nz;
   const up=clamp(.5-ny*.42-nx*.22,0,1),q=y*.3+X1*.05,low=ss(-.1,.75,q+ny*.45),core=ss(.55,1,nz),W=ss(.78,1,nx*-.34+ny*-.6+nz*.72)*.62*ss(.08,.4,rim)+ss(.6,1,-ny)*rim*.2,T0=ss(.12,.9,rim)*(1.15-up)*.95+(1-core)*.12+ss(.1,.75,-q)*.22,P=low*.5+up*core*.12,k=(j*N+i)*4;
-  for(let c=0;c<3;c++){let V=mid[c]*(1-T0)+deep[c]*T0;V+=(pale[c]-V)*P;V+=(1-V)*W*(1-E);V+=(deep[c]*.42-V)*E;o[k+c]=V*255}o[k+3]=255*Math.min(1,d/1.3)}
+  // G: the controls' glaze, glossier than the board's: two sharp gleams, light that glows through the thick middle and deeper edges
+  let s1=0,th=0,ed=0;if(G){const hd=(a,b,c)=>{const l=Math.hypot(a,b,c+1);return Math.max(0,(nx*a+ny*b+nz*(c+1))/l)};s1=(ss(.962,.986,hd(-.42,-.62,.66))*1.1+ss(.5,.9,rim)*ss(.5,.95,(nx+ny)*.7/Math.max(.01,Math.hypot(nx,ny)))*.42+ss(.8,.9,hd(-.3,-.7,.65))*ss(.3,.75,rim)*.45+hd(-.42,-.62,.66)**30*.35)*G*(1-E);th=clamp(at(S.h,u,w)/S.hm,0,1)**1.1*G*(1-E);ed=ss(.4,.97,rim)*.32*G}
+  for(let c=0;c<3;c++){let V=mid[c]*(1-T0)+deep[c]*T0;V+=(pale[c]-V)*P;V+=(1-V)*W*(1-E);V+=(deep[c]*.42-V)*E;if(G){V+=(deep[c]*.72-V)*ed;V+=(GW[c]-V)*th*.6;V+=(1-V)*Math.min(1,s1)}o[k+c]=V*255}o[k+3]=255*Math.min(1,d/1.3)}
  x.putImageData(I,0,0);return v}
+/* The controls are sculpted and lit exactly like the shards: soft gel shapes with no frame around them. */
+const JIC=(()=>{const{C,P,M,B,arc,spin,pol,star,two}=SHH,ring=(R,r)=>(x,y)=>{const q=Math.hypot(x,y);return Math.min(R-q,q-r)};
+ const rw=(()=>{const t0=-.55,t1=PI*1.38,R=1.08,d=[Math.sin(t0),-Math.cos(t0)],b=pol(t0,R);return[[arc(0,0,R,t0,t1,.27,.27,14),.3],[P(.12,[b[0]+d[0]*.78,b[1]+d[1]*.78],pol(t0,R+.58),pol(t0,R-.58)),.38,.05]]})();
+ return{
+ nova:{d:{p:[...spin(9,a=>[[C([...pol(a,1.0),.36],[...pol(a,1.62),.32]),.36]],-PI/2),[B(0,0,[1.2,1.2]),1.2,.12]]},c:'#ff9a1a',g:'#ffe14a'},
+ over:{d:SHD.arc,c:'#ffb81a',g:'#fff27a',a:-.62},
+ lance:{g:'#d9ff8a',d:{p:[[C([-1.85,0,.22],[.5,0,.22]),.24],[C([.46,-.42,.15],[.46,.42,.15]),.17,.2],[M(.14,[1.9,0],[.6,.62],[.84,.16]),.6,.05],[M(.05,[1.6,0],[.86,.22],[1.0,0]),.18,.4]],cut:[-1.4,-1.1,-.8].map(q=>[C([q,-.25,.04],[q,.25,.04]),.12,.04])},c:'#6fd62a',a:-PI/4},
+ dash:{d:{p:[-.72,.42].map(o=>[C([o-.62,-1.05,.3],[o+.52,0,.33],[o-.62,1.05,.3]),.34])},c:'#2f9ff0'},
+ pause:{d:{p:two(s=>[[C([s*.58,-1.12,.42],[s*.58,1.12,.42]),.5]])},c:'#3e9ef0'},
+ gear:{d:{p:[...spin(8,a=>[[P(.2,pol(a-.21,1.08),pol(a-.13,1.52),pol(a+.13,1.52),pol(a+.21,1.08)),.32]]),[ring(1.3,.44),.58,.1]]},c:'#9a62f2',g:'#e2ccff'},
+ // the powers
+ pw0:{d:{p:[[P(.22,[-.35,-1.3],[1.35,-1.3],[1.6,.85],[-.35,.85]),.5],[C([-1.85,-.2,.24],[-.4,-.25,.26]),.25,.2]],eye:[B(1.0,-.85,[.17,.17])],cut:[[C([-.15,.62,.05],[1.45,.62,.05]),.14,.05]]},c:'#a25cf5',a:-.5},
+ pw1:{d:{p:[...spin(4,a=>[[arc(...pol(a+1.35,.78),.86,a+1.35+PI+.25,a+1.35+PI*2-.55,u=>.36*(1-u)**.8+.03,0,12),.36,.1]]),[ring(.78,.2),.36,.28]],eye:[B(0,0,[.42,.42])]},c:'#8a5cf5'},
+ pw2:{d:{p:[[P(.36,[-1.2,-.55],[1.2,-.55],[1.1,1.15],[-1.1,1.15]),.62],...[-.9,-.3,.3,.9].map(x=>[B(x,-.68,[.32,.4]),.32,.3]),[C([-1.15,.2,.3],[.15,.36,.28]),.3,.5]],cut:[-.6,0,.6].map(x=>[C([x,-1.0,.04],[x,-.35,.04]),.16,.05])},c:'#b15cf2',a:-.15},
+ pw3:{d:{p:[[star(5,1.85,.8,.26,-PI/2),.78],[star(5,.95,.42,.12,-PI/2),.3,.55]]},c:'#9f5cf5'},
+ pw4:{d:{p:[[P(.22,[-1,-1.42],[1,-1.42],[.16,0],[1,1.42],[-1,1.42],[-.16,0]),.55],...two(s=>[[C([-1.2,s*1.58,.2],[1.2,s*1.58,.2]),.22,.55]])]},c:'#8f66f7'},
+ pw5:{d:{p:[[B(0,-.28,[1.25,1.12]),.95],[P(.25,[-.62,.42],[.62,.42],[.56,1.3],[-.56,1.3]),.45,.1]],eye:two(s=>[B(s*.46,-.18,[.29,.33])]),cut:[[P(.04,[0,.2],[.14,.48],[-.14,.48]),.18,.06],...[-.2,.2].map(x=>[C([x,.9,.04],[x,1.35,.04]),.16,.05])]},c:'#a35cf5'},
+ pw6:{d:{p:rw},c:'#975cf5'},
+ pw7:{d:{p:[[C([0,-1.7,.34],[0,.2,.34]),.36],[P(.2,[-1.1,-.02],[1.1,-.02],[0,1.68]),.55,.08]]},c:'#9a5cf5'},
+ pw8:{d:SHD.sol,c:'#a85cf5'},
+ pw9:{d:SHD.splitter,c:'#9c5cf5',a:-PI/2}}})(),JIM={};
+// one icon, cut to its own outline, as a picture the buttons can show
+function jic(k){if(JIM[k])return JIM[k];const q=JIC[k],S=shSculpt(q.d,q.c,240,6);S.gw=q.g;const v=blow(S,q.a||0,1),x=v.getContext('2d'),N=S.N,o=x.getImageData(0,0,N,N).data;
+ let a=N,b=N,c=0,d=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(o[(j*N+i)*4+3]>8){a=Math.min(a,i);b=Math.min(b,j);c=Math.max(c,i);d=Math.max(d,j)}
+ const w=Math.max(c-a,d-b)+1,m=Math.round(w*.03),z=w+m*2,u=document.createElement('canvas');u.width=u.height=z;u.getContext('2d').drawImage(v,(c+a+1-w)/2-m,(d+b+1-w)/2-m,z,z,0,0,z,z);
+ return JIM[k]=`url(${u.toDataURL()})`}
 /* ───────── Living backdrops ─────────
    LIVE[i] draws what moves behind the board in style i. Nothing is stored: each thing's place comes from T and a fixed table. */
 const HS=(()=>{let q=77;return Array.from({length:997},()=>(q=(q*16807+11)%2147483647)/2147483647)})(),hsh=(i,k)=>HS[(i*7+k*131)%997];
@@ -2337,7 +2384,7 @@ function tipDraw(dt,r){const e=$('toast');if(!tp||mode!=='play'||R.demo){if(e.st
  e.style.opacity=q.t<q.d-.3?1:0}
 const wb=h=>`<i class="wb"><em><b></b><b></b><b></b></em>${h}</i>`,lvl=(b,v)=>{v=(v<.004?0:v>.996?1:v).toFixed(3);if(b._l!==v){b._l=v;b.style.setProperty('--l',v)}};
 $('abs').innerHTML=AB.map((a,i)=>`<button id="ab${i}" aria-label="${a[1]}"><b class="key">${['Space','X','C'][i]}</b>${wb(i?ic(a[3]):'<i class="bl"></i>')}<span>${a[1]}</span><u></u></button>`).join('')+`<button id="abz" aria-label="Blitz" hidden><b class="key">Z</b>${wb(ic('dash'))}<span>Blitz</span><s><i></i><i></i></s></button><button id="pz" aria-label="Pause"><b class="key">P</b>${ic('pause')}<b class="key" style="background:none;padding:0">Pause</b></button>`;
-AB.forEach((a,i)=>$('ab'+i).addEventListener('pointerdown',e=>{e.preventDefault();cast(i)}));$('abz').addEventListener('pointerdown',e=>{e.preventDefault();blitz()});$('pz').onclick=()=>pause();
+AB.forEach((a,i)=>$('ab'+i).addEventListener('pointerdown',e=>{e.preventDefault();cast(i)}));if(TOUCH){AB.forEach((a,i)=>$('ab'+i).style.setProperty('--ji',jic(a[0])));$('abz').style.setProperty('--ji',jic('dash'));$('pz').style.setProperty('--ji',jic('pause'))}document.documentElement.style.setProperty('--jg',jic('gear'));$('abz').addEventListener('pointerdown',e=>{e.preventDefault();blitz()});$('pz').onclick=()=>pause();
 let hs='',lfs='';
 function hud(full){
  if(!R||R.demo)return;const bn=R.gim==='bonus'&&R.phase==='play',f=bn?clamp(R.bl/BONUS,0,1):clamp(R.light/R.max,0,1);const cl=(f*10).toFixed(1);if(cl!==lfs){lfs=cl;[...$('lf').children].forEach((e,i)=>{const v=clamp(cl-i,0,1);e.style.opacity=v&&.25+.75*v})}const lt=bn?Math.ceil(Math.max(0,R.bl))+'s':Math.ceil(R.light)+'';if($('lt').textContent!==lt){$('lt').textContent=lt;$('ln').textContent=bn?'Bonus':'Battery'}$('lb').classList.toggle('low',f<.25&&R.phase==='play');
@@ -2387,7 +2434,7 @@ function openDraft(sub){calc();hand=[];const n=E.multi?2:L('fate')?4:3,boss=R.sl
 $('bRe').onclick=()=>{if(R.rr<1)return;R.rr--;sfx.ui();openDraft($('dsub').dataset.s)};
 function take(i){const r=hand[i];if(!r||mode!=='draft')return;if(TU){hand=[];sfx.buy();return tutEnd(1)}const all=E.multi?hand:[r],p0=R.pw.length,b0=R.m.blitz;hand=[];for(const q of all){apply(q.id);V.seen['r_'+q.id]=1}R.star=false;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
  if(draftLeft>0){draftLeft--;if(draftLeft>0){openDraft(`${draftLeft} more before you descend.`);return}}else deeper();show('play');dms();build();if(R.m.blitz&&!b0)toast(`<b>New ability: Blitz.</b> ${TOUCH?'Tap its button':'Press Z'}. Hold the lure to aim it`,5);if(R.pw.length>p0){const k=R.pw.length-1;toast(`<b>New power: ${PW[R.pw[k]][0]}.</b> ${TOUCH?'Tap its button':`Press ${PK[k]}`}.`,5)}}
-function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.pw.length>2);$('dms').innerHTML=R.pw.map((j,k)=>`<button id="pw${k}" aria-label="${PW[j][0]}"><b class="key">${PK[k]}</b>${wb(ic(RL.find(r=>r.pw===j).i))}<span>${PW[j][0]}</span><u></u></button>`).join('');R.pw.forEach((j,k)=>$('pw'+k).addEventListener('pointerdown',e=>{e.preventDefault();power(k)}))}
+function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.pw.length>2);$('dms').innerHTML=R.pw.map((j,k)=>`<button id="pw${k}" aria-label="${PW[j][0]}"><b class="key">${PK[k]}</b>${wb(ic(RL.find(r=>r.pw===j).i))}<span>${PW[j][0]}</span><u></u></button>`).join('');R.pw.forEach((j,k)=>{const b=$('pw'+k);b.addEventListener('pointerdown',e=>{e.preventDefault();power(k)});if(TOUCH)b.style.setProperty('--ji',jic('pw'+j))})}
 // starting deeper hands you random cards up front (never Dark Matter), then lets you pick the last few
 const packN=z=>z*PER-Math.min(z,5);
 function packed(z){hand=[];for(let i=packN(z);i--;){let b=null;for(let k=0;k<3;k++){const r=roll(0);if(r&&r.t<7&&(!b||r.t>b.t))b=r}if(b)apply(b.id)}R.light=R.max}
