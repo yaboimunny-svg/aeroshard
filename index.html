@@ -33,7 +33,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 <canvas id="cv" aria-label="Game board"></canvas>
 
 <style>
-#bud{position:fixed;width:124px;height:124px;pointer-events:none;opacity:0;left:0;top:0}
+#bud{position:fixed;width:184px;height:184px;pointer-events:none;opacity:0;left:0;top:0}
 #budsay,#tbs{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;font:800 13px/1.2 var(--ui);color:var(--ink);background:var(--pa);border:1px solid var(--line);border-radius:12px;padding:5px 10px;box-shadow:0 3px 10px #0004,inset 0 1px 0 #fff8;z-index:5}
 #tbud{display:flex;align-items:center;gap:10px;margin:6px auto 10px;padding:4px 16px 4px 4px;border-radius:999px;background:radial-gradient(circle at 30% 25%,#ffffffb0,#ffffff26 45%,#ffffff12 70%),var(--pb);border:1px solid var(--line);box-shadow:inset 0 2px 6px #fff8,inset 0 -6px 14px #0002,0 4px 14px #0003;cursor:pointer;color:var(--ink);font:800 15px/1.1 var(--ui);text-align:left}
 #tbw{flex:none;display:block;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff70,#ffffff10 60%)}#tbc{display:block;width:100%;height:100%}
@@ -1611,15 +1611,15 @@ function budBubble(el,B,dt,x,y){const c=B.ch;if(!el)return;if(!c){el.style.opaci
  if(c.t>c.h+c.s.length/30){B.ch=null;B.ch0=c.s;el.style.opacity=0;return}el.style.opacity=1;el.style.transform=`translate(${(x-el.offsetWidth)|0}px,${y|0}px)`}
 function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&R&&!R.demo,c=on?R.combo:0;
  if(on){if(B.pc>=3&&c<B.pc){B.diz=1.6;B.sp=[];budSay('dizzy');if(B.pc>=10)budChat('o')}{const m=budMs(B.pc,c);if(m){B.st=1.2;B.tw=1;B.ms=1;budChat('m',m)}}if(c<3)B.ms=0;B.pc=c}else{B.pc=0;B.ch=null;B.ms=0}
- const show=on&&(c>2||B.diz>0);B.a+=((show?(B.diz>0?Math.min(1,B.diz/.5):1):0)-B.a)*Math.min(1,dt*8);
+ const show=on;B.a=show?1:0;
  B.diz=Math.max(0,B.diz-dt);B.tw=Math.max(0,(B.tw||0)-dt*1.5);B.st=Math.max(0,B.st-dt);B.t+=dt;B.blink-=dt;if(B.blink<-.12)B.blink=2+rnd(2.5);
  // now and then it chats, and once a milestone is passed it twirls every so often
  if(show&&B.diz<=0){B.nc=(B.nc??6+rnd(6))-dt;if(B.nc<=0){B.nc=12+rnd(10);if(!B.ch&&c>=5)budChat('a')}if(B.ms){B.nt=(B.nt??16+rnd(10))-dt;if(B.nt<=0){B.nt=18+rnd(14);B.tw=1}}}
  cv2.style.opacity=B.a.toFixed(3);if(B.a<.01){budIdle(3);budBubble($('budsay'),B,dt,0,0);if($('budsay'))$('budsay').style.opacity=0;return}
- const cb=$('combo').getBoundingClientRect();if(cb.width>0){B.x=cb.left-130;B.y=cb.top+cb.height/2-64}cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
- const dp=Math.min(2,devicePixelRatio||1),S=124;if(cv2.width!==S*dp){cv2.width=cv2.height=S*dp}const g=cv2.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
- const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=46;
- if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-56,56),y:rnd(-56,44),t:.6});
+ const cb=$('combo').getBoundingClientRect(),ir=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ir'))||0;B.x=innerWidth-184-14-ir;B.y=(cb.height>0?cb.bottom:150)+14;cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
+ const dp=Math.min(2,devicePixelRatio||1),S=184;if(cv2.width!==S*dp){cv2.width=cv2.height=S*dp}const g=cv2.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
+ const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=68;
+ if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-82,82),y:rnd(-82,64),t:.6});
  budPaint(g,S,q,lk,dt,{L,dz,st:B.st>0,tw:mo?B.tw:0,yw:calm?.12:dz?Math.sin(B.t*14)*.4:.14+Math.sin(B.t*1.3)*.12,t:B.t,B});if(!B.tw)budIdle(1);
  g.fillStyle='#fff';for(const q of B.sp){q.t-=dt;g.globalAlpha=Math.max(0,q.t/.6);twk(g,S/2+q.x,S/2+q.y,3)}B.sp=B.sp.filter(q=>q.t>0);g.globalAlpha=1}
 // draws one look: the baked turns, then the eyes. tw: a twirl from 1 down to 0
