@@ -1819,7 +1819,12 @@ function draw(dt){
   else if(p.k==='z'){const[a,b]=scr(p.x2,p.y2);g.globalAlpha=u;g.strokeStyle='#c4ecff';g.lineWidth=3;g.beginPath();g.moveTo(x,y);for(let j=1;j<5;j++)g.lineTo(x+(a-x)*j/5+Math.sin(p.j+j*9)*s*.18,y+(b-y)*j/5+Math.cos(p.j+j*7)*s*.18);g.lineTo(a,b);g.stroke()}
   g.globalAlpha=1}
  if(R.gim==='dark'&&!R.demo)night(dt,r);
- g.textAlign='center';g.lineJoin='round';for(let i=R.tx.length;i--;){const t=R.tx[i];t.t-=dt;if(t.t<=0){R.tx.splice(i,1);continue}t.x-=dt*.55;t.y-=dt*.55;const[x,y]=scr(t.x,t.y);g.globalAlpha=Math.min(1,t.t*3);g.font=`800 ${Math.round(21*t.z)}px "M PLUS Rounded 1c","Varela Round",sans-serif`;g.strokeStyle='#1d0c15';g.lineWidth=4;const hw=g.measureText(t.s).width/2+8,X=clamp(x,hw,W-hw);g.strokeText(t.s,X,y);g.fillStyle=t.c;g.fillText(t.s,X,y)}g.globalAlpha=1;
+ g.textAlign='center';g.lineJoin='round';for(let i=R.tx.length;i--;)if((R.tx[i].t-=dt)<=0)R.tx.splice(i,1);
+ // floating numbers stack up instead of printing over each other: oldest keep their place, newer ones lift clear of them
+ const pl=[];for(const t of R.tx){t.x-=dt*.55;t.y-=dt*.55;const[x,y]=scr(t.x,t.y),f=Math.round(21*t.z);g.font=`800 ${f}px "M PLUS Rounded 1c","Varela Round",sans-serif`;const hw=g.measureText(t.s).width/2+6,X=clamp(x,hw+2,W-hw-2);
+  let L=0;for(let n=0;n<12;n++){const o=pl.find(q=>Math.abs(q.x-X)<q.w+hw&&Math.abs(q.y-(y-L))<(q.f+f)*.48);if(!o)break;L=y-o.y+(o.f+f)*.48+1}
+  t.oy=t.oy===undefined?L:t.oy+(L-t.oy)*Math.min(1,dt*16);const Y=y-t.oy;pl.push({x:X,y:Y,w:hw,f});
+  g.globalAlpha=Math.min(1,t.t*3);g.strokeStyle='#1d0c15';g.lineWidth=4;g.strokeText(t.s,X,Y);g.fillStyle=t.c;g.fillText(t.s,X,Y)}g.globalAlpha=1;
  if(R.dim>0){R.dim-=dt;const u=Math.min(1,R.dim*2,(R.dm-R.dim)*2),c=R.beacon||R.sp[0]||{x:0,y:0},[x,y]=scr(c.x,c.y),l=g.createRadialGradient(x,y,s*1.6,x,y,s*5);l.addColorStop(0,'#04061000');l.addColorStop(1,`rgba(4,6,16,${.86*u})`);g.fillStyle=l;g.fillRect(-20,-20,W+40,H+40)}
  if(R.gim&&R.t<.55&&mode==='play'&&!calm)tear();tipDraw(dt,r);if(R.demo&&!calm)LV('bub',18,{v:-.05,s:.01,z:.04,w:.02,o:.8});
  if(R.melt>0){R.melt-=dt;const u=clamp(R.melt/.3,0,1);g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=u*u*.9;g.drawImage(SNAP,0,0,cv.width,cv.height);g.restore();g.globalAlpha=1}
