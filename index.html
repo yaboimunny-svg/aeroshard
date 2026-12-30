@@ -958,14 +958,14 @@ const GF={
  maze:{n:'Maze',b:'Hold, and your shards follow the paths',t:'Narrow paths between walls that nothing can break. Hold anywhere and your shards find the way there.',x2:1,f:['The cores sit at the dead ends','key']},
  bonus:{n:'Bonus room',b:`${BONUS} seconds, all coins`,t:`Nothing but coins for ${BONUS} seconds. Your battery doesn’t drain. Grab what you can.`},
  shop:{n:'Shop',b:'',t:'No fight here. Take one card for free, then spend credits on more cards or a full battery.'},
- mirror:{n:'Mirror',b:'Your shards go to the opposite side',t:'The lure is flipped. Hold on one side and your shards fly to the opposite side. Taps still land where you touch.',x2:1},
+ mirror:{n:'Repel',b:'Your shards flee your finger',t:'Hold anywhere and every shard flies away from that spot. Herd them into a corner to break through. Taps still land where you touch.',x2:1},
  float:{n:'Low gravity',b:'Slow shards, triple damage',t:'Your shards drift at half speed and turn lazily, but they hit three times as hard.',x2:1},
  fast:{n:'Overclock',b:'Everything runs twice as fast',t:'Everything runs at double speed: your shards, the threats and your recharges. Your battery drains faster too.',x2:1},
  chain:{n:'Chain reaction',b:'Half the tiles explode',t:'Half the tiles are volatile. One good hit can set off the whole floor.',x2:1},
  swarm:{n:'Swarm',b:'Clear out the threats',t:'No power cores, just threats. Delete them all to clear the floor. Your shards chase them too.',x2:1},
  shuffle:{n:'Shuffle',b:'Tiles keep swapping places',t:'Every few seconds tiles trade places, and the power cores move with them.',x2:1},
  vault:{n:'Vaults',b:'',t:'Three sealed vaults, and you open one. They hold a rare card, a pile of credits and an ambush.'}};
-const lure=()=>R.beacon&&R.gim==='mirror'?{x:-R.beacon.x,y:-R.beacon.y}:R.beacon;
+const lure=()=>R.beacon,rep=()=>R.gim==='mirror';
 // decides what this depth is; a resumed dive gets back the floor it left
 function glitch(){const d=R.depth,o=R.re;R.re=null;R.gim=R.sv=null;R.fl=R.na=0;R.fk={};if(R.demo||TU)return;
  if(o&&o.gim!==undefined&&(!o.gim||GF[o.gim])){R.gim=o.gim;R.sv=o.sv||null}
@@ -987,11 +987,15 @@ function glitchStep(dt){const k=R.gim;
  if(k==='shuffle'&&(R.gw-=dt)<=0){R.gw=4;const o=R.grid.filter(c=>c&&!c.dead&&c.k!=='warden'),ks=o.filter(c=>c.k==='key'),r=o.filter(c=>c.k!=='key').sort(()=>rnd()-.5),m=[...ks,...r.slice(0,ks.length+Math.ceil(r.length*.4))].sort(()=>rnd()-.5);
   if(m.length>1){const at0=m.map(c=>[c.x,c.y]);m.forEach((c,i)=>{const[x,y]=at0[(i+1)%m.length];c.mv={x:c.x,y:c.y,t:.45};c.x=x;c.y=y;R.grid[ix(x,y)]=c});R.dirty=true;sfx.blitz(1)}}}
 // a maze over the board: rooms on even cells, joined into one tree with a few loops; e holds the dead ends
-function carve(){const w=new Set,e=new Set,open=new Set,node=(x,y)=>inB(x,y)&&Math.abs(x)<O-2&&Math.abs(y)<O-2,st=[[0,0]],deg={};open.add(ix(0,0));
- const join=(x,y,a,b)=>{open.add(ix(x+a,y+b));for(const i of[ix(x,y),ix(x+2*a,y+2*b)])deg[i]=(deg[i]||0)+1};
- while(st.length){const[x,y]=st[st.length-1],o=DIR.filter(([a,b])=>node(x+2*a,y+2*b)&&!open.has(ix(x+2*a,y+2*b)));if(!o.length){st.pop();continue}const[a,b]=pick(o);join(x,y,a,b);open.add(ix(x+2*a,y+2*b));st.push([x+2*a,y+2*b])}
- for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-2;y++){if(!inB(x,y))continue;const i=ix(x,y);if(!(x&1)&&!(y&1)){if(rnd()<.12){const[a,b]=pick(DIR);if(node(x+2*a,y+2*b)&&!open.has(ix(x+a,y+b)))join(x,y,a,b)}}}
- for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-2;y++){if(!inB(x,y))continue;const i=ix(x,y);if(!open.has(i))w.add(i);else if(deg[i]===1&&(x||y))e.add(i)}
+// paths are two tiles wide: each maze room is a 2x2 block of tiles, rooms sit three apart, and a one-tile wall stands between them
+function carve(){const w=new Set,e=new Set,open=new Set,ok=(x,y)=>inB(x,y)&&Math.abs(x)<O-2&&Math.abs(y)<O-2,K=(i,j)=>i+','+j,deg={},seen=new Set,st=[[0,0]],
+ room=(i,j)=>[[3*i,3*j],[3*i+1,3*j],[3*i,3*j+1],[3*i+1,3*j+1]],node=(i,j)=>room(i,j).every(([x,y])=>ok(x,y)),opn=(i,j)=>{seen.add(K(i,j));for(const[x,y]of room(i,j))open.add(ix(x,y))},
+ gap=(i,j,a,b)=>[0,1].map(k=>[a?3*i+(a>0?2:-1):3*i+k,b?3*j+(b>0?2:-1):3*j+k]),
+ join=(i,j,a,b)=>{for(const[x,y]of gap(i,j,a,b))open.add(ix(x,y));for(const q of[K(i,j),K(i+a,j+b)])deg[q]=(deg[q]||0)+1};opn(0,0);
+ while(st.length){const[i,j]=st[st.length-1],o=DIR.filter(([a,b])=>node(i+a,j+b)&&!seen.has(K(i+a,j+b)));if(!o.length){st.pop();continue}const[a,b]=pick(o);join(i,j,a,b);opn(i+a,j+b);st.push([i+a,j+b])}
+ for(const q of[...seen]){const[i,j]=q.split(',').map(Number);if(rnd()<.12){const[a,b]=pick(DIR),[x,y]=gap(i,j,a,b)[0];if(node(i+a,j+b)&&!open.has(ix(x,y)))join(i,j,a,b)}}
+ for(let x=-O+2;x<O-2;x++)for(let y=-O+2;y<O-2;y++)if(inB(x,y)&&!open.has(ix(x,y)))w.add(ix(x,y));
+ for(const q of seen)if(deg[q]===1&&q!=='0,0'){const[i,j]=q.split(',').map(Number);for(const[x,y]of room(i,j))e.add(ix(x,y))}
  return{w,e}}
 // steps from every open cell to the nearest source, around the walls; kept until the board or the sources change
 function field(id,src){const k=R.gv+':'+src.map(c=>ix(c[0],c[1])).join();if(R.fk[id]&&R.fk[id].k===k)return R.fk[id].f;const f=new Int16Array(N*N).fill(-1),q=[];for(const[x,y]of src){f[ix(x,y)]=0;q.push([x,y])}
@@ -1208,8 +1212,8 @@ function think(p,dt){
 // a Smart shard keeps to its own targets while the rest follow the lure
 function moveS(p,dt){
  const sp=SP[p.type],own1=p.type==='smart',sm=has(p,'smart')&&!R.demo&&R.phase==='play'&&(own1||!R.beacon)&&think(p,dt),b=own1&&sm?null:lure();p.lock-=dt;p.slow=Math.max(0,p.slow-dt);p.boost=Math.max(0,p.boost-dt);p.idle+=dt;p.spin+=dt;const da0=p.dash>0,sx0=p.x,sy0=p.y;if(da0)p.dash-=dt;
- let v=sp.v*(p.vs||1)*E.spd*(R.over>0?1.9:1)*(R.stop>0?1.8:1)*(1+(p.rp||0)*.4)*(p.boost>0?1.6:1)*(p.slow>0?.5:1)*(p.gl?.35:1);v=da0?Math.max(38,Math.min(v*2,46)):Math.min(v,26);
- let tx,ty,tr=0;if(b){tx=b.x;ty=b.y;tr=7.5*E.turn*(R.lance>0?2:1)}
+ const ab=(R.over>0?1.9:1)*(R.stop>0?1.8:1)*(p.boost>0?1.6:1);let v=sp.v*(p.vs||1)*E.spd*(1+(p.rp||0)*.4)*(p.slow>0?.5:1)*(p.gl?.35:1);v=da0?Math.max(38,Math.min(v*ab*2,46)):Math.min(v,26)*ab;
+ let tx,ty,tr=0;if(b){if(rep()){tx=2*p.x-b.x;ty=2*p.y-b.y}else{tx=b.x;ty=b.y}tr=7.5*E.turn*(R.lance>0?2:1)}
  else if((has(p,'hunt')||R.gim==='swarm')&&R.gl.length){let bd=1e9;for(const e of R.gl){const d=(e.x-p.x)**2+(e.y-p.y)**2;if(d<bd){bd=d;tx=e.x;ty=e.y}}tr=9}
  else if(sm){tx=p.tg.x;ty=p.tg.y;tr=6}
  else if(has(p,'home')&&!R.demo){let bd=1e9;for(const c of R.grid)if(c&&(c.k==='key'||c.k==='warden')){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;tx=c.x;ty=c.y}}if(bd<1e9)tr=5}
@@ -1267,7 +1271,7 @@ const BZ=2,blitzT=()=>Math.min(E.sup?7:1e9,12*E.cd);
 function refill(v){if(!E.blitz)return;while(v>0&&R.bc<BZ){const m=Math.min(v,R.bt);R.bt-=m;v-=m;if(R.bt>1e-6)break;R.bc++;R.bt=R.bc<BZ?blitzT():0;if(mode==='play')sfx.charge(R.bc)}}
 function blitz(){if(mode!=='play'||R.phase!=='play'||!E.blitz||R.bc<1||R.dash>.08)return;if(R.bc===BZ)R.bt=blitzT();R.bc--;R.dash=.26;R.shake=Math.max(R.shake,8);R.punch=.6;
  for(const p of R.sp){let t=p.type==='smart'&&p.th>0&&p.tg||lure();if(!t){let bd=1e9;for(const c of R.grid)if(c&&(c.k==='key'||c.k==='warden')){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;t=c}}}
-  if(t&&Math.hypot(t.x-p.x,t.y-p.y)>.05)p.a=Math.atan2(t.y-p.y,t.x-p.x);p.dash=.26;p.dh=[];p.last=null;p.slow=0;p.lock=0;if(p.gl){hitG(p.gl,SP[p.type].d*(p.pow||1)*E.dmg*R.xd*3);if(p.gl)p.gl.on=null;p.gl=null}ring(p.x,p.y,1.1,'#8fe9ff')}
+  if(t&&Math.hypot(t.x-p.x,t.y-p.y)>.05)p.a=rep()&&t===R.beacon?Math.atan2(p.y-t.y,p.x-t.x):Math.atan2(t.y-p.y,t.x-p.x);p.dash=.26;p.dh=[];p.last=null;p.slow=0;p.lock=0;if(p.gl){hitG(p.gl,SP[p.type].d*(p.pow||1)*E.dmg*R.xd*3);if(p.gl)p.gl.on=null;p.gl=null}ring(p.x,p.y,1.1,'#8fe9ff')}
  sfx.blitz(R.bc);fire('cast')}
 function novaHit(){const hit=new Set,d=(5+R.hp*.3)*E.nova*Math.sqrt(E.dmg);for(const p of R.sp){ring(p.x,p.y,3,'#ffd9a0');for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(a*a+b*b<6){const c=at(Math.round(p.x)+a,Math.round(p.y)+b);if(c)hit.add(c)}}let w=0;for(const c of hit){if(c.k==='warden'&&w++)continue;hurt(c,d,null,{full:1})}for(const g of R.gl)hitG(g,d)}
 
@@ -1768,7 +1772,7 @@ function draw(dt){
  const gx=!R.demo&&R.tc[6]+R.tc[7]>0;
  if(R.hole){const[x,y]=scr(R.hole.x,R.hole.y),q=s*2.4;const l=g.createRadialGradient(x,y,q*.2,x,y,q);l.addColorStop(0,'#05010d');l.addColorStop(.42,'#12042cee');l.addColorStop(.5,'#c58bffcc');l.addColorStop(.6,'#3fb8ff66');l.addColorStop(1,'#3fb8ff00');g.fillStyle=l;g.beginPath();g.arc(x,y,q,0,TAU);g.fill();g.lineCap='round';for(let i=0;i<9;i++){const u=(T*.9+i/9)%1,a=i*2.4+T*5+u*3,e=q*(1.05-u*.65);g.strokeStyle=i%2?'#ffd0f2':'#8fe9ff';g.globalAlpha=u;g.lineWidth=2.5;g.beginPath();g.arc(x,y,e,a,a+.7);g.stroke()}g.globalAlpha=1}
  if(R.beam>0){const o=beamO(),a=scr(o.x,o.y),b=scr(o.x+Math.cos(R.ba)*60,o.y+Math.sin(R.ba)*60);g.lineCap='round';[[1.5,'#7a2cff55'],[1,'#c58bffaa'],[.45,'#fff']].forEach(([w,c])=>{g.strokeStyle=c;g.lineWidth=s*w*(.9+.15*Math.sin(T*50));g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()})}
- if(R.beacon&&R.gim==='mirror'){const[x,y]=scr(R.beacon.x,R.beacon.y);g.strokeStyle=Z.lt?'#0a3350':'#ffffff';g.globalAlpha=.55;g.lineWidth=2;dia(g,16,x,y);g.stroke();const[a,b]=scr(-R.beacon.x,-R.beacon.y);g.setLineDash([4,8]);g.globalAlpha=.3;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+ if(R.beacon&&rep()){const[x,y]=scr(R.beacon.x,R.beacon.y);g.strokeStyle=Z.lt?'#0a3350':'#ffffff';g.lineWidth=2;for(let i=0;i<2;i++){const u=(T*1.2+i/2)%1;g.globalAlpha=.5*(1-u);g.beginPath();g.arc(x,y,12+u*40,0,PI*2);g.stroke()}g.globalAlpha=1}
  if(R.beacon){const m=lure(),[x,y]=scr(m.x,m.y);g.strokeStyle='#ffe3c0';g.lineWidth=2.5;for(let i=0;i<2;i++){const u=1-((T*1.4+i/2)%1);g.globalAlpha=1-u*.9;dia(g,14+u*36,x,y);g.stroke()}g.globalAlpha=1}
  // shards of light
  shBake=0;for(const p of R.sp){const sp=SP[p.type],t=p.tr,z=s*(sp.z||.23)*(p.n>1?1.3+Math.min(.5,p.n*.03):p.pow?1.5:1)*(s<34?1.2:1);g.lineCap='round';
