@@ -545,7 +545,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY='hollowlight-v1';
 const fresh=()=>({v:1,gold:0,stones:0,lv:{},best:{depth:0,score:0,combo:0},zone:0,sel:0,th:1,mute:false,mus:true,mst:100,mvol:70,fx:100,vv:100,shk:100,imp:!calm,shake:!calm,runs:0,seen:{},run:null,won:false,tree:{},gw:{},tv:1});
 let V=fresh();
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1){V={...V,...o};if(!o.tv)V.tmv=1;if(o.mus===undefined&&o.mute)V.mus=false;if(o.mvol===undefined&&o.mv!==undefined)V.mvol=[45,70,90][o.mv]||70;if(!o.th){V.zone=Math.max(0,Math.min(25,Math.max((o.zone||0)*5,((o.best||{}).depth||1)-1)));V.sel=Math.min(V.zone,(o.sel||0)*5)}}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1&&!o.tv){const k={};for(const s of['mute','mus','mst','mvol','fx','vv','shk','imp','shake'])if(o[s]!==undefined)k[s]=o[s];V={...fresh(),...k,wiped:1}}else if(o&&o.v===1){V={...V,...o};if(o.mus===undefined&&o.mute)V.mus=false;if(o.mvol===undefined&&o.mv!==undefined)V.mvol=[45,70,90][o.mv]||70;if(!o.th){V.zone=Math.max(0,Math.min(25,Math.max((o.zone||0)*5,((o.best||{}).depth||1)-1)));V.sel=Math.min(V.zone,(o.sel||0)*5)}}}catch(e){}
 let TU=null;const save=()=>{if(TU)return;try{if(V.run&&R&&!R.demo&&R.depth===V.run.depth)V.run.now={e:R.earned,s:R.stones}}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
 
 /* ───────── Icons ───────── */
@@ -838,13 +838,6 @@ const KH=id=>id==='hub'||!!(V.tree&&V.tree[id]),tQ=()=>{const q={};for(const k i
 const tOpen=n=>!KH(n.id)&&n.f.length>0&&(n.k==='x'?n.f.every(KH):n.f.some(KH)),tGate=n=>n.k!=='g'||!!(V.gw&&V.gw[n.depth]),tCan=n=>tOpen(n)&&tGate(n)&&V.gold>=n.c;
 // the tree's damage boosts. s: 1 for a shard hit, 0 for a strike
 function tDmg(s){const D=R.depth;let m=1;if(s&&R.kt&&R.kt.rush>0)m*=1.5;if(KH('a2R')&&R.light<R.max*.15)m*=2;if(s&&KH('a4R'))m*=1+.02*D;if(!s&&KH('a6R'))m*=1+.03*Math.max(0,D-15);if(KH('x1'))m*=1+.04*Math.max(0,D-19);return m}
-// the old Control Panel, kept only to refund what a save spent there: [base price, growth per level, paid in memory chips]
-const OLDT={edge:[20,1.52],quick:[45,1.75],more:[130,3.1],crit:[170,1.75],blast:[1,1,1],borer:[2,1,1],sol:[6,1,1],tap:[18,1.6],wide:[90,2.1],lure:[110,1.8],nova:[150,1.75],over:[1,1,1],lance:[2,1,1],judge:[5,1,1],wick:[22,1.55],burn:[60,1.8],glow:[100,1.85],bane:[160,1.9],arc:[1,1,1],rise:[3,1,1],sun:[6,1,1],gold:[25,1.55],vein:[80,1.8],echo:[95,1.75],dice:[220,2.4],rope:[1,1,1],tithe:[3,1,1],fate:[8,1,1]};
-// moves a save from the old Control Panel to the tree: what it spent comes back, and every Guardian it has beaten opens its gate
-function tMove(){let g=0,s=0;for(const id in V.lv||{}){const o=OLDT[id],l=V.lv[id]|0;if(!o)continue;for(let j=0;j<l;j++)if(o[2])s+=o[0];else g+=Math.round(o[0]*o[1]**j)}
- V.gold+=g;V.stones+=s;V.lv={};V.tree=V.tree||{};V.gw=V.gw||{};for(let z=1;z<=(V.zone||0);z++)V.gw[z*PER]=1;V.tv=1;if(g||s)V.refund={g,s}}
-// a save from before the tree: everything spent on the old upgrades comes back
-if(V.tmv){delete V.tmv;tMove();save()}
 
 /* ───────── Cards: 183 across eight tiers ───────── */
 /* Difficulty in one place. hp, grow, late: a tile's health at depth 1, how much each depth adds, and the depth that stops.
@@ -2910,7 +2903,7 @@ const tFit=()=>{const v=$('tv');tLook(1400,1400,clamp(Math.min(v.clientWidth,v.c
 function tZoom(f,cx,cy){const r=$('tv').getBoundingClientRect(),px=cx-r.left,py=cy-r.top,wx=(px-TVW.x)/TVW.z,wy=(py-TVW.y)/TVW.z;TVW.z=clamp(TVW.z*f,tMinZ(),2);TVW.x=px-wx*TVW.z;TVW.y=py-wy*TVW.z;tPos()}
 function shop(f){if(f)from=f;show('shop');if(!tBuilt)tBuild();if(!TVW.z)requestAnimationFrame(tFit);else requestAnimationFrame(tPos);tPaint();
  $('bX').textContent=V.run?'Back':from==='over'||V.runs?'Dive':'Back';$('bT').hidden=!!V.run;
- if(V.refund){const r=V.refund;delete V.refund;save();$('tnote').innerHTML=`The Control Panel is now a skill tree. Everything you spent on the old upgrades came back: <b>${fmt(r.g)} credits</b>${r.s?` and ${r.s} memory chip${r.s>1?'s':''}`:''}.`;$('tnote').hidden=false}}
+ if(V.wiped){delete V.wiped;save();$('tnote').innerHTML='The Control Panel is now a skill tree, so every save started over from the beginning.';$('tnote').hidden=false}}
 $('bX').onclick=()=>{sfx.ui();V.run?home():V.runs?dive():home()};$('bT').onclick=home;$('bFit').onclick=()=>{sfx.ui();tFit()};$('tnote').onclick=()=>{$('tnote').hidden=true};
 {const v=$('tv'),P=new Map;let moved=0,hit=null,pin=null;
  v.addEventListener('pointerdown',e=>{if(e.button>0)return;audio();P.set(e.pointerId,[e.clientX,e.clientY]);try{v.setPointerCapture(e.pointerId)}catch(_){}if(P.size===1){moved=0;hit=e.target.closest('.knd')}else{hit=null;const[a,b]=[...P.values()];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2}}v.classList.add('drag')});
