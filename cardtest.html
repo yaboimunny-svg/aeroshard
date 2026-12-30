@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Aeroshard card words, iPhone test</title>
+<meta name="claude:search" content="Aeroshard card text test at iPhone sizes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#1b1d22;color:#ddd;font:13px system-ui;}
+#bar{display:flex;flex-wrap:wrap;gap:4px;padding:6px;align-items:center}
+#bar button{font:12px system-ui;padding:4px 7px;border-radius:6px;border:1px solid #555;background:#2a2d33;color:#eee;cursor:pointer}
+#bar button.on{background:#4b7cff;border-color:#4b7cff}
+#wrap{padding:8px 12px;display:flex;align-items:flex-start;gap:16px}
+.ph{position:relative;border-radius:52px;overflow:hidden;box-shadow:0 0 0 10px #000,0 0 0 12px #444;margin:14px}
+.ph iframe{display:block;border:0}
+.isl{position:absolute;background:#000;border-radius:20px;z-index:2;pointer-events:none}
+.pc iframe{display:block;border:1px solid #444}
+#lbl{font-weight:600}
+</style></head><body>
+<div id="bar"><span id="lbl"></span></div>
+<div id="wrap"></div>
+<script>
+const M={p:['iPhone upright',393,852],l:['iPhone sideways, island on the left',852,393],r:['iPhone sideways, island on the right',852,393],s:['iPhone sideways, safe space both sides',852,393],pc:['Computer',1280,760]};
+let mode='p',g='all';const bar=document.getElementById('bar');
+function draw(){const [n,w,h]=M[mode];document.getElementById('lbl').textContent=n+' ('+w+'×'+h+'), cards '+g;
+ const W=document.getElementById('wrap');const cls=mode==='pc'?'pc':'ph';
+ let isl='';if(mode==='p')isl='<div class="isl" style="top:11px;left:'+(w/2-63)+'px;width:126px;height:37px"></div>';
+ if(mode==='l'||mode==='s')isl+='<div class="isl" style="left:11px;top:'+(h/2-63)+'px;width:37px;height:126px"></div>';
+ if(mode==='r')isl='<div class="isl" style="right:11px;top:'+(h/2-63)+'px;width:37px;height:126px"></div>';
+ W.innerHTML='<div class="'+cls+'" style="width:'+w+'px;height:'+h+'px">'+isl+'<iframe width="'+w+'" height="'+h+'" src="cardtest-game.html#t-'+mode+'-'+g+'"></iframe></div>';
+ for(const b of bar.querySelectorAll('button'))b.classList.toggle('on',b.dataset.m===mode||b.dataset.g===g)}
+for(const m in M){const b=document.createElement('button');b.textContent=m;b.dataset.m=m;b.onclick=()=>{mode=m;draw()};bar.append(b)}
+for(const x of['all','guide',...Array.from({length:14},(_,i)=>String(i+1))]){const b=document.createElement('button');b.textContent=x;b.dataset.g=x;b.onclick=()=>{g=x;draw()};bar.append(b)}
+const q=location.hash.slice(1).split('-');if(M[q[0]])mode=q[0];if(q[1])g=q[1];draw();
+</script></body></html>
