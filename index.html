@@ -852,8 +852,8 @@ function playStep(S,n,t){const sd=15/S.bpm,st=n%16,bar=n/16|0,sec=(bar>>3)%6,[cr
  for(const k in S.d){const x=S.d[k][st];if(x&&x!=='.')DRUM[k==='c'?(x==='h'?'h':'c'):x](t,st)}
  if(!calm&&bar%8===7&&st>12)DRUM.t(t)}
 function music(dt){if(!AC||AC.state!=='running')return;const now=AC.currentTime,play=mode==='play'&&!R.demo,low=play&&R.phase==='play'?R.light/R.max:1;
- // the soundtrack: pick this screen's track and crossfade to it
- tracks(now);
+ // the soundtrack: pick this screen's track and crossfade to it (an audio problem only costs the music, never the game)
+ try{tracks(now)}catch(e){if(!SNDQ.err){SNDQ.err=1;console.warn('soundtrack',e)}}
  // the mix follows the dive: combos bring in the drums, a dying lantern muffles everything
  mu.heat+=((play?clamp(R.combo/22+(R.over>0||R.god>0||R.beam>0||R.hole?.5:0)+(R.boss?1:0),0,1):0)-mu.heat)*Math.min(1,dt*1.5);
  if((mu.beat-=dt)<=0){mu.beat=.12;const h=mu.heat,k=.15,D0=mode==='draft'||mode==='pause';glide(LY.drum.gain,D0?.12:.42+h*.6,k);glide(LY.arp.gain,.7+h*.5,k);glide(LY.lead.gain,.85+h*.25,k);glide(LY.bass.gain,.8+h*.25,k);
