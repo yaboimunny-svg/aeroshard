@@ -1466,6 +1466,7 @@ function newRun(start,demo){const bd0=V.best.depth,q=tQ();
  addS('ember');if(!demo){for(const n of TT)if(n.sh&&KH(n.id))addS(n.sh);if(KH('a1cap'))addS('sol')}
  if(demo){addS('maul');addS('arc');addS('ember')}
  {const m=/[?&]fx=([\w,]+)/.exec(location.search);if(!demo&&m){R.sp=[];for(const k of m[1].split(','))if(SP[k])addS(k)}}
+ if(!demo&&/fxmoth/.test(location.search)&&!window.fxI)window.fxI=setInterval(()=>{if(R&&!R.demo&&R.phase==='play'&&R.gl.length<3){const o=R.grid.filter(c=>c&&c.dist===1);if(o.length){const c=pick(o);gloom(c.x,c.y,'moth')}}},1500);
  calc()}
 // at the shard limit, shards of one type merge into a super shard with their damage and speed added up; only like merges with like
 const SCAP=26,lasting=()=>R.sp.filter(p=>!p.life);
