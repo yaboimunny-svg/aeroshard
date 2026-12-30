@@ -744,13 +744,15 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 // touch: finger is the main pointer. ph: phone sized, always played sideways. rot: held upright, so the page is turned.
 const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent)||/[?&]phone\b/.test(location.search);let ROT=false,PH=false;
 const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);
+// a box pinned to the four screen edges: its size comes from layout, so it stays right when an iPhone reports a stale window size after a turn
+const VP=document.createElement('div');VP.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;visibility:hidden;pointer-events:none';DOC.append(VP);const vpSize=()=>{const r=VP.getBoundingClientRect();return r.width>50&&r.height>50?[Math.round(r.width),Math.round(r.height)]:[innerWidth,innerHeight]};
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
 function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);
  // inside another page the phone reports nothing, so guess when the game covers the whole screen
  if(PH&&/iPhone/.test(navigator.userAgent)&&!q.some(v=>v)){const L=Math.max(screen.width,screen.height);if(L>=812&&Math.max(w,h)>=L-1)q=ROT?[59,0,21,0]:[0,59,21,59]}
  return ROT?[q[1],q[2],q[3],q[0]]:q}
-function screen0(){const w=innerWidth,h=innerHeight;PH=TOUCH&&Math.min(w,h)<540;ROT=PH&&h>w;W=ROT?h:w;H=ROT?w:h;DOC.classList.toggle('touch',TOUCH);DOC.classList.toggle('pc',!TOUCH);DOC.classList.toggle('ph',PH);DOC.classList.toggle('rot',ROT);DOC.style.setProperty('--w',W+'px');DOC.style.setProperty('--h',H+'px');IN=insets(w,h);const gap=TOUCH&&h>w?Math.max(screen.width,screen.height)-h:0;if(gap>20&&gap<90)IN[ROT?1:2]=0;if(PH){const e=v=>v>30?v-6:v;IN=[IN[0],e(IN[1]),Math.max(0,IN[2]-8),e(IN[3])]}['--it','--ir','--ib','--il'].forEach((k,i)=>DOC.style.setProperty(k,IN[i]+'px'))}
-const ptr=e=>ROT?inv(e.clientY,innerWidth-e.clientX):inv(e.clientX,e.clientY);
+function screen0(){const[w,h]=vpSize();PH=TOUCH&&Math.min(w,h)<540;ROT=PH&&h>w;W=ROT?h:w;H=ROT?w:h;DOC.classList.toggle('touch',TOUCH);DOC.classList.toggle('pc',!TOUCH);DOC.classList.toggle('ph',PH);DOC.classList.toggle('rot',ROT);DOC.style.setProperty('--w',W+'px');DOC.style.setProperty('--h',H+'px');IN=insets(w,h);const gap=TOUCH&&h>w?Math.max(screen.width,screen.height)-h:0;if(gap>20&&gap<90)IN[ROT?1:2]=0;if(PH){const e=v=>v>30?v-6:v;IN=[IN[0],e(IN[1]),Math.max(0,IN[2]-8),e(IN[3])]}['--it','--ir','--ib','--il'].forEach((k,i)=>DOC.style.setProperty(k,IN[i]+'px'))}
+const ptr=e=>ROT?inv(e.clientY,H-e.clientX):inv(e.clientX,e.clientY);
 const $=i=>document.getElementById(i),PI=Math.PI,TAU=PI*2,Q=Math.SQRT1_2,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const fmt=n=>{n=Math.floor(n);return n<1e4?n.toLocaleString('en'):n<999950?(n/1e3).toFixed(1)+'k':n<999995e3?(n/1e6).toFixed(2)+'M':n.toExponential(2)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1868,7 +1870,7 @@ function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&
  // now and then it chats, and once a milestone is passed it twirls every so often
  if(show&&B.diz<=0){B.nc=(B.nc??6+rnd(6))-dt;if(B.nc<=0){B.nc=12+rnd(10);if(!B.ch&&c>=5)budChat('a')}if(B.ms){B.nt=(B.nt??16+rnd(10))-dt;if(B.nt<=0){B.nt=18+rnd(14);B.tw=1}}}
  cv2.style.opacity=B.a.toFixed(3);if(B.a<.01){budIdle(3);budBubble($('budsay'),B,dt,0,0);if($('budsay'))$('budsay').style.opacity=0;return}
- const S=PH?Math.round(clamp(H*.26,92,140)):184;if(cv2.style.width!==S+'px')cv2.style.width=cv2.style.height=S+'px';const cb=$('combo').getBoundingClientRect(),ir=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ir'))||0;B.x=(ROT?W:innerWidth)-S-(PH?8:14)-ir;B.y=(cb.height>0?(ROT?H-cb.left:cb.bottom):150)+(PH?6:14);cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
+ const S=PH?Math.round(clamp(H*.26,92,140)):184;if(cv2.style.width!==S+'px')cv2.style.width=cv2.style.height=S+'px';const cb=$('combo').getBoundingClientRect(),ir=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ir'))||0;B.x=W-S-(PH?8:14)-ir;B.y=(cb.height>0?(ROT?H-cb.left:cb.bottom):150)+(PH?6:14);cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
  const dp=Math.min(3,devicePixelRatio||1);if(cv2.width!==Math.round(S*dp)){cv2.width=cv2.height=Math.round(S*dp)}const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
  const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=68*S/184;
  if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-.45,.45)*S,y:rnd(-.45,.35)*S,t:.6});
@@ -2424,7 +2426,10 @@ function deco(x,r,k){x.save();x.lineJoin='round';x.lineCap='round';const f=(p,c)
 function roots(x,q,w){for(const[c,k]of[['#0bb59a',1.9],['#b8fff0',.7]]){x.strokeStyle=c;x.lineCap='butt';for(let i=0;i<4;i++){x.save();x.rotate(i*PI/2);x.lineWidth=w*k;x.beginPath();x.moveTo(0,0);x.lineTo(0,-q*.42);x.lineTo(q*.2,-q*.62);x.lineTo(q*.2,-q);x.moveTo(0,-q*.42);x.lineTo(-q*.16,-q*.58);x.lineTo(-q*.16,-q*.86);x.moveTo(q*.2,-q*.62);x.lineTo(q*.42,-q*.62);x.stroke();x.restore()}}}
 let sideL=0,sideR=0;
 function layout0(){top0=(W<700?160:90)+IN[0];sideL=sideR=0;if(R&&R.demo){top0=bot0=16;return}const p=R&&R.pw.length;DOC.classList.toggle('pw',!!p);if(PH){top0=76+IN[0];bot0=12+IN[2];sideL=108+IN[3];sideR=108+IN[1]}else if(TOUCH)bot0=104+(p?Math.ceil(p/5)*68:0);else bot0=p?92:50;if(!PH)bot0+=IN[2]}
+// what the screen looks like right now: size, the island's side and the safe edges. iPhone can report the old size during a turn and then send nothing more, so a check compares this with what the last fit used and fits again when it differs
+const fitNow=()=>[innerWidth,innerHeight,vpSize().join('x'),screen.orientation?screen.orientation.angle:window.orientation||0,getComputedStyle(PB).padding].join('|');let fitSig='';
 function fit(){
+ if(scrollX||scrollY)scrollTo(0,0);fitSig=fitNow();
  D=Math.min(window.devicePixelRatio||1,2);screen0();cv.width=W*D;cv.height=H*D;if(!R||!R.grid)return;layout0();for(const k in SPR)if(SPR[k].width)SPR[k].width=0;if(bg)bg.width=brd.width=0;
  const w=(2*R.A+2)*Q,h=(2*R.B+2)*Q;s=Math.min((W-10-sideL-sideR)/w,(H-top0-bot0)/(h+.3),R.demo?80:92);
  if(R.demo)s=Math.max((W+60)/w,(H+60)/h);
@@ -3219,7 +3224,8 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
 addEventListener('keyup',e=>{delete held[e.key]});
 const letGo=()=>{for(const k in held)delete held[k]};addEventListener('blur',letGo);
 function keys(dt){if(mode!=='play'||pid!==null)return;const x=(held.ArrowRight||0)-(held.ArrowLeft||0),y=(held.ArrowDown||0)-(held.ArrowUp||0);if(x||y){if(!kb)kb=[ox,oy];kb=[clamp(kb[0]+x*dt*520,0,W),clamp(kb[1]+y*dt*520,top0,H-bot0)];const[a,b]=inv(...kb);R.beacon={x:a,y:b}}else if(R.beacon&&kb)R.beacon=null}
-addEventListener('resize',fit);for(const t of[250,1000])setTimeout(()=>{if(cv.width!==Math.round(W*D)||innerHeight!==(ROT?W:H))fit()},t);addEventListener('orientationchange',()=>setTimeout(fit,350));for(const e of['pointerdown','pointerup','keydown','click'])addEventListener(e,audio,true);document.addEventListener('visibilitychange',()=>{if(document.hidden){letGo();pause();save();if(AC)AC.suspend().catch(()=>{})}else if(AC)AC.resume().catch(()=>{})});
+addEventListener('resize',fit);for(const t of[250,1000])setTimeout(()=>{if(cv.width!==Math.round(W*D)||innerHeight!==(ROT?W:H))fit()},t);{const chk=()=>{if(!document.hidden&&fitNow()!==fitSig)dispatchEvent(new Event('resize'))};let cT=[];const soon=()=>{cT.forEach(clearTimeout);cT=[60,200,400,700,1100,1600].map(t=>setTimeout(chk,t))};
+ addEventListener('orientationchange',soon);addEventListener('resize',soon);if(screen.orientation)screen.orientation.addEventListener('change',soon);if(window.visualViewport)visualViewport.addEventListener('resize',soon);setInterval(chk,800)}for(const e of['pointerdown','pointerup','keydown','click'])addEventListener(e,audio,true);document.addEventListener('visibilitychange',()=>{if(document.hidden){letGo();pause();save();if(AC)AC.suspend().catch(()=>{})}else if(AC)AC.resume().catch(()=>{})});
 setInterval(()=>{if(mode==='play')save()},5000);
 
 /* ───────── Main loop ───────── */
