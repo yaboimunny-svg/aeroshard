@@ -1820,7 +1820,7 @@ function block(p,x,y,sp){ // true means bounce
  if(c.dead||R.phase!=='play')return true;if(da0&&c.k!=='warden')d=Math.max(d,c.max*.2);const dead=hurt(c,d,p,{crit,full:R.lance>0||da0});if(c.k==='ice'&&!ln)p.slow=.7;
  abHit(p,c,x,y,dead);
  if(crit){if(E.sip)feed(E.sip);for(let i=0;i<E.spl;i++)zap(x,y,d*.3,c)}
- if(has(p,'zap')){const a=zap(x,y,d*.5,c);if(a&&p.type==='arc')afx('arc',a.x,a.y,a.dead?.38:.24,{full:a.dead,a:rnd(9)});if(a){const b=zap(a.x,a.y,d*.35,a);if(b&&p.type==='arc')afx('arc',b.x,b.y,b.dead?.38:.24,{full:b.dead,a:rnd(9)})}}
+ if(has(p,'zap')){const a=zap(x,y,d*.5,c);if(a&&p.type==='arc'&&a.k!=='warden')afx('arc',a.x,a.y,a.dead?.38:.24,{full:a.dead,a:rnd(9)});if(a){const b=zap(a.x,a.y,d*.35,a);if(b&&p.type==='arc'&&b.k!=='warden')afx('arc',b.x,b.y,b.dead?.38:.24,{full:b.dead,a:rnd(9)})}}
  if(c.k!=='warden'&&(ln||dead&&has(p,'pierce')))return false;
  p.lock=.09;return true}
 
@@ -2054,8 +2054,8 @@ function shardFx(p,x,y,z,dt){const t=p.tr;
 // a hit that lands: the small version when the tile lives, the full one when it breaks
 function abHit(p,c,x,y,dead){const t=p.type;
  if(t==='maul'&&!dead){jelly(c,(rnd()<.5?1:-1)*3.2);afx('mdent',x,y,.26)}
- else if(t==='arc')afx('arc',x,y,dead?.4:.26,{full:dead,a:rnd(9)});
- else if(t==='borer'){afx('bore',x,y,dead?.45:.22,{full:dead,a:rnd(TAU)});if(dead)p.bt=.5}
+ else if(t==='arc'&&c.k!=='warden')afx('arc',x,y,dead?.4:.26,{full:dead,a:rnd(9)});
+ else if(t==='borer'&&c.k!=='warden'){afx('bore',x,y,dead?.45:.22,{full:dead,a:rnd(TAU)});if(dead)p.bt=.5}
  else if(t==='comet'&&p.rp>0&&!pcap()){const n=1+Math.round(Math.min(1,Math.sqrt(p.rp/4))*3),col=cometC(p);for(let i=0;i<n;i++){const a=p.a+PI+rnd(-.9,.9),v=rnd(1.5,3.5);R.pt.push({k:'s',x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(.06,.12),c:col,t:rnd(.3,.5),m:.5})}}}
 // a tile the ability broke
 function abBreak(src,c,o){if(!src||o.wave)return;const t=src.type;
