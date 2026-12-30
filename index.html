@@ -3271,5 +3271,9 @@ let w=0;new MutationObserver(()=>{if(!w){w=1;requestAnimationFrame(()=>{w=0;scan
 scan();
 }
 </script>
+<script>
+// TEST ONLY (test/boss-lines, never merge): ?boss=i jumps to boss i, &die=s loses after s seconds
+(()=>{const q=location.search,m=/[?&]boss=(\d+)/.exec(q);if(!m)return;setTimeout(()=>{try{localStorage.clear()}catch(e){}TU=null;for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.runs=5;newRun(6*(+m[1]+1));R.gim=null;draftLeft=0;show('play');dms();build();R.light=R.max=1e6;const w=/[?&]die=([\d.]+)/.exec(q);if(w)setTimeout(()=>lose(R.sx,R.sy),+w[1]*1000)},900)})();
+</script>
 </body>
 </html>
