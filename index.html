@@ -3257,5 +3257,5 @@ let w=0;new MutationObserver(()=>{if(!w){w=1;requestAnimationFrame(()=>{w=0;scan
 scan();
 }
 </script>
-<script>if(location.search.includes('dbg'))setInterval(()=>{const d=document.getElementById('dp');if(!d)return;const r=d.getBoundingClientRect();const o=[];for(const fy of [.45,.55,.65]){const x=r.left+r.width*.62,y=r.top+r.height*fy;o.push(document.elementsFromPoint(x,y).slice(0,5).map(e=>e.tagName+(e.id?'#'+e.id:'')+(typeof e.className=='string'&&e.className?'.'+e.className.split(' ').join('.'):'')).join('>'))}document.title=o.join(' | ')+' R='+[r.left|0,r.top|0,r.width|0,r.height|0]+' kids='+[...d.querySelectorAll('*')].map(e=>{const q=e.getBoundingClientRect();return e.tagName+(e.id||'')+':'+[q.left|0,q.top|0,q.width|0,q.height|0]}).join(';')},1000)</script></body>
+<script>if(location.search.includes('dbg'))setInterval(()=>{const d=document.getElementById('dp');if(!d)return;const r=d.getBoundingClientRect();const x=r.left+r.width*.62,y=r.top+r.height*.55;document.title=document.elementsFromPoint(x,y).slice(0,4).map(e=>e.tagName+(e.id?'#'+e.id:'')+(typeof e.className=='string'&&e.className?'.'+e.className.split(' ')[0]:'')).join('>')},1000)</script></body>
 </html>
