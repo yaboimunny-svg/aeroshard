@@ -1513,7 +1513,7 @@ const TB={t:0,tw:0,yw:0,ch:null,nt:8};
 function tbud(dt){const cv3=$('tbc');if(!cv3||$('title').hidden)return;const B=TB;B.t+=dt;B.tw=Math.max(0,B.tw-dt*1.5);B.st=Math.max(0,(B.st||0)-dt);B.nt-=dt;if(B.nt<=0){B.nt=14+rnd(10);if(!B.ch){const l=pick(BUDT[budL().k].h);B.ch={s:l,n:0,t:0,h:1.6+l.length/30}}}
  B.fz=(B.fz||0)-dt;if(B.fz<=0){B.fz=.5;tfit()}
  const dp=Math.min(2,devicePixelRatio||1),w=cv3.clientWidth||150,h=cv3.clientHeight||w,S=Math.min(w,h),bw=Math.round(w*dp),bh=Math.round(h*dp);if(cv3.width!==bw||cv3.height!==bh){cv3.width=bw;cv3.height=bh}const g=cv3.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);g.translate((w-S)/2,(h-S)/2);
- budPaint(g,S,S*.37,budL(),dt,{L:1,dz:false,oy:0,st:B.st>0,tw:calm?0:B.tw,yw:calm?0:Math.sin(B.t*.9)*.2,t:B.t,B});if(!B.tw)budIdle(3);
+ budPaint(g,S,S*.42,budL(),dt,{L:1,dz:false,oy:0,st:B.st>0,tw:calm?0:B.tw,yw:calm?0:Math.sin(B.t*.9)*.2,t:B.t,B});if(!B.tw)budIdle(3);
  const r=cv3.getBoundingClientRect();budBubble($('tbs'),B,dt,r.left+12,r.top-6)}
 function budIdle(ms){const c=budL();for(const b of[c,...BUDS.filter(x=>x!==c)]){if(!b.got())continue;const k=b.k;if(!(BS[k]&&BS[k].n>=E3F)){budBake(k,ms);return}if(!(BSP[k]&&BSP[k].n>=NSP)){budSpin(k,ms);return}}}
 // phones: the home page always fits one screen, so if it would scroll, shrink it to fit
