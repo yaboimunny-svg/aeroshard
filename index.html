@@ -75,7 +75,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 #tBuy{min-height:56px;border-width:12px;border-image-width:26px;background:none;box-shadow:none;font:600 19px var(--ui);color:#0a3d06;cursor:pointer;filter:drop-shadow(0 0 10px #5fe05a)}#tBuy:disabled{color:#0a3a63;filter:none;opacity:.8;cursor:default}
 #draft .kt{display:block;font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#1583c9;border-radius:8px;padding:4px 8px;margin-top:6px;text-align:center}
 #dtr{display:contents}#dtr .lnk.on{text-decoration:underline;font-weight:900}
-@media (max-width:560px){#tcard{left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:7px;max-height:55%}.kch .kim{width:60px;height:60px}#tcard p{font-size:15px}#tcard h3{font-size:19px}#tBuy{min-height:50px;font-size:17px}.kbt,#tpurse{min-height:42px;font-size:15px}#tpurse b{font-size:18px}}
+@media (max-width:560px){#tcard{left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:7px;max-height:55%}.kch .kim{width:60px;height:60px}#tcard p{font-size:15px}#tcard h3{font-size:19px}#tBuy{min-height:50px;font-size:17px}.kbt,#tpurse{min-height:42px;font-size:15px;padding:0 10px}#tpurse b{font-size:18px}#ttop{gap:6px;right:calc(76px + env(safe-area-inset-right,0px))}#ttop .lnk{font-size:14px;padding:4px 2px}}
 .ph #tcard{left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:7px;max-height:60%}.ph .kch .kim{width:60px;height:60px}.ph #tcard p{font-size:15px}
 </style>
 </head>
@@ -2897,12 +2897,12 @@ function tPaint(){const sel=tSel&&KB[tSel];
 function tBuy(n){if(!tCan(n))return;V.gold-=n.c;V.tree[n.id]=1;sfx.buy();save();tPaint();const e=$('tn-'+n.id);e.classList.add('kpop');setTimeout(()=>e.classList.remove('kpop'),500)}
 // the view: x and y place the world's corner on screen, z is its scale. It never lets the whole web drift out of sight
 const tMinZ=()=>{const v=$('tv');return Math.min(v.clientWidth,v.clientHeight)/3000};
-function tPos(){const v=$('tv'),W=v.clientWidth,H=v.clientHeight;TVW.z=clamp(TVW.z,tMinZ(),2);const S=2800*TVW.z;TVW.x=clamp(TVW.x,W/2-S,W/2);TVW.y=clamp(TVW.y,H/2-S,H/2);$('tw').style.transform=`translate(${TVW.x}px,${TVW.y}px) scale(${TVW.z})`}
+function tPos(){const v=$('tv'),W=v.clientWidth,H=v.clientHeight;if(!tVW){tVW=W;tVH=H}TVW.z=clamp(TVW.z,tMinZ(),2);const S=2800*TVW.z;TVW.x=clamp(TVW.x,W/2-S,W/2);TVW.y=clamp(TVW.y,H/2-S,H/2);$('tw').style.transform=`translate(${TVW.x}px,${TVW.y}px) scale(${TVW.z})`}
 function tLook(x,y,z){const v=$('tv');TVW.z=z;TVW.x=v.clientWidth/2-x*z;TVW.y=v.clientHeight/2-y*z;tPos()}
 const tFit=()=>{const v=$('tv');tLook(1400,1400,clamp(Math.min(v.clientWidth,v.clientHeight)/1250,tMinZ(),1.2))};
 function tZoom(f,cx,cy){const r=$('tv').getBoundingClientRect(),px=cx-r.left,py=cy-r.top,wx=(px-TVW.x)/TVW.z,wy=(py-TVW.y)/TVW.z;TVW.z=clamp(TVW.z*f,tMinZ(),2);TVW.x=px-wx*TVW.z;TVW.y=py-wy*TVW.z;tPos()}
 function shop(f){if(f)from=f;show('shop');if(!tBuilt)tBuild();if(!TVW.z)requestAnimationFrame(tFit);else requestAnimationFrame(tPos);tPaint();
- $('bX').textContent=V.run?'Back':from==='over'||V.runs?'Dive':'Back';$('bT').hidden=!!V.run;
+ $('bX').textContent=V.run?'Back':from==='over'||V.runs?'Dive':'Back';$('bT').hidden=!!V.run||$('bX').textContent==='Back';
  if(V.wiped){delete V.wiped;save();$('tnote').innerHTML='The Control Panel is now a skill tree, so every save started over from the beginning.';$('tnote').hidden=false}}
 $('bX').onclick=()=>{sfx.ui();V.run?home():V.runs?dive():home()};$('bT').onclick=home;$('bFit').onclick=()=>{sfx.ui();tFit()};$('tnote').onclick=()=>{$('tnote').hidden=true};
 {const v=$('tv'),P=new Map;let moved=0,hit=null,pin=null;
@@ -2914,7 +2914,7 @@ $('bX').onclick=()=>{sfx.ui();V.run?home():V.runs?dive():home()};$('bT').onclick
  v.addEventListener('wheel',e=>{e.preventDefault();tZoom(Math.exp(-e.deltaY*(e.deltaMode?.05:.0015)),e.clientX,e.clientY)},{passive:false});
  // keyboard: a node button still works with Enter or Space
  $('tw').addEventListener('click',e=>{if(e.detail)return;const b=e.target.closest('.knd');if(!b)return;tSel=b.dataset.n;sfx.ui();tPaint();const n=KB[tSel];tLook(n.x,n.y,Math.max(TVW.z,.7))})}
-addEventListener('resize',()=>{if(mode==='shop')tPos()});
+let tVW=0,tVH=0;addEventListener('resize',()=>{if(mode!=='shop')return;const v=$('tv'),W=v.clientWidth,H=v.clientHeight;if(tVW){TVW.x+=(W-tVW)/2;TVW.y+=(H-tVH)/2}tVW=W;tVH=H;tPos()});
 function home(){opts();saying=null;$('say').style.opacity=0;if(!R||!R.demo){newRun(3,true);build()}show('title');zones();const c=V.run;$('bCont').hidden=!c;if(c)$('bCont').textContent=`Continue at depth ${c.depth}`;
  $('rec').innerHTML=V.best.depth?`Deepest <b>${V.best.depth}</b>, best score <b>${fmt(V.best.score)}</b>, best combo <b>${V.best.combo}</b>`:'Best with sound on'}
 function zones(){const z=$('zs');z.hidden=true;if(!V.zone)return;V.sel=clamp(V.sel,0,V.zone);const n=packN(V.sel)+Math.min(V.sel,5),go=d=>{V.sel=(V.sel+d+V.zone+1)%(V.zone+1);sfx.ui();save();zones()};z.innerHTML=`<button id="zl" aria-label="Shallower">${ic('l')}</button><span>${LOOK[V.sel].n}<small>Start at depth ${V.sel*PER+1}${n?`, with ${n} cards`:''}</small></span><button id="zr" aria-label="Deeper">${ic('r')}</button>`;$('zl').onclick=()=>go(-1);$('zr').onclick=()=>go(1)}
