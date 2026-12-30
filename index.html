@@ -1255,36 +1255,45 @@ function block(p,x,y,sp){ // true means bounce
 const BUDS=[{k:'pebble',n:'Pebble',c:'#7fd6ff'},{k:'star',n:'Star',c:'#ffd54a'},{k:'heart',n:'Heart',c:'#ff7a9c'},{k:'drop',n:'Drop',c:'#6ff0d0'},{k:'gem',n:'Gem',c:'#b58cff'}].map(b=>({got:()=>true,...b}));
 const budL=()=>BUDS.find(b=>b.k===V.bud&&b.got())||BUDS[0];
 const BU={pc:0,hop:0,diz:0,a:0,t:0,spin:0,blink:2,say:'',st:0,sp:[],x:0,y:0};
-function budShape(g,k,r){g.beginPath();
- if(k==='star'){for(let i=0;i<10;i++){const q=i%2?r*.55:r*1.05,a=-PI/2+i*PI/5;g.lineTo(Math.cos(a)*q,Math.sin(a)*q+r*.06)}g.closePath()}
- else if(k==='heart'){g.moveTo(0,r*.95);g.bezierCurveTo(-r*1.3,r*.1,-r*.85,-r*1.05,0,-r*.45);g.bezierCurveTo(r*.85,-r*1.05,r*1.3,r*.1,0,r*.95)}
- else if(k==='drop'){g.moveTo(0,-r*1.1);g.bezierCurveTo(r*.35,-r*.6,r*.95,-r*.1,r*.9,r*.3);g.arc(0,r*.3,r*.9,0,PI);g.bezierCurveTo(-r*.95,-r*.1,-r*.35,-r*.6,0,-r*1.1)}
- else if(k==='gem'){g.moveTo(-r*.55,-r*.8);g.lineTo(r*.55,-r*.8);g.lineTo(r,-r*.2);g.lineTo(0,r);g.lineTo(-r,-r*.2);g.closePath()}
- else g.ellipse(0,0,r,r*.86,0,0,PI*2)}
+// each look is a small sculpture, built and lit exactly like the Guardians and threats; e: eyes as for a Guardian
+// made on first use, since the solids are defined further down
+let BUD3=null;const bv2=(x,y,z,a,b,d)=>bE(x,y,z,a,b,d,'#16213e','p');const bud3=()=>BUD3||(BUD3={
+ pebble:{e:[[-.2,.02,.6,0.23,'e'],[.2,.02,.6,0.23,'e']],m:[bE(0,.04,0,.62,.54,.56,'#3aa8f0','g'),bE(-.22,-.36,.16,.2,.12,.15,'#a8e6ff','g',.2),bO(0,.08,0,.76,.04,'#eef3fa','m',0,[1.2,0,.25]),bv2(0,.04,.44,.4,.21,.14)]},
+ star:{e:[[-.15,.06,.5,0.20,'e'],[.15,.06,.5,0.20,'e']],m:[bE(0,.06,0,.46,.46,.42,'#ffb81f','g'),bR(5,a=>[bK(0,.06,0,.3,Math.cos(a)*.82,.06+Math.sin(a)*.82,0,.12,'#ffd54a','g',.16)],-PI/2),bO(0,.07,.3,.34,.04,'#f2f5fa','m'),bv2(0,.07,.34,.31,.17,.12)]},
+ heart:{e:[[-.18,0,.54,0.20,'e'],[.18,0,.54,0.20,'e']],m:[bM(bE(.29,-.18,0,.37,.35,.36,'#ff4f86','g',.1),bK(.26,-.08,0,.34,0,.64,0,.07,'#ff4f86','g',.12)),bO(0,-.68,0,.26,.035,'#ffd048','m',0,[1.25,0,0]),bv2(0,.01,.36,.36,.18,.13)]},
+ drop:{e:[[-.19,.2,.56,0.22,'e'],[.19,.2,.56,0.22,'e']],m:[bE(0,.2,0,.54,.5,.5,'#1fc8b6','g'),bK(0,-.08,0,.42,0,-.82,0,.05,'#4fe8d4','g',.2),bO(0,.42,0,.6,.04,'#eef3fa','m',0,[1.3,0,0]),bv2(0,.2,.4,.38,.2,.14)]},
+ gem:{e:[[-.17,.04,.56,0.20,'e'],[.17,.04,.56,0.20,'e']],m:[bX(0,.02,0,.52,.7,'#8a4aff','g',0,[0,.52,0]),bM(bX(.48,.3,-.12,.15,.3,'#c49aff','g',0,[0,.3,.42])),bO(0,-.44,0,.32,.04,'#ffd048','m',0,[1.57,0,0]),bQ(0,.04,.47,.33,.13,.06,.05,'#16213e','p')]}});
+const BS={};
+// the buddy's own voice: soft, bright blips, a little higher for the smaller looks
+const BUP={pebble:520,star:660,heart:600,drop:560,gem:720};
+const budV={
+ talk:(f,at=0)=>{tone(f,.07,'sine',.07,f*1.35,at);tone(f*2,.05,'triangle',.025,f*2.6,at)},
+ cheer:(f,m)=>{const n=m>=50?4:m>=25?3:2;for(let i=0;i<n;i++)budV.talk(f*(1+i*.12),i*.085);
+  const at=n*.085+.02,up=m>=50?[1,1.26,1.5,2]:m>=25?[1,1.26,1.5]:[1,1.5];up.forEach((u,i)=>tone(f*2*u,.16,'sine',.05,0,at+i*.06));if(m>=50)noise(.3,6000,.025,9000,2,at+.2)},
+ dizzy:f=>{tone(f*1.2,.42,'triangle',.06,f*.45);for(let i=0;i<4;i++)tone(f*(1.1-i*.12),.08,'sine',.04,f*(.95-i*.12),.08+i*.09);tone(f*.6,.18,'sine',.05,f*1.1,.48)}};
+const budSay=(k,m)=>{if(!AC||V.mute)return;const f=BUP[budL().k]||600;k==='dizzy'?budV.dizzy(f):budV.cheer(f,m)};
+function budBake(k,ms,mid){const S=BS[k]=BS[k]||{f:[],n:0},end=performance.now()+ms,h=E3F>>1;while(S.n<(mid?1:E3F)){const i=h+(S.n%2?1:-1)*((S.n+1)>>1);if(!S.J)S.J=b3job(bud3()[k].m,e3yaw(i),E3N);if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[i]=S.J.v;S.J=null;S.n++}return S}
 function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&R&&!R.demo,c=on?R.combo:0;
- if(on){if(c>B.pc)B.hop=1;if(B.pc>=3&&c<B.pc){B.diz=1.6;B.sp=[]}for(const m of[10,25,50,100])if(B.pc<m&&c>=m){B.say=m>=50?'Unreal!':m>=25?'Wow!':'Nice!';B.st=1.2}B.pc=c}else B.pc=0;
+ if(on){if(c>B.pc)B.hop=1;if(B.pc>=3&&c<B.pc){B.diz=1.6;B.sp=[];budSay('dizzy')}for(const m of[10,25,50,100])if(B.pc<m&&c>=m){B.say=m>=50?'Unreal!':m>=25?'Wow!':'Nice!';B.st=1.2;budSay('cheer',m)}B.pc=c}else B.pc=0;
  const show=on&&(c>2||B.diz>0);B.a+=((show?(B.diz>0?Math.min(1,B.diz/.5):1):0)-B.a)*Math.min(1,dt*8);
  B.diz=Math.max(0,B.diz-dt);B.hop=Math.max(0,B.hop-dt*5);B.st=Math.max(0,B.st-dt);B.t+=dt;B.blink-=dt;if(B.blink<-.12)B.blink=2+rnd(2.5);
  cv2.style.opacity=B.a.toFixed(3);if(B.a<.01)return;
  const cb=$('combo').getBoundingClientRect();if(cb.width>0){B.x=cb.left-70;B.y=cb.top-6}cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;
  const dp=Math.min(2,devicePixelRatio||1),S=64;if(cv2.width!==S*dp){cv2.width=cv2.height=S*dp}const g=cv2.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
- const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),r=17,mo=!calm;
+ const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),M=bud3()[lk.k],mo=!calm,S3=BS[lk.k]&&BS[lk.k].n?budBake(lk.k,2):budBake(lk.k,1e4,1),q=19,G=q*B3S;
  if(L===3&&mo&&!dz){B.spin+=dt*5;if(rnd()<dt*14)B.sp.push({x:rnd(-26,26),y:rnd(-26,20),t:.6})}else B.spin*=Math.max(0,1-dt*6);
+ // it turns a little toward the combo beside it, and shakes its head when dizzy
+ const yw=calm?.12:dz?Math.sin(B.t*14)*.4:.14+Math.sin(B.t*1.3)*.12+Math.sin(B.spin)*.3;B.yw=(B.yw||0)+(clamp(yw,-.54,.54)-(B.yw||0))*Math.min(1,dt*10);
+ const u=B.yw/.27+(E3F-1)/2,i=Math.min(E3F-2,Math.max(0,Math.floor(u))),f=u-i,two=S3.f[i]&&S3.f[i+1],A=two?S3.f[i]:S3.f[E3F>>1],Y=two?B.yw:0;
  g.save();g.translate(S/2,S/2+4-(mo?Math.sin(B.t*2.2)*2+B.hop*(L>1?9:5):0));
- if(dz&&mo)g.rotate(Math.sin(B.t*14)*.28);else g.rotate(Math.sin(B.spin)*.35);
- const sq=mo?1+B.hop*.12:1;g.scale(1/sq,sq);
- if(L>1&&!dz){g.shadowColor=lk.c;g.shadowBlur=L===3?16:9}
- budShape(g,lk.k,r);const gr=g.createRadialGradient(-r*.4,-r*.5,1,0,0,r*1.25);gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,lk.c+(dz?'99':'dd'));gr.addColorStop(1,mix(lk.c,'#10203a',.55)+'ee');g.fillStyle=gr;g.fill();g.shadowBlur=0;
- g.lineWidth=2;g.strokeStyle=mix(lk.c,'#0a1830',.6);g.stroke();
- g.globalAlpha=.75;g.fillStyle='#fff';g.beginPath();g.ellipse(-r*.42,-r*.48,r*.22,r*.1,-.6,0,PI*2);g.fill();g.globalAlpha=1;
- const ey=lk.k==='heart'?-r*.05:r*.02;
- for(const sx of[-1,1]){const ex=sx*r*.36;
-  if(dz){g.strokeStyle='#0a1830';g.lineWidth=1.6;g.beginPath();for(let i=0;i<14;i++){const a=i*.9+B.t*8*sx,q=i*.32;g.lineTo(ex+Math.cos(a)*q,ey+Math.sin(a)*q)}g.stroke();continue}
-  const hgt=B.blink<0?.12:1;g.fillStyle='#0a1830';g.beginPath();g.ellipse(ex,ey,r*.2,r*.27*hgt,0,0,PI*2);g.fill();
-  if(hgt>.5){g.fillStyle='#fff';g.beginPath();g.arc(ex-r*.06,ey-r*.1,r*.08,0,PI*2);g.fill();g.beginPath();g.arc(ex+r*.07,ey+r*.08,r*.035,0,PI*2);g.fill()}}
- g.fillStyle='#ff8fb0';g.globalAlpha=L>1&&!dz?.55:.25;for(const sx of[-1,1]){g.beginPath();g.ellipse(sx*r*.62,ey+r*.3,r*.13,r*.07,0,0,PI*2);g.fill()}g.globalAlpha=1;
- g.strokeStyle='#0a1830';g.lineWidth=1.6;g.beginPath();const my=ey+r*.42;
- if(dz){for(let i=0;i<=6;i++)g.lineTo(-r*.24+i*r*.08,my+(i%2?2:-1))}else if(L===3){g.fillStyle='#0a1830';g.ellipse(0,my,r*.13,r*.11,0,0,PI*2);g.fill()}else g.arc(0,my-r*.1,r*(L>1?.2:.12),.25*PI,.75*PI);g.stroke();
+ if(L>1&&!dz){g.globalCompositeOperation='lighter';glow(g,0,0,q*(L===3?1.6:1.3),lk.c,L===3?'70':'48');g.globalCompositeOperation='source-over'}
+ if(dz&&mo)g.rotate(Math.sin(B.t*14)*.2);const sq=mo?1+B.hop*.12:1;g.scale(1/sq,sq);
+ if(A){g.drawImage(A,-G,-G,2*G,2*G);if(two&&f>.03){g.globalAlpha=f;g.drawImage(S3.f[i+1],-G,-G,2*G,2*G);g.globalAlpha=1}}
+ const cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(B3P),sp=Math.sin(B3P);
+ for(const[ex,ey,ez,er,ty]of M.e){const w=ez*cy-ex*sy,X=(ex*cy+ez*sy)*q,Yy=(ey*cp+w*sp)*q,R0=er*q;
+  if(dz){g.strokeStyle=lite(lk.c,.5);g.lineWidth=1.6;g.beginPath();for(let n=0;n<14;n++){const t=n*.9+B.t*8*Math.sign(ex||1),r0=n*R0*.07;g.lineTo(X+Math.cos(t)*r0,Yy+Math.sin(t)*r0)}g.stroke()}
+  else if(B.st>0){g.save();g.strokeStyle=lite(lk.c,.4);g.shadowColor=lk.c;g.shadowBlur=R0*.8*D;g.lineWidth=R0*.36;g.lineCap='round';g.beginPath();g.arc(X,Yy+R0*.35,R0*.62,PI*1.15,PI*1.85);g.stroke();g.restore()}
+  else bossEye(g,X,Yy,R0,ty,.6,.15,{},lk.c)}
  g.restore();
  g.fillStyle='#fff';for(const q of B.sp){q.t-=dt;g.globalAlpha=Math.max(0,q.t/.6);twk(g,S/2+q.x,S/2+q.y,3)}B.sp=B.sp.filter(q=>q.t>0);g.globalAlpha=1;
  if(B.st>0){g.globalAlpha=Math.min(1,B.st*3);g.font="800 13px 'M PLUS Rounded 1c',sans-serif";g.textAlign='center';g.lineWidth=3;g.strokeStyle='#0a1830';g.strokeText(B.say,S/2,11);g.fillStyle='#fff';g.fillText(B.say,S/2,11);g.globalAlpha=1}}
@@ -2232,12 +2241,15 @@ function banner(a,b,t=1.3){$('ban').innerHTML=`<h2>${a}</h2><p>${b}</p>`;$('ban'
 // what each Guardian says as its last phase begins
 ["Compost bin... is NOT... an option!","Final question. It’s worth all the points.","Switching to unhelpful mode!","I remember you now. I remember EVERYTHING. Who are you?","Then let the finale be terrible.","Your reservation is cancelled. Permanently.","The still pond... is BOILING.","Okay. NOW I’m erupting.","Rip me again. I dare you.","NO MORE BREAKS. NO MORE LUNCH.","The cards said one of us falls. I reshuffled!","Full speed! I never learned to stop!","Last song! It’s a LOUD one!","ENCORE! Nobody leaves!","I’m folding! I’m folding into something WORSE!","The drop, bro. THE DROP IS HERE.","I’m calling Daddy AND security!","Bass all the way up. No more talking.","Cover blown. Plan red.","Fine. Total dark.","Critical... error... of... yours.","If I crack, you’ll see your own face in every piece.","Revised theory: brute force!","Force quit? Force THIS.","ALL PROCESSES. ALL AT ONCE.","deeper. deeper. deeper."].forEach((l,i)=>BOSS_T[i].last=[l]);
 // each Guardian talks with its own blip, played every few letters while its line types out (all made here with Web Audio)
-const VOX={'Sprout':'chirp','Professor Globe':'hoot','Welcome Assistant':'beep','Gil':'blub','Lady Borealis':'chime','The Concierge':'bell','Master Pebble':'knock','Vince Lava':'lava','Mr. Stitches':'creak','Foreman DORF':'boom','Madame Flourish':'trill','Captain Swoosh':'zip','DJ Sunflower':'scratch','Mimi Encore':'sing','Flatsy':'flat','Glowstick Rick':'buzz','Princess Blingsley':'sparkle','Big Grille':'boom','Agent Red':'snap','Night Mode':'hiss','Frostbyte':'glitch','Chromia':'metal','Dr. Wireframe':'robot','Shut Down':'dial','KERNEL':'crunch','THE FEELING':'deep'};
+const VOX={'Sprout':'chirp','Professor Globe':'hoot','Welcome Assistant':'drip','Gil':'blub','Lady Borealis':'chime','The Concierge':'bell','Master Pebble':'knock','Vince Lava':'lava','Mr. Stitches':'creak','Foreman DORF':'boom','Madame Flourish':'trill','Captain Swoosh':'zip','DJ Sunflower':'boop','Mimi Encore':'sing','Flatsy':'flat','Glowstick Rick':'buzz','Princess Blingsley':'sparkle','Big Grille':'scratch','Agent Red':'snap','Night Mode':'hiss','Frostbyte':'glitch','Chromia':'metal','Dr. Wireframe':'robot','Shut Down':'dial','KERNEL':'crunch','THE FEELING':'deep'};
+// each boss's talking sound, picked to fit who they are
+let VSn=0;
 const VS={
  chirp:f=>tone(f*1.2,.05,'triangle',.06,f*1.8),
  hoot:f=>tone(f,.08,'triangle',.07,f*.82),
  beep:f=>tone(f*1.5,.04,'square',.03),
- blub:f=>{tone(f*.9,.07,'sine',.09,f*.5);tone(f*2.4,.03,'sine',.035,f*3.4,.035)},
+ drip:f=>{const d=1+((VSn++)%3)*.09;tone(f*2*d,.045,'sine',.08,f*3.6*d);tone(f*2.6*d,.03,'sine',.025,f*4.2*d,.055)},
+ blub:f=>{const b=(VSn++)%2?1.3:.85;tone(f*.5*b,.06,'sine',.11,f*1.05*b);tone(f*1.3*b,.03,'sine',.035,f*2.1*b,.035)},
  chime:f=>{tone(f*2,.14,'triangle',.04);tone(f*3,.09,'sine',.02)},
  bell:f=>tone(f*1.5,.07,'sine',.06),
  knock:f=>{noise(.04,f*1.4,.14,0,7);tone(f*.6,.04,'triangle',.04)},
@@ -2246,7 +2258,8 @@ const VS={
  boom:f=>tone(f*.5,.09,'sawtooth',.05,f*.33),
  trill:f=>{tone(f*1.3,.04,'triangle',.05);tone(f*1.6,.04,'triangle',.05,0,.04)},
  zip:f=>tone(f*.8,.045,'sawtooth',.03,f*2.4),
- scratch:f=>{noise(.06,2200,.07,600,3);tone(f*1.4,.03,'square',.025)},
+ scratch:f=>{const w=(VSn++)%2;noise(.045,w?1500:550,.055,w?550:1500,2.5);noise(.035,w?600:1300,.035,w?1300:600,2.5,.045);tone(f*.9,.07,'triangle',.03,w?f*.6:f*1.2)},
+ boop:f=>{tone(f*1.2,.06,'triangle',.06,f*1.65);noise(.02,7000,.02,0,1,.025)},
  sing:f=>tone(f*1.6,.08,'sine',.06,f*1.9),
  flat:f=>tone(330,.05,'square',.03),
  buzz:f=>{tone(f,.06,'sawtooth',.035);tone(f*1.02,.06,'sawtooth',.03)},
