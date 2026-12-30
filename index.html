@@ -963,7 +963,7 @@ function glitch(){const d=R.depth,o=R.re;R.re=null;R.gim=R.sv=null;R.fl=R.na=0;R
  if(o&&o.gim!==undefined&&(!o.gim||GF[o.gim])){R.gim=o.gim;R.sv=o.sv||null}
  else if(!isBoss(d)){if(!R.gd&&d>=GF1){R.gd=1;R.gim=nextG()}else if(R.gd&&rnd()<GFP)R.gim=nextG()}
  if(R.gim==='bonus'){R.sv=R.sv||{bl:BONUS};R.bl=R.sv.bl;R.e0=R.earned;R.gw=2}
- if(R.gim==='swarm'){R.sw=Math.min(18,9+(d/8|0));R.k0=R.n.kill;R.gw=1.2;R.gc=-1}
+ if(R.gim==='swarm'){R.sw=Math.min(14,9+(d/8|0));R.k0=R.n.kill;R.gw=1.2;R.gc=-1}
  if(R.gim==='shuffle')R.gw=4}
 // every kind comes round once before any repeats, across dives
 function nextG(){if(!V.seen.glitch)return'dark';let b=(V.gb||[]).filter(k=>GF[k]);if(!b.length)b=Object.keys(GF).filter(k=>V.gb||k!=='dark').sort(()=>rnd()-.5);const k=b.pop();V.gb=b;return k}
@@ -1098,8 +1098,10 @@ function slay(){const b=R.boss;if(R.phase!=='play')return;b.nm=bossT().n;R.slain
  if(R.depth>=156&&!V.won){V.won=true;banner('You reached the end','All 26 Guardians are down. Xpiritualism goes on forever from here.',4)}else banner(`${b.nm} is down`,`+${n} memory chip${n>1?'s':''}`,2.6);save()}
 
 /* ───────── Creatures ───────── */
+// Swarm floors have few tiles to blow up, so late builds lose most of their damage there. Past depth 32 threats toughen more slowly than tiles do
+const swarmHP=d=>(1+Math.min(d,32)*.03)/1.05**clamp(d-32,0,60);
 const GH={wall:2.2,gild:2.2,moth:.9,leech:1.8,weaver:2.600};
-function gloom(x,y,k){if(R.gl.length>7||R.demo)return;const h=R.hp*GH[k]*Math.sqrt(R.tf||1)*(1+R.depth*.03);R.gl.push({x,y,k,hp:h,max:h,t:rnd(TAU),cd:0,rg:3,hit:0,on:null,a:0});sfx[k]();V.seen[k]=1;if(k!=='fort'){const e=R.gl[R.gl.length-1],t=foe(e);if(!V.seen['t_'+t]){V.seen['t_'+t]=1;tip(`<b>${TH[t].n}.</b> `+({wall:`Slowly bricks up tiles. ${TAP} it to stop it.`,gild:`Carries a pile of credits. ${TAP} it before it logs off.`,moth:`Drains your battery. ${TAP} it.`,leech:`Grabs a shard and slows it. ${TAP} it off.`,weaver:`Fills the open space back in. ${TAP} it.`})[k],3.5,()=>R.gl.includes(e)?[e]:[])}}}
+function gloom(x,y,k){if(R.gl.length>7||R.demo)return;const h=R.hp*GH[k]*Math.sqrt(R.tf||1)*(R.gim==='swarm'?swarmHP(R.depth):1+R.depth*.03);R.gl.push({x,y,k,hp:h,max:h,t:rnd(TAU),cd:0,rg:3,hit:0,on:null,a:0});sfx[k]();V.seen[k]=1;if(k!=='fort'){const e=R.gl[R.gl.length-1],t=foe(e);if(!V.seen['t_'+t]){V.seen['t_'+t]=1;tip(`<b>${TH[t].n}.</b> `+({wall:`Slowly bricks up tiles. ${TAP} it to stop it.`,gild:`Carries a pile of credits. ${TAP} it before it logs off.`,moth:`Drains your battery. ${TAP} it.`,leech:`Grabs a shard and slows it. ${TAP} it off.`,weaver:`Fills the open space back in. ${TAP} it.`})[k],3.5,()=>R.gl.includes(e)?[e]:[])}}}
 function hitG(g,d){if(g.hp<=0)return;g.hp-=d*E.bane;g.hit=1;num(g.x,g.y,d*E.bane);if(g.hp<=0){sfx.squish();burst(g.x,g.y,g.k==='gild'?'#ffc233':'#9a6cb8',9);if(g.on)g.on.gl=null;R.n.kill++;fire('kill',g.x,g.y);const gi=g.k==='gild';if(gi){sfx.key();for(let i=0;i<14;i++)mote(g.x,g.y);ring(g.x,g.y,3,'#ffd23d')}const a=3+E.baneL,gg=(gi?70:6)*payAt(R.depth)*E.gold;R.light=Math.min(R.max,R.light+a);V.gold+=gg;R.earned+=gg;R.score+=60*R.depth;text(g.x,g.y,gi?`+${fmt(gg)} credits`:`+${a} battery`,'#ffe9b8',gi?1.7:1.1)}}
 const freeCell=(x,y)=>inB(x,y)&&!at(x,y)&&!R.sp.some(p=>Math.abs(p.x-x)<.85&&Math.abs(p.y-y)<.85);
 function regrow(x,y,k){if(!freeCell(x,y))return false;const c=mk(x,y,k);c.born=0;c.hp*=.6;R.grid[ix(x,y)]=c;R.dirty=true;return true}
@@ -1139,7 +1141,7 @@ function step(dt){
   if(g.k==='weaver'){v=1.3;if((g.rg-=dt)<=0){g.rg=2.4;const x=Math.round(g.x),y=Math.round(g.y);for(let n=0,j=0;j<14&&n<2;j++)if(regrow(x+(rnd(5)|0)-2,y+(rnd(5)|0)-2,'stone'))n++}}
   if(g.k==='fort')[tx,ty,v]=fortify(g,dt,mx,my);
   if(!g.on){const d=Math.hypot(tx-g.x,ty-g.y)||1,m=Math.min(d,v*dt);g.x+=(tx-g.x)/d*m;g.y+=(ty-g.y)/d*m;
-   if(g.cd<=0)for(const p of R.sp)if(Math.hypot(p.x-g.x,p.y-g.y)<.5){hitG(g,SP[p.type].d*(p.pow||1)*E.dmg*(has(p,'hunt')?5:1));g.cd=.25;break}}
+   if(g.cd<=0)for(const p of R.sp)if(Math.hypot(p.x-g.x,p.y-g.y)<.5){hitG(g,SP[p.type].d*(p.pow||1)*E.dmg*(has(p,'hunt')?5:1)*(R.gim==='swarm'?R.xd*(rnd()<E.crit?E.critx:1):1));g.cd=.25;break}}
   if(g.k==='gild'){if(g.t0===undefined)g.t0=9;if((g.t0-=dt)<=0){R.gl.splice(i,1);continue}if(g.t0<1)g.a=g.t0}else drain+=(g.k==='wall'||g.k==='fort'?0:g.k==='moth'?1.3:.8)*(1-L('bane')*.15)*(R.gim==='swarm'?.4:1)}
  if(R.phase==='play'&&!R.demo){if(R.t<L('sun')*3||froze||R.hush>0||R.gim==='bonus')drain=0;if(R.gim==='fast')drain*=.75;if(R.gim==='maze')drain*=.6;R.light-=drain*dt;R.drain=drain;
   if(R.light<=0){if(E.phx&&!R.phxUsed){R.phxUsed=true;R.light=R.max;R.shake=16;sfx.bang(impact(11,mx,my));sfx.legend();banner('Phoenix heart','You burn again',2);ring(mx,my,14,'#ffd23d');for(const c of R.grid)if(c&&c.k!=='warden')hurt(c,R.hp*2,null,{full:1});const w=R.boss;if(w)hurt(at(w.x,w.y),R.hp*8,null,{full:1})}else if(L('rise')&&!R.revived){R.revived=true;R.light=R.max/2;R.shake=14;ring(mx,my,9,'#ffb27a');sfx.nova();banner('Restarted','Your battery catches one last charge')}else return lose(mx,my)}}
