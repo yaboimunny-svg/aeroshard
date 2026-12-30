@@ -1,5 +1,3 @@
-<body style="background:#468"><img src=glass/n3-maul.webp onerror="document.body.append(' FAIL maul')" onload="document.body.append(' OK maul')">
-<img src=glass/n3-drill.webp onerror="document.body.append(' FAIL drill')" onload="document.body.append(' OK drill')">
-<img src=glass/n3-wealth.webp onerror="document.body.append(' FAIL wealth')" onload="document.body.append(' OK wealth')">
-<img src=glass/n3-ghost.webp onerror="document.body.append(' FAIL ghost')" onload="document.body.append(' OK ghost')">
-<img src=glass/n3-frost.webp onerror="document.body.append(' FAIL frost')" onload="document.body.append(' OK frost')"></body>
+<body><pre id=o></pre><script>
+for(const n of ['maul','drill','wealth','ghost','frost']){const i=new Image();i.decoding='async';i.src='glass/n3-'+n+'.webp';i.decode().then(()=>o.append(' OK '+n+' '+i.naturalWidth),e=>o.append(' FAIL '+n+' '+e))}
+</script></body>
