@@ -639,6 +639,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 
 <div class="gpg" id="gpG" role="tabpanel" hidden>
  <p class="glead">A Guardian waits after every five depths, and each style has its own.</p>
+ <div id="gguardm"><i></i><i></i><i></i></div>
  <div class="gguard">
   <div class="gcell" style="grid-template-columns:1fr;text-align:center;justify-items:center"><b>Three phases</b><div class="gph"><i>1</i><i>2</i><i>3</i></div><span>It gets faster and meaner with every phase you break.</span></div>
   <div class="gcell" style="grid-template-columns:1fr;text-align:center;justify-items:center"><b>Eye flares wide?</b><span>Strike it four times<span class="g4x"><i></i><i></i><i></i><i></i></span> to stagger it.</span></div>
@@ -1785,7 +1786,7 @@ const budV={
 const budSay=(k,m)=>{if(!AC||V.mute)return;const f=BUP[budL().k]||600;k==='dizzy'?budV.dizzy(f):budV.cheer(f,m)};
 function budBake(k,ms,mid){const S=BS[k]=BS[k]||{f:[],n:0},end=performance.now()+ms,h=E3F>>1;while(S.n<(mid?1:E3F)){const i=h+(S.n%2?1:-1)*((S.n+1)>>1);if(!S.J)S.J=b3job(bud3()[k].m,e3yaw(i),BUDN);if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[i]=S.J.v;S.J=null;S.n++}return S}
 // a full turn of each look (12 views, 30 degrees apart) for its twirl; baked a little each frame once the front views are done
-const NSP=12,BSP={},BUDN=384;// the buddy is baked at its own, larger size so it stays sharp at 184px on phone screens
+const NSP=12,BSP={},BUDN=512;// the buddy is baked at its own, larger size so it stays sharp at 184px on phone screens
 function budSpin(k,ms){const S=BSP[k]=BSP[k]||{f:[],n:0},end=performance.now()+ms;while(S.n<NSP){if(!S.J)S.J=b3job(bud3()[k].m,S.n*TAU/NSP,BUDN);if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[S.n]=S.J.v;S.J=null;S.n++}return S}
 // what each look says: a: while the combo grows, m: at 10, 25 and 50, o: when it breaks, h: when picked on the home screen
 const BUDT={
@@ -1808,7 +1809,7 @@ function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&
  if(show&&B.diz<=0){B.nc=(B.nc??6+rnd(6))-dt;if(B.nc<=0){B.nc=12+rnd(10);if(!B.ch&&c>=5)budChat('a')}if(B.ms){B.nt=(B.nt??16+rnd(10))-dt;if(B.nt<=0){B.nt=18+rnd(14);B.tw=1}}}
  cv2.style.opacity=B.a.toFixed(3);if(B.a<.01){budIdle(3);budBubble($('budsay'),B,dt,0,0);if($('budsay'))$('budsay').style.opacity=0;return}
  const cb=$('combo').getBoundingClientRect(),ir=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ir'))||0;B.x=innerWidth-184-14-ir;B.y=(cb.height>0?cb.bottom:150)+14;cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
- const dp=Math.min(3,devicePixelRatio||1),S=184;if(cv2.width!==S*dp){cv2.width=cv2.height=S*dp}const g=cv2.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
+ const dp=Math.min(3,devicePixelRatio||1),S=184;if(cv2.width!==Math.round(S*dp)){cv2.width=cv2.height=Math.round(S*dp)}const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
  const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=68;
  if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-82,82),y:rnd(-82,64),t:.6});
  budPaint(g,S,q,lk,dt,{L,dz,st:B.st>0,tw:mo?B.tw:0,yw:calm?.12:dz?Math.sin(B.t*14)*.4:.14+Math.sin(B.t*1.3)*.12,t:B.t,B});if(!B.tw)budIdle(1);
@@ -2985,11 +2986,26 @@ $('bRes').onclick=()=>{audio();show('play');hud(true)};$('bImp').onclick=()=>{V.
 const gTab=b=>{for(const t of document.querySelectorAll('#hlp .gtabs button')){const on=t===b;t.setAttribute('aria-selected',on);$(t.dataset.p).hidden=!on}};
 for(const b of document.querySelectorAll('#hlp .gtabs button'))b.onclick=()=>{sfx.ui();gTab(b);$('hlp').scrollTop=0};
 const GOOD=['key','star','ore','charger','cinder','volatile'];
+// the guide shows the real things: threats and Guardians as their own 3D models, tiles as real tiles, a real shard. Made once, the first time the guide opens.
+const gMod=(M,px)=>{const J=b3job(M.m,0,176);b3row(J,Infinity);J.x.putImageData(J.I,0,0);const v=J.v,cp=Math.cos(B3P),sp=Math.sin(B3P);
+ return cvs(px,px,x=>{const q=px/(2*B3S)*.96,G=q*B3S;x.translate(px/2,px/2);x.imageSmoothingQuality='high';x.globalCompositeOperation='lighter';glow(x,0,0,q*1.15,M.a,'38');x.globalCompositeOperation='source-over';x.drawImage(v,-G,-G,2*G,2*G);
+  for(const[ex,ey,ez,er,ty]of M.e||[])bossEye(x,ex*q,(ey*cp+ez*sp)*q,er*q,ty,0,.25,{},M.a)})};
+const gTile=(k,c)=>cvs(56,60,x=>{x.translate(28,28);gem(x,25,c||KD[k].c,8);if(k)deco(x,25,k)});
+const gCards=()=>cvs(64,64,x=>{x.translate(32,36);[['#2f78ea','#bfe0ff',-.32],['#dc3355','#ffc2cf',0],['#16a06c','#b8f5d9',.32]].forEach(([a,b,r],i)=>{x.save();x.rotate(r);x.translate(0,i===1?-4:0);const w=26,h=36,gr=x.createLinearGradient(0,-h/2-8,0,h/2-8);gr.addColorStop(0,b);gr.addColorStop(.5,a);gr.addColorStop(1,dim(a,.25));x.fillStyle=gr;x.strokeStyle='#ffffffd0';x.lineWidth=2;x.beginPath();x.roundRect(-w/2,-h/2-8,w,h,6);x.fill();x.stroke();x.fillStyle='#ffffff90';x.beginPath();x.ellipse(-4,-h/2-1,6,3,-.3,0,TAU);x.fill();x.restore()})});
+// the models are made one at a time between frames, so opening the guide never freezes the game
+let gDone=0;function gReal(){if(gDone)return;gDone=1;const Q=[],put=(el,f)=>el&&Q.push(()=>{const c=f();el.innerHTML='';el.append(c)}),hc=[...document.querySelectorAll('#gpH .gcell>i')],cc=[...document.querySelectorAll('#gpC .gwhen .gcell>i')],st=[...document.querySelectorAll('#gpB .gst svg')],gg=document.querySelectorAll('#gguardm i');
+ const swap=(el,f)=>el&&Q.push(()=>{const c=f();c.className='gsv';el.replaceWith(c)});
+ swap(st[0],()=>{const sv=blow(shSculpt(SHD.ember,'#58b9ff'),0);return cvs(64,64,x=>{x.translate(32,32);x.drawImage(sv,-27,-27,54,54)})});swap(st[1],()=>gTile(0,'#8fd0ff'));swap(st[2],()=>gTile('key'));
+ put(cc[0],gCards);put(cc[2],()=>gTile('star'));put(cc[1],()=>gMod(B3M[0],60));
+ ['ransomware','virus','firewall','trojan','worm','miner'].forEach((k,i)=>put(hc[i],()=>gMod(TH[k],60)));
+ [0,1,2].forEach(i=>B3M[i]&&put(gg[i],()=>gMod(B3M[i],76)));
+ const run=()=>{const f=Q.shift();if(!f)return;try{f()}catch(e){console.warn('guide model',e)}setTimeout(run,16)};run()}
 $('bHelp').onclick=()=>{audio();show('hlp');gTab(document.querySelector('#hlp .gtabs button'));$('hlp').scrollTop=0;
  for(const e of document.querySelectorAll('#hlp .gtap'))e.textContent=TAP;
  const cell=k=>{const m=KD[k].tip.match(/^<b>(.*?)\.?<\/b>\s*(.*)$/);return`<div class="gcell"><i id="lg-${k}"></i><b>${m?m[1]:''}</b><span>${m?m[2]:KD[k].tip}</span></div>`},ks=Object.keys(KD).filter(k=>KD[k].tip);
  $('legA').innerHTML=ks.filter(k=>GOOD.includes(k)).sort((a,b)=>GOOD.indexOf(a)-GOOD.indexOf(b)).map(cell).join('');$('legB').innerHTML=ks.filter(k=>!GOOD.includes(k)).map(cell).join('');
  for(const k of ks)$('lg-'+k).append(cvs(52,60,x=>{x.translate(26,26);gem(x,25,KD[k].c,8);deco(x,25,k)}));
+ gReal();
  $('gfl0').textContent=`The first one waits at depth ${GF1} of every dive. Below that, any depth except a Guardian’s has a small chance to be one too.`;
  $('gfl').innerHTML=Object.values(GF).map(f=>`<div class="gcell" style="grid-template-columns:1fr"><b>${f.n}${f.x2?'<em class="gx2">2× credits</em>':''}</b><span>${f.t}</span></div>`).join('')};
 let tab=0;function coll(){const got=r=>V.seen['r_'+r.id],G=RL.filter(r=>r.t===tab);$('rqs').textContent=`${RL.filter(got).length} of ${RL.length} cards found. Faded cards are still out there.`;
@@ -3079,8 +3095,14 @@ h1,h2,h3{text-shadow:0 1px 0 color-mix(in srgb,var(--halo) 75%,transparent),0 -1
 :is(#app,body) .card b img.g3n{display:inline-block;vertical-align:top;width:auto;max-width:100%;object-fit:contain;object-position:center;margin:-.16em 0 -.14em;filter:drop-shadow(0 2px 2px #0b2c5040)}
 :is(#app,body) .card small img.g3s{display:inline-block;vertical-align:top;width:auto;max-width:100%;object-fit:contain;margin:-.14em 0 -.1em;filter:drop-shadow(0 1px 1px #0b2c5033)}
 :is(#app,body) .card small:has(img){opacity:1}
+/* guide: real models in place of symbols; the depth badge stays on one line; wider cells so long names don't squeeze the text */
+.gcell b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.gcell em{white-space:nowrap;margin-left:0}
+.ggrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.gwhen{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.gcell{grid-template-columns:62px 1fr}.gcell>i{width:62px;height:62px}.gcell>i canvas{width:60px;height:60px;filter:drop-shadow(0 3px 3px #0a284633)}
+#gguardm{display:flex;justify-content:center;gap:18px;margin:4px 0 12px}#gguardm i{width:76px;height:76px}#gguardm canvas{width:76px;height:76px;filter:drop-shadow(0 4px 4px #0a284633)}
+.gst canvas.gsv{width:64px;height:64px;filter:drop-shadow(0 3px 3px #0a284633)}
 /* the combo badge: light bubble glass like the rest of the HUD, with a candy jelly number */
-#combo{background:none;-webkit-text-fill-color:initial;filter:none;color:#07385c}
+#combo{background:none;-webkit-text-fill-color:initial;filter:none;color:#07385c;isolation:isolate}
 #combo::before{border-radius:22px;background:linear-gradient(170deg,#ffffffeb,#e2f5ffd9 48%,#bfe6fbd9);border:1.5px solid #fff;box-shadow:inset 0 2px 1px #fff,inset 0 -7px 12px #5cb9e64d,0 0 0 2px #7cc8ee99,0 6px 14px #0b4a7a33;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #combo b{font-weight:800;background:linear-gradient(180deg,#fff 4%,#ffe7a8 24%,#ffac2e 56%,#f2600f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1.5px 0 #c2510f) drop-shadow(0 0 6px #ffb34d99)}
 #combo small{-webkit-text-fill-color:#07385c;color:#07385c;text-shadow:0 1px 0 #fff}
