@@ -318,7 +318,7 @@ html.dead :is(#hud,#abs,#dms,#combo){opacity:0!important;transition:opacity .45s
 <section id="stall" class="scr dim" hidden><div class="in"><div class="hd"><h2>Shop</h2><p id="ssub"></p></div><div class="purse"><span class="g" id="sgold"></span><span id="sbat"></span></div><div id="wares"></div><div class="row"><button class="b" id="bChg"></button><button class="b" id="bStk"></button><button class="b go" id="bLv">Next depth</button></div></div></section>
 <section id="vault" class="scr dim" hidden><div class="in"><div class="hd"><h2>Vaults</h2><p id="vsub"></p></div><div id="vts"></div><div class="row"><button class="b go" id="bVg" hidden></button></div></div></section>
 <section id="hlp" class="scr dim" hidden><div class="in"><div class="hd"><h2>Guide</h2></div>
-  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a threat to delete it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it. Linger on one floor and it burns faster still.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>After every second depth, and every Guardian, you pick a <b>card</b>. Breaking a star tile gets you one right away. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Morpho, Aero, Utopia and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
+  <div class="how"><p><b>Hold</b> anywhere to lure your shards there.</p><p><b>Tap</b> a tile beside the open space to strike it, or a threat to delete it.</p><p>Break every <b>power core</b> to clear the depth. Your battery burns constantly, and popping tiles feeds it. The deeper you go, the faster it burns, and cards can slow that but never stop it: the burn never drops below 15% of normal at depth 1, rising to half by depth 48 (Heat death halves that floor). Linger on one floor and it burns faster still.</p><p>Pop quickly to build a combo, which multiplies credits and score.</p><p>Battery cards have limits too. Cards that restore battery when they fire share one small store that refills as the depth goes on, and battery from popped tiles, cards included, can’t outpace the burn for long. Stacking many of them adds less each time.</p><p>After every second depth, and every Guardian, you pick a <b>card</b>. Breaking a star tile gets you one right away. There are eight tiers: Sunlight, Leaf, Aqua, Candy, Morpho, Aero, Utopia and Dark Matter. <b>Dark Matter</b> cards give you a new power, and you can only get one per dive.</p><p class="kbd">Keyboard: arrows move the lure, Enter strikes, Space, X and C use abilities, Z uses Blitz, V uses your Dark Matter power, P pauses, M mutes everything.</p></div>
   <h3>Tiles</h3><dl id="leg"></dl>
   <h3>Threats</h3><div class="how"><p><b>Virus</b>, <b>Shovelware</b>, <b>Spyware</b> and <b>Adware</b>, from depth 9, drain your battery until you delete them.</p><p><b>Ransomware</b>, from depth 8, locks tiles under a dome that blocks 60% of the damage. Delete it and the dome is gone.</p><p><b>Firewall</b>, from depth 14, slowly bricks up tiles until you delete it.</p><p><b>Trojan</b>, from depth 31, grabs a shard and slows it.</p><p><b>Worm</b>, from depth 46, seals the open space with new tile.</p><p><b>Cryptominers</b> carry a fortune and flee within seconds.</p><p><b>Guardians</b> always leave an Aero card or better behind. One waits after every five depths, and each style has its own. When the eye flares wide, strike it four times to stagger it. Each one has <b>three phases</b>, and gets faster and meaner with every phase you break. If it falls asleep to heal, strike it four times to wake it.</p></div>
   <h3>Glitch floors</h3><div class="how" id="gfl"></div>
@@ -462,17 +462,17 @@ const KD={
  warden:{hp:1,g:0}};
 const SP={
  ember:{n:'Spark',d:1,v:6.4,c:'#fff0cf',g:'#ffb066',i:'shard',tr:[],t:'A quick, honest shard.'},
- maul:{n:'Maul',d:3.4,v:4.4,c:'#c5ffb0',g:'#6fdc63',i:'maul',tr:[],z:.3,t:'Slow and heavy. Hits for triple.'},
- arc:{n:'Arc',d:.9,v:7,c:'#d2f1ff',g:'#58b9ff',i:'arc',tr:['zap'],t:'Every hit jumps to two more tiles.'},
- blast:{n:'Blast',d:1.2,v:5.8,c:'#ffd0c4',g:'#ff5b4d',i:'blast',tr:['boom'],t:'Tiles it pops explode.'},
+ maul:{n:'Maul',d:3.4,v:4.4,c:'#c5ffb0',g:'#6fdc63',i:'maul',tr:[],z:.3,t:'Deals 3.4× a Spark’s damage but flies 31% slower.'},
+ arc:{n:'Arc',d:.9,v:7,c:'#d2f1ff',g:'#58b9ff',i:'arc',tr:['zap'],t:'Every hit jumps to two more tiles, for 50% and then 35% of the hit.'},
+ blast:{n:'Blast',d:1.2,v:5.8,c:'#ffd0c4',g:'#ff5b4d',i:'blast',tr:['boom'],t:'Tiles it pops explode (1.5 tiles wide, 1.8× its hit).'},
  borer:{n:'Borer',d:1.5,v:6.6,c:'#f1d2ff',g:'#c47bff',i:'bore',tr:['pierce'],t:'Drills straight on through what it breaks.'},
  seeker:{n:'Seeker',d:1.8,v:6.2,c:'#d8fff8',g:'#49dcc8',i:'lure',tr:['home'],t:'Hunts for power cores on its own.'},
  splitter:{n:'Splitter',d:1.1,v:6.4,c:'#fff3b8',g:'#f5c542',i:'hydra',tr:['split'],t:'Every kill splits off a copy for five seconds.'},
- vesper:{n:'Cell',d:1.2,v:6,c:'#fff',g:'#ffe0b0',i:'lamp',tr:['light'],t:'Every kill returns battery.'},
+ vesper:{n:'Cell',d:1.2,v:6,c:'#fff',g:'#ffe0b0',i:'lamp',tr:['light'],t:'Every kill returns 0.6 battery.'},
  gilt:{n:'Gilt',d:1.4,v:6,c:'#fff1b0',g:'#e8a91c',i:'gold',tr:['gilt'],t:'Its kills pay triple credits.'},
- wraith:{n:'Wraith',d:.9,v:5.6,c:'#e6e9ff',g:'#8f97e8',i:'ghost',tr:['ghost'],t:'Passes through tile, cutting as it goes.'},
- comet:{n:'Comet',d:.8,v:5.5,c:'#ffe3f4',g:'#ff77c2',i:'comet',tr:['ramp'],t:'Gains speed and damage with every hit, all depth long.'},
- quake:{n:'Quake',d:1.7,v:5,c:'#f3dcc4',g:'#c4854c',i:'quake',tr:['quake'],z:.3,t:'Every hit shakes the four neighbouring tiles.'},
+ wraith:{n:'Wraith',d:.9,v:5.6,c:'#e6e9ff',g:'#8f97e8',i:'ghost',tr:['ghost'],t:'Passes through tiles, cutting as it goes.'},
+ comet:{n:'Comet',d:.8,v:5.5,c:'#ffe3f4',g:'#ff77c2',i:'comet',tr:['ramp'],t:'Every hit gives it +3% damage and +1.2% speed, up to +400% damage. Resets each depth.'},
+ quake:{n:'Quake',d:1.7,v:5,c:'#f3dcc4',g:'#c4854c',i:'quake',tr:['quake'],z:.3,t:'Every hit also deals 40% of its damage to the 4 tiles next to it.'},
  reaper:{n:'Reaper',d:1.6,v:7.5,c:'#ffc4d4',g:'#d32f5e',i:'skull',tr:['hunt'],t:'Chases threats and tears them apart.'},
  rime:{n:'Rime',d:1,v:6.4,c:'#f0fdff',g:'#9fe6ff',i:'snow',tr:['frost'],t:'Leaves tiles brittle, so everything hits them 50% harder.'},
  prism:{n:'Prism',d:1.2,v:6.8,c:'#fff',g:'#b7a2ff',i:'prism',tr:['zap','pierce'],t:'Drills like a Borer and jumps like an Arc.'},
@@ -517,7 +517,7 @@ const ND={};TR.forEach(([b,ns],c)=>ns.forEach((n,r)=>ND[n[0]]={id:n[0],n:n[1],i:
 const L=id=>V.lv[id]||0,cost=n=>n.st?n.base:Math.round(n.base*n.k**L(n.id)),openN=n=>!n.prev||L(n.prev)>0;
 const afford=n=>openN(n)&&L(n.id)<n.max&&(n.st?V.stones:V.gold)>=cost(n);
 
-/* ───────── Cards: 238 across eight tiers ───────── */
+/* ───────── Cards: 183 across eight tiers ───────── */
 /* Difficulty in one place. hp, grow, late: a tile's health at depth 1, how much each depth adds, and the depth that stops.
    drain, climb: battery lost a second and what each of the first 20 depths adds. feed: the most of that drain popped tiles can pay back; cards: the same for cards that restore battery on a trigger.
    clear, key, slay: battery for a cleared depth, a core, a Guardian. phase, charger: shares of a full battery. boss: how much of the
@@ -531,71 +531,68 @@ const deepP=(i,d)=>i!==4&&i!==7?1:d<20?.01:clamp((d-19)/8,0,1);
 const P0=[55,28,11,4,1.4,.45,.12,.03],lateAt=d=>{const u=clamp((d-1)/29,0,1);return u*u*(3-2*u)},tierP=(i,d)=>(P0[i]+(TI[i].p-P0[i])*lateAt(d))*deepP(i,d);
 const pc=v=>`${+(Math.abs(v)*100).toFixed(1)}%`,sg=v=>v<0?'−':'+',cap1=t=>t[0].toUpperCase()+t.slice(1),lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // stat: [multiplies?, wording]
-const ST={dmg:[1,v=>`${sg(v)}${pc(v)} shard damage`],spd:[1,v=>`${sg(v)}${pc(v)} shard speed`],crit:[0,v=>`${sg(v)}${pc(v)} critical chance`],critx:[0,v=>`${sg(v)}${Math.abs(v)}× critical damage`],tap:[1,v=>`${sg(v)}${pc(v)} strike damage`],wide:[0,v=>`strikes splash ${pc(v)} more`],drain:[1,v=>`battery drains ${pc(v)} ${v<0?'slower':'faster'}`],glow:[0,v=>`+${v} battery per tile`],gold:[1,v=>`${sg(v)}${pc(v)} credits`],cd:[1,v=>`abilities recharge ${pc(v)} ${v<0?'faster':'slower'}`],turn:[1,v=>`shards obey the lure ${pc(v)} ${v<0?'less':'more'}`],lure:[0,v=>`+${pc(v)} shard damage while luring`],win:[0,v=>`combos last ${Math.abs(v)}s ${v<0?'less':'longer'}`],bane:[1,v=>`+${pc(v)} damage to threats`],nova:[1,v=>`+${pc(v)} Nova damage`],boomd:[1,v=>`${sg(v)}${pc(v)} blast damage`],boomr:[1,v=>`blasts reach ${pc(v)} ${v<0?'less':'farther'}`],zapd:[1,v=>`+${pc(v)} lightning damage`],ore:[1,v=>`coin tiles appear ${pc(v)} more often`],luck:[0,v=>`+${pc(v)} luck for Aero cards and up`],max:[2,v=>`${sg(v)}${Math.abs(v)} maximum battery`],fill:[2,v=>`restore ${v} battery`]};
+const ST={dmg:[1,v=>`${sg(v)}${pc(v)} shard damage`],spd:[1,v=>`${sg(v)}${pc(v)} shard speed`],crit:[0,v=>`${sg(v)}${pc(v)} critical chance`],critx:[0,v=>`${sg(v)}${Math.abs(v)}× critical damage`],tap:[1,v=>`${sg(v)}${pc(v)} strike damage`],wide:[0,v=>`strikes also deal ${pc(v)} of their damage to the 4 tiles next to them`],drain:[1,v=>`battery drains ${pc(v)} ${v<0?'slower':'faster'}`],glow:[0,v=>`+${v} battery per tile`],gold:[1,v=>`${sg(v)}${pc(v)} credits`],cd:[1,v=>`abilities recharge ${pc(v)} ${v<0?'faster':'slower'}`],turn:[1,v=>`shards obey the lure ${pc(v)} ${v<0?'less':'more'}`],lure:[0,v=>`+${pc(v)} shard damage while luring`],win:[0,v=>`combos last ${Math.abs(v)}s ${v<0?'less':'longer'}`],bane:[1,v=>`+${pc(v)} damage to threats`],nova:[1,v=>`+${pc(v)} Nova damage`],boomd:[1,v=>`${sg(v)}${pc(v)} blast damage`],boomr:[1,v=>`blasts reach ${pc(v)} ${v<0?'less':'farther'}`],zapd:[1,v=>`+${pc(v)} lightning damage`],ore:[1,v=>`coin tiles appear ${pc(v)} more often`],luck:[0,v=>`Aero, Utopia and Dark Matter cards show up ${pc(v)} more often`],max:[2,v=>`${sg(v)}${Math.abs(v)} maximum battery`],fill:[2,v=>`restore ${v} battery`]};
 const say=o=>lst(Object.keys(o).map(k=>ST[k][1](o[k])));
 function giveS(o){for(const k in o){const v=o[k];if(k==='max'){R.max=Math.max(30,R.max+v);R.light=clamp(R.light+Math.max(0,v),1,R.max)}else if(k==='fill')R.light=Math.min(R.max,R.light+v);else if(v>0&&k in R.ad)R.ad[k]+=v;else if(ST[k][0])R.m[k]*=1+v;else R.m[k]+=v}}
-const CN={c10:['While your combo is 10 or more',()=>R.combo>=10],c15:['While your combo is 15 or more',()=>R.combo>=15],c25:['While your combo is 25 or more',()=>R.combo>=25],low:['Below 40% battery',()=>R.light<R.max*.4],high:['Above 70% battery',()=>R.light>R.max*.7],held:['While you hold the lure',()=>!!R.beacon],free:['While you are not luring',()=>!R.beacon],early:['For the first 12 seconds of a depth',()=>R.t<12],late:['After 15 seconds in a depth',()=>R.t>15],boss:['On Guardian depths',()=>isBoss(R.depth)],bugs:['While a threat is alive',()=>R.gl.length>0],last:['When one power core is left',()=>R.keys===1&&!R.boss],cooling:['While Nova recharges',()=>R.cd[0]>0],ready:['While Nova is ready',()=>R.cd[0]<=0],open:['When 40 or more tiles are open',()=>R.open>=40],tight:['When fewer than 15 tiles are open',()=>R.open<15],few:['With three shards or fewer',()=>R.sp.length<=3],dying:['Below 30% battery',()=>R.light<R.max*.3]};
+const CN={c10:['While your combo is 10 or more',()=>R.combo>=10],c15:['While your combo is 15 or more',()=>R.combo>=15],c25:['While your combo is 25 or more',()=>R.combo>=25],low:['Below half battery',()=>R.light<R.max*.5],high:['At half battery or more',()=>R.light>=R.max*.5],held:['While you hold the lure',()=>!!R.beacon],free:['While you are not luring',()=>!R.beacon],early:['For the first 12 seconds of a depth',()=>R.t<12],late:['After 12 seconds in a depth',()=>R.t>12],boss:['On Guardian depths',()=>isBoss(R.depth)],bugs:['While a threat is alive',()=>R.gl.length>0],last:['When one power core is left',()=>R.keys===1&&!R.boss],cooling:['While Nova recharges',()=>R.cd[0]>0],ready:['While Nova is ready',()=>R.cd[0]<=0],open:['When 25 or more tiles are open',()=>R.open>=25],tight:['When fewer than 25 tiles are open',()=>R.open<25],few:['With three shards or fewer',()=>R.sp.length<=3],dying:['Below 25% battery',()=>R.light<R.max*.25]};
 const EV={shat:n=>`Every ${n} tiles popped`,hit:n=>`Every ${n} shard hits`,tap:n=>`Every ${n} strikes`,crit:n=>`Every ${n} critical hits`,kill:()=>'Every threat deleted',key:()=>'Every power core broken',ore:n=>`Every ${n} coin tiles broken`,combo:n=>`Every ${n} combo`,time:n=>`Every ${n} seconds`,cast:()=>'Every ability used',start:()=>'Start of every depth'};
-const AC2={zap:v=>`lightning strikes ${v} tiles`,boom:()=>'an explosion goes off',star:()=>'a star falls on a power core or Guardian',light:v=>`restore ${v} battery`,gold:()=>'a bundle of credits drops',ember:v=>`a bonus Spark flies for ${v}s`,midas:()=>'nearby tiles turn to coins',nova:()=>'one shard bursts in a small nova',haste:v=>`all shards are hastened for ${v}s`,cool:v=>`${v}s comes off every recharge`,chip:()=>'every exposed tile takes damage',still:v=>`battery stops draining for ${v}s, at most once every ${v+10}s`};
+const AC2={zap:v=>`lightning strikes ${v} tiles`,boom:()=>'an explosion goes off at a shard (1.5 tiles wide, 1.2× a tile’s health)',star:()=>'a star falls on a power core or Guardian for 3× a tile’s health',light:v=>`restore ${v} battery`,gold:()=>'you get the credits of 9 tiles',ember:v=>`a bonus Spark flies for ${v}s`,midas:()=>'the 8 tiles around the last one turn to coins',nova:()=>'a random shard bursts in a nova (1.9 tiles wide, 0.9× a tile’s health)',haste:v=>`all shards fly 60% faster for ${v}s`,cool:v=>`${v}s comes off every recharge`,chip:()=>'every exposed tile takes 25% of a tile’s health',still:v=>`battery stops draining for ${v}s, at most once every ${v+10}s`};
 const TRT={zap:'send lightning into two more tiles on every hit',boom:'make every kill explode',pierce:'drill straight through what they break',light:'return battery with every kill',gilt:'earn triple credits from every kill',quake:'shake the four neighbouring tiles on every hit',split:'split off a copy with every kill',home:'hunt for power cores on their own',ghost:'pass through tile, cutting as they go',ramp:'gain speed and damage with every hit',hunt:'chase threats and tear them apart',frost:'leave tiles brittle, so everything hits them 50% harder'};
 const CT={types:['different shard type',()=>new Set(R.sp.map(p=>p.type)).size],shards:['shard',()=>R.sp.length],cards:['card you hold',()=>R.picks.length],gold:['Sunlight card',()=>R.tc[0]],emerald:['Leaf card',()=>R.tc[1]],sapphire:['Aqua card',()=>R.tc[2]],ruby:['Candy card',()=>R.tc[3]],amethyst:['Morpho card',()=>R.tc[4]],tiers:['different tier you hold',()=>R.tc.filter(n=>n).length],combo10:['10 combo',()=>Math.min(20,R.combo/10|0)],depth:['depth reached',()=>R.depth],dark10:['10% of battery missing',()=>(1-R.light/R.max)*10|0],kill:['threat deleted',()=>R.n.kill],key:['power core broken',()=>R.n.key],open10:['10 open tiles',()=>(R.open||0)/10|0],ward:['Guardian slain this dive',()=>R.n.ward],max50:['50 maximum battery',()=>R.max/50|0]};
 const A=(t,n,i,x,f)=>({t,n,i,x,f});
 const RL=[
- ...[['Sharpen filter','blade',{dmg:.2}],['Smooth edges','blade',{dmg:.12}],['Gloss coat','blade',{dmg:.28}],['Tailwind','wind',{spd:.12}],['Light step','wind',{spd:.08}],['Gale','wind',{spd:.18}],['Pinprick','crit',{crit:.06}],['Magnifier','crit',{crit:.04,critx:.3}],['Zoom lens','crit',{crit:.09}],['Deep cut','crit',{critx:.75}],
-  ['Double click','fist',{tap:.5}],['Soft touch','fist',{tap:.3}],['Heavy click','maul',{tap:.8}],['Wide cursor','wide',{wide:.15}],['Power saver','slow',{drain:-.08}],['Clean glass','lamp',{drain:-.05}],['Sealed battery','lamp',{drain:-.12}],['AA battery','lamp',{max:15,fill:50}],['Extra cell','lamp',{max:30}],['Quick charge','ember',{fill:90}],
-  ['Solar cell','ember',{glow:.12}],['Solar film','ember',{glow:.07}],['Cashback','gold',{gold:.3}],['Coin purse','gold',{gold:.18}],['Spreadsheet','gold',{gold:.45}],['Quick breath','nova',{cd:-.12}],['Deep breath','nova',{cd:-.07}],['Keen lure','lure',{turn:.3,lure:.12}],['Magnet','lure',{turn:.5}],['Bright bait','lure',{lure:.25}],
-  ['Long memory','echo',{win:.4}],['Metronome','echo',{win:.7}],['Glitch swatter','moth',{bane:.8}],['Spam filter','moth',{bane:.5,glow:.05}],['Fizz','blast',{boomd:.4}],['Big bubbles','blast',{boomr:.15}],['Copper wire','bolt',{zapd:.5}],['Nova lens','nova',{nova:.4}],['Spark','shard',null],['Treasure map','vein',{ore:.4}],
+ ...[['Sharpen filter','blade',{dmg:.2}],['Tailwind','wind',{spd:.12}],['Magnifier','crit',{crit:.04,critx:.3}],['Zoom lens','crit',{crit:.09}],['Deep cut','crit',{critx:.75}],
+  ['Double click','fist',{tap:.5}],['Wide cursor','wide',{wide:.15}],['Power saver','slow',{drain:-.1}],['AA battery','lamp',{max:15,fill:50}],['Extra cell','lamp',{max:30}],
+  ['Solar cell','ember',{glow:.1}],['Cashback','gold',{gold:.3}],['Quick breath','nova',{cd:-.1}],['Keen lure','lure',{turn:.3,lure:.12}],['Magnet','lure',{turn:.5}],['Bright bait','lure',{lure:.3}],
+  ['Metronome','echo',{win:.5}],['Glitch swatter','moth',{bane:.8}],['Spam filter','moth',{bane:.5,glow:.05}],['Fizz','blast',{boomd:.4}],['Big bubbles','blast',{boomr:.15}],['Copper wire','bolt',{zapd:.5}],['Nova lens','nova',{nova:.4}],['Spark','shard',null],['Treasure map','vein',{ore:.4}],
   ['Lucky clover','dice',{luck:.15}],['Tune-up','blade',{dmg:.12,drain:-.04}],['Swift edge','wind',{dmg:.1,spd:.07}],['Starter pack','maul',{dmg:.1,tap:.25}],['Sharp eyes','crit',{crit:.04,dmg:.08}],['Dark mode','slow',{drain:-.06,gold:.12}],['Strong arm','fist',{tap:.35,wide:.08}],['Pocket star','star',{nova:.2,cd:-.06}],['Lucky draw','dice',{gold:.15,luck:.08}],['Packed lunch','lamp',{max:12,glow:.05}]
- ].map(([n,i,o])=>o?A(0,n,i,cap1(say(o))+'.',()=>giveS(o)):A(0,n,i,'Add a Spark shard.',()=>addS('ember'))),
- ...[['Glass heart','stone',{dmg:.5,drain:.12}],['Heavy shards','maul',{dmg:.45,spd:-.12}],['Fine nibs','bore',{dmg:.4,crit:-.04}],['Reckless swing','fist',{tap:1.2,dmg:-.1}],['Overheat','ember',{dmg:.35,max:-15}],['Thin air','wind',{spd:.35,dmg:-.08}],['Overclock','bolt',{spd:.3,drain:.08}],['Eco mode','lamp',{drain:-.2,gold:-.2}],['Pay to win','gold',{gold:.9,drain:.1}],['Gambler’s cut','dice',{crit:.16,dmg:-.1}],['One good hit','crit',{critx:1.6,crit:-.02}],
-  ['Tunnel vision','lance',{dmg:.4,turn:-.25}],['Tight leash','lure',{turn:.9,lure:.2,spd:-.08}],['Short fuse','blast',{boomd:1.2,boomr:-.1}],['Wide fuse','blast',{boomr:.4,boomd:-.1}],['Raw current','bolt',{zapd:1.3,spd:-.06}],['Cold hands','snow',{cd:-.3,tap:-.25}],['Burning hands','fist',{tap:1,cd:.12}],['Heavy battery','lamp',{max:50,spd:-.07}],['Cheap charger','ember',{glow:.3,drain:.1}],['Bad bargain','skull',{luck:.45,dmg:-.1}],['Short attention','echo',{dmg:.35,win:-.4}]
+ ].map(([n,i,o])=>o?{...A(0,n,i,cap1(say(o))+'.',()=>giveS(o)),fam:'s:'+Object.keys(o)[0]}:A(0,n,i,'Add a Spark shard.',()=>addS('ember'))),
+ ...[['Glass heart','stone',{dmg:.5,drain:.12}],['Heavy shards','maul',{dmg:.45,spd:-.12}],['Fine nibs','bore',{dmg:.4,crit:-.04}],['Reckless swing','fist',{tap:1.2,dmg:-.1}],['Overheat','ember',{dmg:.45,max:-15}],['Thin air','wind',{spd:.35,dmg:-.08}],['Overclock','bolt',{spd:.3,drain:.08}],['Eco mode','lamp',{drain:-.2,gold:-.2}],['Pay to win','gold',{gold:.9,drain:.1}],['Gambler’s cut','dice',{crit:.16,dmg:-.1}],['One good hit','crit',{critx:1.6,crit:-.02}],
+  ['Tunnel vision','lance',{dmg:.4,turn:-.25}],['Tight leash','lure',{turn:.9,lure:.2,spd:-.08}],['Short fuse','blast',{boomd:1.2,boomr:-.1}],['Wide fuse','blast',{boomr:.4,boomd:-.1}],['Raw current','bolt',{zapd:1.3,spd:-.06}],['Cold hands','snow',{cd:-.3,tap:-.25}],['Burning hands','fist',{tap:1,cd:.12}],['Heavy battery','lamp',{max:70,spd:-.07}],['Cheap charger','ember',{glow:.3,drain:.1}],['Bad bargain','skull',{luck:.45,dmg:-.1}],['Short attention','echo',{dmg:.45,win:-.4}]
  ].map(([n,i,o])=>{const k=Object.keys(o),bad=q=>['drain','cd'].includes(q)?o[q]>0:o[q]<0,a={},b={};k.forEach(q=>(bad(q)?b:a)[q]=o[q]);return A(1,n,i,`${cap1(say(a))}, but ${say(b)}.`,()=>giveS(o))}),
- ...[['Hot streak','ember','c10',{dmg:.3}],['Feeding frenzy','skull','c25',{dmg:.55}],['Rhythm','echo','c15',{spd:.25}],['Last bar','ember','low',{dmg:.7}],['Panic','wind','low',{spd:.4,drain:-.15}],['Full tank','lamp','high',{dmg:.35}],['Sunny side','sun','high',{gold:.6}],['Guided hand','lure','held',{dmg:.3}],['Off the leash','shard','free',{dmg:.4}],['Fast start','wind','early',{dmg:.6,spd:.15}],['Cold open','slow','early',{drain:-.6}],
-  ['Slow burner','slow','late',{dmg:.5}],['Giant slayer','blade','boss',{dmg:.6}],['Shield wall','lamp','boss',{drain:-.25}],['Glitch control','moth','bugs',{dmg:.4}],['Home stretch','stone','last',{dmg:.5}],['Smell of victory','crown','last',{spd:.4}],['Spent casings','nova','cooling',{dmg:.3}],['Held breath','crit','ready',{crit:.12}],['Elbow room','wide','open',{dmg:.35}],['Close quarters','bore','tight',{dmg:.5}],['Lone wolf','shard','few',{dmg:.6}]
- ].map(([n,i,c,o])=>A(1,n,i,`${CN[c][0]}: ${say(o)}.`,()=>R.cm.push({c,o}))),
- ...[['Static cling','bolt','shat',10,'zap',3],['Bubble trail','blast','shat',15,'boom'],['Wishing tile','star','shat',25,'star'],['Trickle charge','lamp','shat',12,'light',3],['Loose change','gold','shat',10,'gold'],['Spark plug','shard','shat',20,'ember',8],['Jackpot','vein','shat',18,'midas'],['Domino tap','stone','shat',22,'chip'],['Second wind','wind','shat',30,'haste',4],
-  ['Conductor','bolt','hit',25,'zap',2],['Drumbeat','blast','hit',40,'boom'],['Friction','ember','hit',30,'light',2],['Resonance','nova','hit',60,'nova'],['Pickpocket','gold','hit',35,'gold'],['Thunder palm','fist','tap',4,'zap',3],['Knock knock','fist','tap',6,'boom'],['Falling star','maul','tap',12,'star'],['Warm hands','ember','tap',5,'light',2],['Finger snap','shard','tap',10,'ember',6],
-  ['Live nerve','crit','crit',3,'zap',2],['Open wound','crit','crit',5,'boom'],['Bright scar','lamp','crit',4,'light',2],['Precise timing','slow','crit',8,'cool',1],['Glitch zapper','moth','kill',1,'zap',5],['Fireflies','moth','kill',1,'ember',10],['Glitch spray','slow','kill',1,'still',3],['Unlocked','stone','key',1,'haste',5],['Opening gift','twin','key',1,'ember',12],['Key change','echo','key',1,'cool',5],
-  ['Coin rush','gold','ore',3,'midas'],['Coin burst','blast','ore',2,'boom'],['Crescendo','nova','combo',20,'nova'],['Encore','star','combo',30,'star'],['Heartbeat','echo','time',8,'chip'],['Meteor clock','star','time',9,'star'],['Aftertaste','lamp','cast',1,'light',8],['Afterimage','twin','cast',1,'ember',8],['Grand entrance','crown','start',1,'nova']
- ].map(([n,i,e,k,a,v])=>A(2,n,i,`${EV[e](k)}: ${AC2[a](v)}.`,()=>R.tg.push({e,k,a,v,c:0}))),
- ...['maul','arc','blast','borer','seeker','splitter','vesper','gilt','wraith','comet','quake','reaper','rime','prism','smart'].map(k=>A(3,SP[k].n,SP[k].i,`Add ${k==="arc"?"an":"a"} ${SP[k].n}. ${SP[k].t}`,()=>addS(k))),
- ...[['Spark bloom','hydra','ember','split'],['Spark charge','blast','ember','boom'],['Spark storm','arc','ember','zap'],['Spark drill','bore','ember','pierce'],['Spark feast','lamp','ember','light'],['Spark instinct','lure','ember','home'],['Spark frost','snow','ember','frost'],['Spark tremor','quake','ember','quake'],['Siege breaker','blast','maul','boom'],['Battering ram','bore','maul','pierce'],['Forked arc','hydra','arc','split'],['Warm arc','lamp','arc','light'],['Cluster blast','hydra','blast','split'],['Plasma blast','arc','blast','zap'],['Borer bomb','blast','borer','boom'],['Smart borer','lure','borer','home'],['Burning comet','comet','comet','pierce'],['Soul wraith','ghost','wraith','light']
- ].map(([n,i,k,t])=>A(3,n,i,`${k==='ember'?'':`Add ${k==="arc"?"an":"a"} ${SP[k].n}. `}Your ${SP[k].n}s ${TRT[t]}.`,()=>{(R.mu[k]=R.mu[k]||[]).push(t);if(k!=='ember')addS(k)})),
- ...[['Kaleidoscope','twin','types','dmg',.08],['Swarm logic','hydra','shards','dmg',.04],['Strength in numbers','wind','shards','spd',.015],['Full pockets','rope','cards','dmg',.025],['Full sun','gold','gold','dmg',.05],['Sunny bonus','gold','gold','gold',.08],['Green thumb','vein','emerald','dmg',.08],['Leaf pattern','crit','emerald','crit',.02],['Trigger finger','fist','sapphire','dmg',.08],['Blue circuit','bolt','sapphire','zapd',.2],['Sugar rush','ember','ruby','dmg',.09],['Red shift','wind','ruby','spd',.04],['Northern lights','crown','amethyst','dmg',.12],
-  ['Full spectrum','stone','tiers','dmg',.1],['Rainbow cell','lamp','tiers','drain',-.03],['Snowball','echo','combo10','dmg',.07],['Quickening beat','echo','combo10','spd',.03],['Deep pressure','rope','depth','dmg',.02],['Deep pockets','gold','depth','gold',.04],['Afraid of the dark','skull','dark10','dmg',.08],['Trophy wall','moth','kill','dmg',.03],['Key ring','stone','key','dmg',.015],['Room to run','wide','open10','spd',.03],['Guardian’s teeth','skull','ward','dmg',.2],['Big battery','lamp','max50','dmg',.08]
- ].map(([n,i,c,s,v])=>A(4,n,i,`${cap1(ST[s][1](v))} for every ${CT[c][0]}.`,()=>R.sc2.push({c,s,v}))),
+ ...[['Hot streak','ember','c10',{dmg:.45}],['Feeding frenzy','skull','c25',{dmg:.55}],['Rhythm','echo','c15',{spd:.25}],['Last bar','ember','low',{dmg:.7}],['Panic','wind','low',{spd:.4,drain:-.15}],['Full tank','lamp','high',{dmg:.35}],['Sunny side','sun','high',{gold:.6}],['Off the leash','shard','free',{dmg:.4}],['Fast start','wind','early',{dmg:.6,spd:.15}],['Cold open','slow','early',{drain:-.6}],
+  ['Slow burner','slow','late',{dmg:.5}],['Giant slayer','blade','boss',{dmg:.6}],['Shield wall','lamp','boss',{drain:-.25}],['Glitch control','moth','bugs',{dmg:.4}],['Home stretch','stone','last',{dmg:.5}],['Smell of victory','crown','last',{spd:.4}],['Spent casings','nova','cooling',{dmg:.35}],['Held breath','crit','ready',{crit:.2}],['Elbow room','wide','open',{dmg:.35}],['Close quarters','bore','tight',{dmg:.5}],['Lone wolf','shard','few',{dmg:.6}]
+ ].map(([n,i,c,o])=>({...A(1,n,i,`${CN[c][0]}: ${say(o)}.`,()=>R.cm.push({c,o})),fam:'c:'+(/^c\d/.test(c)?'combo':c)+':'+Object.keys(o).join()})),
+ ...[['Static cling','bolt','shat',10,'zap',3],['Bubble trail','blast','shat',15,'boom'],['Wishing tile','star','shat',25,'star'],['Trickle charge','lamp','shat',12,'light',3],['Loose change','gold','shat',10,'gold'],['Second wind','wind','shat',30,'haste',4],
+  ['Thunder palm','fist','tap',4,'zap',3],['Knock knock','fist','tap',6,'boom'],['Falling star','maul','tap',12,'star'],['Warm hands','ember','tap',5,'light',2],['Finger snap','shard','tap',10,'ember',6],
+  ['Live nerve','crit','crit',3,'zap',2],['Open wound','crit','crit',5,'boom'],['Precise timing','slow','crit',8,'cool',1],['Glitch zapper','moth','kill',1,'zap',5],['Fireflies','moth','kill',1,'ember',10],['Glitch spray','slow','kill',1,'still',3],['Key change','echo','key',1,'cool',5],
+  ['Coin rush','gold','ore',3,'midas'],['Coin burst','blast','ore',2,'boom'],['Crescendo','nova','combo',20,'nova'],['Encore','star','combo',30,'star'],['Heartbeat','echo','time',8,'chip'],['Aftertaste','lamp','cast',1,'light',8],['Grand entrance','crown','start',1,'nova']
+ ].map(([n,i,e,k,a,v])=>({...A(2,n,i,`${EV[e](k)}: ${AC2[a](v)}.`,()=>R.tg.push({e,k,a,v,c:0})),fam:'a:'+a})),
+ ...['maul','arc','blast','borer','seeker','splitter','vesper','gilt','wraith','comet','quake','reaper','rime','smart'].map(k=>A(3,SP[k].n,SP[k].i,`Add ${k==="arc"?"an":"a"} ${SP[k].n}. ${SP[k].t} (${SP[k].d}× damage, speed ${SP[k].v})`,()=>addS(k))),
+ ...[['Kaleidoscope','twin','types','dmg',.08],['Swarm logic','hydra','shards','dmg',.04],['Strength in numbers','wind','shards','spd',.015],['Sunny bonus','gold','gold','gold',.08],['Leaf pattern','crit','emerald','crit',.02],['Blue circuit','bolt','sapphire','zapd',.2],['Red shift','wind','ruby','spd',.04],
+  ['Full spectrum','stone','tiers','dmg',.1],['Rainbow cell','lamp','tiers','drain',-.05],['Snowball','echo','combo10','dmg',.07],['Quickening beat','echo','combo10','spd',.03],['Deep pressure','rope','depth','dmg',.02],['Deep pockets','gold','depth','gold',.04],['Afraid of the dark','skull','dark10','dmg',.08],['Trophy wall','moth','kill','dmg',.03],['Room to run','wide','open10','spd',.03],['Guardian’s teeth','skull','ward','dmg',.2],['Big battery','lamp','max50','dmg',.08]
+ ].map(([n,i,c,s,v])=>({...A(4,n,i,`${cap1(ST[s][1](v))} for every ${CT[c][0]}.`,()=>R.sc2.push({c,s,v})),fam:'m:'+c})),
  A(4,'Twin triggers','twin','Your Aqua triggers have a 35% chance to fire twice.',()=>R.m.twinT=.35),
  A(4,'Hair triggers','bolt','Your Aqua triggers need 25% fewer steps to fire.',()=>R.m.quickT=1),
- A(5,'Sol Invicta','sun','Add a Sol shard. Quadruple damage, and its kills explode and feed your battery.',()=>addS('sol')),
- A(5,'Starfall','star','Every five seconds a star falls on a power core or Guardian.',()=>R.m.fall=1),
- A(5,'Hydra prism','hydra','Every 12 tiles you pop releases a bonus Spark for ten seconds.',()=>R.m.hydra=1),
- A(5,'Midas touch','gold','Every 6 tiles you pop turns the tiles around it to coins.',()=>R.m.midas=1),
+ A(5,'Sol Invicta','sun','Add a Sol shard. Deals 4× a Spark’s damage, and its kills explode and return 0.6 battery.',()=>addS('sol')),
+ A(5,'Starfall','star','Every 5 seconds a star falls on a power core or Guardian for 3.2× a tile’s health.',()=>R.m.fall=1),
+ A(5,'Hydra prism','hydra','Every 12 tiles popped: a bonus Spark flies for 10s.',()=>R.m.hydra=1),
+ A(5,'Midas touch','gold','Every 6 tiles popped: the 8 tiles around the last one turn to coins.',()=>R.m.midas=1),
  A(5,'Endless battery','inf','Battery drains 60% slower while your combo is 20 or higher.',()=>R.m.ever=1),
  A(5,'Phoenix heart','phoenix','When your battery dies, it returns full in a blast that hits every tile. Once.',()=>R.m.phx=1),
- A(5,'Crown of blades','crown','All shards deal double damage and fly 20% faster.',()=>{R.m.dmg*=2;R.m.spd*=1.2}),
+ A(5,'Crown of blades','crown','×1.5 shard damage, and shards fly 20% faster.',()=>{R.m.dmg*=1.5;R.m.spd*=1.2}),
  A(5,'Stormhand','bolt','Every strike calls lightning onto five more tiles.',()=>R.m.storm=1),
  A(5,'Binary nova','nova','Nova fires twice and recharges in half the time.',()=>R.m.nov2=1),
  A(5,'Hall of mirrors','twin','Duplicate every shard you carry.',()=>R.sp.filter(p=>!p.life).forEach(p=>addS(p.type))),
- A(5,'Golden hour','slow','Every power core you break grants five seconds of double speed and damage.',()=>R.m.hour=1),
+ A(5,'Golden hour','slow','Every power core you break gives 5 seconds of Overdrive (double speed and damage). The last core’s 5 seconds carry into the next depth.',()=>R.m.hour=1),
  A(5,'The one','lance','All your shards fuse into one, with their combined damage, all their powers and 50% extra. New shards feed it.',()=>fuse()),
- A(5,'Hands off','lure','Shards deal triple damage. Your strikes do almost nothing.',()=>{R.m.dmg*=3;R.m.tap*=.05}),
- A(5,'Bare hands','fist','Strikes deal six times the damage. Shards deal a quarter.',()=>{R.m.tap*=6;R.m.dmg*=.25}),
+ A(5,'Hands off','lure','×3 shard damage, but strikes deal 95% less. Never offered with Bare hands.',()=>{R.m.dmg*=3;R.m.tap*=.05}),
+ A(5,'Bare hands','fist','×6 strike damage, but shards deal 75% less. Never offered with Hands off.',()=>{R.m.tap*=6;R.m.dmg*=.25}),
  A(5,'Locust year','hydra','Triple your shards. Each one deals half damage.',()=>{const a=R.sp.filter(p=>!p.life).map(p=>p.type);R.m.dmg*=.5;for(let i=0;i<2;i++)a.forEach(t=>addS(t))}),
- A(5,'Executioner','skull','Any tile below 35% health pops at once.',()=>R.m.exec=.35),
- A(5,'Cornered animal','ember','Below 30% battery: +200% shard damage and +40% shard speed.',()=>R.cm.push({c:'dying',o:{dmg:2,spd:.4}})),
+ A(5,'Executioner','skull','Any tile below 25% health pops at once.',()=>R.m.exec=.25),
+ A(5,'Cornered animal','ember','Below 25% battery: +200% shard damage and +40% shard speed.',()=>R.cm.push({c:'dying',o:{dmg:2,spd:.4}})),
  A(5,'Overkill','blade','Damage left over from a kill carries on into the next tile.',()=>R.m.spill=1),
  A(5,'Chain reaction','blast','Tiles killed by an explosion have a 40% chance to explode too.',()=>R.m.chain=.4),
  A(5,'Static field','arc','Every shard throws lightning by itself, once a second.',()=>R.m.field=1),
- A(5,'Power tax','skull','Double shard damage. Every depth starts by taking 15% of your battery.',()=>{R.m.dmg*=2;R.m.price=1}),
- A(6,'Heat death','slow','Battery drains 25% slower, down to the least your depth allows.',()=>R.m.still=1),
- A(6,'Multiverse','gal','From now on, every draft holds two cards and you take both.',()=>R.m.multi=1),
+ A(5,'Power tax','skull','×2.5 shard damage. Every depth starts by taking 15% of your battery.',()=>{R.m.dmg*=2.5;R.m.price=1}),
+ A(6,'Heat death','slow','Battery drains 40% slower, and the lowest drain your depth allows is cut in half.',()=>R.m.still=1),
+ A(6,'Multiverse','gal','From now on, every draft shows three cards and you take two.',()=>R.m.multi=1),
  A(6,'Infinity edge','inf','Every tile you pop gives your shards +0.5% damage for this dive. No limit.',()=>R.m.inf=.005),
  A(6,'Big bang','blast','Every depth opens with an explosion that destroys a quarter of the tiles and 10% of any Guardian.',()=>R.m.bang=1),
- A(6,'Supernova','nova','Nova, Overdrive and Lance are all unlocked and recharge in seven seconds. Blitz charges take at most that long too.',()=>R.m.sup=1),
- A(6,'Constellation','sun','Gain two Sol shards. Quadruple damage each, and their kills explode and feed your battery.',()=>{for(let i=0;i<2;i++)addS('sol')}),
- A(7,'Ghost world','ghost','Glass no longer stops your shards. They fly straight through, cutting everything.',()=>R.all.push('ghost')),
- A(6,'Skeleton key','stone','Every depth has only one power core.',()=>R.m.skel=1),
- A(6,'Paper world','wide','All tiles have 25% less health for the rest of the dive.',()=>R.m.paper=1),
+ A(6,'Supernova','nova','Unlocks Overdrive and Lance if you don’t have them. Every ability, and Blitz, recharges 60% faster.',()=>R.m.sup=1),
+ A(7,'Ghost world','ghost','Tiles no longer stop your shards. They fly straight through, cutting everything.',()=>R.all.push('ghost')),
+ A(6,'Skeleton key','stone','Every depth has only one power core, and breaking it counts as three cores for your cards.',()=>R.m.skel=1),
+ A(6,'Paper world','wide','All tiles have 40% less health for the rest of the dive.',()=>R.m.paper=1),
  A(6,'Domino world','echo','Every tile you pop has a 45% chance to take a neighbour with it.',()=>R.m.domino=.45),
  A(6,'Golden age','gold','Every ordinary tile is a coin tile.',()=>R.m.gage=1),
  A(6,'Second sunrise','sun','Every power core you break restores 20% of your battery.',()=>R.m.rise=1),
@@ -608,11 +605,15 @@ const RL=[
 ];
 RL.forEach(r=>r.id=r.n.toLowerCase().replace(/’/g,'').replace(/ /g,'-'));
 const CARD={};RL.forEach(r=>CARD[r.id]=r);
-const uniq=r=>r.t>=2&&!(r.t===3&&!/^Your|\. Your/.test(r.x));
+const uniq=r=>r.t>=2&&r.t!==3;
+// a card you hold that makes other cards do nothing: those are never offered while you hold it
+const USELESS={'perfect-memory':['metronome'],'golden-age':['treasure-map','midas-touch','coin-rush'],'the-one':['all-is-one','kaleidoscope','swarm-logic','strength-in-numbers'],
+ 'hands-off':['double-click','wide-cursor','strong-arm','reckless-swing','burning-hands','bare-hands'],'bare-hands':['hands-off'],'ghost-world':['wraith']};
+const useless=(r,a)=>a.some(q=>q&&(USELESS[q.id||q]||[]).includes(r.id));
 // cards from earlier versions map onto the new set
 const OLD={"vesper":"cell","arcS":"arc","blastS":"blast","borerS":"borer","whet":"sharpen-filter","tail":"tailwind","hair":"pinprick","knuck":"double-click","flask":"aa-battery","wick":"power-saver","kind":"solar-cell","greed":"cashback","cool":"quick-breath","keen":"keen-lure","after":"bubble-trail","chain":"static-cling","twin":"spark","glass":"glass-heart","bane":"bug-swatter","splint":"live-nerve","sip":"bright-scar","hunt":"trophy-wall","mom":"deep-pressure","big":"extra-cell","Lsol":"sol-invicta","Lfall":"starfall","Lhydra":"hydra-prism","Lmidas":"midas-touch","Lwick":"endless-battery","Lphx":"phoenix-heart","Lcrown":"crown-of-blades","Lstorm":"stormhand","Lnova":"binary-nova","Ltwin":"hall-of-mirrors","Lhour":"golden-hour","Ghole":"event-horizon","Gbang":"big-bang","Gstill":"heat-death","Gsup":"supernova","Gmulti":"multiverse","Ginf":"infinity-edge","Gcon":"constellation","Ggod":"finger-of-god","whetstone":"sharpen-filter","fine-grit":"smooth-edges","grindstone":"gloss-coat","hairline":"pinprick","loupe":"magnifier","fracture-map":"zoom-lens","iron-knuckles":"double-click","work-gloves":"soft-touch","sledge":"heavy-click","broad-palm":"wide-cursor","trimmed-wick":"power-saver","sealed-lantern":"sealed-battery","oil-flask":"aa-battery","oil-barrel":"extra-cell","matchbook":"quick-charge","kindling":"solar-cell","dry-tinder":"solar-film","greedy-lens":"cashback","ledger":"spreadsheet","fly-swatter":"bug-swatter","candle-trap":"spam-filter","black-powder":"fizz","long-fuse":"big-bubbles","ember":"spark","vein-map":"treasure-map","lucky-pebble":"lucky-clover","whet-and-oil":"tune-up","miners-kit":"starter-pack","night-shift":"dark-mode","prospectors-luck":"lucky-draw","hollow-points":"fine-nibs","hot-wick":"overheat","miser":"eco-mode","blood-money":"pay-to-win","heavy-lantern":"heavy-battery","smoky-oil":"cheap-charger","last-ember":"last-bar","powder-trail":"bubble-trail","wishing-stone":"wishing-tile","drip-feed":"trickle-charge","rich-seam":"jackpot","domino-chalk":"domino-tap","falling-hammer":"falling-star","moth-dust":"bug-spray","gold-rush":"coin-rush","ore-burst":"coin-burst","ember-bloom":"spark-bloom","ember-charge":"spark-charge","ember-storm":"spark-storm","ember-drill":"spark-drill","ember-feast":"spark-feast","ember-instinct":"spark-instinct","ember-frost":"spark-frost","ember-tremor":"spark-tremor","siege-maul":"siege-breaker","blood-bond":"sugar-rush","rainbow-wick":"rainbow-cell","skeleton-ring":"key-ring","wardens-teeth":"guardians-teeth","midas-vein":"midas-touch","everburning-wick":"endless-battery","blood-price":"power-tax","gold-standard":"full-sun","gilded-tongue":"sunny-bonus","emerald-eye":"leaf-pattern","ruby-link":"sugar-rush","royal-court":"northern-lights","hairline-crack":"pinprick"};
 for(const k in OLD)if(V.seen['r_'+k]){V.seen['r_'+OLD[k]]=1;delete V.seen['r_'+k]}
-if(V.run)V.run.picks=V.run.picks.map(i=>OLD[i]||i).filter(i=>CARD[i]);
+if(V.run){V.run.picks=V.run.picks.map(i=>OLD[i]||i).filter(i=>CARD[i]);const v=V.run.sv;if(v&&v.w)v.w=v.w.filter(o=>CARD[o.id]);if(v&&v.c&&!CARD[v.c])v.c=null}
 const cardIn=r=>`<div class="ic">${ic(r.i)}</div><b><small>${TI[r.t].n}</small>${r.n}</b><span>${r.x}</span>`;
 function apply(id){const r=CARD[id];if(!r)return;r.f();R.picks.push(id);R.tc[r.t]++;calc()}
 
@@ -657,7 +658,7 @@ function power(s){const j=R.pw[s];if(j===undefined||mode!=='play'||R.phase!=='pl
  if(j===6){R.light=R.max;R.cd=[0,0,0];R.bc=BZ;R.bt=0;for(const q of R.pw)if(q!==6)R.pcd[q]=0;R.gl.forEach(e=>{if(e.on)e.on.gl=null;burst(e.x,e.y,'#8fe9ff',8)});R.gl=[];ring(R.sx,R.sy,12,'#8fe9ff');banner('Rewind','As if nothing had happened',1.4)}
  if(j===7){R.skip=1;R.boss=null;R.grid.forEach((c,i)=>{if(c&&c.k==='warden')R.grid[i]=null});R.dirty=true;clear(R.sx,R.sy);banner('Freefall','Two depths down',2)}
  if(j===8){R.beam=4;R.bk=0}
- if(j===9){const ty=Object.keys(SP);for(let i=0;i<14;i++){const p=pick(R.sp)||{x:0,y:0};temp(pick(ty),p.x,p.y,10)}R.sp.forEach(p=>ring(p.x,p.y,1.3,'#c58bff'))}}
+ if(j===9){const ty=Object.keys(SP).filter(k=>k!=='prism');for(let i=0;i<14;i++){const p=pick(R.sp)||{x:0,y:0};temp(pick(ty),p.x,p.y,10)}R.sp.forEach(p=>ring(p.x,p.y,1.3,'#c58bff'))}}
 function powers(dt){for(const j of R.pw)R.pcd[j]=Math.max(0,R.pcd[j]-dt);R.stop=Math.max(0,(R.stop||0)-dt);R.god=Math.max(0,(R.god||0)-dt);R.hush=Math.max(0,(R.hush||0)-dt);R.hc=Math.max(0,(R.hc||0)-dt);
  if(R.phase!=='play'){R.hole=null;R.beam=0;return}
  if(R.god>0&&R.beacon){const c=at(Math.round(R.beacon.x),Math.round(R.beacon.y));if(c&&c.k!=='warden'){smash(c,null);if(R.phase!=='play')return}for(const e of R.gl)if(Math.hypot(e.x-R.beacon.x,e.y-R.beacon.y)<1)hitG(e,R.hp*99)}
@@ -888,7 +889,7 @@ function newRun(start,demo){
  calc()}
 function addS(type){if(R.m.one){const f=R.sp[0];f.pow+=SP[type].d*1.5/SP[f.type].d;SP[type].tr.forEach(t=>f.tr2.add(t));return}if(R.sp.length>=26){R.ad.dmg+=.06;return}R.sp.push({type,x:R.sx||0,y:R.sy||0,a:rnd(TAU),tr:[],lock:0,slow:0,boost:0,idle:0,last:null,gl:null,spin:0})}
 function build(){glitch();
- const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);R.phase='play';R.q=[];R.gl=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=R.hot=0;if(R.combo)R.ct=E.win;R.dirty=true;R.over=R.lance=0;
+ const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);R.phase='play';R.q=[];R.gl=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=R.hot=0;if(R.combo)R.ct=E.win;R.dirty=true;R.over=bare?0:R.hc||0;if(!bare)R.hc=0;R.lance=0;
  R.rb=[];R.rc={};R.fo=V.seen.fort?rnd(8,14):6;if(gk==='bonus'||gk==='swarm')R.gt=R.fo=1e9;
  layout0();const area=gk==='maze'?Math.min(110+d*2.6,215):Math.min(64+d*2.6,205),asp=clamp((W-16-sideL-sideR)/(H-top0-bot0),.5,2),k=Math.sqrt(area*2*asp);
  R.A=Math.max(4,Math.round((k-1)/2));R.B=Math.max(4,Math.round((k/asp-1)/2));R.grid=new Array(N*N).fill(null);
@@ -931,7 +932,7 @@ const leastAt=d=>.15+.35*clamp((d-1)/47,0,1),feed=v=>{if(R.demo)return;v=Math.mi
 // bossX: Guardian health on top of the tile curve
 const bossX=d=>1.7+Math.min(d,24)*.16+Math.max(0,d-24)*.08;
 const toughAt=d=>BAL.grow**Math.min(d-1,BAL.late)*(1+Math.max(0,d-20)/12)**1.6*1.035**Math.max(0,d-90);
-const mk=(x,y,k)=>{const h=(R.hp||5)*(R.tf||1)*KD[k].hp*(E.paper?.75:1);return{x,y,k,hp:h,max:h,v:(x*7+y*13+x*y&3),cr:rnd(3)|0,lit:0,hit:0,dist:9}};
+const mk=(x,y,k)=>{const h=(R.hp||5)*(R.tf||1)*KD[k].hp*(E.paper?.6:1);return{x,y,k,hp:h,max:h,v:(x*7+y*13+x*y&3),cr:rnd(3)|0,lit:0,hit:0,dist:9}};
 function tips(all){
  const near3=k=>all.filter(c=>c.k===k).sort((a,b)=>Math.hypot(a.x-R.sx,a.y-R.sy)-Math.hypot(b.x-R.sx,b.y-R.sy)).slice(0,3),live=l=>()=>l.filter(c=>at(c.x,c.y)===c);
  if(!V.seen.hold){V.seen.hold=1;later(2,()=>tip('Hold anywhere to pull your shards there',4,()=>R.sp.map(p=>[p.x,p.y])));later(8,()=>{const l=R.grid.filter(c=>c&&c.dist<=1&&c.k==='stone').slice(0,3);tip(TAP+' a tile at the edge of the gap to hit it',4,live(l))});later(14,()=>tip('Break every green core before the battery dies',4,live(near3('key'))));return}
@@ -1070,7 +1071,7 @@ function smash(c,src,o={}){
   if(c.k==='star'){R.star=true;R.freeze=.15;sfx.legend();ring(c.x,c.y,7,'#ffe27a');ring(c.x,c.y,4,'#fff');banner('Star tile','Your next draft is all Aero and above',2.4)}}
  if(E.wire&&R.combo>=10)for(let i=0;i<E.wire;i++)zap(c.x,c.y,E.dmg*2);
  if((R.combo===25||R.combo%100===0)&&!R.demo){text(c.x,c.y-1,`${R.combo} combo`,'#fff',1.8);R.light=Math.min(R.max,R.light+3);ring(c.x,c.y,3,'#ffb27a');sfx.combo(R.combo)}
- if(c.k==='key'){R.keys--;R.n.key++;fire('key',c.x,c.y);if(E.rise)R.light=Math.min(R.max,R.light+R.max*.2);if(E.hour)R.over=Math.max(R.over,5);R.freeze=.09;R.light=Math.min(R.max,R.light+BAL.key);ring(c.x,c.y,5,'#a8ff5a');if(!R.demo)sfx.key();if(R.keys<=0)clear(c.x,c.y)}
+ if(c.k==='key'){R.keys--;R.n.key++;const kx=E.skel?3:1;for(let j=0;j<kx;j++)fire('key',c.x,c.y);if(E.rise)R.light=Math.min(R.max,R.light+R.max*.2*kx);if(E.hour){R.over=Math.max(R.over,5);if(R.keys<=0)R.hc=5}R.freeze=.09;R.light=Math.min(R.max,R.light+BAL.key);ring(c.x,c.y,5,'#a8ff5a');if(!R.demo)sfx.key();if(R.keys<=0)clear(c.x,c.y)}
  if(!R.demo)hud(true)}
 function boom(x,y,r,d){if(R.phase!=='play')return;r*=E.boomr;d*=E.boomd;ring(x,y,r+.6,'#ff8a5c');R.shake=Math.max(R.shake,6);if(!R.demo)sfx.boom();burst(x,y,'#ffb27a',6);
  let w=false;for(let a=Math.floor(x-r);a<=x+r;a++)for(let b=Math.floor(y-r);b<=y+r;b++)if(Math.hypot(a-x,b-y)<=r){const c=at(a,b);if(c&&!(c.k==='warden'&&w)){if(c.k==='warden')w=true;hurt(c,d,null,{full:1,boom:1})}}
@@ -1115,11 +1116,11 @@ function step(dt){
  // the combo only runs down in active play. It waits while a cleared depth pops, until the first tile of the next one breaks,
  // while a Guardian is shielded between phases, and on swarm floors, where the job is threats and not tiles
  if(R.combo&&!E.mem&&R.phase==='play'&&R.hot&&R.t>1.3&&!(R.boss&&R.boss.sh>0)&&R.gim!=='swarm'&&(R.ct-=dt)<=0)R.combo=0;
- if(R.phase==='play'&&!R.demo){for(const t of R.tg)if(t.e==='time'&&(t.c+=dt)>=t.k*(E.quickT?.75:1)){t.c=0;go(t)}if(E.field&&(R.fd=(R.fd||1)-dt)<=0){R.fd=1;for(const p of R.sp)zap(p.x,p.y,SP[p.type].d*E.dmg*R.xd*1.5)}}
+ if(R.phase==='play'&&!R.demo){for(const t of R.tg)if(t.e==='time'&&(t.c+=dt)>=t.k*(E.quickT?.75:1)){t.c=0;go(t)}if(E.field&&(R.fd=(R.fd||1)-dt)<=0){R.fd=1;for(const p of R.sp)zap(p.x,p.y,SP[p.type].d*(p.pow||1)*E.dmg*R.xd*1.5)}}
  R.over=Math.max(0,R.over-dt);R.lance=Math.max(0,R.lance-dt);for(let i=0;i<3;i++)R.cd[i]=Math.max(0,R.cd[i]-dt);refill(dt);R.dash=Math.max(0,R.dash-dt);
  let drain=0;
  if(R.phase==='play'&&!R.demo){
-  drain=drainAt(R.depth)*heat()*Math.max(leastAt(R.depth),E.drain*(E.still?.75:1)*(E.ever&&R.combo>=20?.4:1));R.fb=Math.min(10,R.fb+drain*(BAL.feed-.2*lateAt(R.depth))*dt);R.tb=Math.min(12,R.tb+drainAt(R.depth)*BAL.cards*dt);
+  drain=drainAt(R.depth)*heat()*Math.max(leastAt(R.depth)*(E.still?.5:1),E.drain*(E.still?.6:1)*(E.ever&&R.combo>=20?.4:1));R.fb=Math.min(10,R.fb+drain*(BAL.feed-.2*lateAt(R.depth))*dt);R.tb=Math.min(12,R.tb+drainAt(R.depth)*BAL.cards*dt);
   if(!froze&&R.depth>8&&(R.gt-=dt)<=0){R.gt=Math.max(6,20-R.depth*.11);const o=[...R.grid.filter(c=>c&&c.dist===1)];if(o.length){const c=pick(o),r=rnd();gloom(c.x,c.y,R.depth>13&&rnd()<.25&&!R.gl.some(e=>e.k==='wall')?'wall':R.depth>45&&r<.25?'weaver':R.depth>30&&r<.55?'leech':'moth')}}
   if((R.gm-=dt)<=0){R.gm=rnd(26,44)*(1.2-.5*lateAt(R.depth));const c=pick(R.grid.filter(c=>c&&c.dist===1));if(c)gloom(c.x,c.y,'gild')}
   if(E.fall&&(R.ft-=dt)<=0){R.ft=5;const c=pick(R.grid.filter(c=>c&&(c.k==='key'||c.k==='warden')));if(c)starfall(c.x,c.y,R.hp*3.2)}
@@ -1251,11 +1252,13 @@ function strike(gx,gy){if(mode!=='play'||R.phase!=='play'||R.t-lastT<.07&&R.t>la
  if(L('judge')&&++R.sc%(12-L('judge')*2)===0)starfall(c.x,c.y,((R.god>0)?R.hp*2:d)*8);
  if(E.wide)for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&e.k!=='warden')hurt(e,d*E.wide,null,{full:1})}}
 const AB=[['nova','Nova',20,'nova',()=>true],['over','Overdrive',30,'bolt',()=>L('over')||R&&E.sup],['lance','Lance',34,'lance',()=>L('lance')||R&&E.sup]];
-function cast(i){if(mode!=='play'||R.phase!=='play'||R.cd[i]>0||!AB[i][4]())return;R.cd[i]=Math.min(E.sup?7:1e9,AB[i][2]*E.cd*(i===0&&E.nov2?.5:1));fire('cast');if(i===0)R.fl=Math.max(R.fl||0,1.2);[sfx.nova,sfx.over,sfx.lance][i]();R.shake=8;
+// cdOf: an ability's full recharge. Supernova makes every recharge 60% faster
+const cdOf=i=>AB[i][2]*E.cd*(i===0&&E.nov2?.5:1)*(E.sup?.4:1);
+function cast(i){if(mode!=='play'||R.phase!=='play'||R.cd[i]>0||!AB[i][4]())return;R.cd[i]=cdOf(i);fire('cast');if(i===0)R.fl=Math.max(R.fl||0,1.2);[sfx.nova,sfx.over,sfx.lance][i]();R.shake=8;
  if(i===0){novaHit();if(E.nov2)later(.4,()=>{sfx.nova();R.shake=8;novaHit()})}
  if(i===1){R.over=6;R.sp.forEach(p=>ring(p.x,p.y,1.4,'#fff'))}if(i===2){R.lance=4;R.sp.forEach(p=>{p.last=null;ring(p.x,p.y,1.4,'#a8ff5a')})}}
 // Blitz charges come back one at a time, at the same rate as every other ability
-const BZ=2,blitzT=()=>Math.min(E.sup?7:1e9,12*E.cd);
+const BZ=2,blitzT=()=>12*E.cd*(E.sup?.4:1);
 function refill(v){if(!E.blitz)return;while(v>0&&R.bc<BZ){const m=Math.min(v,R.bt);R.bt-=m;v-=m;if(R.bt>1e-6)break;R.bc++;R.bt=R.bc<BZ?blitzT():0;if(mode==='play')sfx.charge(R.bc)}}
 function blitz(){if(mode!=='play'||R.phase!=='play'||!E.blitz||R.bc<1||R.dash>.08)return;if(R.bc===BZ)R.bt=blitzT();R.bc--;R.dash=.26;R.shake=Math.max(R.shake,8);R.punch=.6;
  for(const p of R.sp){let t=p.type==='smart'&&p.th>0&&p.tg||lure();if(!t){let bd=1e9;for(const c of R.grid)if(c&&(c.k==='key'||c.k==='warden')){const d=(c.x-p.x)**2+(c.y-p.y)**2;if(d<bd){bd=d;t=c}}}
@@ -2198,7 +2201,7 @@ AB.forEach((a,i)=>$('ab'+i).addEventListener('pointerdown',e=>{e.preventDefault(
 let hs='',lfs='';
 function hud(full){
  if(!R||R.demo)return;const bn=R.gim==='bonus'&&R.phase==='play',f=bn?clamp(R.bl/BONUS,0,1):clamp(R.light/R.max,0,1);const cl=(f*10).toFixed(1);if(cl!==lfs){lfs=cl;[...$('lf').children].forEach((e,i)=>{const v=clamp(cl-i,0,1);e.style.opacity=v&&.25+.75*v})}const lt=bn?Math.ceil(Math.max(0,R.bl))+'s':Math.ceil(R.light)+'';if($('lt').textContent!==lt){$('lt').textContent=lt;$('ln').textContent=bn?'Bonus':'Battery'}$('lb').classList.toggle('low',f<.25&&R.phase==='play');
- AB.forEach((a,i)=>{const b=$('ab'+i);b.hidden=!a[4]();const r=R.cd[i]<=0;b.classList.toggle('rdy',r);const w=clamp(1-R.cd[i]/(E.sup?2:a[2]*E.cd),0,1);lvl(b,w);b.lastElementChild.style.transform=`scaleX(${w})`});
+ AB.forEach((a,i)=>{const b=$('ab'+i);b.hidden=!a[4]();const r=R.cd[i]<=0;b.classList.toggle('rdy',r);const w=clamp(1-R.cd[i]/cdOf(i),0,1);lvl(b,w);b.lastElementChild.style.transform=`scaleX(${w})`});
  {const b=$('abz');b.hidden=!E.blitz;if(E.blitz){b.classList.toggle('rdy',R.bc>0);lvl(b,R.bc>0?1:clamp(1-R.bt/blitzT(),0,1));[...b.querySelectorAll('i')].forEach((e,i)=>e.style.setProperty('--f',i<R.bc?1:i===R.bc?clamp(1-R.bt/blitzT(),0,1):0))}}
  R.pw.forEach((j,k)=>{const b=$('pw'+k);if(b){b.classList.toggle('rdy',R.pcd[j]<=0);const w=clamp(1-R.pcd[j]/(PW[j][1]*E.cd),0,1);lvl(b,w);b.lastElementChild.style.transform=`scaleX(${w})`}});
  const c=$('combo');if(mode==='play'&&R.combo>2){c.style.opacity=1;const t=R.combo+'';if(c.dataset.n!==t){c.dataset.n=t;c.innerHTML=`${t}<small>×${(1+Math.min(R.combo,50)*.04).toFixed(1)} credits</small><i></i>`;if(!calm&&c.animate)c.animate([{transform:'scale(1.25)'},{transform:'none'}],140)}c.lastElementChild.style.transform=`scaleX(${clamp(R.ct/E.win,0,1)})`}else c.style.opacity=0;
@@ -2214,35 +2217,35 @@ let hand=[],draftLeft=0;
 const prizeP=(i,d)=>i<6?1:i<7?.1+.35*clamp((d-6)/24,0,1):.14*(d<20?0:deepP(i,d));
 const odds=min=>{const w=TI.map((t,i)=>i<min||i===7&&R.tc[7]?0:(min>4?prizeP(i,R.depth):tierP(i,R.depth))*(i>4?(1+(E.luck||0)+R.pity*.04)*(L('fate')?2:1):1)),z=w.reduce((a,b)=>a+b,0);return w.map(q=>q/z)};
 function okC(r){const n=r.n,sp=R.sp,mu=Object.values(R.mu);
- const zap=R.tg.some(g=>g.a==='zap')||mu.some(a=>a.includes('zap'))||sp.some(p=>SP[p.type].tr.includes('zap'));
- const boom=R.tg.some(g=>g.a==='boom')||mu.some(a=>a.includes('boom'))||sp.some(p=>SP[p.type].tr.includes('boom'));
- const has=k=>sp.some(p=>p.type===k);
+ // one check for "you have explosions" and "you have lightning", from shards, fused powers, Aqua cards and Ghost world-style powers
+ const got=t=>R.tg.some(g=>g.a===t)||mu.some(a=>a.includes(t))||R.all.includes(t)||sp.some(p=>SP[p.type].tr.includes(t)||p.tr2&&p.tr2.has(t));
+ const zap=got('zap')||!!R.m.storm||!!R.m.field,boom=got('boom');
+ if(useless(r,R.picks))return false;
  if(['Copper wire','Raw current'].includes(n))return zap;
  if(n==='Blue circuit')return zap&&R.tc[2]>0;
- if(/^Spark /.test(n))return has('ember');
  if(['Twin triggers','Hair triggers','Echo chamber'].includes(n))return R.tg.length>0;
- if(['Gold standard','Gilded tongue'].includes(n))return R.tc[0]>0;
- if(['Green thumb','Emerald eye'].includes(n))return R.tc[1]>0;
- if(n==='Trigger finger')return R.tc[2]>0;
- if(['Ruby link','Red shift'].includes(n))return R.tc[3]>0;
- if(n==='Royal court')return R.tc[4]>0;
- if(['Full spectrum','Rainbow cell','Full pockets'].includes(n))return R.picks.length>0;
+ if(n==='Sunny bonus')return R.tc[0]>0;
+ if(n==='Leaf pattern')return R.tc[1]>0;
+ if(n==='Red shift')return R.tc[3]>0;
+ if(['Full spectrum','Rainbow cell'].includes(n))return R.picks.length>0;
  if(['Kaleidoscope','Swarm logic','Strength in numbers'].includes(n))return sp.length>0;
- if(n==='Chain reaction')return boom;
- if(['Fizz','Big bubbles','Short fuse','Wide fuse'].includes(n))return has('blast');
+ if(['Chain reaction','Fizz','Big bubbles','Short fuse','Wide fuse'].includes(n))return boom;
  return true}
-function roll(min){const o=odds(min);let w=rnd(),t=0;while(t<7&&(w-=o[t])>=0)t++;for(const k of[t,...[0,1,2,3,4,5,6,7].filter(i=>i!==t&&o[i]>0).sort((a,b)=>o[b]-o[a]),3,2,1,0,4]){const a=RL.filter(r=>r.t===k&&okC(r)&&!(k===7&&(R.tc[7]||E.multi&&hand.some(q=>q.t===7)))&&!hand.includes(r)&&!(uniq(r)&&R.picks.includes(r.id)));if(a.length)return pick(a)}}
+function roll(min){const o=odds(min);let w=rnd(),t=0;while(t<7&&(w-=o[t])>=0)t++;for(const k of[t,...[0,1,2,3,4,5,6,7].filter(i=>i!==t&&o[i]>0).sort((a,b)=>o[b]-o[a]),3,2,1,0,4]){const a=RL.filter(r=>r.t===k&&okC(r)&&!(k===7&&(R.tc[7]||E.multi&&hand.some(q=>q.t===7)))&&!hand.includes(r)&&!useless(r,hand)&&!(r.fam&&hand.some(q=>q&&q.fam===r.fam))&&!(uniq(r)&&R.picks.includes(r.id)));if(a.length)return pick(a)}}
 // a card comes after every second depth. Guardians always sit on one of those, and a star tile earns a draft on the spot
 const drafts=()=>!!TU||R.depth%2===0||R.star||R.slain;
 function deeper(){const a=R.depth+1,b=a+(R.skip||0);R.depth=isBoss(a)?a:b}
 function moveOn(){if(drafts())return openDraft('Depth '+R.depth+' is behind you.');deeper();show('play');dms();build()}
-function openDraft(sub){calc();hand=[];const n=E.multi?2:L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:boss?3:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Spark bloom'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every second depth, and it lasts the whole dive. ${TAP} one.`}
+function openDraft(sub){calc();hand=[];const n=L('fate')?4:3,boss=R.slain;for(let i=0;i<n;i++)hand.push(roll(R.star||boss&&!i?5:boss?3:0));hand.sort(()=>rnd()-.5);if(TU){hand=['Sharpen filter','Static cling','Maul'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every second depth, and it lasts the whole dive. ${TAP} one.`}
  const hi=Math.max(...hand.map(r=>r.t));R.pity=hi>4?0:R.pity+1;if(hi>5)sfx.galaxy();else if(hi>4)sfx.legend();hand.forEach((r,i)=>sfx.card(i,r.t));const D=$('draft');D.classList.toggle('gal',hi===6);D.classList.toggle('drk',hi===7);
- if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Both cards are yours. Tap to take them.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
+ if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Take two of these.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
  show('draft');$('dsub').textContent=sub;$('dsub').dataset.s=sub;$('cards').style.setProperty('--n',n);$('cards').innerHTML=hand.map((r,i)=>`<button class="card t${r.t}" id="card${i}" style="animation-delay:${i*.07}s">${cardIn(r)}</button>`).join('');hand.forEach((r,i)=>$('card'+i).onclick=()=>take(i));
  $('bRe').hidden=R.rr<1;$('bRe').textContent=`Reroll (${R.rr} left)`}
 $('bRe').onclick=()=>{if(R.rr<1)return;R.rr--;sfx.ui();openDraft($('dsub').dataset.s)};
-function take(i){const r=hand[i];if(!r||mode!=='draft')return;if(TU){hand=[];sfx.buy();return tutEnd(1)}const all=E.multi?hand:[r],p0=R.pw.length,b0=R.m.blitz;hand=[];for(const q of all){apply(q.id);V.seen['r_'+q.id]=1}R.star=false;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
+function take(i){const r=hand[i];if(!r||mode!=='draft')return;if(TU){hand=[];sfx.buy();return tutEnd(1)}
+ // Multiverse: the first card you take stays taken and the draft waits for a second
+ if(E.multi&&!hand.mt&&hand.filter(Boolean).length>1){hand.mt=1;hand.p0=R.pw.length;hand.b0=R.m.blitz;hand[i]=null;apply(r.id);V.seen['r_'+r.id]=1;sfx.buy();const b=$('card'+i);b.disabled=true;b.classList.add('sold');$('bRe').hidden=true;$('dsub').textContent='Take one more.';return}
+ const p0=hand.mt?hand.p0:R.pw.length,b0=hand.mt?hand.b0:R.m.blitz;hand=[];apply(r.id);V.seen['r_'+r.id]=1;R.star=false;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
  if(draftLeft>0){draftLeft--;if(draftLeft>0){openDraft(`${draftLeft} more before you descend.`);return}}else deeper();show('play');dms();build();if(R.m.blitz&&!b0)toast(`<b>New ability: Blitz.</b> ${TOUCH?'Tap its button':'Press Z'}. Hold the lure to aim it`,5);if(R.pw.length>p0){const k=R.pw.length-1;toast(`<b>New power: ${PW[R.pw[k]][0]}.</b> ${TOUCH?'Tap its button':`Press ${PK[k]}`}.`,5)}}
 function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.pw.length>2);$('dms').innerHTML=R.pw.map((j,k)=>`<button id="pw${k}" aria-label="${PW[j][0]}"><b class="key">${PK[k]}</b>${wb(ic(RL.find(r=>r.pw===j).i))}<span>${PW[j][0]}</span><u></u></button>`).join('');R.pw.forEach((j,k)=>$('pw'+k).addEventListener('pointerdown',e=>{e.preventDefault();power(k)}))}
 // starting deeper hands you random cards up front (never Dark Matter), then lets you pick the last few
