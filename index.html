@@ -55,7 +55,7 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 @keyframes kbr{from{transform:scale(1)}to{transform:scale(1.09)}}@keyframes kpp{from{transform:scale(1.4)}to{transform:scale(1)}}
 .kl{position:absolute;border-width:8px;border-image-width:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 5px #0b2c5033);font-family:var(--ui)}
 .kl b{font-weight:600;letter-spacing:.02em;text-align:center}.kl small{font-weight:800;font-size:12px;color:#2c6286}
-.km{position:absolute;left:2180px;top:2080px;width:620px;height:700px;overflow:visible;pointer-events:none}
+.km.kmup #kmF{animation:kmup .9s ease-out}.km.kmup #kmS{animation:kmsh .9s ease-out}@keyframes kmup{35%{fill-opacity:1}}@keyframes kmsh{35%{fill-opacity:.95}}.km{position:absolute;left:2180px;top:2080px;width:620px;height:700px;overflow:visible;pointer-events:none}
 .kp{position:absolute;left:2360px;top:2215px;width:215px;text-align:right;color:#0a3a63;pointer-events:none;font-family:var(--ui)}
 .kp b{display:block;font-size:76px;font-weight:700;line-height:1;letter-spacing:-.02em;text-shadow:0 2px 0 #ffffffcc,0 0 18px #fff}.kp span{display:block;font-size:19px;font-weight:800;margin-top:6px;text-shadow:0 1px 0 #ffffffcc}
 #ttop{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(96px + env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}#ttop>*{pointer-events:auto}
@@ -3096,14 +3096,17 @@ function tBuild(){tBuilt=1;tArt();const w=$('tw');let h='<i class="kr" style="le
   `<path id="kmF" fill="url(#kmFill)"/><path id="kmD" fill="#0a6b1f" fill-opacity=".35"/><path id="kmS" fill="#fff" fill-opacity=".5"/>`+
   `<path d="${hLine(.05,.97,.07)}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/><path d="${[.25,.5,.75].map(t=>hAcross(t,.12,.34)).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/><path id="kmE" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`+
   `<path d="${hBand(.04,.97,.64,.9)}" fill="url(#kmShine)" fill-opacity=".85"/><path d="${hLine(.3,.9,.78)}" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="4" stroke-linecap="round"/><circle cx="${hornPt(.985,.8)[0].toFixed(1)}" cy="${hornPt(.985,.8)[1].toFixed(1)}" r="5" fill="#fff"/></svg>`+
-  `<div class="kp"><b id="tpn"></b><span>of the tree lit</span></div>`;
+  `<div class="kp"><b id="tpn"></b><span id="tpt"></span></div>`;
  w.innerHTML=h}
 // paints what changed: lit, ready and locked nodes, the tubes between them, the labels, the meter and the card for the chosen node
+// the meter counts lit nodes, not credits spent, on an easing curve, so even the first cheap node shows; it grows to its new level and flashes when it changes
+let tMq=-1,tMa=0;function tMd(q){$('kmF').setAttribute('d',hBand(0,q,.08,.92));$('kmS').setAttribute('d',hBand(0,q,.6,.84));$('kmD').setAttribute('d',hBand(0,q,.08,.24));$('kmE').setAttribute('d',q>.004&&q<.999?hAcross(q,.08,.92):'M0 0')}
+function tMeter(q){q=Math.max(0,Math.min(1,q));if(tMq<0||Math.abs(q-tMq)<1e-4||!$('kmF').isConnected){cancelAnimationFrame(tMa);tMq=q;tMd(q);return}const a=tMq,t0=performance.now();tMq=q;cancelAnimationFrame(tMa);const m=$('kmF').ownerSVGElement;m.classList.remove('kmup');m.getBoundingClientRect();m.classList.add('kmup');
+ const st=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);tMd(a+(q-a)*e);if(k<1)tMa=requestAnimationFrame(st)};tMa=requestAnimationFrame(st)}
 function tPaint(){const sel=tSel&&KB[tSel];
  for(const n of TT){const e=$('tn-'+n.id),own=KH(n.id),op=tOpen(n),ts=own?'ow':op?'no':'lk',ti=e.firstChild;if(ti.dataset.s!==ts){ti.dataset.s=ts;ti.src=tTile(n,ts)}e.className='knd'+(own?' ow':op?' op':' lk')+(tSel===n.id?' sel':'');e.setAttribute('aria-label',`${n.n}, ${TKIND[n.k]}${n.c?`, ${fmt(n.c)} credits`:''}, ${own?'taken':op?'ready':'locked'}`);const l=$('tl-'+n.id);if(l)l.lastChild.textContent=n.k==='hub'?'start here':own?'taken':`${fmt(n.c)} credits`}
  for(const e of $('tw').querySelectorAll('.ke')){const a=KH(e.dataset.a),b=KH(e.dataset.b);e.className='ke'+(a&&b?' on':a?' half':'')}
- let sp=0,all=0;for(const n of TT){all+=n.c;if(KH(n.id))sp+=n.c}const q=Math.max(0,Math.min(1,sp/all));
- $('kmF').setAttribute('d',hBand(0,q,.08,.92));$('kmS').setAttribute('d',hBand(0,q,.6,.84));$('kmD').setAttribute('d',hBand(0,q,.08,.24));$('kmE').setAttribute('d',q>.004&&q<.999?hAcross(q,.08,.92):'M0 0');$('tpn').textContent=Math.floor(q*100)+'%';
+ let lit=0,all=0;for(const n of TT)if(n.k!=='hub'){all++;if(KH(n.id))lit++}tMeter(Math.pow(lit/all,.4));$('tpn').textContent=lit;$('tpt').textContent=`of ${all} nodes lit`;
  $('tpurse').innerHTML=`<b>${fmt(V.gold)}</b> credits`;
  const k=$('tcard');k.hidden=!sel;if(!sel)return;const fr=tFr(sel),own=KH(sel.id),op=tOpen(sel),gate=tGate(sel),can=tCan(sel);
  let st;if(sel.k==='hub')st='Every path starts here.';else if(own)st=sel.k==='g'?'Beaten and taken. The paths past it are open.':'Taken. Its path is lit.';else if(!op)st=sel.k==='x'?`${sel.f.filter(KH).length} of 3 paths lit.`:'Take a node next to it first.';else if(!gate)st=`Beat this Guardian at depth ${sel.depth} once, in any dive, to open it.`;else if(!can)st=`You need ${fmt(sel.c-V.gold)} more credits.`;else st='Ready to take.';
