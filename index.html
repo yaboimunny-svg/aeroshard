@@ -611,7 +611,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 </style>
 <style>
 /* phones: the settings box is laid out wide and short so every slider and both buttons fit on the sideways screen without scrolling */
-.ph #setp{padding:calc(10px + var(--it,0px)) calc(96px + var(--ir,0px)) 10px calc(12px + var(--il,0px));align-items:center;justify-content:center}
+.ph #setp{inset:0 auto auto 0;width:var(--w);height:var(--h);box-sizing:border-box;padding:calc(10px + var(--it,0px)) calc(96px + var(--ir,0px)) 10px calc(12px + var(--il,0px));align-items:center;justify-content:center}
 .ph #setp .box{width:min(100%,620px);gap:8px;padding:12px 20px 14px}
 .ph #setp h2{font-size:22px}
 .ph #ssl{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
