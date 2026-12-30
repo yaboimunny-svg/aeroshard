@@ -2838,7 +2838,7 @@ let armT=0,armX=0,armB=0,armE=null;
 const arm=(m,ms,max)=>{const n=performance.now();if(armE)armE.classList.remove('arm');armT=n+ms;armX=n+max;armE=$(m);armE.classList.add('arm')},
  early=()=>{const n=performance.now();if(!armE||mode==='play')return false;if(n>=armT){armE.classList.remove('arm');armE=null;return false}armT=Math.min(armX,Math.max(armT,n+400));return true};
 addEventListener('pointerdown',()=>{armB=early()},true);addEventListener('click',e=>{if(armB||early()){armB=0;e.preventDefault();e.stopImmediatePropagation()}},true);
-function show(m){if(mode==='play'&&m!=='play'){if(m==='over')arm(m,900,3000);else if(['draft','gin','stall','vault'].includes(m))arm(m,450,2000)}DOC.classList.remove('dead');mode=m;$('tskip').hidden=m!=='play'||!TU;scrs.forEach(i=>$(i).hidden=i!==m);const p=m==='play'||m==='pause'||m==='draft';$('hud').hidden=!p;$('abs').hidden=m!=='play';$('dms').hidden=m!=='play'||!R||!R.pw.length;if(m!=='play'){$('combo').style.opacity=0;if(R)R.beacon=null}if(m!=='draft'&&m!=='play')$('ban').style.opacity=0;if($(m))$(m).scrollTop=0;$('setp').hidden=true;$('gear').hidden=!['title','pause','shop','reliq','hlp','over','stall','vault'].includes(m);bandTint()}
+function show(m){if(mode==='play'&&m!=='play'){if(m==='over')arm(m,900,3000);else if(['draft','gin','stall','vault'].includes(m))arm(m,450,2000)}DOC.classList.remove('dead');mode=m;$('tskip').hidden=m!=='play'||!TU;scrs.forEach(i=>$(i).hidden=i!==m);const p=m==='play'||m==='pause'||m==='draft';$('hud').hidden=!p;$('abs').hidden=m!=='play';$('dms').hidden=m!=='play'||!R||!R.pw.length;if(m!=='play'){$('combo').style.opacity=0;if(R)R.beacon=null}if(m!=='draft'&&m!=='play')$('ban').style.opacity=0;if($(m))$(m).scrollTop=0;$('setp').hidden=true;$('gear').hidden=!['title','pause'].includes(m);bandTint()}
 let banT,toT;
 function banner(a,b,t=1.3){$('ban').innerHTML=`<h2>${a}</h2><p>${b}</p>`;$('ban').style.opacity=1;clearTimeout(banT);banT=setTimeout(()=>$('ban').style.opacity=0,t*1000)}
 // what each Guardian says as its last phase begins
@@ -2992,7 +2992,7 @@ const gMod=(M,px)=>{const J=b3job(M.m,0,176);b3row(J,Infinity);J.x.putImageData(
   for(const[ex,ey,ez,er,ty]of M.e||[])bossEye(x,ex*q,(ey*cp+ez*sp)*q,er*q,ty,0,.25,{},M.a)})};
 const gTile=(k,c)=>cvs(56,60,x=>{x.translate(28,28);gem(x,25,c||KD[k].c,8);if(k)deco(x,25,k)});
 // three real cards from the deck, in their own tier glass, fanned like a draft
-const gCards=()=>{const d=document.createElement('div');d.className='gfan';d.innerHTML=[2,3,5].map((t,i)=>{const r=RL.find(q=>q.t===t);return r?`<div class="card t${t}" style="--r:${(i-1)*16}deg;--y:${i===1?-4:0}px"><div class="ic">${ic(r.i)}</div></div>`:''}).join('');return d};
+const gCards=()=>{const d=document.createElement('div');d.className='gfan';d.innerHTML=[2,3,5].map((t,i)=>{const r=RL.find(q=>q.t===t);return r?`<div class="card t${t}" style="--r2:${(i-1)*18}deg;--y:${i===1?-4:0}px"><div class="ic">${ic(r.i)}</div></div>`:''}).join('');return d};
 // the models are made one at a time between frames, so opening the guide never freezes the game
 let gDone=0;function gReal(){if(gDone)return;gDone=1;const Q=[],put=(el,f)=>el&&Q.push(()=>{const c=f();el.innerHTML='';el.append(c)}),hc=[...document.querySelectorAll('#gpH .gcell>i')],cc=[...document.querySelectorAll('#gpC .gwhen .gcell>i')],st=[...document.querySelectorAll('#gpB .gst svg')],gg=document.querySelectorAll('#gguardm i');
  const swap=(el,f)=>el&&Q.push(()=>{const c=f();c.className='gsv';el.replaceWith(c)});
@@ -3101,7 +3101,7 @@ h1,h2,h3{text-shadow:0 1px 0 color-mix(in srgb,var(--halo) 75%,transparent),0 -1
 .ggrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.gwhen{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .gcell{grid-template-columns:62px 1fr}.gcell>i{width:62px;height:62px}.gcell>i canvas{width:60px;height:60px;filter:drop-shadow(0 3px 3px #0a284633)}
 #gguardm{display:flex;justify-content:center;gap:18px;margin:4px 0 12px}#gguardm i{width:76px;height:76px}#gguardm canvas{width:76px;height:76px;filter:drop-shadow(0 4px 4px #0a284633)}
-.gfan{position:relative;width:60px;height:60px}.gfan .card{position:absolute;left:12px;top:8px;width:36px;height:46px;padding:0;margin:0;display:grid;place-items:center;border-radius:9px;animation:none;min-height:0;transform:translateY(var(--y)) rotate(var(--r));transform-origin:50% 120%;grid-template-columns:1fr}.gfan .card .ic{width:28px;height:28px;margin:0}.gfan .card .ic>*{width:100%;height:100%}
+.gfan{position:relative;width:62px;height:62px}:is(#app,body) .gfan .card{--w:4px;--r:13px;position:absolute;left:11px;top:6px;width:40px;height:50px;padding:0;margin:0;display:grid;place-items:center;grid-template-columns:1fr;min-height:0;animation:none;box-shadow:0 3px 5px #0b2c5040;transform:translateY(var(--y)) rotate(var(--r2));transform-origin:50% 130%}:is(#app,body) .gfan .card .ic.ic{width:30px;height:30px;margin:0;grid-row:auto}
 .gst canvas.gsv{width:64px;height:64px;filter:drop-shadow(0 3px 3px #0a284633)}
 /* the combo badge: light bubble glass like the rest of the HUD, with a candy jelly number */
 #combo{background:none;-webkit-text-fill-color:initial;filter:none;color:#07385c;isolation:isolate}
