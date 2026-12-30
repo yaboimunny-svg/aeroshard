@@ -610,6 +610,17 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 #det{margin:8px 0 10px!important;bottom:10px;border-radius:26px;background:linear-gradient(170deg,#ffffffd9,#d9f1fdcc 55%,#b9e3f8cc);border:1.5px solid #ffffffcc;box-shadow:inset 0 2px 1px #fff,inset 0 -6px 12px #6fb8e044,0 8px 22px #0a3a5c2a;backdrop-filter:blur(10px)}
 </style>
 <style>
+/* phones: the settings box is laid out wide and short so every slider and both buttons fit on the sideways screen without scrolling */
+.ph #setp{padding:calc(10px + var(--it,0px)) calc(96px + var(--ir,0px)) 10px calc(12px + var(--il,0px));align-items:center;justify-content:center}
+.ph #setp .box{width:min(100%,620px);gap:8px;padding:12px 20px 14px}
+.ph #setp h2{font-size:22px}
+.ph #ssl{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.ph .sli{font-size:14px}
+.ph .sli input{height:28px}
+.ph #setp .row{display:flex;gap:10px}
+.ph #setp .row .b{min-height:40px;font-size:15px;padding:6px 12px}
+</style>
+<style>
 /* Inflate recharge: a used ability shrinks to a small pale bubble and puffs back up to full size and colour as it recharges, wobbling while it fills, then pops when it's ready. Blitz keeps its second charge as a small bubble tucked behind it that inflates the same way. */
 .touch :is(#abs,#dms) button>.wb{-webkit-mask:none;mask:none;background:none;scale:calc(.62 + .38*var(--l,1));transition:scale .12s linear}
 .touch :is(#abs,#dms) .wb em{display:none}
