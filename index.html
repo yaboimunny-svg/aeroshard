@@ -743,13 +743,13 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 {
 // touch: finger is the main pointer. ph: phone sized, always played sideways. rot: held upright, so the page is turned.
 const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent)||/[?&]phone\b/.test(location.search);let ROT=false,PH=false;
-const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);
+const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);{const m=/testins=([\d,]+)/.exec(location.search);if(m)PB.style.padding=m[1].split(',').map(v=>v+'px').join(' ')}
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
 function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);
  // inside another page the phone reports nothing, so guess when the game covers the whole screen
  if(PH&&/iPhone/.test(navigator.userAgent)&&!q.some(v=>v)){const L=Math.max(screen.width,screen.height);if(L>=812&&Math.max(w,h)>=L-1)q=ROT?[59,0,21,0]:[0,59,21,59]}
  return ROT?[q[1],q[2],q[3],q[0]]:q}
-function screen0(){const w=innerWidth,h=innerHeight;PH=TOUCH&&Math.min(w,h)<540;ROT=PH&&h>w;W=ROT?h:w;H=ROT?w:h;DOC.classList.toggle('touch',TOUCH);DOC.classList.toggle('pc',!TOUCH);DOC.classList.toggle('ph',PH);DOC.classList.toggle('rot',ROT);DOC.style.setProperty('--w',W+'px');DOC.style.setProperty('--h',H+'px');IN=insets(w,h);const gap=TOUCH&&h>w?Math.max(screen.width,screen.height)-h:0;if(gap>20&&gap<90)IN[ROT?1:2]=0;if(PH){const e=v=>v>30?v-6:v;IN=[IN[0],e(IN[1]),Math.max(0,IN[2]-8),e(IN[3])]}['--it','--ir','--ib','--il'].forEach((k,i)=>DOC.style.setProperty(k,IN[i]+'px'))}
+function screen0(){const w=innerWidth,h=innerHeight;PH=TOUCH&&(Math.min(w,h)<540||/testph/.test(location.search));ROT=PH&&h>w;W=ROT?h:w;H=ROT?w:h;DOC.classList.toggle('touch',TOUCH);DOC.classList.toggle('pc',!TOUCH);DOC.classList.toggle('ph',PH);DOC.classList.toggle('rot',ROT);DOC.style.setProperty('--w',W+'px');DOC.style.setProperty('--h',H+'px');IN=insets(w,h);const gap=TOUCH&&h>w?Math.max(screen.width,screen.height)-h:0;if(gap>20&&gap<90)IN[ROT?1:2]=0;if(PH){const e=v=>v>30?v-6:v;IN=[IN[0],e(IN[1]),Math.max(0,IN[2]-8),e(IN[3])]}['--it','--ir','--ib','--il'].forEach((k,i)=>DOC.style.setProperty(k,IN[i]+'px'))}
 const ptr=e=>ROT?inv(e.clientY,innerWidth-e.clientX):inv(e.clientX,e.clientY);
 const $=i=>document.getElementById(i),PI=Math.PI,TAU=PI*2,Q=Math.SQRT1_2,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const fmt=n=>{n=Math.floor(n);return n<1e4?n.toLocaleString('en'):n<999950?(n/1e3).toFixed(1)+'k':n<999995e3?(n/1e6).toFixed(2)+'M':n.toExponential(2)};
@@ -2795,6 +2795,7 @@ const impH=k=>k===13?12:k,impSet=k=>[pix('t',13),pix('t',14),pix('t',k===13?15:k
 function impIdle(){if(!V.imp)return true;const w=[...R.pw,10,13];if(E.phx&&!R.phxUsed)w.push(11);for(const n in PIX)if(n[0]==='h'&&!w.some(k=>impH(k)===parseInt(n.slice(1)))||n[0]==='b'&&!R.boss)delete PIX[n];w.forEach(impSet);return true}
 // impact frames use every pixel of the screen; the rest of the game draws at up to 2 per point
 const baseD=()=>Math.min(window.devicePixelRatio||1,2),setD=d=>{if(D===d)return;D=d;cv.width=W*D;cv.height=H*D};
+window.__imp=k=>{impT=-9;const c=R.sp[0]||{x:0,y:0};return impact(k,c.x,c.y)};window.__num=()=>{for(let i=0;i<6;i++)text(rnd(-3,3),rnd(-3,3),String(10+i*37),i%2?'#ffef9e':'#ffffffcc',i%2?1.35:.72)};window.__st=()=>({mode,D,imp:!!(R&&R.imp),pix:Object.keys(PIX).length,txc:TXC.size,cbr:!!CBR,tx:R&&R.tx.length});
 function impact(k,x,y){if(!V.imp||R.demo||T-impT<(k<10?1.2:6)&&T>=impT)return 0;impT=T;snap();R.melt=0;
  R.imp={k,x,y,t:-WIND_UP,sd:rnd(1e3)};R.freeze=Math.max(R.freeze,WIND_UP+IMP);R.punch=.55;sfx.sting(WIND_UP,IMP);duck(WIND_UP+IMP);return WIND_UP+IMP}
 function impFrame(dt){const m=R.imp;m.t+=dt;if(m.t>=IMP){snap();R.melt=.3;R.ease=.45;R.imp=null;setD(baseD());return}
