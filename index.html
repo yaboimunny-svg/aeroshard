@@ -2054,7 +2054,8 @@ function shardFx(p,x,y,z,dt){const t=p.tr;
  if(p.type==='comet'&&p.rp>0){const k=Math.min(1,Math.sqrt(p.rp/4));sglow(x,y,z*(2.4+k*2),cometC(p),k>.5?'a0':'80')}
  if(p.type==='splitter'&&p.life&&p.b0!==undefined){const e=clamp((R.t-p.b0)/.55,0,1);if(e<1){g.setLineDash([z*.35,z*.3]);g.lineDashOffset=T*30;jring(g,x,y,z*(3.4-e*1.6),z*.32,'#f5c542',1-e);g.setLineDash([])}g.globalAlpha=1}}
 // a hit that lands: the small version when the tile lives, the full one when it breaks
-function abHit(p,c,x,y,dead){const t=p.type;
+function abHit(p,c,x,y,dead){const t=p.type;if(!dead&&R.pt.length>110)return;// on a busy board only breaks get an effect, so frames stay smooth
+
  if(t==='maul'&&!dead){jelly(c,(rnd()<.5?1:-1)*3.2);afx('mdent',x,y,.26)}
  else if(t==='arc'&&c.k!=='warden')afx('arc',x,y,dead?.4:.26,{full:dead,a:rnd(9)});
  else if(t==='borer'&&c.k!=='warden'){afx('bore',x,y,dead?.45:.22,{full:dead,a:rnd(TAU)});if(dead)p.bt=.5}
