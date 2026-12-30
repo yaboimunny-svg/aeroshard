@@ -33,10 +33,10 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;st
 <canvas id="cv" aria-label="Game board"></canvas>
 
 <style>
-#bud{position:fixed;width:64px;height:64px;pointer-events:none;opacity:0;left:0;top:0}
+#bud{position:fixed;width:92px;height:92px;pointer-events:none;opacity:0;left:0;top:0}
 #budsay,#tbs{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;font:800 13px/1.2 var(--ui);color:var(--ink);background:var(--pa);border:1px solid var(--line);border-radius:12px;padding:5px 10px;box-shadow:0 3px 10px #0004,inset 0 1px 0 #fff8;z-index:5}
 #tbud{display:flex;align-items:center;gap:10px;margin:6px auto 10px;padding:4px 16px 4px 4px;border-radius:999px;background:radial-gradient(circle at 30% 25%,#ffffffb0,#ffffff26 45%,#ffffff12 70%),var(--pb);border:1px solid var(--line);box-shadow:inset 0 2px 6px #fff8,inset 0 -6px 14px #0002,0 4px 14px #0003;cursor:pointer;color:var(--ink);font:800 15px/1.1 var(--ui);text-align:left}
-#tbud canvas{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff70,#ffffff10 60%)}
+#tbud canvas{width:124px;height:124px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff70,#ffffff10 60%)}
 #tbud small{display:block;font:700 12px/1.2 var(--ui);opacity:.75}
 #combo{position:fixed;right:16px;top:104px;text-align:right;pointer-events:none;font:800 44px/.8 var(--ui);color:var(--hot);text-shadow:0 3px 0 #5a1c25,0 0 18px #000;transition:opacity .2s;opacity:0}
 #combo small{text-shadow:0 1px 4px #000;display:block;font:800 15px/1.5 var(--ui);color:var(--ink)}#combo i{display:block;height:4px;border-radius:2px;background:var(--hot);transform-origin:100% 0;margin-top:3px}
@@ -1457,6 +1457,9 @@ const budV={
  dizzy:f=>{tone(f*1.2,.42,'triangle',.06,f*.45);for(let i=0;i<4;i++)tone(f*(1.1-i*.12),.08,'sine',.04,f*(.95-i*.12),.08+i*.09);tone(f*.6,.18,'sine',.05,f*1.1,.48)}};
 const budSay=(k,m)=>{if(!AC||V.mute)return;const f=BUP[budL().k]||600;k==='dizzy'?budV.dizzy(f):budV.cheer(f,m)};
 function budBake(k,ms,mid){const S=BS[k]=BS[k]||{f:[],n:0},end=performance.now()+ms,h=E3F>>1;while(S.n<(mid?1:E3F)){const i=h+(S.n%2?1:-1)*((S.n+1)>>1);if(!S.J)S.J=b3job(bud3()[k].m,e3yaw(i),E3N);if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[i]=S.J.v;S.J=null;S.n++}return S}
+// a full turn of each look (12 views, 30 degrees apart) for its twirl; baked a little each frame once the front views are done
+const NSP=12,BSP={};
+function budSpin(k,ms){const S=BSP[k]=BSP[k]||{f:[],n:0},end=performance.now()+ms;while(S.n<NSP){if(!S.J)S.J=b3job(bud3()[k].m,S.n*TAU/NSP,E3N);if(!b3row(S.J,end))return S;S.J.x.putImageData(S.J.I,0,0);S.f[S.n]=S.J.v;S.J=null;S.n++}return S}
 // what each look says: a: while the combo grows, m: at 10, 25 and 50, o: when it breaks, h: when picked on the home screen
 const BUDT={
  pebble:{a:['Steady...','Rock solid.','Nice and easy.','Keep it rolling.','I like this pace.'],m:['Solid!','Now we roll!','Unbreakable!'],M:['{n}. Still rolling.','{n}! A whole mountain.','{n}. Nothing moves us.'],o:['Oof. We roll on.','Pebbles bounce back.'],h:['Hey, I’m Pebble.','Slow and steady.','Ready when you are.']},
@@ -1477,31 +1480,34 @@ function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&
  // now and then it chats, and once a milestone is passed it twirls every so often
  if(show&&B.diz<=0){B.nc=(B.nc??6+rnd(6))-dt;if(B.nc<=0){B.nc=12+rnd(10);if(!B.ch&&c>=5)budChat('a')}if(B.ms){B.nt=(B.nt??16+rnd(10))-dt;if(B.nt<=0){B.nt=18+rnd(14);B.tw=1}}}
  cv2.style.opacity=B.a.toFixed(3);if(B.a<.01){budBubble($('budsay'),B,dt,0,0);if($('budsay'))$('budsay').style.opacity=0;return}
- const cb=$('combo').getBoundingClientRect();if(cb.width>0){B.x=cb.left-70;B.y=cb.top-6}cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
- const dp=Math.min(2,devicePixelRatio||1),S=64;if(cv2.width!==S*dp){cv2.width=cv2.height=S*dp}const g=cv2.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
- const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=19;
- if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-26,26),y:rnd(-26,20),t:.6});
+ const cb=$('combo').getBoundingClientRect();if(cb.width>0){B.x=cb.left-98;B.y=cb.top-22}cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
+ const dp=Math.min(2,devicePixelRatio||1),S=92;if(cv2.width!==S*dp){cv2.width=cv2.height=S*dp}const g=cv2.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
+ const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=27;
+ if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-37,37),y:rnd(-37,28),t:.6});
  budPaint(g,S,q,lk,dt,{L,dz,st:B.st>0,tw:mo?B.tw:0,yw:calm?.12:dz?Math.sin(B.t*14)*.4:.14+Math.sin(B.t*1.3)*.12,t:B.t,B});
  g.fillStyle='#fff';for(const q of B.sp){q.t-=dt;g.globalAlpha=Math.max(0,q.t/.6);twk(g,S/2+q.x,S/2+q.y,3)}B.sp=B.sp.filter(q=>q.t>0);g.globalAlpha=1}
 // draws one look: the baked turns, then the eyes. tw: a twirl from 1 down to 0
 function budPaint(g,S,q,lk,dt,o){const M=bud3()[lk.k],mo=!calm,S3=BS[lk.k]&&BS[lk.k].n?budBake(lk.k,2):budBake(lk.k,1e4,1),G=q*B3S,B=o.B,dz=o.dz;
  B.yw=(B.yw||0)+(clamp(o.yw,-.54,.54)-(B.yw||0))*Math.min(1,dt*10);
- const u=B.yw/.27+(E3F-1)/2,i=Math.min(E3F-2,Math.max(0,Math.floor(u))),f=u-i,two=S3.f[i]&&S3.f[i+1],A=two?S3.f[i]:S3.f[E3F>>1],Y=two?B.yw:0;
+ const SP=S3.n>=E3F?budSpin(lk.k,1.5):BSP[lk.k],spin=o.tw>0&&SP&&SP.n>=NSP,a=spin?((1-o.tw)*TAU+(B.yw||0)+TAU)%TAU:0;
+ let u=B.yw/.27+(E3F-1)/2,i=Math.min(E3F-2,Math.max(0,Math.floor(u))),f=u-i,two=S3.f[i]&&S3.f[i+1],A=two?S3.f[i]:S3.f[E3F>>1],Z=two?S3.f[i+1]:null,Y=two?B.yw:0;
+ // a real turn: step through the baked views all the way round, blending each into the next
+ if(spin){const v=a/(TAU/NSP);i=Math.floor(v)%NSP;f=v-Math.floor(v);A=SP.f[i];Z=SP.f[(i+1)%NSP];two=1;Y=a}
  g.save();g.translate(S/2,S/2+4*q/19-(mo?Math.sin(o.t*2.2)*2*q/19+Math.sin(o.tw*PI)*q*.25:0));
  if(o.L>1&&!dz){g.globalCompositeOperation='lighter';glow(g,0,0,q*(o.L===3?1.6:1.3),lk.c,o.L===3?'70':'48');g.globalCompositeOperation='source-over'}
- if(dz&&mo)g.rotate(Math.sin(o.t*14)*.2);const sx=o.tw>0?Math.cos((1-o.tw)*TAU):1;g.scale(Math.abs(sx)<.06?.06*Math.sign(sx||1):sx,1);
- if(A){g.drawImage(A,-G,-G,2*G,2*G);if(two&&f>.03){g.globalAlpha=f;g.drawImage(S3.f[i+1],-G,-G,2*G,2*G);g.globalAlpha=1}}
+ if(dz&&mo)g.rotate(Math.sin(o.t*14)*.2);const sx=o.tw>0&&!spin?Math.cos((1-o.tw)*TAU):1;if(sx!==1)g.scale(Math.abs(sx)<.06?.06*Math.sign(sx||1):sx,1);
+ if(A){g.drawImage(A,-G,-G,2*G,2*G);if(two&&Z&&f>.03){g.globalAlpha=f;g.drawImage(Z,-G,-G,2*G,2*G);g.globalAlpha=1}}
  const cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(B3P),sp=Math.sin(B3P);
- if(sx>0)for(const[ex,ey,ez,er,ty]of M.e){const w=ez*cy-ex*sy,X=(ex*cy+ez*sy)*q,Yy=(ey*cp+w*sp)*q,R0=er*q;
+ const ea=spin?clamp((cy-.15)*3,0,1):1;if(sx>0&&ea>0){g.globalAlpha=ea;for(const[ex,ey,ez,er,ty]of M.e){const w=ez*cy-ex*sy,X=(ex*cy+ez*sy)*q,Yy=(ey*cp+w*sp)*q,R0=er*q;
   if(dz){g.strokeStyle=lite(lk.c,.5);g.lineWidth=1.6*q/19;g.beginPath();for(let n=0;n<14;n++){const t=n*.9+o.t*8*Math.sign(ex||1),r0=n*R0*.07;g.lineTo(X+Math.cos(t)*r0,Yy+Math.sin(t)*r0)}g.stroke()}
   else if(o.st){g.save();g.strokeStyle=lite(lk.c,.4);g.shadowColor=lk.c;g.shadowBlur=R0*.8*D;g.lineWidth=R0*.36;g.lineCap='round';g.beginPath();g.arc(X,Yy+R0*.35,R0*.62,PI*1.15,PI*1.85);g.stroke();g.restore()}
-  else bossEye(g,X,Yy,R0,ty,.6,.15,{},lk.c)}
+  else bossEye(g,X,Yy,R0,ty,.6,.15,{},lk.c)}g.globalAlpha=1}
  g.restore()}
 // the home screen bubble: your buddy floats in its own glass bubble; tap it to switch
 const TB={t:0,tw:0,yw:0,ch:null,nt:8};
 function tbud(dt){const cv3=$('tbc');if(!cv3||$('title').hidden)return;const B=TB;B.t+=dt;B.tw=Math.max(0,B.tw-dt*1.5);B.st=Math.max(0,(B.st||0)-dt);B.nt-=dt;if(B.nt<=0){B.nt=14+rnd(10);if(!B.ch){const l=pick(BUDT[budL().k].h);B.ch={s:l,n:0,t:0,h:1.6+l.length/30}}}
- const dp=Math.min(2,devicePixelRatio||1),S=96;if(cv3.width!==S*dp){cv3.width=cv3.height=S*dp}const g=cv3.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
- budPaint(g,S,28,budL(),dt,{L:1,dz:false,st:B.st>0,tw:calm?0:B.tw,yw:calm?0:Math.sin(B.t*.9)*.2,t:B.t,B});
+ const dp=Math.min(2,devicePixelRatio||1),S=124;if(cv3.width!==S*dp){cv3.width=cv3.height=S*dp}const g=cv3.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
+ budPaint(g,S,36,budL(),dt,{L:1,dz:false,st:B.st>0,tw:calm?0:B.tw,yw:calm?0:Math.sin(B.t*.9)*.2,t:B.t,B});
  const r=cv3.getBoundingClientRect();budBubble($('tbs'),B,dt,r.left+12,r.top-6)}
 function tbPick(){audio();const o=BUDS.filter(b=>b.got()),i=o.indexOf(budL());V.bud=o[(i+1)%o.length].k;sfx.ui();TB.tw=1;TB.st=.8;const l=pick(BUDT[V.bud].h);TB.ch={s:l,n:0,t:0,h:1.6+l.length/30};tbName();opts();save()}
 function tbName(){if($('tbn'))$('tbn').textContent=budL().n}
