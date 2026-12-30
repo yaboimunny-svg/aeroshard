@@ -760,7 +760,7 @@ const KEY='hollowlight-v1';
 const fresh=()=>({v:1,gold:0,stones:0,lv:{},best:{depth:0,score:0,combo:0},zone:0,sel:0,th:1,mute:false,mus:true,mst:100,mvol:70,fx:100,vv:100,shk:100,imp:!calm,shake:!calm,runs:0,seen:{},run:null,won:false,tree:{},gw:{},tv:1});
 let V=fresh();
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1&&!o.tv){const k={};for(const s of['mute','mus','mst','mvol','fx','vv','shk','imp','shake'])if(o[s]!==undefined)k[s]=o[s];V={...fresh(),...k,wiped:1}}else if(o&&o.v===1){V={...V,...o};if(o.mus===undefined&&o.mute)V.mus=false;if(o.mvol===undefined&&o.mv!==undefined)V.mvol=[45,70,90][o.mv]||70;if(!o.th){V.zone=Math.max(0,Math.min(25,Math.max((o.zone||0)*5,((o.best||{}).depth||1)-1)));V.sel=Math.min(V.zone,(o.sel||0)*5)}}}catch(e){}
-{let g=0;const RF={sa1:35,sa2:40,sb1:45,sb2:55,lw1:150,lw2:190,rw1:150};if(V.tree)for(const k in V.tree){const m=/^a[0-7](sa1|sa2|sb1|sb2|lw1|lw2|rw1)$/.exec(k);if(m){g+=RF[m[1]];delete V.tree[k]}}if(g)V.gold=(V.gold||0)+g}
+if(/testgold/.test(location.search)){V.gold=20000;const m=/testown=(\d+)/.exec(location.search);if(m){V.tree=V.tree||{};let k=+m[1];for(let i=0;i<8&&k>0;i++)for(const s of ['a'+i+'s1','a'+i+'s2']){if(k>0){V.tree[s]=1;k--}}}}{let g=0;const RF={sa1:35,sa2:40,sb1:45,sb2:55,lw1:150,lw2:190,rw1:150};if(V.tree)for(const k in V.tree){const m=/^a[0-7](sa1|sa2|sb1|sb2|lw1|lw2|rw1)$/.exec(k);if(m){g+=RF[m[1]];delete V.tree[k]}}if(g)V.gold=(V.gold||0)+g}
 let TU=null;const save=()=>{if(TU)return;try{if(V.run&&R&&!R.demo&&R.depth===V.run.depth)V.run.now={e:R.earned,s:R.stones}}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
 
 /* ───────── Icons ───────── */
