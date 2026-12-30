@@ -743,7 +743,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 {
 // touch: finger is the main pointer. ph: phone sized, always played sideways. rot: held upright, so the page is turned.
 const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent)||/[?&]phone\b/.test(location.search);let ROT=false,PH=false;
-const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);
+const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);{const m=/testins=([\d,]+)/.exec(location.search);if(m)PB.style.padding=m[1].split(',').map(v=>v+'px').join(' ')}
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
 function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);
  // inside another page the phone reports nothing, so guess when the game covers the whole screen
@@ -1453,6 +1453,8 @@ function newRun(start,demo){const bd0=V.best.depth,q=tQ();
  R.max=100+q.wick*6;R.light=R.max;
  addS('ember');if(!demo){for(const n of TT)if(n.sh&&KH(n.id))addS(n.sh);if(KH('a1cap'))addS('sol')}
  if(demo){addS('maul');addS('arc');addS('ember')}
+ {const m=/[?&]fx=([\w,]+)/.exec(location.search);if(!demo&&m){R.sp=[];for(const k of m[1].split(','))if(SP[k])addS(k)}}
+ if(!demo&&/fxmoth/.test(location.search)&&!window.fxI)window.fxI=setInterval(()=>{if(R&&!R.demo&&R.phase==='play'&&R.gl.length<3){const o=R.grid.filter(c=>c&&c.dist===1);if(o.length){const c=pick(o);gloom(c.x,c.y,'moth')}}},1500);
  calc()}
 // at the shard limit, shards of one type merge into a super shard with their damage and speed added up; only like merges with like
 const SCAP=26,lasting=()=>R.sp.filter(p=>!p.life);
@@ -1467,7 +1469,7 @@ function build(){glitch();
  R.rb=[];R.rc={};R.fo=V.seen.fort?rnd(8,14):6;if(gk==='bonus'||gk==='swarm')R.gt=R.fo=1e9;
  layout0();const area=gk==='maze'?Math.min(110+d*2.6,215):Math.min(64+d*2.6,205),asp=clamp((W-16-sideL-sideR)/(H-top0-bot0),.5,2),k=Math.sqrt(area*2*asp);
  R.A=Math.max(4,Math.round((k-1)/2));R.B=Math.max(4,Math.round((k/asp-1)/2));R.grid=new Array(N*N).fill(null);
- const hp=R.hp=hpAt(d),tf=R.tf=R.demo?1:toughAt(d),all=[],end=th>24;
+ const hp=R.hp=hpAt(d)*(+(/fxhp=([\d.]+)/.exec(location.search)||[0,1])[1]),tf=R.tf=R.demo?1:toughAt(d),all=[],end=th>24;
  calc();R.star=R.slain=false;R.shd=0;if(R.kt)R.kt.spc=0;R.skip=0;R.hole=null;R.beam=R.god=R.stop=R.hush=R.hc=R.dim=0;R.fb=10;R.tb=12;R.sp=R.sp.filter(p=>!p.life);R.sp.forEach(p=>p.rp=0);if(E.price&&!R.demo&&!bare)R.light=Math.max(5,R.light-R.max*.15);R.sx=R.sy=0;if(boss)R.sx=R.sy=Math.round(R.B*.3);
  const sp=R.demo?'mc':['','c','c','i','m','i','m','cm','p','pc','m','ci','mc','ip','ic','pc','ip','mp','cp','mc','ip','pi','cp','mp','pmc','pmci'][th],has=k=>sp.includes(k),up=Math.min(1,.45+d/90); // which special tiles a style uses
  const chance=[['ore',(R.demo?.06:.045+.045*lateAt(d))*(1+R.tq.vein*.06)*E.ore],['volatile',d>1?.045:0],['moss',has('m')?.08*up:0],['ice',has('i')?.09*up:0],['plated',has('p')?.08*up:0],['cinder',has('c')?.06:0],['nest',d>18?.018*up:0],['charger',.016]];
@@ -3199,7 +3201,7 @@ let plainBg=false,slowMs=16;
 /* where the combo badge and the home buddy sit, read once at the very start of a frame, before anything on the page
    changes, so reading them never makes the phone lay the page out a second time in the middle of a frame */
 let CBR=null,TBR=null;
-function frame(t){requestAnimationFrame(frame);CBR=TBR=null;if(mode==='play'&&R&&!R.demo)CBR=$('combo').getBoundingClientRect();else if($('tbc')&&!$('title').hidden)TBR=$('tbc').getBoundingClientRect();if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0);last=t;if(!R||!R.grid)return;
+function frame(t){requestAnimationFrame(frame);if(/fxfps/.test(location.search)){const F=window.FXF||(window.FXF={n:0,t0:t,el:Object.assign(document.createElement('div'),{style:'position:fixed;left:50%;top:70px;z-index:99999;background:#000c;color:#0f0;font:13px monospace;padding:4px 8px;border-radius:8px'})});if(!F.el.isConnected)document.body.append(F.el);if(++F.n>=30){F.el.textContent=(30000/(t-F.t0)).toFixed(0)+' fps  pt '+(R&&R.pt?R.pt.length:0)+'  sh '+(R&&R.sp?R.sp.length:0)+(plainBg?'  plainBg':'');F.n=0;F.t0=t}}CBR=TBR=null;if(mode==='play'&&R&&!R.demo)CBR=$('combo').getBoundingClientRect();else if($('tbc')&&!$('title').hidden)TBR=$('tbc').getBoundingClientRect();if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0)*(+(/fxslow=([\d.]+)/.exec(location.search)||[0,1])[1]);last=t;if(!R||!R.grid)return;
  if(mode==='play'){keys(dt);if(TU)tutTick(dt);{let k=1;if(R.ease>0){R.ease-=dt;k=1-.75*clamp(R.ease/.45,0,1)}for(let i=R.gim==='fast'?2:1;i--&&mode==='play';)step(dt*k)}if(mode==='play')hud()}else if(R.demo)step(dt*.8);
  music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x')draw(dt)}
 screen0();home();
@@ -3262,5 +3264,5 @@ let w=0;new MutationObserver(()=>{if(!w){w=1;requestAnimationFrame(()=>{w=0;scan
 scan();
 }
 </script>
-</body>
+<script>window.addEventListener('error',e=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;right:0;z-index:99999;background:#c00;color:#fff;font:12px monospace;padding:6px';d.textContent='ERR '+e.message+' @'+e.lineno+':'+e.colno;document.body.append(d)});if(/[?&]fx=/.test(location.search))setTimeout(()=>{try{dive()}catch(e){console.log('fxgo',e)}},2500)</script></body>
 </html>
