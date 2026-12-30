@@ -2988,10 +2988,11 @@ for(const b of document.querySelectorAll('#hlp .gtabs button'))b.onclick=()=>{sf
 const GOOD=['key','star','ore','charger','cinder','volatile'];
 // the guide shows the real things: threats and Guardians as their own 3D models, tiles as real tiles, a real shard. Made once, the first time the guide opens.
 const gMod=(M,px)=>{const J=b3job(M.m,0,176);b3row(J,Infinity);J.x.putImageData(J.I,0,0);const v=J.v,cp=Math.cos(B3P),sp=Math.sin(B3P);
- return cvs(px,px,x=>{const q=px/(2*B3S)*.96,G=q*B3S;x.translate(px/2,px/2);x.imageSmoothingQuality='high';x.globalCompositeOperation='lighter';glow(x,0,0,q*1.15,M.a,'38');x.globalCompositeOperation='source-over';x.drawImage(v,-G,-G,2*G,2*G);
+ return cvs(px,px,x=>{const q=px/(2*B3S)*1.2,G=q*B3S;x.translate(px/2,px/2);x.imageSmoothingQuality='high';x.globalCompositeOperation='lighter';glow(x,0,0,q*1.15,M.a,'38');x.globalCompositeOperation='source-over';x.drawImage(v,-G,-G,2*G,2*G);
   for(const[ex,ey,ez,er,ty]of M.e||[])bossEye(x,ex*q,(ey*cp+ez*sp)*q,er*q,ty,0,.25,{},M.a)})};
 const gTile=(k,c)=>cvs(56,60,x=>{x.translate(28,28);gem(x,25,c||KD[k].c,8);if(k)deco(x,25,k)});
-const gCards=()=>cvs(64,64,x=>{x.translate(32,36);[['#2f78ea','#bfe0ff',-.32],['#dc3355','#ffc2cf',0],['#16a06c','#b8f5d9',.32]].forEach(([a,b,r],i)=>{x.save();x.rotate(r);x.translate(0,i===1?-4:0);const w=26,h=36,gr=x.createLinearGradient(0,-h/2-8,0,h/2-8);gr.addColorStop(0,b);gr.addColorStop(.5,a);gr.addColorStop(1,dim(a,.25));x.fillStyle=gr;x.strokeStyle='#ffffffd0';x.lineWidth=2;x.beginPath();x.roundRect(-w/2,-h/2-8,w,h,6);x.fill();x.stroke();x.fillStyle='#ffffff90';x.beginPath();x.ellipse(-4,-h/2-1,6,3,-.3,0,TAU);x.fill();x.restore()})});
+// three real cards from the deck, in their own tier glass, fanned like a draft
+const gCards=()=>{const d=document.createElement('div');d.className='gfan';d.innerHTML=[2,3,5].map((t,i)=>{const r=RL.find(q=>q.t===t);return r?`<div class="card t${t}" style="--r:${(i-1)*16}deg;--y:${i===1?-4:0}px"><div class="ic">${ic(r.i)}</div></div>`:''}).join('');return d};
 // the models are made one at a time between frames, so opening the guide never freezes the game
 let gDone=0;function gReal(){if(gDone)return;gDone=1;const Q=[],put=(el,f)=>el&&Q.push(()=>{const c=f();el.innerHTML='';el.append(c)}),hc=[...document.querySelectorAll('#gpH .gcell>i')],cc=[...document.querySelectorAll('#gpC .gwhen .gcell>i')],st=[...document.querySelectorAll('#gpB .gst svg')],gg=document.querySelectorAll('#gguardm i');
  const swap=(el,f)=>el&&Q.push(()=>{const c=f();c.className='gsv';el.replaceWith(c)});
@@ -3100,6 +3101,7 @@ h1,h2,h3{text-shadow:0 1px 0 color-mix(in srgb,var(--halo) 75%,transparent),0 -1
 .ggrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.gwhen{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .gcell{grid-template-columns:62px 1fr}.gcell>i{width:62px;height:62px}.gcell>i canvas{width:60px;height:60px;filter:drop-shadow(0 3px 3px #0a284633)}
 #gguardm{display:flex;justify-content:center;gap:18px;margin:4px 0 12px}#gguardm i{width:76px;height:76px}#gguardm canvas{width:76px;height:76px;filter:drop-shadow(0 4px 4px #0a284633)}
+.gfan{position:relative;width:60px;height:60px}.gfan .card{position:absolute;left:12px;top:8px;width:36px;height:46px;padding:0;margin:0;display:grid;place-items:center;border-radius:9px;animation:none;min-height:0;transform:translateY(var(--y)) rotate(var(--r));transform-origin:50% 120%;grid-template-columns:1fr}.gfan .card .ic{width:28px;height:28px;margin:0}.gfan .card .ic>*{width:100%;height:100%}
 .gst canvas.gsv{width:64px;height:64px;filter:drop-shadow(0 3px 3px #0a284633)}
 /* the combo badge: light bubble glass like the rest of the HUD, with a candy jelly number */
 #combo{background:none;-webkit-text-fill-color:initial;filter:none;color:#07385c;isolation:isolate}
