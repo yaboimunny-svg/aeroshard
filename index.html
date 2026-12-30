@@ -556,7 +556,7 @@ LOOK[26]={...LOOK[2],n:'Aeroshard'};
 const PER=6,themeAt=d=>Math.min(25,(d-1)/PER|0),isBoss=d=>d%PER===0,lookAt=themeAt,look=()=>R&&R.look||LOOK[26],group=()=>!R||R.demo?0:Math.min(5,themeAt(R.depth)/5|0);
 // every panel, button and bar takes its colours from the style on screen
 let skinned=-1;function skin(i){if(i===skinned)return;skinned=i;const L=LOOK[i],c=L.t[0],a=L.a,s=document.documentElement.style,b=L.lt,p=b?{ink:mix(c,'#04121f',.8),soft:mix(c,'#0a2233',.62),halo:'#fff',pa:'#fffffff2',pb:lite(c,.74)+'f2',line:mix(c,'#5a7a90',.25),hot:mix(a,'#200010',.35),ba:lite(c,.82),bb:lite(c,.3),bi:mix(c,'#04121f',.82)}:{ink:lite(c,.92),soft:lite(c,.62),halo:'#000',pa:dim(c,.5)+'f4',pb:dim(c,.85)+'f6',line:lite(c,.3),hot:lite(a,.45),ba:lite(c,.3),bb:dim(c,.45),bi:'#fff'};
- Object.assign(p,{stone:b?'#3a7400':'#a6ff4d',ga:lite(a,.62),gb:a,gi:mix(a,'#000000',.84),bg:L.f,rad:L.q+'px',disp:`'${L.d}',var(--ui)`});for(const k in p)s.setProperty('--'+k,p[k]);s.colorScheme=b?'light':'dark'}
+ Object.assign(p,{stone:b?'#3a7400':'#a6ff4d',ga:lite(a,.62),gb:a,gi:mix(a,'#000000',.84),bg:L.f,rad:L.q+'px',disp:'var(--ui)'});for(const k in p)s.setProperty('--'+k,p[k]);s.colorScheme=b?'light':'dark'}
 
 const KD={
  stone:{hp:1,g:1},
