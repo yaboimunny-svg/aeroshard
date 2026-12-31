@@ -1902,16 +1902,16 @@ const BXA={
   tap:o=>{if(bxLow()===o)bxHitT(o);else text(o.x,o.y,'Bottom first','#ffd8a0',.9)},touch:(o,p)=>{if(bxLow()===o)bxHitT(o)},done(){o0.n--},
   dr(o){const[X,Y]=scr(o.x,o.y),on=bxLow()===o;jpanel(X,Y,s*1.9,s*.5,on?'#ffb347':'#c98a4a','',on?1:.7);if(on)sglow(X,Y,s*1.2,'#ffd86a','50');jtube([[X-s*.8,Y+s*.25],[X-s*.8,Y+s*1.1]],s*.12,'#e0a060',.8);jtube([[X+s*.8,Y+s*.25],[X+s*.8,Y+s*1.1]],s*.12,'#e0a060',.8)}})}sfx.brick()},
  overt(b){b.fast=6;bxAdd({t:6,dr(o){const[X,Y]=scr(b.x,b.y);jpanel(X,Y-s*2.6,s*2,s*.66,'#ff8a5c','Overtime!',Math.min(1,o.t*3))}});sfx.roar()},
- budget(b){const ks=[];AB.forEach((a,i)=>{if(a[4]()&&!R.lk['ab'+i])ks.push('ab'+i)});R.pw.forEach((j,k)=>{if(!R.lk['pw'+k])ks.push('pw'+k)});if(E.blitz&&!R.lk.abz)ks.push('abz');if(!ks.length)return;const key=pick(ks);R.lk[key]=2;
-  const L=bxLu(),[x,y]=bxPt(L.x,L.y,1.5,3.5);bxAdd({x,y,t:10,tr:1.2,tap:o=>{o.gone=1;bxPop(o,'#ffd25a');delete R.lk[key];text(o.x,o.y,'Button back','#ffe28a',1)},end:()=>{delete R.lk[key]},
+ budget(b){const ks=[];AB.forEach((a,i)=>{if(a[4]()&&!R.bxk['ab'+i])ks.push('ab'+i)});R.pw.forEach((j,k)=>{if(!R.bxk['pw'+k])ks.push('pw'+k)});if(E.blitz&&!R.bxk.abz)ks.push('abz');if(!ks.length)return;const key=pick(ks);R.bxk[key]=2;
+  const L=bxLu(),[x,y]=bxPt(L.x,L.y,1.5,3.5);bxAdd({x,y,t:10,tr:1.2,tap:o=>{o.gone=1;bxPop(o,'#ffd25a');delete R.bxk[key];text(o.x,o.y,'Button back','#ffe28a',1)},end:()=>{delete R.bxk[key]},
   dr(o){const[X,Y]=scr(o.x,o.y),w=s*1.1;jpanel(X,Y+Math.sin(T*3)*2,w,w*1.3,'#e0b070','',1);jpanel(X,Y-w*.62,w*.5,w*.22,'#c9d6e6','');for(let i=0;i<3;i++)jtube([[X-w*.3,Y-w*.25+i*w*.25],[X+w*.3,Y-w*.25+i*w*.25]],s*.06,'#7a5530')}});text(b.x,b.y-1.5,'Budget cut!','#ffd25a',1.4);sfx.bad()}};
 // a warning mark that lands after t seconds
 function BXM(x,y,r,t,c,hit){bxAdd({x,y,r,t,m:t,end:hit,dr(o){const[X,Y]=scr(o.x,o.y),u=1-o.t/o.m;jmark(X,Y,o.r*s,c,u);bxB(c,X,Y-(1-u)*s*4,s*.3*(.5+u*.5),u)}})}
 const bxLow=()=>R.bx.filter(o=>o.lv!==undefined&&!o.gone).sort((a,b)=>a.lv-b.lv)[0];
 function bxMove(b,k){const f=BXA[k];if(!f)return;f(b);if(!V.seen['bx'+k]&&BXN[k][1]){V.seen['bx'+k]=1;toast(`<b>${BXN[k][0]}.</b> ${BXN[k][1]}`,3)}}
 const bxF=b=>(b.fast>0?1.9:1);
-const bxL=k=>R.bx&&R.bs&&(R.lk&&R.lk[k]);
-function bxReset(){if(R.sp)for(const p of R.sp){p.bh=p.bnb=p.borb=0;p.btie=0;p.vm=1}R.bx=[];R.bs={};R.lk={};if(R.grid)for(const c of R.grid)if(c){c.bk=0}}
+const bxL=k=>R.bx&&R.bxk&&R.bxk[k];
+function bxReset(){if(R.sp)for(const p of R.sp){p.bh=p.bnb=p.borb=0;p.btie=0;p.vm=1}R.bx=[];R.bs={};R.bxk={};if(R.grid)for(const c of R.grid)if(c){c.bk=0}}
 // every frame while a Guardian lives: timers, the things on the board and what shards touch
 function bxStep(b,dt){if(!R.bx)bxReset();const S=R.bs;for(const k in S)if(S[k]>0)S[k]-=dt;for(const k of['fast','imm','hide','so','crit','wk'])if(b[k]>0)b[k]-=dt;
  for(let i=R.bx.length;i--;){const o=R.bx[i];if(o.cd>0)o.cd-=dt;if(!o.gone){o.up&&o.up(o,dt);if(o.touch)for(const p of bxSh())if(Math.hypot(p.x-o.x,p.y-o.y)<.8){o.touch(o,p);if(o.gone)break}}
