@@ -1552,6 +1552,7 @@ function newRun(start,demo){const bd0=V.best.depth,q=tQ();
  R.max=100+q.wick*6;R.light=R.max;
  addS('ember');if(!demo){for(const n of TT)if(n.sh&&KH(n.id))addS(n.sh);if(KH('a1cap'))addS('sol')}
  if(demo){addS('maul');addS('arc');addS('ember')}
+ if(!demo&&/[?&]arcshard\b/.test(location.search)){addS('arc');addS('arc');addS('arc')}
  calc()}
 // at the shard limit, shards of one type merge into a super shard with their damage and speed added up; only like merges with like
 const SCAP=26,lasting=()=>R.sp.filter(p=>!p.life);
