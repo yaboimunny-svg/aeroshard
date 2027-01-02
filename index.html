@@ -351,6 +351,17 @@ html,body{background:var(--bg)}
 .touch:not(.ph) #tskip{bottom:calc(110px + var(--ib,0px))}
 #toast{text-wrap:balance}
 #toast .tn{font-style:normal;font-weight:700;opacity:.6;margin-right:4px}
+#toast.tu{font-size:19px!important;line-height:1.15;padding:8px 18px 9px!important;max-width:min(360px,86%)!important}
+.ph #toast.tu{font-size:16px!important}
+#toast.tu .tt{display:block;font-weight:800;letter-spacing:.01em}#toast.tu small{display:block;font-size:.66em;font-weight:600;opacity:.78;margin-top:2px}
+#toast .tdots{display:flex;justify-content:center;gap:4px;margin:0 0 5px}#toast .tdots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.22}#toast .tdots i.on{opacity:.75}#toast .tdots i.at{opacity:1;width:14px;border-radius:3px}
+#toast.no{--c1:#ff9fb6;--c2:#fff1f5;--ce:#d8405f;--gink:#6b0f26;--ct:#6b0f26;animation:nope .42s}
+#tfing{position:fixed;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 9px 5px at 11px 9px,#fff 0 60%,#fff0 100%) no-repeat,radial-gradient(circle at 38% 32%,#fff 0,#d9f1ff 45%,#5aaef0 100%);box-shadow:0 0 0 2px #2f86cf,0 4px 8px #02263d55;animation:tfing 1.1s infinite}
+#tfing::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid #fff;opacity:0;animation:tfr 1.1s infinite}
+@keyframes tfing{0%,100%{translate:0 -14px}45%{translate:0 0;scale:1 .88}60%{translate:0 0;scale:1}}@keyframes tfr{45%{opacity:.9;scale:.8}90%{opacity:0;scale:1.9}}
+@media(prefers-reduced-motion:reduce){#tfing,#tfing::after{animation:none}}
+@keyframes nope{0%,100%{translate:0}20%{translate:-9px}40%{translate:8px}60%{translate:-5px}80%{translate:3px}}
+@media(prefers-reduced-motion:reduce){#toast.no{animation:none}}
 #lb.tl,#abs button.tl{animation:tl .6s infinite alternate}@keyframes tl{to{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--hot)}}
 *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
 .ph #det{grid-template-columns:minmax(0,1fr) auto}.ph #det #bBuy{flex:0 0 auto!important;min-width:150px;font-size:17px!important}.ph #det #bT{flex:0 0 auto!important}#det .b{white-space:nowrap}
@@ -698,8 +709,8 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pT" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/><feDiffuseLighting in="h" surfaceScale="9" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feGaussianBlur in="d" stdDeviation="1.2" result="d"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceGraphic" operator="arithmetic" k2=".7" k3=".3" result="v"/><feSpecularLighting in="h" surfaceScale="9" specularConstant="1.25" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feGaussianBlur in="sp" stdDeviation="1.2" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="v" in2="sp2" operator="arithmetic" k2="1" k3="1" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="ol"/><feFlood flood-color="#2d8a06"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="SourceAlpha" stdDeviation="4.9" result="sb"/><feOffset in="sb" dy="6" result="so"/><feFlood flood-color="#04507a66"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="olc"/><feMergeNode in="body"/></feMerge></filter></defs></svg>
 <button id="gear" aria-label="Settings" title="Settings"><svg viewBox="-6 -6 112 118" aria-hidden="true"><defs><filter id="pG" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/><feDiffuseLighting in="h" surfaceScale="11" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feGaussianBlur in="d" stdDeviation="1.1" result="d"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceGraphic" operator="arithmetic" k2=".7" k3=".3" result="v"/><feSpecularLighting in="h" surfaceScale="11" specularConstant="1.25" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feGaussianBlur in="sp" stdDeviation="1.1" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="v" in2="sp2" operator="arithmetic" k2="1" k3="1" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="ol"/><feFlood flood-color="#4f1bb8"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="SourceAlpha" stdDeviation="4.2" result="sb"/><feOffset in="sb" dy="5" result="so"/><feFlood flood-color="#3a128f66"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="olc"/><feMergeNode in="body"/></feMerge></filter><linearGradient id="gjA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7434ee"/><stop offset=".5" stop-color="#9d63ff"/><stop offset="1" stop-color="#dcc2ff"/></linearGradient><radialGradient id="gjR" cx=".5" cy=".82" r=".5"><stop offset="0" stop-color="#ffd6ff" stop-opacity=".9"/><stop offset="1" stop-color="#ffd6ff" stop-opacity="0"/></radialGradient></defs><g filter="url(#pG)"><path d="M82.6 40.3 L93.1 41.3 L93.1 58.7 L82.6 59.7 L79.9 66.2 L86.7 74.3 L74.3 86.7 L66.2 79.9 L59.7 82.6 L58.7 93.1 L41.3 93.1 L40.3 82.6 L33.8 79.9 L25.7 86.7 L13.3 74.3 L20.1 66.2 L17.4 59.7 L6.9 58.7 L6.9 41.3 L17.4 40.3 L20.1 33.8 L13.3 25.7 L25.7 13.3 L33.8 20.1 L40.3 17.4 L41.3 6.9 L58.7 6.9 L59.7 17.4 L66.2 20.1 L74.3 13.3 L86.7 25.7 L79.9 33.8ZM64.5 50a14.5 14.5 0 1 0-29 0a14.5 14.5 0 1 0 29 0Z" fill="url(#gjA)" fill-rule="evenodd"/><path d="M82.6 40.3 L93.1 41.3 L93.1 58.7 L82.6 59.7 L79.9 66.2 L86.7 74.3 L74.3 86.7 L66.2 79.9 L59.7 82.6 L58.7 93.1 L41.3 93.1 L40.3 82.6 L33.8 79.9 L25.7 86.7 L13.3 74.3 L20.1 66.2 L17.4 59.7 L6.9 58.7 L6.9 41.3 L17.4 40.3 L20.1 33.8 L13.3 25.7 L25.7 13.3 L33.8 20.1 L40.3 17.4 L41.3 6.9 L58.7 6.9 L59.7 17.4 L66.2 20.1 L74.3 13.3 L86.7 25.7 L79.9 33.8ZM64.5 50a14.5 14.5 0 1 0-29 0a14.5 14.5 0 1 0 29 0Z" fill="url(#gjR)" fill-rule="evenodd"/></g><ellipse cx="33" cy="27" rx="5" ry="2.6" fill="#fff" opacity=".95" transform="rotate(-38 33 27)"/></svg></button>
 <div id="setp" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Settings"><div class="sh"><h2>Settings</h2><button id="setX" aria-label="Close settings">×</button></div><div class="sl" id="ssl"></div><div class="row"><button class="b" id="bImp"></button><button class="b bad" id="bWipe">Restart</button></div></div></div>
-<button id="tskip" class="b" hidden>Skip tutorial</button>
-<section id="tend" class="scr dim" hidden><div class="in"><div class="hd"><h2>You’re ready</h2><p>Real depths have more cores and new tiles. After every five depths a Guardian waits: break its three phases, and when its eye opens wide, hit it four times.</p></div><div class="row two"><button class="b go" id="bTd">Dive</button><button class="b" id="bTh">Title</button></div></div></section>
+<button id="tskip" class="b" hidden>Skip tutorial</button><i id="tfing" aria-hidden="true" hidden></i>
+<section id="tend" class="scr dim" hidden><div class="in"><div class="hd"><h2>You’re ready</h2><p>Every 5 depths, a Guardian waits.<br>When its eye opens wide, hit it!</p></div><div class="row two"><button class="b go" id="bTd">Dive</button><button class="b" id="bTh">Title</button></div></div></section>
 <section id="wipe" class="scr dim" hidden><div class="in"><div class="hd"><h2>Restart from zero?</h2><p>This erases your credits, upgrades, cards, records and any dive in progress. It can’t be undone.</p></div><div class="row two"><button class="b" id="bWno">Cancel</button><button class="b bad" id="bWyes">Yes, restart</button></div></div></section>
 <section id="draft" class="scr dim" hidden><div class="in"><div class="hd"><h2>Pick a card</h2><p id="dsub"></p></div><div id="cards"></div><div class="row" style="margin-top:14px"><span id="dtr"></span><button class="lnk" id="bRe"></button></div></div></section>
 <section id="shop" class="scr" hidden><div id="tv" aria-label="Skill tree. Drag to move around, pinch or scroll to zoom, tap a node to see it."><div id="tw"></div></div><div id="ttop"><div id="tpurse" class="kfr kf5"></div><button class="kfr kf5 kbt" id="bX">Back</button><button class="kfr kf5 kbt" id="bFit">Centre</button><button class="lnk" id="bT">Title screen</button></div><p id="tnote" class="kfr kf5" hidden></p><div id="tcard" hidden></div>
@@ -2509,7 +2520,7 @@ function tbName(){if($('tbn'))$('tbn').textContent=budL().n}
 function twk(g,x,y,r){g.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.35:r,a=i*PI/4;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
 /* ───────── Player actions ───────── */
 let lastT=0;
-function strike(gx,gy){if(mode!=='play'||R.phase!=='play'||R.t-lastT<.07&&R.t>lastT)return;lastT=R.t;if(R.boss&&bxTap(gx,gy))return;const d=(R.god>0)?R.hp*50:2.2*E.tap*(1+(E.dmg-1)*.25)*tDmg(0);
+function strike(gx,gy){if(mode!=='play'||R.phase!=='play'||R.t-lastT<.07&&R.t>lastT)return;if(TU&&!tutTap(gx,gy))return;lastT=R.t;if(R.boss&&bxTap(gx,gy))return;const d=(R.god>0)?R.hp*50:2.2*E.tap*(1+(E.dmg-1)*.25)*tDmg(0);
  let g=null,bd=.95;for(const e of R.gl){const q=Math.hypot(e.x-gx,e.y-gy);if(q<bd&&e.hp>0){bd=q;g=e}}
  if(g){hitG(g,d*1.5);sfx.strike();ring(g.x,g.y,.9,'#fff');return}
  const c=at(Math.round(gx),Math.round(gy));if(!c)return;
@@ -2621,11 +2632,11 @@ function afxB(p,x,y,u,r){const e=1-u,f=p.f;
   const d=r*(.95+e*.35),a=p.a;g.lineCap='round';for(const[w,c,o]of[[r*.2,'#7a4a1e',.5],[r*.12,'#e0a46a',.95],[r*.05,'#fff0dc',1]]){g.globalAlpha=u*o;g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const off of[-.5,.5]){g.moveTo(x+Math.cos(a+off)*d,y+Math.sin(a+off)*d);g.lineTo(x+Math.cos(a+off*.4)*(d+r*.32),y+Math.sin(a+off*.4)*(d+r*.32))}g.stroke()}}
  else if(f==='qring'){jring(g,x,y,r*(.6+e*1.1),r*.14*u+1,'#c4854c',u)}
  else if(f==='arc'){// the tile's outline crackles with jelly lightning; on a break a bolt badge pops up inside it
-  const a=Math.min(1,u*3),R1=r*1.04,N=32,sd=Math.floor(T*24)+(p.a||0)*97,V=[[0,-R1],[R1,0],[0,R1],[-R1,0]],P=[];sglow(x,y,r*1.45,'#58b9ff',p.full?'78':'44');
-  for(let i=0;i<N;i++){const k=i/N*4,s0=k|0,f0=k-s0,A=V[s0],B=V[(s0+1)%4],j=(i%2?1:-1)*r*(.04+.08*Math.abs(Math.sin(sd*12.9898+i*78.233)*43758.5453%1)),m=Math.SQRT1_2,nx=(A[0]+B[0])*m/R1,ny=(A[1]+B[1])*m/R1;P.push([x+A[0]+(B[0]-A[0])*f0+nx*j,y+A[1]+(B[1]-A[1])*f0+ny*j])}
+  const a=Math.min(1,u*3),R1=r*1.04,N=32,sd=Math.floor(T*24)+(p.a||0)*97,V=[[0,-R1],[R1,0],[0,R1],[-R1,0]],P=[];sglow(x,y,r*1.25,'#58b9ff',p.full?'66':'38');
+  for(let i=0;i<N;i++){const k=i/N*4,s0=k|0,f0=k-s0,A=V[s0],B=V[(s0+1)%4],j=(i%2?1:-1)*r*(.025+.045*Math.abs(Math.sin(sd*12.9898+i*78.233)*43758.5453%1)),m=Math.SQRT1_2,nx=(A[0]+B[0])*m/R1,ny=(A[1]+B[1])*m/R1;P.push([x+A[0]+(B[0]-A[0])*f0+nx*j,y+A[1]+(B[1]-A[1])*f0+ny*j])}
   g.globalAlpha=a;g.lineJoin=g.lineCap='round';
-  for(const[w,c]of[[r*.22,'#1d5fa8'],[r*.12,'#58b9ff'],[r*.05,'#f2fbff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();P.forEach(([px,py],i)=>g[i?'lineTo':'moveTo'](px,py));g.closePath();g.stroke()}
-  for(let i=0;i<4;i++){const[vx,vy]=V[i];stamp(AB_.spark('#aee0ff'),x+vx*1.06,y+vy*1.06,r*(.2+.06*Math.sin(T*30+i)),a)}
+  for(const[w,c]of[[r*.1,'#1d5fa8'],[r*.055,'#58b9ff'],[r*.024,'#f2fbff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();P.forEach(([px,py],i)=>g[i?'lineTo':'moveTo'](px,py));g.closePath();g.stroke()}
+  for(let i=0;i<4;i++){const[vx,vy]=V[i];stamp(AB_.spark('#aee0ff'),x+vx*1.04,y+vy*1.04,r*(.13+.04*Math.sin(T*30+i)),a)}
   if(p.full)stamp(AB_.bolt(),x,y,r*.56*(e<.3?ezB(e/.3):1),a)}
  else if(f==='bore'){// a round drilled hole with sparkles on its rim
   const rad=r*.62*(e<.25?ezB(e/.25):1);g.globalAlpha=u*.8;const l=g.createRadialGradient(x,y,0,x,y,rad);l.addColorStop(0,'#1a0630');l.addColorStop(.75,'#3b1268');l.addColorStop(1,'#c47bff00');g.fillStyle=l;circ(g,x,y,rad);g.fill();
@@ -3687,7 +3698,7 @@ function toast(a,t){tip(a,Math.min(t,3.5))}
 function tipDraw(dt,r){const e=$('toast');if(!tp||mode!=='play'||R.demo){if(e.style.opacity!=='0')e.style.opacity=0;if(mode!=='pause'&&mode!=='gin')tp=null;return}
  const q=tp;q.t+=dt;const l=q.find?q.find().map(c=>c.x===undefined?{x:c[0],y:c[1],z:.8}:c):[];if(q.t>q.d||q.find&&!l.length&&q.t>1.6&&!TU){tp=null;e.style.opacity=0;return}
  q.a+=((l.length&&q.t<q.d-.35?(q.fade&&q.t>q.fade?.35:1):0)-q.a)*Math.min(1,dt*7);
- if(q.a>.02&&l.length){g.globalAlpha=q.a*.46;g.fillStyle='#06202f';g.beginPath();g.rect(-20,-20,W+40,H+40);for(const c of l){const[x,y]=scr(c.x,c.y),z=r*1.12*(c.z||1);g.moveTo(x,y-z);g.lineTo(x-z,y);g.lineTo(x,y+z);g.lineTo(x+z,y);g.closePath()}g.fill('evenodd');g.globalAlpha=q.a;g.strokeStyle='#fff';g.lineWidth=2.5;for(const c of l){const[x,y]=scr(c.x,c.y);dia(g,r*(c.z||1)*(1.16+.05*Math.sin(T*6)),x,y);g.stroke()}g.globalAlpha=1}
+ if(q.a>.02&&l.length){g.globalAlpha=q.a*(TU?.58:.46);g.fillStyle='#06202f';g.beginPath();g.rect(-20,-20,W+40,H+40);for(const c of l){const[x,y]=scr(c.x,c.y),z=r*1.12*(c.z||1);g.moveTo(x,y-z);g.lineTo(x-z,y);g.lineTo(x,y+z);g.lineTo(x+z,y);g.closePath()}g.fill('evenodd');g.globalAlpha=q.a;g.strokeStyle='#fff';g.lineWidth=2.5;for(const c of l){const[x,y]=scr(c.x,c.y);dia(g,r*(c.z||1)*(1.16+.05*Math.sin(T*6)),x,y);g.stroke()}g.globalAlpha=1;if(TU)tutHand(g,r,l),g.globalAlpha=1}
  // the label keeps the place it opened at, so it can be read
  if(!q.p||l[0]&&l[0].rg!==undefined){const w=e.offsetWidth/2+8,h=e.offsetHeight;if(l.length){const c=l[0],[x,y]=scr(c.x,c.y),z=r*1.3*(c.z||1);let Y=y+z+6;if(Y+h>H-bot0)Y=y-z-6-h;q.p=[clamp(x,w+sideL,W-w-sideR),clamp(Y,top0,H-bot0-h)]}else q.p=[clamp(W/2,w,W-w),H-bot0-h-6];e.style.left=q.p[0]+'px';e.style.top=q.p[1]+'px'}
  e.style.opacity=q.t<q.d-.3?1:0}
@@ -3742,7 +3753,7 @@ function openDraft(sub,re){calc();const K=R.kt,boss=R.slain,old=hand;
  if(KH('x2')&&R.depth>=20&&hand.length&&!hand.some(r=>r.t>=5)){const i=hand.length-1,r0=hand[i];hand[i]=null;const r=roll(5);hand[i]=r||r0}
  hand.sort(()=>rnd()-.5);hand.hd=-1;
  if(K.held){const h=CARD[K.held];if(h&&!(uniq(h)&&R.picks.includes(h.id))){let i=hand.indexOf(h);if(i<0){hand.push(h);i=hand.length-1}hand.hd=i}else K.held=null}
- if(TU){hand=['Sharpen filter','Static cling','Maul'].map(n=>RL.find(r=>r.n===n));sub=`${TS.length+1}/${TS.length+1}. You pick a card after every second depth, and it lasts the whole dive. ${TAP} one.`}
+ if(TU){hand=['Sharpen filter','Static cling','Maul'].map(n=>RL.find(r=>r.n===n));sub=`You get one every 2 depths.`}
  else if(KH('a5R')&&!K.peek){const p=roll(0);if(p)K.peek=p.id}
  const hi=Math.max(...hand.map(r=>r.t));R.pity=hi>4?0:R.pity+1;if(hi>5)sfx.galaxy();else if(hi>4)sfx.legend();hand.forEach((r,i)=>sfx.card(i,r.t));const D=$('draft');D.classList.toggle('gal',hi===6);D.classList.toggle('drk',hi===7);
  if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Take two of these.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
@@ -3934,30 +3945,52 @@ $('bBack').onclick=home;$('bWipe').onclick=()=>{sfx.ui();show('wipe')};$('bWno')
 
 /* ───────── Tutorial ───────── */
 // plays on a throwaway save, so nothing here can touch credits, records or a paused dive
-const tHold=(c,t)=>{const s=R.sp[0];let h=0;return{t,on:()=>[c],free:1,ok:dt=>{const b=R.beacon;if(b&&Math.hypot(b.x-c.x,b.y-c.y)<1.8)h+=dt;return h>1&&Math.hypot(s.x-c.x,s.y-c.y)<2.2}}};
+// each step: one short line (t), one tiny why-line (w), the gesture it wants (g: hold, tap, nova, free) and what to point at
+const tHold=(c,t,w)=>{const s=R.sp[0],o={t,w,g:'hold',on:()=>[c],free:1,p:0,ok:dt=>{const b=R.beacon;if(b&&Math.hypot(b.x-c.x,b.y-c.y)<1.8)o.h=(o.h||0)+dt;o.p=Math.min(1,(o.h||0)/1);return o.h>1&&Math.hypot(s.x-c.x,s.y-c.y)<2.2}};return o};
 const tGone=c=>()=>at(c.x,c.y)!==c,edge=n=>R.grid.filter(c=>c&&c.dist===1&&c.k==='stone').sort((a,b)=>Math.hypot(a.x-R.sx,a.y-R.sy)-Math.hypot(b.x-R.sx,b.y-R.sy))[n||0]||mk(R.sx+3,R.sy,'stone');
 const tPut=(c,k)=>{const n=Object.assign(c,mk(c.x,c.y,k));R.grid[ix(c.x,c.y)]=n;R.dirty=true;return n};
 const TS=[
- ()=>{TU.c=edge(1);return tHold(TU.c,TOUCH?'Hold your finger down on the lit tile. While you hold, your shard flies there.':'Hold the mouse button down on the lit tile. While you hold, your shard flies there.')},
- ()=>{dist();const o=TU.c,c=R.grid.filter(c=>c&&c.dist===1).sort((a,b)=>Math.hypot(b.x-o.x,b.y-o.y)-Math.hypot(a.x-o.x,a.y-o.y))[0]||edge();return tHold(c,'Holding is how you steer. Hold down over here now. Let go and the shard roams by itself.')},
- ()=>{dist();const c=tPut(edge(),'stone');return{t:`Now you hit one. ${TAP} the lit tile until it pops.`,on:()=>[c],ok:tGone(c)}},
- ()=>{const b=R.broken,n=8;R.light=R.max*.8;return{t:()=>`Your battery is always draining, and at zero the dive ends. Each tile you pop adds a bit back. Pop ${n}: <b>${Math.min(n,R.broken-b)}/${n}</b>`,free:1,lb:1,ok:()=>R.broken-b>=n}},
- ()=>{dist();R.light=TU.L=Math.min(R.light,R.max*.72);const c=tPut(edge(),'charger');return{t:`Charger. ${TAP} it until it pops to refill 7% of your battery.`,on:()=>[c],lb:1,ok:tGone(c)}},
- ()=>{dist();const c=tPut(edge(),'volatile');return{t:`Volatile tile. ${TAP} it until it blows up the tiles around it.`,on:()=>[c],ok:tGone(c)}},
- ()=>{const o=R.sp[0];R.gl=[];gloom(o.x+1.5,o.y,'moth');const e=R.gl[0];e.cd=1e9;return{t:`${TH[foe(e)].n}! It drains your battery until you ${TAP.toLowerCase()} it.`,on:()=>R.gl.includes(e)?[e]:[],ok:()=>e.hp<=0}},
- ()=>{R.cd[0]=0;return{t:TOUCH?'Tap the Nova button. It blasts every tile and threat near your shard. Then it refills like water, and glows when it’s ready again.':'Press Space for Nova. It blasts every tile and threat near your shard. The Nova bar below refills like water, and it’s ready again when full.',nova:1,on:()=>R.sp.map(p=>[p.x,p.y]),ok:()=>R.cd[0]>0}},
- ()=>{dist();const l=R.grid.filter(c=>c&&c.dist>1).sort((a,b)=>Math.abs(a.dist-3)-Math.abs(b.dist-3)||Math.hypot(a.x-R.sx,a.y-R.sy)-Math.hypot(b.x-R.sx,b.y-R.sy)),c=tPut(l[0]||mk(R.sx+3,R.sy,'stone'),'key');R.keys=R.kn=1;hud(true);return{t:`Break the green core to clear the depth. Hold to dig toward it, ${TAP.toLowerCase()} to help.`,on:()=>R.phase==='play'?[c]:[],fade:3,free:1,ok:()=>R.phase!=='play'}}];
-function tutStart(first){audio();const{mute,mus,shake,imp}=V;TU={v:JSON.stringify(V),first,i:-1,w:1.3,s:null};V={...fresh(),mute,mus,shake,imp,mst:V.mst,mvol:V.mvol,fx:V.fx,vv:V.vv,shk:V.shk,runs:1};for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;
+ ()=>{TU.c=edge(1);return tHold(TU.c,TOUCH?'Hold here':'Hold the mouse here','Your shard flies to it')},
+ ()=>{dist();const o=TU.c,c=R.grid.filter(c=>c&&c.dist===1).sort((a,b)=>Math.hypot(b.x-o.x,b.y-o.y)-Math.hypot(a.x-o.x,a.y-o.y))[0]||edge();return tHold(c,'Now hold over here','That’s how you steer')},
+ ()=>{dist();const c=tPut(edge(),'stone');return{t:`${TAP} it till it pops`,w:'Quick taps',g:'tap',on:()=>[c],ok:tGone(c)}},
+ ()=>{const b=R.broken,n=8;R.light=R.max*.8;return{t:()=>`Pop ${n} tiles <b>${Math.min(n,R.broken-b)}/${n}</b>`,w:'Pops refill your battery',g:'free',free:1,lb:1,ok:()=>R.broken-b>=n}},
+ ()=>{dist();R.light=TU.L=Math.min(R.light,R.max*.72);const c=tPut(edge(),'charger');return{t:`${TAP} the charger`,w:'It refills your battery',g:'tap',on:()=>[c],lb:1,ok:tGone(c)}},
+ ()=>{dist();const c=tPut(edge(),'volatile');return{t:`${TAP} the volatile tile`,w:'It blows up its neighbours',g:'tap',on:()=>[c],ok:tGone(c)}},
+ ()=>{const o=R.sp[0];R.gl=[];gloom(o.x+1.5,o.y,'moth');const e=R.gl[0];e.cd=1e9;const n=TH[foe(e)].n;return{t:`${TAP} the ${n}!`,w:'It drains your battery',g:'tap',foe:n,on:()=>R.gl.includes(e)?[e]:[],ok:()=>e.hp<=0}},
+ ()=>{R.cd[0]=0;return{t:TOUCH?'Tap the Nova button':'Press Space for Nova',w:'It blasts everything near you',g:'nova',nova:1,on:()=>R.sp.map(p=>[p.x,p.y]),ok:()=>R.cd[0]>0}},
+ ()=>{dist();const l=R.grid.filter(c=>c&&c.dist>1).sort((a,b)=>Math.abs(a.dist-3)-Math.abs(b.dist-3)||Math.hypot(a.x-R.sx,a.y-R.sy)-Math.hypot(b.x-R.sx,b.y-R.sy)),c=tPut(l[0]||mk(R.sx+3,R.sy,'stone'),'key');R.keys=R.kn=1;hud(true);return{t:'Break the green core',w:TOUCH?'Hold to dig, tap to help':'Hold to dig, click to help',g:'free',on:()=>R.phase==='play'?[c]:[],fade:3,free:1,ok:()=>R.phase!=='play'}}];
+const tDots=i=>`<i class="tdots">${Array.from({length:TS.length+1},(_,k)=>`<i${k<i?' class="on"':k===i?' class="at"':''}></i>`).join('')}</i>`;
+// a wrong move gets a short "nope" and the right move again, and never counts or breaks anything
+function nope(a){const u=TU;if(!u||!u.s||u.nt>0&&u.na===a)return;u.na=a;u.nt=1.5;u.n='';if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}sfx.clink();const e=$('toast');e.classList.remove('no');void e.offsetWidth;e.classList.add('no')}
+function nopeTx(){const s=TU.s,a=TU.na;return a==='tap'?(TOUCH?'Nope! Quick taps, don’t hold':'Nope! Quick clicks, don’t hold'):a==='quick'?'Nope! Hold it, don’t tap':a==='hold'?'Nope! Keep it held down':a==='there'?'Nope, not there. Hold the glow':a==='nova'?(TOUCH?'Nope! Tap the Nova button':'Nope! Press Space'):s.foe?`Nope! ${TAP} the ${s.foe}`:'Nope, not that one. The glowing one'}
+// called by strike(): true lets the tap land; a tap the step doesn't want gets a nope instead
+function tutTap(gx,gy){const s=TU&&TU.s;if(!s)return TU?false:true;if(s.g==='free')return true;if(s.g==='hold')return false;if(s.g==='nova'){nope('nova');return false}
+ const l=s.on();let g=null,bd=.95;for(const e of R.gl){const q=Math.hypot(e.x-gx,e.y-gy);if(q<bd&&e.hp>0){bd=q;g=e}}const c=g||at(Math.round(gx),Math.round(gy));if(c&&l.includes(c)){TU.tap=1;return true}nope('wrong');return false}
+function tutDown(){if(TU){TU.pd=0;TU.tap=0}}
+function tutUp(){const u=TU;if(!u||!u.s)return;if(u.s.g==='hold'&&u.pd>=0)nope(u.pd<.3?'quick':'hold');u.pd=-1}
+function tutStart(first){audio();const{mute,mus,shake,imp}=V;TU={v:JSON.stringify(V),first,i:-1,w:1.3,s:null,nt:0,pd:-1};V={...fresh(),mute,mus,shake,imp,mst:V.mst,mvol:V.mvol,fx:V.fx,vv:V.vv,shk:V.shk,runs:1};for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;
  newRun(1);draftLeft=0;show('play');dms();build();R.gm=1e9;
  for(const c of R.grid)if(c){if(Math.abs(c.x-R.sx)+Math.abs(c.y-R.sy)<=2)R.grid[ix(c.x,c.y)]=null;else if(c.k!=='stone')Object.assign(c,mk(c.x,c.y,'stone'))}
- dist();banner('Tutorial','Learn each move by doing it');hud(true);document.activeElement.blur()}
-function tutTick(dt){const u=TU,dr=u.s&&(u.s.lb&&u.s.free||R.gl.length);R.light=Math.max(R.light,dr?R.max*.2:u.L||0);u.L=R.light;if(u.w>0){if((u.w-=dt)>0)return;if(++u.i>=TS.length){tp=null;return}u.s=TS[u.i]();u.n='';tp=null}
- const s=u.s;if(!s||u.i>=TS.length)return;const x=typeof s.t==='function'?s.t():s.t;
- if(!tp){tip('',1e9,s.on);tp.fade=s.fade;u.n=''}if(x!==u.n){u.n=x;$('toast').innerHTML=`<i class="tn">${u.i+1}/${TS.length+1}</i> ${x}`}
- $('lb').classList.toggle('tl',!!s.lb);$('ab0').classList.toggle('tl',!!s.nova);
- if(s.ok(dt)){if(R.phase==='play'){sfx.buy();$('toast').innerHTML='<b>Nice.</b>'}u.s=null;u.w=R.phase==='play'?.8:1e9;tutOff();if(R.phase==='play')tp.d=tp.t+.75;else tp=null}}
-function tutOff(){$('lb').classList.remove('tl');$('ab0').classList.remove('tl')}
-function tutEnd(ok){const{v,first}=TU,{mute,mus,shake,imp}=V;TU=null;tp=null;tutOff();V={...JSON.parse(v),mute,mus,shake,imp,tut:1};if(ok)for(const k of['hold','volatile','moth','charger'])V.seen[k]=1;save();
+ dist();banner('Tutorial','Just follow the glow');hud(true);$('toast').classList.add('tu');document.activeElement.blur()}
+function tutTick(dt){const u=TU,dr=u.s&&(u.s.lb&&u.s.free||R.gl.length);R.light=Math.max(R.light,dr?R.max*.2:u.L||0);u.L=R.light;if(u.w>0){if((u.w-=dt)>0)return;if(++u.i>=TS.length){tp=null;return}u.s=TS[u.i]();u.n='';u.nt=0;u.st=0;tp=null}
+ const s=u.s;if(!s||u.i>=TS.length)return;
+ // a press: how long it's been down, and whether it is doing what the step wants
+ if(u.pd>=0&&pid!==null){u.pd+=dt;if(s.g==='tap'&&u.pd>.75&&!u.tap)nope('tap');if(s.g==='nova'&&u.pd>.75)nope('nova')}
+ if(s.g==='hold'&&R.beacon){const c=s.on()[0];if(c&&Math.hypot(R.beacon.x-c.x,R.beacon.y-c.y)>=1.8){s.off=(s.off||0)+dt;if(s.off>1.4){nope('there');s.off=0}}else s.off=0}
+ if(u.nt>0&&(u.nt-=dt)<=0){u.n='';$('toast').classList.remove('no')}
+ const x=u.nt>0?`<b class="tt">${nopeTx()}</b>`:`<b class="tt">${typeof s.t==='function'?s.t():s.t}</b>${s.w?`<small>${s.w}</small>`:''}`;
+ if(!tp){tip('',1e9,s.on);tp.fade=s.fade;u.n=''}if(x!==u.n){u.n=x;$('toast').innerHTML=tDots(u.i)+x}
+ $('lb').classList.toggle('tl',!!s.lb);$('ab0').classList.toggle('tl',!!s.nova);{const f=$('tfing'),on=!!s.nova&&TOUCH;if(f.hidden===on)f.hidden=!on;if(on){const b=$('ab0').getBoundingClientRect();f.style.left=(ROT?b.top+b.height*.62:b.left+b.width*.62)+'px';f.style.top=(ROT?H-b.right+b.width*.58:b.top+b.height*.58)+'px'}}
+ if(s.ok(dt)){if(R.phase==='play'){sfx.buy();$('toast').classList.remove('no');$('toast').innerHTML=tDots(u.i+1)+'<b class="tt">Nice!</b>'}u.nt=0;u.s=null;u.w=R.phase==='play'?.8:1e9;tutOff();if(R.phase==='play')tp.d=tp.t+.75;else tp=null}}
+// the finger: a glossy bubble that shows the gesture on the lit tile (held with a filling ring, or tapping)
+function tutHand(g,r,l){const s=TU&&TU.s;if(!s||!l.length||(s.g!=='hold'&&s.g!=='tap'))return;const c=l[0],z=r*.46;let[x,y]=scr(c.x,c.y);if(s.foe){x+=r*.75;y+=r*.55}else if(s.g==='tap'){x+=r*.42;y+=r*.36}let dy=0,sq=1;
+ if(s.g==='tap'){const f=(T*2.2)%1;dy=f<.5?-Math.sin(f*2*Math.PI)*r*.32:0;sq=f>.5&&f<.62?.86:1;if(f>.5&&f<.9){const k=(f-.5)/.4;g.globalAlpha=(1-k)*.9;g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.ellipse(x,y,z*(1+k*1.6),z*.6*(1+k*1.6),0,0,Math.PI*2);g.stroke()}}
+ else{g.globalAlpha=.7;g.strokeStyle='#0d4f7a';g.lineWidth=7;g.beginPath();g.arc(x,y,z*1.7,0,Math.PI*2);g.stroke();g.globalAlpha=1;g.strokeStyle='#7dff9c';g.lineWidth=6;g.lineCap='round';g.beginPath();g.arc(x,y,z*1.7,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.02,s.p||0));g.stroke();sq=.92+.03*Math.sin(T*5)}
+ const Y=y+dy-z*.15;g.globalAlpha=.3;g.fillStyle='#02263d';g.beginPath();g.ellipse(x,y+z*.55,z*.85,z*.35,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
+ const b=g.createRadialGradient(x-z*.35,Y-z*.45,z*.1,x,Y,z*1.05);b.addColorStop(0,'#ffffff');b.addColorStop(.45,'#d9f1ff');b.addColorStop(1,'#5aaef0');g.fillStyle=b;g.beginPath();g.ellipse(x,Y,z,z*sq,0,0,Math.PI*2);g.fill();
+ g.strokeStyle='#2f86cf';g.lineWidth=2;g.stroke();g.fillStyle='#ffffffe0';g.beginPath();g.ellipse(x-z*.35,Y-z*.42,z*.32,z*.18,-.5,0,Math.PI*2);g.fill();g.lineCap='butt'}
+function tutOff(){$('lb').classList.remove('tl');$('ab0').classList.remove('tl');$('tfing').hidden=true}
+function tutEnd(ok){const{v,first}=TU,{mute,mus,shake,imp}=V;TU=null;tp=null;tutOff();$('toast').classList.remove('tu','no');V={...JSON.parse(v),mute,mus,shake,imp,tut:1};if(ok)for(const k of['hold','volatile','moth','charger'])V.seen[k]=1;save();
  if(ok){$('bTd').textContent=V.run?`Continue at depth ${V.run.depth}`:'Dive';show('tend')}else if(first&&mode==='play')dive();else home()}
 $('bTut').onclick=()=>tutStart(0);$('tskip').onclick=()=>{sfx.ui();if(TU)tutEnd(0)};$('bTd').onclick=()=>V.run?resume():dive();$('bTh').onclick=home;
 $('bGo').onclick=()=>V.runs||V.tut?dive():tutStart(1);
@@ -3969,9 +4002,9 @@ let tapT=0,tap2=null;document.addEventListener('touchstart',e=>{const b=e.target
 document.addEventListener('touchend',e=>{const q=tap2,t=e.changedTouches[0];tap2=null;if(q&&Math.hypot(t.clientX-q.x,t.clientY-q.y)<14&&!q.b.disabled)q.b.click()});
 document.addEventListener('selectstart',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault());
 let pid=null;const setB=e=>{const[x,y]=ptr(e);R.beacon={x,y}};
-cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();audio();const[x,y]=ptr(e);strike(x,y);if(pid===null){pid=e.pointerId;R.beacon={x,y}}});
+cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();audio();const[x,y]=ptr(e);if(pid===null)tutDown();strike(x,y);if(pid===null){pid=e.pointerId;R.beacon={x,y}}});
 addEventListener('pointermove',e=>{if(e.pointerId===pid&&mode==='play')setB(e)});
-const up=e=>{if(e.pointerId===pid){pid=null;if(R)R.beacon=null}};addEventListener('pointerup',up);addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
+const up=e=>{if(e.pointerId===pid){pid=null;if(R)R.beacon=null;tutUp()}};addEventListener('pointerup',up);addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
 const held={};let kb=null;
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(!$('setp').hidden){if(k==='Escape')setBox(false);return}if(k==='m'||k==='M')return mute();if(early())return e.preventDefault();if(mode==='draft'&&'1234'.includes(k))return take(k-1);if(mode==='stall'&&'1234'.includes(k))return ware(k-1);if(mode==='vault'&&'123'.includes(k))return unseal(k-1);if(mode==='gin'&&k==='Enter'){e.preventDefault();return $('bGin').click()}if(mode==='pause'&&/^(p|P|Escape)$/.test(k))return $('bRes').click();if(mode!=='play')return;
  if(k.startsWith('Arrow')){held[k]=1;e.preventDefault()}else if(k===' '){e.preventDefault();cast(0)}else if(PK.includes(k.toUpperCase())&&k.length===1&&!e.repeat)power(PK.indexOf(k.toUpperCase()));else if((k==='z'||k==='Z')&&!e.repeat)blitz();else if(k==='x'||k==='X')cast(1);else if(k==='c'||k==='C')cast(2);else if(k==='Enter'){e.preventDefault();if(kb)strike(...inv(...kb))}else if(/^(p|P|Escape)$/.test(k))pause()});
