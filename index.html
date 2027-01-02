@@ -3959,12 +3959,12 @@ function tutTap(gx,gy){const s=TU&&TU.s;if(!s)return TU?false:true;if(s.g==='fre
  const l=s.on();let g=null,bd=.95;for(const e of R.gl){const q=Math.hypot(e.x-gx,e.y-gy);if(q<bd&&e.hp>0){bd=q;g=e}}const c=g||at(Math.round(gx),Math.round(gy));if(c&&l.includes(c)){TU.tap=1;return true}nope('wrong');return false}
 function tutDown(){if(TU){TU.pd=0;TU.tap=0}}
 function tutUp(){const u=TU;if(!u||!u.s)return;if(u.s.g==='hold'&&u.pd>=0)nope(u.pd<.3?'quick':'hold');u.pd=-1}
-function tutStart(first){audio();const{mute,mus,shake,imp}=V;TU={v:JSON.stringify(V),first,i:-1,w:1.3,s:null,nt:0,pd:-1};V={...fresh(),mute,mus,shake,imp,mst:V.mst,mvol:V.mvol,fx:V.fx,vv:V.vv,shk:V.shk,runs:1};for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;
+setTimeout(()=>{if(/[?&]tutgo\b/.test(location.search))tutStart(0)},1500);function tutStart(first){audio();const{mute,mus,shake,imp}=V;TU={v:JSON.stringify(V),first,i:-1,w:1.3,s:null,nt:0,pd:-1};V={...fresh(),mute,mus,shake,imp,mst:V.mst,mvol:V.mvol,fx:V.fx,vv:V.vv,shk:V.shk,runs:1};for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;
  newRun(1);draftLeft=0;show('play');dms();build();R.gm=1e9;
  for(const c of R.grid)if(c){if(Math.abs(c.x-R.sx)+Math.abs(c.y-R.sy)<=2)R.grid[ix(c.x,c.y)]=null;else if(c.k!=='stone')Object.assign(c,mk(c.x,c.y,'stone'))}
  dist();banner('Tutorial','Just follow the glow');hud(true);$('toast').classList.add('tu');document.activeElement.blur()}
 function tutTick(dt){const u=TU,dr=u.s&&(u.s.lb&&u.s.free||R.gl.length);R.light=Math.max(R.light,dr?R.max*.2:u.L||0);u.L=R.light;if(u.w>0){if((u.w-=dt)>0)return;if(++u.i>=TS.length){tp=null;return}u.s=TS[u.i]();u.n='';u.nt=0;u.st=0;tp=null}
- const s=u.s;if(!s||u.i>=TS.length)return;
+ const s=u.s;if(!s||u.i>=TS.length)return;s.st=(s.st||0)+dt;{const q=/[?&]tutauto=(\d+)/.exec(location.search);if(q&&s.st>+q[1]&&!s.fk){s.fk=1;const o=s.ok;s.ok=d=>{o(d);return true}}}
  // a press: how long it's been down, and whether it is doing what the step wants
  if(u.pd>=0&&pid!==null){u.pd+=dt;if(s.g==='tap'&&u.pd>.75&&!u.tap)nope('tap');if(s.g==='nova'&&u.pd>.75)nope('nova')}
  if(s.g==='hold'&&R.beacon){const c=s.on()[0];if(c&&Math.hypot(R.beacon.x-c.x,R.beacon.y-c.y)>=1.8){s.off=(s.off||0)+dt;if(s.off>1.4){nope('there');s.off=0}}else s.off=0}
