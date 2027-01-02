@@ -1477,7 +1477,7 @@ const SPN={};for(const k in SP)SPN[SP[k].n]=k;
 function adds(r){const P=lasting();if(r.n==='Hall of mirrors')return P.map(p=>p.type);if(r.n==='Locust year')return[...P,...P].map(p=>p.type);if(r.n==='Constellation')return['sol','sol'];const m=/^Add an? (\w+)/.exec(r.x);return m&&SPN[m[1]]?[SPN[m[1]]]:[]}
 function mergeWarn(r){if(!R||R.demo||R.m.one)return'';const a=adds(r);if(!a.length)return'';const c={},w={};for(const p of lasting()){c[p.type]=(c[p.type]||0)+1;w[p.type]=(w[p.type]||0)+(p.n||1)}const hit=new Map;for(const t of a){const tot=Object.values(c).reduce((x,y)=>x+y,0);if(tot>=SCAP){if(c[t]){w[t]++;c[t]=1;hit.set(t,w[t]);continue}const big=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];if(big&&c[big]>1){c[big]=1;hit.set(big,w[big])}else continue}c[t]=(c[t]||0)+1;w[t]=(w[t]||0)+1}if(!hit.size)return'';const pl=k=>SP[k].n+(SP[k].n.endsWith('s')?'es':'s');if(hit.size===1){const[k,n]=[...hit][0];return`<em class="mw">Shard limit: your ${n} ${pl(k)} merge into one super ${SP[k].n}.</em>`}return`<em class="mw">Shard limit: shards of the same type merge into super shards (${[...hit.keys()].map(k=>SP[k].n).join(', ')}).</em>`}
 function build(){glitch();
- const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);R.phase='play';R.q=[];R.gl=[];R.gq=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=R.hot=0;if(R.combo)R.ct=E.win;R.dirty=true;R.over=bare?0:R.hc||0;if(!bare)R.hc=0;R.lance=0;
+ const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);bgWant();R.phase='play';R.q=[];R.gl=[];R.gq=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=R.hot=0;if(R.combo)R.ct=E.win;R.dirty=true;R.over=bare?0:R.hc||0;if(!bare)R.hc=0;R.lance=0;
  R.rb=[];R.rc={};R.fo=V.seen.fort?rnd(8,14):6;if(gk==='bonus'||gk==='swarm')R.gt=R.fo=1e9;
  layout0();const area=gk==='maze'?Math.min(110+d*2.6,215):Math.min(64+d*2.6,205),asp=clamp((W-16-sideL-sideR)/(H-top0-bot0),.5,2),k=Math.sqrt(area*2*asp);
  R.A=Math.max(4,Math.round((k-1)/2));R.B=Math.max(4,Math.round((k/asp-1)/2));R.grid=new Array(N*N).fill(null);
@@ -2982,6 +2982,35 @@ const LIVE=[
 const MOOD=[null,['soft-light',.7,'#fff3b0','#ffffff'],['soft-light',.95,'#ff9a3c','#ffd06a'],['multiply',.5,'#a77cf0','#ff9aa8'],['multiply',.72,'#4a6ad8','#8fa8ff'],['multiply',.55,'#6a3fb0','#e0648c']],MOODD=[null,['overlay',.5,'#6f8cff','#4affd0'],['overlay',.55,'#ff9a4a','#ff5f8a'],['overlay',.6,'#ff5fd0','#6a5cff'],['overlay',.6,'#3fd8ff','#4a7aff'],['overlay',.65,'#ff3a4a','#ff8a2a']];
 function mood(x,i,Z,cx,cy,M){const m=(Z.lt?MOOD:MOODD)[i];if(m){x.save();x.globalCompositeOperation=m[0];x.globalAlpha=m[1];x.fillStyle=grad(x,0,H,m[2],m[3]);x.fillRect(0,0,W,H);x.restore()}
  if(i===5)beams(x,cx,cy,M*1.3,18,Z.a+'88');const l=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.hypot(W,H)*.56);l.addColorStop(0,'#00000000');l.addColorStop(1,i===5?'#14041e99':i===4?'#04082a70':'#00102030');x.fillStyle=l;x.fillRect(0,0,W,H)}
+/* level grounds: AEROSHARD V2's pre-rendered seamless ground for each style (bg/NN.webp) plus small looping sheets for
+   the parts that move (bg/NN_name.webp). One style is kept at a time, plus the next one near the end of a style.
+   If a style has no ground yet, or it hasn't loaded, the old painted backdrop shows instead */
+const BG_P=24,BG_L=12,BGC={};let BGS=null;
+const bgName=()=>!R?null:R.demo?'Frutiger Aero':(R.look||LOOK[R.lk]).n;
+const bgPic=src=>new Promise(ok=>{const i=new Image();i.decoding='async';i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>ok(null);i.src=src});
+function bgLoad(n){if(!BGS||!BGS[n])return null;let e=BGC[n];if(e)return e;const S=BGS[n];e=BGC[n]={S,ok:false,im:{},tint:null,ti:''};
+ Promise.all([bgPic('bg/'+S.id+'.webp'),...S.clips.map(c=>bgPic('bg/'+c.file))]).then(([p,...cs])=>{if(BGC[n]!==e)return;if(!p||cs.some(c=>!c)){e.bad=true;return}e.plate=p;S.clips.forEach((c,i)=>e.im[c.k]=cs[i]);e.ok=true;if(R&&R.grid&&bgName()===n)fit()});return e}
+function bgWant(){if(!BGS||!R)return;const n=bgName(),keep=new Set([n]);bgLoad(n);
+ if(!R.demo&&(R.depth-1)%PER>=3){const m=LOOK[themeAt(R.depth-(R.depth-1)%PER+PER)].n;keep.add(m);bgLoad(m)}
+ for(const k in BGC)if(!keep.has(k))delete BGC[k]}
+const bgNow=()=>{const e=BGC[bgName()];return e&&e.ok?e:null};
+fetch('bg/scenes.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const o={};for(const k in j)o[j[k].name]={...j[k],id:k};BGS=o;bgWant()}).catch(()=>{});
+// the ground repeats every 24 units (12 tiles) and lines up with the board grid; r is half a tile's diagonal on screen
+function groundPlate(x,img,cx,cy,r,w,h){const p=BG_P*r,a=((cx%p)+p)%p-p,b=((cy%p)+p)%p-p;x.imageSmoothingQuality='high';for(let i=a;i<w;i+=p)for(let j=b;j<h;j+=p)x.drawImage(img,i,j,p+.6,p+.6)}
+// the moving parts: every motion comes back to its start every 12 s, so the ground loops with no seam
+function groundClips(x,S,img,cx,cy,r,w,h,t,skip){const p=BG_P*r,wrap=(v,lo)=>((v-lo)%p+p)%p+lo;
+ for(const c of S.clips){const k=r/c.pxPerUnit,cw=c.w*k,ch=c.h*k,X0=c.originX*k,Y0=c.originY*k,im=img[c.k];if(!im)continue;
+  const one=(ux,uy,f)=>{for(let X=wrap(cx+ux*r,X0-cw);X<w+X0;X+=p)for(let Y=wrap(cy+uy*r,Y0-ch);Y<h+Y0;Y+=p){if(skip&&skip(X-X0,Y-Y0,cw,ch))continue;x.drawImage(im,f%c.cols*c.w,(f/c.cols|0)*c.h,c.w,c.h,X-X0,Y-Y0,cw,ch)}};
+  const fr=i=>Math.floor(t*c.fps+i*7)%c.frames;
+  if(c.at)c.at.forEach((a,i)=>one(a[0],a[1],fr(i)));
+  if(c.drift)c.drift.forEach((d,i)=>{const u=t/(BG_L*(d[6]||1))+(d[5]||0),q=Math.sin((u*(d[7]||2))*Math.PI*2)*(d[4]||0);one(d[0]+u%1*d[2]*BG_P+(Math.abs(d[3])>=Math.abs(d[2])?q:0),d[1]+u%1*d[3]*BG_P+(Math.abs(d[3])<Math.abs(d[2])?q:0),fr(i))})}}
+// the moving parts get the same light as the ground (morning, gold, dusk, night, the Guardian's storm), tinted once per depth
+function bgTint(e,i,Z){const m=(Z.lt?MOOD:MOODD)[i];if(!m)return e.im;const key=i+'|'+Z.lt;if(e.ti===key)return e.tint;const o={},c0=mix(m[2],m[3],.5);
+ for(const k in e.im){const src=e.im[k],c=document.createElement('canvas');c.width=src.naturalWidth;c.height=src.naturalHeight;const x=c.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation=m[0];x.globalAlpha=m[1];x.fillStyle=c0;x.fillRect(0,0,c.width,c.height);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(src,0,0);o[k]=c}
+ if(e.tint)for(const k in e.tint)e.tint[k].width=0;e.tint=o;e.ti=key;return o}
+// a moving part that sits wholly under the board is hidden by the board anyway, so it isn't drawn
+const bgSkip=(x,y,w,h)=>{for(const[a,b]of[[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){const[i,j]=inv(a,b);if(!inB(Math.round(i),Math.round(j)))return false}return true};
+function bgLive(){const e=bgNow();if(!e)return false;const i=R.demo?0:(R.depth-1)%PER;groundClips(g,e.S,bgTint(e,i,look()),ox,oy,s*Q,W,H,T,bgSkip);return true}
 /* ───────── Drawing ───────── */
 const cv=$('cv'),g=cv.getContext('2d');let bg,brd,PX=0,PY=0,SPR={};
 // if the browser drops its canvas memory (graphics reset), the saved board pictures come back blank: build them again
@@ -3037,7 +3066,7 @@ function fit(){
  LM=Math.max(W,H)*.8;if(!R.demo)for(const k in LSP)SPR['L'+k]=cvs(64,64,x=>{x.translate(32,32);LSP[k](x)});else SPR.Lbub=cvs(64,64,x=>{x.translate(32,32);LSP.bub(x)});
  for(const[k,c]of[['G','#5fffb0'],['B','#4fc8ff'],['V','#b07cff']])SPR['Lv'+k]=cvs(4,64,x=>{x.fillStyle=grad(x,0,64,c+'00',c+'66',c+'dd',c+'00');x.fillRect(0,0,4,64)});
  let q=R.demo?7:R.depth*7919+5;const n=()=>{q=(q*16807+11)%2147483647;return q/2147483647},hz=o=>{x0.fillStyle=Z.f+o;x0.fillRect(0,0,W,H)};let x0;
- bg=cvs(W,H,x=>{x0=x;ART[Z.n](x,W,H,n,LM);if(!R.demo)mood(x,(R.depth-1)%PER,Z,ox,oy,LM)});
+ const gd=bgNow();bg=cvs(W,H,x=>{x0=x;if(gd)groundPlate(x,gd.plate,ox,oy,r,W,H);else ART[Z.n](x,W,H,n,LM);if(!R.demo)mood(x,(R.depth-1)%PER,Z,ox,oy,LM)});
  // the board: a bright rim, then the scene again, calmed down so the shards stay readable
  brd=cvs(W,H,x=>{x0=x;
   const cells=e=>{x.beginPath();for(let a=-O+1;a<O-1;a++)for(let b=-O+1;b<O-1;b++)if(inB(a,b)){const[px,py]=scr(a,b);x.moveTo(px,py-e);x.lineTo(px+e,py);x.lineTo(px,py+e);x.lineTo(px-e,py);x.closePath()}};
@@ -3055,7 +3084,7 @@ function txPic(s,f,tc){const k=s+'|'+f+'|'+tc+'|'+D;let v=TXC.get(k);if(v)return
  v={c,bx,by,cw:Math.ceil(cw*D)/D,ch:Math.ceil(ch*D)/D,hw:w/2+6};if(TXC.size>80)TXC.delete(TXC.keys().next().value);TXC.set(k,v);return v}
 function draw(dt){
  if(!R.imp&&D>2)setD(baseD());g.setTransform(D,0,0,D,0,0);const k=V.shake&&!R.demo?R.shake*(V.shk??100)/100:0;g.translate(rnd(-k,k)*.3,rnd(-k,k)*.3);if(R.imp){impFrame(dt);if(R.imp)return;g.setTransform(D,0,0,D,0,0)}
- if(R.punch>0){R.punch=Math.max(0,R.punch-dt*3.2);const z=1+R.punch**2*.09;g.translate(ox,oy);g.scale(z,z);g.translate(-ox,-oy)}if(!R.demo&&!calm&&!plainBg){let mx=0,my=0;const l=R.beacon?[R.beacon]:R.sp;for(const p of l){mx+=(p.x-p.y)/l.length;my+=(p.x+p.y)/l.length}const e=Math.min(1,dt*1.6);PX+=(clamp(mx/(2*R.A),-1,1)-PX)*e;PY+=(clamp(my/(2*R.B),-1,1)-PY)*e;g.save();g.translate(W/2-PX*W*.016,H/2-PY*H*.016);g.scale(1.04,1.04);g.translate(-W/2,-H/2);g.drawImage(bg,0,0,W,H);LIVE[R.lk]();g.restore();const sx=((T*38)%(W*2.2))-W*.6;g.globalAlpha=.07;poly(g,[[sx,0],[sx+W*.22,0],[sx+W*.22-H*.5,H],[sx-H*.5,H]],'#ffffff');g.globalAlpha=1}else g.drawImage(bg,0,0,W,H);g.drawImage(brd,0,0,W,H);
+ if(R.punch>0){R.punch=Math.max(0,R.punch-dt*3.2);const z=1+R.punch**2*.09;g.translate(ox,oy);g.scale(z,z);g.translate(-ox,-oy)}if(!R.demo&&!calm&&!plainBg){let mx=0,my=0;const l=R.beacon?[R.beacon]:R.sp;for(const p of l){mx+=(p.x-p.y)/l.length;my+=(p.x+p.y)/l.length}const e=Math.min(1,dt*1.6);PX+=(clamp(mx/(2*R.A),-1,1)-PX)*e;PY+=(clamp(my/(2*R.B),-1,1)-PY)*e;g.save();g.translate(W/2-PX*W*.016,H/2-PY*H*.016);g.scale(1.04,1.04);g.translate(-W/2,-H/2);g.drawImage(bg,0,0,W,H);bgLive()||LIVE[R.lk]();g.restore();const sx=((T*38)%(W*2.2))-W*.6;g.globalAlpha=.07;poly(g,[[sx,0],[sx+W*.22,0],[sx+W*.22-H*.5,H],[sx-H*.5,H]],'#ffffff');g.globalAlpha=1}else g.drawImage(bg,0,0,W,H);g.drawImage(brd,0,0,W,H);
  const r=SPR.r,hh=SPR.hh,dw=r*2+2,dh=dw+hh,Z=look(),intro=R.t<.9;
  g.globalCompositeOperation=Z.lt?'source-over':'lighter';const gr=s*2.7*(.9+.1*Math.sin(T*7));g.globalAlpha=Math.min(1,4/(R.sp.length||1));for(const p of R.sp){const[a,b]=scr(p.x,p.y);g.drawImage(SPR['g'+p.type],a-gr,b-gr,gr*2,gr*2)}g.globalAlpha=1;g.globalCompositeOperation='source-over';
  const im=(n,x,y,al)=>{if(al<=.02)return;g.globalAlpha=Math.min(1,al);g.drawImage(SPR[n],x-r-1,y-r-1,dw,dh);g.globalAlpha=1};
