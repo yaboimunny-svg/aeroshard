@@ -209,7 +209,6 @@ html,body{background:var(--bg)}
 .pc #abs s i{width:10px}
 .pc #toast{bottom:62px}.pc.pw #toast{bottom:104px}
 #draft.gal .hd h2,#draft.drk .hd h2{color:#fff}#draft.gal .hd p,#draft.drk .hd p,#draft.gal .lnk,#draft.drk .lnk{color:#e6d6f2}
-.ph #title:has(#bCont:not([hidden])) h1+p{display:none}
 .touch .kbd{display:none}
 #wipe .row{margin-top:18px}#wipe .b{min-height:58px}.b.bad{color:#fff;background:linear-gradient(#fff9,#fff2 46%,#fff0 50%,#fff3),linear-gradient(#ff6a72,#c4162a);border-color:#a80f20}
 /* Phones: always sideways. When the phone is held upright, the whole game turns with .rot. */
@@ -471,14 +470,34 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 .ph #dms:nth-child(n){inset:auto calc(60px + var(--ir)) calc(52px + var(--ib)) auto;width:0;height:0;padding:0}
 .ph.touch #dms:nth-child(n) button:nth-child(n):nth-child(n){position:absolute;margin:0;width:var(--bs);height:var(--bs);border-radius:50%;left:calc(var(--px) - var(--bs)/2);bottom:calc(var(--py) - var(--bs)/2)}
 </style>
-<section id="title" class="scr"><div class="in">
+<style>
+/* The home screen: a path of level tiles on the sky ground, each with its Guardian. --u is one pixel of the 852 by 393 design. */
+#title:nth-child(n){--u:min(calc(var(--h)/393),calc(var(--w)/852));--sp:calc(var(--u)*140);--y0:calc((var(--h) - var(--u)*393)*.5);display:block;padding:0;overflow:hidden;color:#07325f;background:radial-gradient(ellipse 46% 64% at 50% 52%,#ffffffd0 20%,#fff0),#a5dcf7 url(bg/28.webp) center/cover}
+#map{position:absolute;inset:0;z-index:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;cursor:grab}#map::-webkit-scrollbar{display:none}#map.dg{scroll-snap-type:none;cursor:grabbing}.rot #map{touch-action:none}
+#mp{display:flex;width:max-content;height:100%;padding:0 calc((var(--w) - var(--sp))/2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 60'%3E%3Cpath d='M0 30C93 8 187 8 280 30S467 52 560 30' fill='none' stroke='%23fff' stroke-width='11' stroke-linecap='round' stroke-dasharray='.1 18.7'/%3E%3C/svg%3E") calc(var(--w)/2) calc(var(--y0) + var(--u)*150)/calc(var(--sp)*4) calc(var(--u)*60) repeat-x}
+.lv{flex:none;position:relative;width:var(--sp);height:100%;scroll-snap-align:center;color:inherit;font:400 14px/1.15 var(--ui);text-align:center;--s:.54;--x:0px;--o:0}.lv:nth-child(4n+2){--o:-1}.lv:nth-child(4n){--o:1}
+.lv>span{position:absolute;left:50%;top:calc(var(--y0) + var(--u)*(180 + 16*var(--o)));width:calc(var(--u)*200);height:calc(var(--u)*200);margin:calc(var(--u)*-100);transform:translateX(var(--x)) scale(var(--s))}
+.lv img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
+.lv span::after{content:"";position:absolute;left:30%;right:30%;top:45%;height:15%;border-radius:50%;background:radial-gradient(closest-side,#06305a8c,#06305a00)}
+.lv img+img{z-index:1;inset:auto;left:17%;bottom:45%;width:66%;height:66%}
+.lv.on img+img{animation:lvb 3.2s ease-in-out infinite}@keyframes lvb{50%{transform:translateY(-2.5%)}}
+.lv.un img{filter:saturate(.4) brightness(1.16)}.lv.un img+img{opacity:.8}.lv.hid span::after{display:none}
+.lv b{position:absolute;left:50%;width:calc(var(--sp)*(-.14 + 2*var(--s)));top:calc(var(--y0) + var(--u)*(184 + 16*var(--o) + 76*var(--s)));transform:translateX(calc(-50% + var(--x)));font-weight:400;font-size:calc(var(--u)*(9 + 9*var(--s)));line-height:1.08;text-wrap:balance;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff,0 0 14px #fff}.lv small{display:block;font-size:.8em;opacity:.85}
+#title h1:nth-child(n){position:absolute;margin:0;left:calc(var(--il,0px) + var(--u)*8);top:calc(var(--it,0px) + var(--u)*8);font-size:calc(var(--u)*42);line-height:1;pointer-events:none}
+#title p.rec:nth-child(n){position:absolute;margin:0;left:calc(var(--il,0px) + var(--u)*15);top:calc(var(--it,0px) + var(--u)*64);font-size:calc(var(--u)*13)!important;line-height:1.3;text-align:left;max-width:calc(var(--u)*250);color:#07325f;pointer-events:none}
+#title #tbud:nth-child(n){position:absolute;margin:0;top:calc(14px + var(--it,0px));right:calc(106px + var(--ir,0px))}
+#dock{position:absolute;left:var(--il,0px);right:var(--ir,0px);bottom:calc(var(--ib,0px) + var(--u)*5);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);pointer-events:none}#dock>*{pointer-events:auto}
+.mt{width:calc(var(--u)*88);color:#07325f;font:400 calc(var(--u)*13)/1 var(--ui);white-space:nowrap;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;transition:transform .12s}.mt:active{transform:scale(.93)}.mt img{display:block;width:84%;margin:0 auto calc(var(--u)*-1);filter:drop-shadow(0 4px 4px #0a284650)}
+#dock .b{flex:none;width:calc(var(--u)*236);height:calc(var(--u)*62);min-height:0;margin:0 calc(var(--u)*8);padding:0;border-radius:99px;font-size:calc(var(--u)*25);line-height:1.02}#dock .b small{display:block;font-size:.54em}#dock:has(#bCont:not([hidden])) .b{width:calc(var(--u)*166);margin:0 calc(var(--u)*2);font-size:calc(var(--u)*23)}
+@media(prefers-reduced-motion:reduce){.lv img+img{animation:none!important}}
+</style>
+<section id="title" class="scr">
+  <div id="map" aria-label="Levels"><div id="mp"></div></div>
   <h1>Aeroshard</h1>
-  <p>Your shards bounce, the tiles pop. Break every power core before your battery dies, and go deeper.</p>
-  <div id="zs"></div>
-  <button id="tbud" aria-label="Switch your combo buddy"><span id="tbw"><canvas id="tbc"></canvas></span><span><span id="tbn"></span><small>Your buddy. Tap to switch</small></span></button>
-  <div class="row tri"><button class="b go" id="bGo">Dive</button><button class="b" id="bCont" hidden></button><button class="b" id="bShop">Control Panel</button><button class="b" id="bRel">Cards</button><button class="b" id="bTut">Tutorial</button><button class="b" id="bHelp">Guide</button></div>
   <p class="rec" id="rec"></p>
-</div><div id="tbs" aria-hidden="true"></div></section>
+  <button id="tbud" aria-label="Switch your combo buddy"><span id="tbw"><canvas id="tbc"></canvas></span><span><span id="tbn"></span><small>Tap to switch</small></span></button>
+  <div id="dock"><button class="mt" id="bShop"><img src="icons/tile-menu-panel.webp" alt="" draggable="false">Control Panel</button><button class="mt" id="bRel"><img src="icons/tile-menu-cards.webp" alt="" draggable="false">Cards</button><button class="b go" id="bGo"><span>Dive<small>From depth 1</small></span></button><button class="b" id="bCont" hidden></button><button class="mt" id="bTut"><img src="icons/tile-menu-tut.webp" alt="" draggable="false">Tutorial</button><button class="mt" id="bHelp"><img src="icons/tile-menu-guide.webp" alt="" draggable="false">Guide</button></div>
+  <div id="tbs" aria-hidden="true"></div></section>
 <style>
 #gear{position:fixed;z-index:20;top:calc(12px + var(--it,0px));right:calc(12px + var(--ir,0px));width:50px;height:50px;border-radius:12px;display:grid;place-items:center;color:var(--ink);background:linear-gradient(#5a2a3b,#421b2b);box-shadow:inset 0 2px 0 #8a4a5c,inset 0 -4px 0 #2a0f1b,0 5px 14px #0007}#gear svg{width:28px;height:28px}#gear:active{transform:translateY(2px)}
 #gear[hidden],#setp[hidden]{display:none}
@@ -2471,13 +2490,10 @@ function budPaint(g,S,q,lk,dt,o){const M=bud3()[lk.k],mo=!calm,S3=BS[lk.k]&&BS[l
 // the home screen bubble: your buddy floats in its own glass bubble; tap it to switch
 const TB={t:0,tw:0,yw:0,ch:null,nt:8};
 function tbud(dt){const cv3=$('tbc');if(!cv3||$('title').hidden)return;const B=TB;B.t+=dt;B.tw=Math.max(0,B.tw-dt*1.5);B.st=Math.max(0,(B.st||0)-dt);B.nt-=dt;if(B.nt<=0){B.nt=14+rnd(10);if(!B.ch){const l=pick(BUDT[budL().k].h);B.ch={s:l,n:0,t:0,h:1.6+l.length/30}}}
- B.fz=(B.fz||0)-dt;if(B.fz<=0){B.fz=.5;tfit()}
  const dp=Math.min(3,devicePixelRatio||1),w=cv3.clientWidth||150,h=cv3.clientHeight||w,S=Math.min(w,h),bw=Math.round(w*dp),bh=Math.round(h*dp);if(cv3.width!==bw||cv3.height!==bh){cv3.width=bw;cv3.height=bh}const g=cv3.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);g.translate((w-S)/2,(h-S)/2);
  budPaint(g,S,S*.42,budL(),dt,{L:1,dz:false,oy:0,st:B.st>0,tw:calm?0:B.tw,yw:0,t:B.t,B});if(!B.tw)budIdle(3);
- const r=TBR||cv3.getBoundingClientRect();budBubble($('tbs'),B,dt,r.left+12,r.top-6)}
+ const r=$('tbud').getBoundingClientRect();budBubble($('tbs'),B,dt,ROT?r.bottom:r.right,(ROT?H-r.left:r.bottom)+8)}
 function budIdle(ms){const c=budL();for(const b of[c,...BUDS.filter(x=>x!==c)]){if(!b.got())continue;const k=b.k;if(!(BS[k]&&BS[k].n>=E3F)){budBake(k,ms);return}if(!(BSP[k]&&BSP[k].n>=NSP)){budSpin(k,ms);return}}}
-// phones: the home page always fits one screen, so if it would scroll, shrink it to fit
-function tfit(){const T=$('title'),I=T&&T.firstElementChild;if(!I)return;I.style.zoom='';if(!PH||T.hidden)return;const c=getComputedStyle(T),av=T.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),hh=I.offsetHeight;if(hh>av+1)I.style.zoom=Math.max(.6,av/hh).toFixed(3)}
 function tbPick(){audio();const o=BUDS.filter(b=>b.got()),i=o.indexOf(budL());V.bud=o[(i+1)%o.length].k;sfx.ui();TB.tw=1;TB.st=.8;const l=pick(BUDT[V.bud].h);TB.ch={s:l,n:0,t:0,h:1.6+l.length/30};tbName();opts();save()}
 function tbName(){if($('tbn'))$('tbn').textContent=budL().n}
 function twk(g,x,y,r){g.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.35:r,a=i*PI/4;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
@@ -3848,9 +3864,29 @@ $('bX').onclick=()=>{sfx.ui();V.run?home():V.runs?dive():home()};$('bT').onclick
  // keyboard: a node button still works with Enter or Space
  $('tw').addEventListener('click',e=>{if(e.detail)return;const b=e.target.closest('.knd');if(!b)return;tSel=b.dataset.n;sfx.ui();tPaint();const n=KB[tSel];tLook(n.x,n.y,Math.max(TVW.z,.7))})}
 let tVW=0,tVH=0;addEventListener('resize',()=>{if(mode!=='shop')return;const v=$('tv'),W=v.clientWidth,H=v.clientHeight;if(tVW){TVW.x+=(W-tVW)/2;TVW.y+=(H-tVH)/2}tVW=W;tVH=H;tPos()});
-function home(){opts();saying=null;$('say').style.opacity=0;if(!R||!R.demo){newRun(3,true);build()}show('title');zones();const c=V.run;$('bCont').hidden=!c;if(c)$('bCont').textContent=`Continue at depth ${c.depth}`;
- $('rec').innerHTML=V.best.depth?`Deepest <b>${V.best.depth}</b>, best score <b>${fmt(V.best.score)}</b>, best combo <b>${V.best.combo}</b>`:'Best with sound on'}
-function zones(){const z=$('zs');z.hidden=true;if(!V.zone)return;V.sel=clamp(V.sel,0,V.zone);const n=packN(V.sel)+Math.min(V.sel,5),go=d=>{V.sel=(V.sel+d+V.zone+1)%(V.zone+1);sfx.ui();save();zones()};z.innerHTML=`<button id="zl" aria-label="Shallower">${ic('l')}</button><span>${LOOK[LVO[V.sel]].n}<small>Start at depth ${V.sel*PER+1}${n?`, with ${n} cards`:''}</small></span><button id="zr" aria-label="Deeper">${ic('r')}</button>`;$('zl').onclick=()=>go(-1);$('zr').onclick=()=>go(1)}
+function home(){opts();saying=null;$('say').style.opacity=0;if(!R||!R.demo){newRun(3,true);build()}show('title');const c=V.run;$('bCont').hidden=!c;if(c)$('bCont').innerHTML=`<span>Continue<small>Depth ${c.depth}</small></span>`;mapSet();
+ $('rec').innerHTML=V.best.depth?`Deepest depth <b>${V.best.depth}</b><br>Best score <b>${fmt(V.best.score)}</b>, combo <b>${V.best.combo}</b>`:'Best with sound on'}
+// the level path: 47 tiles in level order. The middle one is big; pictures load as they come near
+let mpI=-1,mpX=-1,mpW=0;const lvAt=d=>Math.min(NLV-1,Math.max(0,(d||1)-1)/PER|0);
+function mapGo(i,jump){const m=$('map');m.scrollTo({left:clamp(i,0,NLV-1)*mpW,behavior:jump||calm?'instant':'smooth'})}
+function mapSet(){const b=V.best.depth||0,top=lvAt(b),c=V.run?V.run.depth:0,at=c?lvAt(c):top;
+ $('mp').innerHTML=LVO.slice(0,NLV).map((t,i)=>{const st=i===at&&c?'You are at depth '+c:b>=(i+1)*PER&&(i<top||b>PER*NLV)?'Cleared':i===top&&b?'Deepest: '+b:'Depth '+(i*PER+1);
+  return`<button class="lv${i>top?' un':''}${i>top+2?' hid':''}" tabindex="-1" data-i="${i}"><span></span><b>${i>top+2?'':LOOK[t].n}<small>${st}</small></b></button>`}).join('');
+ mpI=at;mpX=-1;mpW=0;mapTick()}
+function mapTick(){const m=$('map'),n=$('mp').children;if(!n.length||!m.clientWidth)return;const w=n[0].getBoundingClientRect()[ROT?'height':'width'];if(Math.abs(w-mpW)>.5){mpW=w;mapGo(mpI,1);mpX=-1}
+ const x=m.scrollLeft;if(x===mpX)return;mpX=x;const p=x/mpW,c=clamp(Math.round(p),0,NLV-1);mpI=c;
+ for(let i=Math.max(0,c-5);i<=Math.min(NLV-1,c+5);i++){const e=n[i],d=i-p,a=Math.max(0,1-Math.abs(d)),k=a*a*(3-2*a),t=(LVO[i]+'').padStart(2,'0');
+  e.style.setProperty('--s',(.54+.46*k).toFixed(3));e.style.setProperty('--x',(clamp(d,-1,1)*mpW*.2).toFixed(1)+'px');e.style.zIndex=9-Math.round(Math.abs(d));e.classList.toggle('on',i===c);
+  const s=e.firstChild;if(!s.firstChild)s.innerHTML=`<img src="path/t${t}.webp" alt="" draggable="false">`+(e.classList.contains('hid')?'':`<img src="path/g${t}.webp" alt="" draggable="false">`)}}
+{const m=$('map');let d=null,mv=0;
+ m.addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&mv<6&&+b.dataset.i!==mpI){sfx.ui();mapGo(+b.dataset.i)}});
+ // a mouse can drag it or use the wheel. Fingers scroll it on their own, except on a phone held upright, where the turned page needs this drag too
+ const at=e=>ROT?e.clientY:e.clientX;let v=0,lt=0,lp=0;
+ m.addEventListener('pointerdown',e=>{mv=0;if(e.pointerType==='mouse'?e.button===0:ROT){d=[lp=at(e),m.scrollLeft,e.pointerId];v=0;lt=e.timeStamp}});
+ addEventListener('pointermove',e=>{if(!d||e.pointerId!==d[2])return;const q=at(e),k=q-d[0],dt=e.timeStamp-lt;if(dt>0){v=v*.5+(q-lp)/dt*.5;lp=q;lt=e.timeStamp}mv=Math.max(mv,Math.abs(k));if(mv>5){m.classList.add('dg');m.scrollLeft=d[1]-k}});
+ const up=e=>{if(!d||e.pointerId!==d[2])return;d=null;if(mv<=5)return;const fl=e.timeStamp-lt>90?0:v;mapGo(Math.round((m.scrollLeft-fl*220)/mpW));setTimeout(()=>{if(!d)m.classList.remove('dg')},600)};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ let wt=0;m.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY||e.deltaX,t=performance.now();if(Math.abs(k)<4||t-wt<160)return;wt=t;mapGo(mpI+Math.sign(k))},{passive:false});
+ addEventListener('keydown',e=>{if(mode==='title'&&$('setp').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))mapGo(mpI+(e.key==='ArrowLeft'?-1:1))})}
 $('bGo').onclick=$('bAgain').onclick=dive;$('bCont').onclick=resume;$('bShop').onclick=()=>{audio();shop('title')};$('bShop2').onclick=()=>shop('over');$('bHome').onclick=home;
 $('bRes').onclick=()=>{audio();show('play');hud(true)};$('bImp').onclick=()=>{V.imp=!V.imp;opts();save()};$('bBud').onclick=()=>{const o=BUDS.filter(b=>b.got()),i=o.indexOf(budL());V.bud=o[(i+1)%o.length].k;sfx.ui();opts();tbName();save()};$('tbud').onclick=tbPick;$('bEnd').onclick=()=>{if(TU)return tutEnd(0);R.quit=1;finish()};
 const gTab=b=>{for(const t of document.querySelectorAll('#hlp .gtabs button')){const on=t===b;t.setAttribute('aria-selected',on);$(t.dataset.p).hidden=!on}};
@@ -3941,10 +3977,10 @@ let last=0;
 let plainBg=false,slowMs=16;
 /* where the combo badge and the home buddy sit, read once at the very start of a frame, before anything on the page
    changes, so reading them never makes the phone lay the page out a second time in the middle of a frame */
-let CBR=null,TBR=null;
-function frame(t){requestAnimationFrame(frame);CBR=TBR=null;if(mode==='play'&&R&&!R.demo)CBR=$('combo').getBoundingClientRect();else if($('tbc')&&!$('title').hidden)TBR=$('tbc').getBoundingClientRect();if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0);last=t;if(!R||!R.grid)return;
- if(mode==='play'){keys(dt);if(TU)tutTick(dt);{let k=1;if(R.ease>0){R.ease-=dt;k=1-.75*clamp(R.ease/.45,0,1)}for(let i=R.gim==='fast'?2:1;i--&&mode==='play';)step(dt*k)}if(mode==='play')hud()}else if(R.demo)step(dt*.8);
- music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x')draw(dt)}
+let CBR=null;
+function frame(t){requestAnimationFrame(frame);CBR=null;if(mode==='play'&&R&&!R.demo)CBR=$('combo').getBoundingClientRect();if(armE&&performance.now()>=armT){armE.classList.remove('arm');armE=null}if(mode==='play'&&last){slowMs+=(Math.min(120,t-last)-slowMs)*.02;if(slowMs>42)plainBg=true}const dt=Math.min(.034,(t-last)/1000||0);last=t;if(!R||!R.grid)return;
+ if(mode==='play'){keys(dt);if(TU)tutTick(dt);{let k=1;if(R.ease>0){R.ease-=dt;k=1-.75*clamp(R.ease/.45,0,1)}for(let i=R.gim==='fast'?2:1;i--&&mode==='play';)step(dt*k)}if(mode==='play')hud()}else if(R.demo&&mode!=='title')step(dt*.8);if(mode==='title')mapTick();
+ music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x'&&mode!=='title')draw(dt)}
 // ── The 21 new styles (LOOK 27 to 47), slotted between the first 26 by LVO. Backdrops are stand-ins until AEROSHARD V2 renders them ──
 LOOK[27]=K('Gen X Soft Club','pop','bubble','c7b8ff a9e9ef ffd3c0 dcd4ff','8f7bef','eceefa',1,'Quicksand',20);
 LOOK[28]=K('Mizuiro','ice','petal','8fd1f3 e2f5ff 6fb6e4 bfe6fa','3f9fe0','e6f7ff',1,'Zen Maru Gothic',20);
