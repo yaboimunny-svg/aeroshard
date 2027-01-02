@@ -3748,7 +3748,7 @@ function openDraft(sub,re){calc();const K=R.kt,boss=R.slain,old=hand;
  if(KH('x2')&&R.depth>=20&&hand.length&&!hand.some(r=>r.t>=5)){const i=hand.length-1,r0=hand[i];hand[i]=null;const r=roll(5);hand[i]=r||r0}
  hand.sort(()=>rnd()-.5);hand.hd=-1;
  if(K.held){const h=CARD[K.held];if(h&&!(uniq(h)&&R.picks.includes(h.id))){let i=hand.indexOf(h);if(i<0){hand.push(h);i=hand.length-1}hand.hd=i}else K.held=null}
- if(TU){hand=['Sharpen filter','Static cling','Maul'].map(n=>RL.find(r=>r.n===n));sub=`Pick a card. You get one every 2 depths.`}
+ if(TU){hand=['Sharpen filter','Static cling','Maul'].map(n=>RL.find(r=>r.n===n));sub=`You get one every 2 depths.`}
  else if(KH('a5R')&&!K.peek){const p=roll(0);if(p)K.peek=p.id}
  const hi=Math.max(...hand.map(r=>r.t));R.pity=hi>4?0:R.pity+1;if(hi>5)sfx.galaxy();else if(hi>4)sfx.legend();hand.forEach((r,i)=>sfx.card(i,r.t));const D=$('draft');D.classList.toggle('gal',hi===6);D.classList.toggle('drk',hi===7);
  if(hi===7)sub='Something impossible is in the rubble.';else if(E.multi)sub='Take two of these.';else if(R.star)sub='The star tile opens.';else if(boss)sub='The Guardian leaves something behind.';
