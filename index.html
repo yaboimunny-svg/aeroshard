@@ -3953,12 +3953,12 @@ const TS=[
 const tDots=i=>`<i class="tdots">${Array.from({length:TS.length+1},(_,k)=>`<i${k<i?' class="on"':k===i?' class="at"':''}></i>`).join('')}</i>`;
 // a wrong move gets a short "nope" and the right move again, and never counts or breaks anything
 function nope(a){const u=TU;if(!u||!u.s||u.nt>0&&u.na===a)return;u.na=a;u.nt=1.5;u.n='';if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}sfx.clink();const e=$('toast');e.classList.remove('no');void e.offsetWidth;e.classList.add('no')}
-function nopeTx(){const s=TU.s,a=TU.na;return a==='tap'?(TOUCH?'Nope! Quick taps, don’t hold':'Nope! Quick clicks, don’t hold'):a==='hold'?'Nope! Keep it held down':a==='there'?'Nope, not there. Hold the glow':a==='nova'?(TOUCH?'Nope! Tap the Nova button':'Nope! Press Space'):s.foe?`Nope! ${TAP} the ${s.foe}`:'Nope, not that one. The glowing one'}
+function nopeTx(){const s=TU.s,a=TU.na;return a==='tap'?(TOUCH?'Nope! Quick taps, don’t hold':'Nope! Quick clicks, don’t hold'):a==='quick'?'Nope! Hold it, don’t tap':a==='hold'?'Nope! Keep it held down':a==='there'?'Nope, not there. Hold the glow':a==='nova'?(TOUCH?'Nope! Tap the Nova button':'Nope! Press Space'):s.foe?`Nope! ${TAP} the ${s.foe}`:'Nope, not that one. The glowing one'}
 // called by strike(): true lets the tap land; a tap the step doesn't want gets a nope instead
 function tutTap(gx,gy){const s=TU&&TU.s;if(!s)return TU?false:true;if(s.g==='free')return true;if(s.g==='hold')return false;if(s.g==='nova'){nope('nova');return false}
  const l=s.on();let g=null,bd=.95;for(const e of R.gl){const q=Math.hypot(e.x-gx,e.y-gy);if(q<bd&&e.hp>0){bd=q;g=e}}const c=g||at(Math.round(gx),Math.round(gy));if(c&&l.includes(c)){TU.tap=1;return true}nope('wrong');return false}
 function tutDown(){if(TU){TU.pd=0;TU.tap=0}}
-function tutUp(){const u=TU;if(!u||!u.s)return;if(u.s.g==='hold'&&u.pd>=0)nope('hold');u.pd=-1}
+function tutUp(){const u=TU;if(!u||!u.s)return;if(u.s.g==='hold'&&u.pd>=0)nope(u.pd<.3?'quick':'hold');u.pd=-1}
 function tutStart(first){audio();const{mute,mus,shake,imp}=V;TU={v:JSON.stringify(V),first,i:-1,w:1.3,s:null,nt:0,pd:-1};V={...fresh(),mute,mus,shake,imp,mst:V.mst,mvol:V.mvol,fx:V.fx,vv:V.vv,shk:V.shk,runs:1};for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;
  newRun(1);draftLeft=0;show('play');dms();build();R.gm=1e9;
  for(const c of R.grid)if(c){if(Math.abs(c.x-R.sx)+Math.abs(c.y-R.sy)<=2)R.grid[ix(c.x,c.y)]=null;else if(c.k!=='stone')Object.assign(c,mk(c.x,c.y,'stone'))}
@@ -3974,7 +3974,7 @@ function tutTick(dt){const u=TU,dr=u.s&&(u.s.lb&&u.s.free||R.gl.length);R.light=
  $('lb').classList.toggle('tl',!!s.lb);$('ab0').classList.toggle('tl',!!s.nova);
  if(s.ok(dt)){if(R.phase==='play'){sfx.buy();$('toast').classList.remove('no');$('toast').innerHTML=tDots(u.i+1)+'<b class="tt">Nice!</b>'}u.nt=0;u.s=null;u.w=R.phase==='play'?.8:1e9;tutOff();if(R.phase==='play')tp.d=tp.t+.75;else tp=null}}
 // the finger: a glossy bubble that shows the gesture on the lit tile (held with a filling ring, or tapping)
-function tutHand(g,r,l){const s=TU&&TU.s;if(!s||!l.length||(s.g!=='hold'&&s.g!=='tap'))return;const c=l[0],[x,y]=scr(c.x,c.y),z=r*.36;let dy=0,sq=1;
+function tutHand(g,r,l){const s=TU&&TU.s;if(!s||!l.length||(s.g!=='hold'&&s.g!=='tap'))return;const c=l[0],[x,y]=scr(c.x,c.y),z=r*.46;let dy=0,sq=1;
  if(s.g==='tap'){const f=(T*2.2)%1;dy=f<.5?-Math.sin(f*2*Math.PI)*r*.32:0;sq=f>.5&&f<.62?.86:1;if(f>.5&&f<.9){const k=(f-.5)/.4;g.globalAlpha=(1-k)*.9;g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.ellipse(x,y,z*(1+k*1.6),z*.6*(1+k*1.6),0,0,Math.PI*2);g.stroke()}}
  else{g.globalAlpha=.55;g.strokeStyle='#ffffff';g.lineWidth=5;g.beginPath();g.arc(x,y,z*1.7,0,Math.PI*2);g.stroke();g.globalAlpha=1;g.strokeStyle='#6ff08e';g.lineWidth=5;g.lineCap='round';g.beginPath();g.arc(x,y,z*1.7,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.02,s.p||0));g.stroke();sq=.92+.03*Math.sin(T*5)}
  const Y=y+dy-z*.15;g.globalAlpha=.3;g.fillStyle='#02263d';g.beginPath();g.ellipse(x,y+z*.55,z*.85,z*.35,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
