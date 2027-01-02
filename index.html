@@ -1938,7 +1938,7 @@ function bxD(b,c,d,src,o){if(!R.bx)return d;const sh=src&&src.type!==undefined,t
 // damage to a tile
 function bxT(c,d,src,o){if(c.bk)d/=3;return d}
 // a tap on the board: true if a special took it
-let bxNR=0;
+let bxNR=0,bxDC=null;
 function bxTap(x,y){if(!R.bx)return false;if(R.bs.nr>0){if(!(bxNR>R.t)){bxNR=R.t+.6;text(x,y,'Not responding','#dfe8f4',.9)}return true}for(let i=R.bx.length;i--;){const o=R.bx[i];if(o.gone||!o.tap)continue;if(o.tap0?o.tap0(o,x,y):Math.hypot(o.x-x,o.y-y)<(o.tr||1)){o.tap(o,x,y);fire('tap',x,y);return true}}return false}
 function bxDraw(){if(!R.bx||!R.boss)return;for(const o of R.bx)if(!o.gone&&o.dr)o.dr(o);
  for(const c of R.grid)if(c&&c.fw){const[X,Y]=scr(c.x,c.y);for(let i=0;i<3;i++)bxB(['#ff8fb8','#ffd86a','#c58bff'][(i+c.x)%3],X+Math.cos(i*2.1)*s*.22,Y-s*.25+Math.sin(i*2.1)*s*.12,s*.17)}}
@@ -2100,7 +2100,7 @@ function bxA2(p,dt){const S=R.bs,b=R.boss;if(S.jit>0)p.a+=Math.sin(R.t*13+p.y*3)
 function bxD2(b,d,sh,tap,no){if(b.polish>0&&sh)return no('Polished');
  if(R.bs.beat>0&&(R.t%.75)>.25)return no('Off beat');if(R.bx.some(o=>o.half&&!o.gone))d*=.5;if(b.wk>0)d*=2;return d}
 // screen effects for the new specials
-function bxOver2(S){const lit=(r0)=>{const P=[...bxSh(),bxLu()];g.save();g.fillStyle='#02030c';g.beginPath();g.rect(-20,-20,W+40,H+40);for(const p of P){const[X,Y]=scr(p.x,p.y);g.moveTo(X+r0,Y);g.arc(X,Y,r0,0,TAU,true)}g.fill('evenodd');g.restore()};
+function bxOver2(S){const lit=(r0)=>{const c=bxDC||(bxDC=document.createElement('canvas')),w=Math.ceil(W*D),h=Math.ceil(H*D);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(D,0,0,D,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.fillStyle='#02030c';x.fillRect(0,0,W,H);x.globalCompositeOperation='destination-out';for(const p of[...bxSh(),bxLu()]){const[X,Y]=scr(p.x,p.y),l=x.createRadialGradient(X,Y,r0*.35,X,Y,r0);l.addColorStop(0,'#000');l.addColorStop(1,'#0000');x.fillStyle=l;circ(x,X,Y,r0);x.fill()}g.drawImage(c,0,0,W,H)};
  if(S.dark>0){const a=Math.min(1,S.dark*2);g.globalAlpha=a*.94;lit(s*((S.darkR||{v:1.5}).v+(S.shrink>0?S.shrink*.5:0)));g.globalAlpha=1}
  if(S.dim>0){g.globalAlpha=Math.min(1,S.dim*2)*.45;g.fillStyle='#04061a';g.fillRect(-20,-20,W+40,H+40);g.globalAlpha=1}
  if(S.smoke>0&&S.puffs){const a=Math.min(1,S.smoke*1.5);for(const[x,y]of S.puffs){const[X,Y]=scr(x,y);for(let i=0;i<4;i++){const q=s*(1.6+i*.35);g.globalAlpha=a*.85;bubble(g,X+Math.cos(i*2.2+T*.4)*s*.9,Y+Math.sin(i*1.7+T*.5)*s*.6,q,'#c8ccd6');g.fillStyle='#d8dce6';circ(g,X+Math.cos(i*2.2+T*.4)*s*.9,Y+Math.sin(i*1.7+T*.5)*s*.6,q*.9);g.fill()}}g.globalAlpha=1}
