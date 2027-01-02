@@ -3834,7 +3834,7 @@ function frame(t){requestAnimationFrame(frame);CBR=TBR=null;if(mode==='play'&&R&
  music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x')draw(dt)}
 screen0();home();
 requestAnimationFrame(frame);
-;(()=>{const m=/[?&]d=(\d+)/.exec(location.search);if(!m)return;const go=()=>{try{for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.mute=1;newRun(+m[1]);draftLeft=0;show('play');build();window.__bg=()=>({name:bgName(),ok:!!bgNow(),keys:Object.keys(BGC),depth:R.depth,plain:plainBg,calm})}catch(e){document.title='ERR '+e.message}};setTimeout(go,1200)})();
+;(()=>{const m=/[?&]d=(\d+)/.exec(location.search);if(!m)return;const go=()=>{try{for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.mute=1;newRun(+m[1]);draftLeft=0;show('play');build();window.__bg=()=>({name:bgName(),ok:!!bgNow(),keys:Object.keys(BGC),depth:R.depth,plain:plainBg,calm});setInterval(()=>{try{const b=window.__bg();document.title='BG '+b.name+' ok='+b.ok+' keys='+b.keys.join('+')+' plain='+b.plain+' calm='+b.calm}catch(e){document.title='ERR '+e.message}},1000)}catch(e){document.title='ERR '+e.message}};setTimeout(go,1200)})();
 }
 </script>
 
