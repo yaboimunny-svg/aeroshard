@@ -3805,6 +3805,37 @@ function frame(t){requestAnimationFrame(frame);CBR=TBR=null;if(mode==='play'&&R&
  music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x')draw(dt)}
 screen0();home();
 requestAnimationFrame(frame);
+// TEST ONLY (test/death-attacks, never merge): ?dtest runs a sweep: every Guardian special, die mid-attack, check game over and the next run; ?dshow=i&atk=k&die=ms shows one case live
+addEventListener('error',e=>{(window.DT||(window.DT={err:[]})).err.push(e.message+' @'+e.lineno+':'+e.colno)});
+(()=>{const q=location.search;if(!/[?&]d(test|show)\b/.test(q))return;
+ const D=window.DT||(window.DT={err:[]});D.res=[];D.bad=[];
+ const prep=(i,ph)=>{try{localStorage.clear()}catch(e){}TU=null;for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;for(const k in BXN)V.seen['bx'+k]=1;V.seen.nap=1;V.runs=5;newRun(6*(i+1));R.gim=null;draftLeft=0;show('play');dms();build();R.light=R.max=1e6;if(R.boss&&ph>1){R.boss.ph=ph}};
+ const run=(sec,drw)=>{const dt=1/60;let n=Math.round(sec*60);for(let j=0;j<n;j++){if(mode!=='play')break;try{step(dt);hud()}catch(e){D.err.push('step '+e.message);throw e}if(drw&&j%drw===0)try{draw(dt)}catch(e){D.err.push('draw '+e.message);throw e}}};
+ const die=()=>{R.light=-1;let j=0;while(mode==='play'&&j++<60*12){step(1/60);if(j%3===0)draw(1/60)}return j};
+ const casts=[];const bm=bossMove;
+ const cases=[];
+ const moves=i=>{prep(i,3);const b=R.boss;if(!b)return[];const S=new Set();for(let ph=1;ph<=3;ph++){b.ph=ph;bossMoves(b).forEach(k=>S.add(k))}return[...S]};
+ if(/[?&]dshow\b/.test(q)){setTimeout(()=>{const i=+(/[?&]dshow=(\d+)/.exec(q)||[0,0])[1],k=(/[?&]atk=(\w+)/.exec(q)||[0,''])[1],ph=+(/[?&]ph=(\d)/.exec(q)||[0,1])[1],ms=+(/[?&]die=(\d+)/.exec(q)||[0,1500])[1];prep(i,ph);R.boss.t=99;setTimeout(()=>{R.light=R.max=600;R.boss.t=99;if(k==='phase')nextPhase(R.boss);else if(k)bossMove(R.boss,k);document.title='CAST '+k+' bx='+R.bx.length;setTimeout(()=>{document.title+=' | live '+R.bx.filter(o=>!o.gone).length;R.light=-1;const w=setInterval(()=>{if(mode==='over'){clearInterval(w);document.title+=' | OVER err='+D.err.length}},100)},ms)},1500)},900);
+  setInterval(()=>{const e=$('dtx')||(()=>{const d=document.createElement('div');d.id='dtx';d.style.cssText='display:none';document.body.append(d);return d})();e.textContent=JSON.stringify({mode,ph:R&&R.phase,bx:R&&R.bx&&R.bx.length,bs:R&&R.bs&&Object.keys(R.bs).filter(k=>R.bs[k]>0),q:R&&R.q&&R.q.length,dead:DOC.classList.contains('dead'),err:D.err})},300);return}
+ setTimeout(async()=>{const t0=performance.now();const only=(/[?&]bosses=([\d.]+)/.exec(q)||[0,''])[1].split('.').filter(Boolean).map(Number);const L=only.length?only:[...Array(26).keys()];
+  for(const i of L){const mv=moves(i);const dl=[.4,1.6];
+   const list=[...mv.map(k=>['atk',k]),['phase2',null],['phase3',null],['windup',mv.find(k=>k!=='gulp'&&k!=='nap')]];
+   for(const [kind,k] of list)for(const d of dl){const e0=D.err.length;let r={i,kind,k,d};try{
+     prep(i,kind==='phase3'?2:kind==='atk'?3:1);const b=R.boss;run(.3,4);b.t=99;b.cast=null;R.light=R.max=1e6;
+     if(kind==='atk')bossMove(b,k);else if(kind==='windup'){b.cast=k;b.ct=b.cm=.9;b.age=30}else nextPhase(b);
+     run(d,4);r.live=R.bx.filter(o=>!o.gone).length;r.q=R.q.length;r.bs=Object.keys(R.bs).filter(x=>R.bs[x]>0).join(',');
+     const fr=die();r.toOver=fr;r.mode=mode;r.title=$('oh').textContent;r.op=$('op').textContent.slice(0,40);
+     for(let j=0;j<20;j++)draw(1/60);r.deadCls=DOC.classList.contains('dead');
+     // the next dive from the game over screen
+     dive();r.m2=mode;run(1,4);r.n_bx=(R.bx||[]).length;r.n_bs=Object.keys(R.bs||{}).filter(x=>R.bs[x]>0).join(',');r.n_ph=R.phase;r.n_light=R.light>0&&R.light<=R.max;r.n_dead=DOC.classList.contains('dead');r.n_sat=!!saying;
+    }catch(e){r.ex=e.message+' '+(e.stack||'').split('\n')[1]}
+    r.err=D.err.slice(e0);D.res.push(r);if(r.ex||r.err.length||r.mode!=='over'||r.n_bx||r.n_bs||r.n_ph!=='play'||!r.n_light||r.n_dead||r.deadCls===false&&0)D.bad.push(r);
+    document.title='DT '+D.res.length+' bad '+D.bad.length;await new Promise(f=>setTimeout(f,0))}
+   // arriving at this Guardian again: the 10 s opening wait
+   {let r={i,kind:'open'};try{prep(i,1);const b=R.boss;let first=null;const o=b.age||0;for(let j=0;j<60*14;j++){step(1/60);if(b.lt!==undefined&&first===null){first=b.age;break}}r.first=first}catch(e){r.ex=e.message}D.res.push(r);if(r.ex||r.first===null||r.first<10)D.bad.push(r)}
+  }
+  D.done=1;D.ms=Math.round(performance.now()-t0);document.title='DONE '+D.res.length+' bad '+D.bad.length+' err '+D.err.length;
+  const e=document.createElement('pre');e.id='dtx';e.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:11px monospace;overflow:auto;white-space:pre-wrap;margin:0;padding:8px';e.textContent='DONE cases '+D.res.length+' bad '+D.bad.length+' errors '+D.err.length+' in '+D.ms+'ms\n'+JSON.stringify(D.bad.slice(0,40))+'\nERR '+JSON.stringify(D.err.slice(0,30))+'\nALL '+D.res.map(r=>r.i+':'+r.kind+':'+(r.k||'')+':'+(r.d||'')+':live'+(r.live??'')+':'+(r.first??'')).join(' ');document.body.append(e)},1200)})();
 }
 </script>
 
