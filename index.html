@@ -457,6 +457,18 @@ html.dead :is(#hud,#abs,#dms,#combo){opacity:0!important;transition:opacity .45s
 @font-face{font-family:'Aeroshard Soft Pane Sleek';src:url(fonts/Aeroshard-Soft-Pane-Sleek.ttf) format('truetype');font-display:swap}
 body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sleek',var(--ui)}
 </style>
+<style>
+/* phones: the abilities nest like board tiles instead of standing in a line. Left: a triangle of three. Right: Nova, with the Dark Matter powers stacked on its shoulders (dms() gives each power its place) */
+.ph #abs:nth-child(n){--tz:60px;display:block;width:calc(var(--tz)*2.07);height:calc(var(--tz)*1.72)}
+@media(max-width:759px) and (orientation:landscape),(max-height:759px) and (orientation:portrait){.ph #abs:nth-child(n){--tz:50px}}
+.ph #abs>button:is(#ab1,#ab2,#abz):nth-child(n){position:absolute;margin:0;width:var(--tz);height:var(--tz);--bs:var(--tz);border-radius:50%;left:0;bottom:0}
+.ph #abs>button:is(#ab2,#ab1[hidden]~#abz,#ab2[hidden]~#abz):nth-child(n):nth-child(n){left:calc(var(--tz)*1.07)}
+.ph #abs>#ab1[hidden]~button:is(#ab2,#ab2[hidden]~#abz):nth-child(n):nth-child(n){left:0}
+.ph #abs>#ab1:not([hidden])~#ab2:not([hidden])~button#abz:nth-child(n):nth-child(n){left:calc(var(--tz)*.535);bottom:calc(var(--tz)*.72)}
+.ph #abs button#ab0:nth-child(n){right:calc(18px + var(--ir));border-radius:50%}
+.ph #dms:nth-child(n){inset:auto calc(60px + var(--ir)) calc(52px + var(--ib)) auto;width:0;height:0;padding:0}
+.ph.touch #dms:nth-child(n) button:nth-child(n):nth-child(n){position:absolute;margin:0;width:var(--bs);height:var(--bs);border-radius:50%;left:calc(var(--px) - var(--bs)/2);bottom:calc(var(--py) - var(--bs)/2)}
+</style>
 <section id="title" class="scr"><div class="in">
   <h1>Aeroshard</h1>
   <p>Your shards bounce, the tiles pop. Break every power core before your battery dies, and go deeper.</p>
@@ -2362,8 +2374,11 @@ const BUDT={
 const budMs=(a,b)=>{let h=0;for(const m of[10,25,50,100,250,500])if(a<m&&b>=m)h=m;const k=Math.floor(b/500)*500;if(k>500&&a<k)h=k;return h};
 // it types its line into its own bubble with little blips
 function budChat(k,m){const B=BU,lk=budL(),T0=BUDT[lk.k]||BUDT.pebble,l=k==='m'?(m>=100?pick(T0.M).replace('{n}',m):T0.m[m>=50?2:m>=25?1:0]):pick(T0[k]);B.ch={s:l,n:0,t:0,h:1.6+l.length/30};if(k==='m')budSay('cheer',m)}
-function budBubble(el,B,dt,x,y){const c=B.ch;if(!el)return;if(!c){el.style.opacity=0;return}if(el.id==='budsay'&&$('ban').style.opacity==='1'){el.style.opacity=0;return}c.t+=dt;const n=Math.min(c.s.length,c.t*30|0);if(n>c.n){if(n%2&&/\w/.test(c.s[n-1])&&AC&&!V.mute&&(n<2||c.s!==B.ch0))budV.talk((BUP[budL().k]||600)*(1+(n%3)*.06));c.n=n;el.textContent=c.s.slice(0,n)}
- if(c.t>c.h+c.s.length/30){B.ch=null;B.ch0=c.s;el.style.opacity=0;return}el.style.opacity=1;el.style.transform=`translate(${(x-el.offsetWidth)|0}px,${y|0}px)`}
+function budBubble(el,B,dt,x,y,lf){const c=B.ch;if(!el)return;if(!c){el.style.opacity=0;return}if(el.id==='budsay'&&$('ban').style.opacity==='1'){el.style.opacity=0;return}c.t+=dt;const n=Math.min(c.s.length,c.t*30|0);if(n>c.n){if(n%2&&/\w/.test(c.s[n-1])&&AC&&!V.mute&&(n<2||c.s!==B.ch0))budV.talk((BUP[budL().k]||600)*(1+(n%3)*.06));c.n=n;el.textContent=c.s.slice(0,n)}
+ if(c.t>c.h+c.s.length/30){B.ch=null;B.ch0=c.s;el.style.opacity=0;return}el.style.opacity=1;el.style.transform=`translate(${(x-(lf?0:el.offsetWidth))|0}px,${y|0}px)`}
+// phones: the buddy sits on the left, in the gap between the depth panel and the ability column, so no button ever lies on it
+function budSlot(B){const y=e=>{const r=e.getBoundingClientRect();return ROT?[H-r.right,H-r.left]:[r.top,r.bottom]},a=y($('dp'))[1];let b=H-100;for(const e of $('abs').children)if(!/^(ab0|pz)$/.test(e.id)&&e.offsetWidth)b=Math.min(b,y(e)[0]);
+ const h=clamp(b-a,40,92);B.sz=Math.round(h*1.16);B.sx=IN[3]+72-B.sz/2;B.sy=Math.max(a+h/2,(a+b)/2)-B.sz/2;B.by=a+6}
 function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&R&&!R.demo,c=on?R.combo:0;
  if(on){if(B.pc>=10&&c<B.pc){B.diz=1;B.sp=[];budSay('dizzy');if(B.pc>=10)budChat('o')}{const m=budMs(B.pc,c);if(m){B.st=1.2;B.tw=1;B.ms=1;budChat('m',m)}}if(c<3)B.ms=0;B.pc=c}else{B.pc=0;B.ch=null;B.ms=0}
  const show=on;B.a=show?1:0;
@@ -2371,7 +2386,7 @@ function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&
  // now and then it chats, and once a milestone is passed it twirls every so often
  if(show&&B.diz<=0){B.nc=(B.nc??6+rnd(6))-dt;if(B.nc<=0){B.nc=12+rnd(10);if(!B.ch&&c>=5)budChat('a')}if(B.ms){B.nt=(B.nt??16+rnd(10))-dt;if(B.nt<=0){B.nt=18+rnd(14);B.tw=1}}}
  cv2.style.opacity=B.a.toFixed(3);if(B.a<.01){budIdle(3);budBubble($('budsay'),B,dt,0,0);if($('budsay'))$('budsay').style.opacity=0;return}
- const S=PH?Math.round(clamp(H*.26,92,140)):184;if(cv2.style.width!==S+'px')cv2.style.width=cv2.style.height=S+'px';const cb=CBR||$('combo').getBoundingClientRect(),ir=parseFloat(DOC.style.getPropertyValue('--ir'))||0;B.x=W-S-(PH?8:14)-ir;B.y=(cb.height>0?(ROT?H-cb.left:cb.bottom):150)+(PH?6:14);cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
+ if(PH&&!((B.sc=(B.sc||0)-dt)>0)){B.sc=.5;budSlot(B)}const S=PH?B.sz||96:184;if(cv2.style.width!==S+'px')cv2.style.width=cv2.style.height=S+'px';const cb=CBR||$('combo').getBoundingClientRect(),ir=parseFloat(DOC.style.getPropertyValue('--ir'))||0;if(PH){B.x=B.sx||0;B.y=B.sy||0}else{B.x=W-S-14-ir;B.y=(cb.height>0?cb.bottom:150)+14}cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;PH?budBubble($('budsay'),B,dt,IN[3]+10,B.by||0,1):budBubble($('budsay'),B,dt,B.x+6,B.y+4);
  const dp=Math.min(3,devicePixelRatio||1);if(cv2.width!==Math.round(S*dp)){cv2.width=cv2.height=Math.round(S*dp)}const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
  const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=68*S/184;
  if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-.45,.45)*S,y:rnd(-.45,.35)*S,t:.6});
@@ -3076,7 +3091,7 @@ function deco(x,r,k){x.save();x.lineJoin='round';x.lineCap='round';const f=(p,c)
 // branching right-angle traces, thick at the middle and thin at the tips
 function roots(x,q,w){for(const[c,k]of[['#0bb59a',1.9],['#b8fff0',.7]]){x.strokeStyle=c;x.lineCap='butt';for(let i=0;i<4;i++){x.save();x.rotate(i*PI/2);x.lineWidth=w*k;x.beginPath();x.moveTo(0,0);x.lineTo(0,-q*.42);x.lineTo(q*.2,-q*.62);x.lineTo(q*.2,-q);x.moveTo(0,-q*.42);x.lineTo(-q*.16,-q*.58);x.lineTo(-q*.16,-q*.86);x.moveTo(q*.2,-q*.62);x.lineTo(q*.42,-q*.62);x.stroke();x.restore()}}}
 let sideL=0,sideR=0;
-function layout0(){top0=(W<700?160:90)+IN[0];sideL=sideR=0;if(R&&R.demo){top0=bot0=16;return}const p=R&&R.pw.length;DOC.classList.toggle('pw',!!p);if(PH){top0=76+IN[0];bot0=12+IN[2];sideL=108+IN[3];sideR=108+IN[1]}else if(TOUCH)bot0=104+(p?Math.ceil(p/5)*68:0);else bot0=p?92:50;if(!PH)bot0+=IN[2]}
+function layout0(){top0=(W<700?160:90)+IN[0];sideL=sideR=0;if(R&&R.demo){top0=bot0=16;return}const p=R&&R.pw.length;DOC.classList.toggle('pw',!!p);if(PH){top0=76+IN[0];bot0=12+IN[2];sideL=(W<760?118:140)+IN[3];sideR=(p?W<760?114:126:108)+IN[1]}else if(TOUCH)bot0=104+(p?Math.ceil(p/5)*68:0);else bot0=p?92:50;if(!PH)bot0+=IN[2]}
 // what the screen looks like right now: size, the island's side and the safe edges. iPhone can report the old size during a turn and then send nothing more, so a check compares this with what the last fit used and fits again when it differs
 const fitNow=()=>[innerWidth,innerHeight,vpSize().join('x'),screen.orientation?screen.orientation.angle:window.orientation||0,getComputedStyle(PB).padding].join('|');let fitSig='';
 function fit(){
@@ -3679,7 +3694,9 @@ function take(i){const r=hand[i];if(!r||mode!=='draft')return;if(TU){hand=[];sfx
  if((E.multi||hand.dt)&&!hand.mt&&hand.filter(Boolean).length>1){if(hand.dt)R.kt.u.dt=1;hand.mt=1;hand.p0=R.pw.length;hand.b0=R.m.blitz;hand[i]=null;apply(r.id);V.seen['r_'+r.id]=1;sfx.buy();const b=$('card'+i);b.disabled=true;b.classList.add('sold');$('bRe').hidden=true;$('dtr').innerHTML='';$('dsub').textContent='Take one more.';return}
  const p0=hand.mt?hand.p0:R.pw.length,b0=hand.mt?hand.b0:R.m.blitz;hand=[];apply(r.id);V.seen['r_'+r.id]=1;R.star=false;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
  if(draftLeft>0){draftLeft--;if(draftLeft>0){openDraft(`${draftLeft} more before you descend.`);return}}else{if(R.kt.xtra>0&&R.slain){R.kt.xtra--;openDraft('The Guardian leaves one more.');return}deeper()}show('play');dms();build();if(R.m.blitz&&!b0)toast(`<b>New ability: Blitz.</b> ${TOUCH?'Tap its button':'Press Z'}. Hold the lure to aim it`,5);if(R.pw.length>p0){const k=R.pw.length-1;toast(`<b>New power: ${PW[R.pw[k]][0]}.</b> ${TOUCH?'Tap its button':`Press ${PK[k]}`}.`,5)}}
-function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.pw.length>2);$('dms').innerHTML=R.pw.map((j,k)=>`<button id="pw${k}" aria-label="${PW[j][0]}"><b class="key">${PK[k]}</b>${wb(ic(RL.find(r=>r.pw===j).i))}<span>${PW[j][0]}</span><u></u></button>`).join('');R.pw.forEach((j,k)=>{const b=$('pw'+k);b.addEventListener('pointerdown',e=>{e.preventDefault();power(k)});if(TOUCH)jset(b,'pw'+j)})}
+function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.pw.length>2);$('dms').innerHTML=R.pw.map((j,k)=>`<button id="pw${k}" aria-label="${PW[j][0]}"><b class="key">${PK[k]}</b>${wb(ic(RL.find(r=>r.pw===j).i))}<span>${PW[j][0]}</span><u></u></button>`).join('');R.pw.forEach((j,k)=>{const b=$('pw'+k);b.addEventListener('pointerdown',e=>{e.preventDefault();power(k)});if(TOUCH)jset(b,'pw'+j)});
+ // phones: rows that nest like tiles, built up from Nova
+ if(PH){const n=R.pw.length,z=(n<3?56:n<6?48:40)*(W<760?.86:1),rows=[[],[1],[2],[2,1],[1,2,1],[2,1,2],[3,2,1],[2,3,2],[3,2,3],[3,2,3,1],[3,2,3,2]][Math.min(n,10)];let k=0,y=(rows[0]%2?44:31)+z/2;rows.forEach((m,q)=>{for(let i=0;i<m;i++,k++){const s=$('pw'+k).style;s.setProperty('--bs',z+'px');s.setProperty('--px',(i-(m-1)/2)*z*1.08+'px');s.setProperty('--py',y+'px')}y+=z*((rows[q+1]||m+1)%2===m%2?1.08:.72)})}}
 // starting deeper hands you random cards up front (never Dark Matter), then lets you pick the last few
 const packN=z=>z*PER-Math.min(z,5);
 function packed(z){hand=[];for(let i=packN(z);i--;){let b=null;for(let k=0;k<3;k++){const r=roll(0);if(r&&r.t<7&&(!b||r.t>b.t))b=r}if(b)apply(b.id)}R.light=R.max}
