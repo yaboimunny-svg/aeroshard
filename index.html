@@ -1527,7 +1527,9 @@ function tips(all){
  if(!V.seen.hold){V.seen.hold=1;later(2,()=>tip('Hold anywhere to pull your shards there',4,()=>R.sp.map(p=>[p.x,p.y])));later(8,()=>{const l=R.grid.filter(c=>c&&c.dist<=1&&c.k==='stone').slice(0,3);tip(TAP+' a tile at the edge of the gap to hit it',4,live(l))});later(14,()=>tip('Break every green core before the battery dies',4,live(near3('key'))));return}
  if(R.boss){if(!V.seen.boss){V.seen.boss=1;later(6,()=>tip('Eye wide open? '+TAP+' it 4 times to stun it',4.5,()=>R.boss?[{x:R.boss.x,y:R.boss.y,z:3.2}]:[]))}return}
  for(const k in KD)if(KD[k].tip&&k!=='key'&&!V.seen[k]&&all.some(c=>c.k===k)){later(2,()=>{V.seen[k]=1;tip(KD[k].tip,4,live(near3(k)))});return}}
-const later=(t,f)=>R.q.push({t,f});
+// the attack being cast, and which cast it is: later() keeps them, so things an attack drops a moment later still know whose they are
+let bxK='',bxCN=0;
+const later=(t,f)=>{const k=bxK,c=bxCN;R.q.push({t,f:k?()=>{const a=bxK,n=bxCN;bxK=k;bxCN=c;try{f()}finally{bxK=a;bxCN=n}}:f})};
 
 /* ───────── Glitch floors ─────────
    Odd floors that belong to no style. The first comes at depth GF1 of every dive, and the
@@ -1795,7 +1797,7 @@ function bossMove(b,k){const z=b.z;
    their usual moves. An attack can leave things on the board (R.bx: each has t, and may have up, touch, tap, end and dr),
    set a board-wide effect (R.bs), put a timer on a shard (bh held, bnb no boosts, borb circling, btie tied) or on the
    Guardian (imm, hide, fast, so shards only, crit crits only, wk weak). New things are drawn as jelly glass. */
-const BXP=[[['seed'],['heap'],['green','vine']],[['detent','lat'],['book'],['hemi','moons']],[['tip'],['wait'],['unhelp','popup']],[['blub'],['tidal'],['dive']],[['spot'],['bouq'],['bow']],[['rope'],['dnd'],['revolve']],[['skip'],['medit'],['boil','tenk']],[['blob'],['split','haze'],['lavar']],[['needle'],['hoop'],['pins','oldday']],[['tape'],['cement','scaff'],['overt','budget']]];
+const BXP=[[['seed'],['heap'],['green','vine']],[['detent','lat'],['book'],['hemi','moons']],[['tip'],['wait'],['unhelp','popup']],[['blub'],['tidal'],['dive']],[['spot'],['bouq'],['bow']],[['rope'],['dnd'],['revolve']],[['skip'],['medit'],['boil','tenk']],[['blob'],['split','haze'],['lavar']],[['needle'],['hoop'],['pins','oldday']],[['tape'],['cement'],['overt','budget']]];
 const BXN={seed:['Seed Scatter',`${TAP} the seeds before they sprout`],heap:['Compost Heap',`${TAP} the heap to break it`],green:['Go Green Or Go Home','Green patches root your shards'],vine:['Vine Lasso',`${TAP} the vine to cut it`],
  detent:['Detention','Your shards are kept in for a moment'],lat:['Latitude Lines','Crossing a line takes your boosts'],book:['Textbook Drop',`${TAP} a book to knock it off its tile`],hemi:['Hemisphere Flip'],moons:['Moons In Orbit','The moons block hits. Aim between them'],
  tip:['Helpful Tip',`${TAP} the window to close it`],wait:['Please Wait','Hit it through the gap in the wheel'],unhelp:['Unhelpful Mode','Your pull works backwards for a moment'],popup:['Pop-up Storm',`${TAP} the pop-ups. Each one drains battery`],
@@ -1807,7 +1809,7 @@ const BXN={seed:['Seed Scatter',`${TAP} the seeds before they sprout`],heap:['Co
  needle:['Needle And Thread',`${TAP} the thread to cut it`],hoop:['Embroidery Hoop','Only critical hits land'],pins:['Pin Cushion'],oldday:['Back In My Day','Shards slow down. Taps hit harder'],
  tape:['Caution Tape'],cement:['Cement Pour','Get out before it sets'],scaff:['Scaffolding','Break the planks, bottom first'],overt:['Overtime'],budget:['Budget Cut',`${TAP} the clipboard to get your button back`]};
 const bxPt=(cx,cy,r0,r1)=>{for(let i=0;i<40;i++){const a=rnd(TAU),d=rnd(r0,r1),x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;if(inB(Math.round(x),Math.round(y))&&Math.abs(x)<O-3&&Math.abs(y)<O-3)return[x,y]}return[cx,cy]};
-const bxAdd=o=>(o.a0=R.t,R.bx.push(o),o),bxSh=()=>R.sp.filter(p=>!p.life||p.life>.3);
+const bxAdd=o=>{o.a0=R.t;o.ak=o.ak||bxK;o.cc=bxCN;if(bxFit(o))R.bx.push(o);return o},bxSh=()=>R.sp.filter(p=>!p.life||p.life>.3);
 const bxNear=(x,y,r)=>bxSh().filter(p=>Math.hypot(p.x-x,p.y-y)<r).sort((p,q)=>Math.hypot(p.x-x,p.y-y)-Math.hypot(q.x-x,q.y-y));
 const bxLu=()=>{const l=lure();if(l)return{x:l.x,y:l.y};const S=bxSh();if(S.length){let x=0,y=0;for(const p of S){x+=p.x/S.length;y+=p.y/S.length}return{x,y}}const b=R.boss;return{x:b.x+3,y:b.y+3}};
 const bxCap=b=>b.max*(4-b.ph)/3;
@@ -1820,6 +1822,33 @@ const bxSegD=(x,y,s)=>{const dx=s[2]-s[0],dy=s[3]-s[1],l=dx*dx+dy*dy||1,t=clamp(
 function bxAcross(a,b,f,w){const mx=a.x+(b.x-a.x)*f,my=a.y+(b.y-a.y)*f,an=Math.atan2(b.y-a.y,b.x-a.x)+PI/2;return[mx-Math.cos(an)*w/2,my-Math.sin(an)*w/2,mx+Math.cos(an)*w/2,my+Math.sin(an)*w/2]}
 const bxGap=(o,a)=>o.gaps.some(([ga,w])=>{const d=Math.atan2(Math.sin(a-ga-o.sp),Math.cos(a-ga-o.sp));return Math.abs(d)<w/2});
 const bxU=(x,y)=>[x-y,x+y],bxInBox=(o,x,y)=>Math.abs(x-y-o.u)<o.hu&&Math.abs(x+y-o.v)<o.hv;
+// ── where attacks may sit ──
+// things that land sit on whole tiles, never on a copy of themselves and never over the Guardian; things that fly, sweep, follow a shard or pop up on the screen are left where they are
+const BXMV=new Set(['spot','rlight','split','plane','skip','pins','blub','dart']),BXTL=new Set(['book','bouq']),bxBR=1.7;
+// a simple circle fitted to a model's grown frame: centre from the anchor and radius, in sheet pixels
+const AXFT={};
+function axFit(k){if(AXFT[k]!==undefined)return AXFT[k];const im=axImg(k);if(!im)return null;let v=null;try{const m=AXM[k],w=m[0],h=m[1],c=m[2],f=axA(k,2),C=document.createElement('canvas');C.width=w;C.height=h;const x=C.getContext('2d');x.drawImage(im,(f%c)*w,Math.floor(f/c)*h,w,h,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;for(let j=0;j<h;j+=2)for(let i=0;i<w;i+=2)if(d[(j*w+i)*4+3]>60){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}if(x1>=0)v={ox:(x0+x1)/2-m[3],oy:(y0+y1)/2-m[4],r:((x1-x0)+(y1-y0))/4+1,big:Math.max(x1-x0,y1-y0)/2+1}}catch(e){const m=AXM[k];v={ox:m[0]/2-m[3],oy:m[1]/2-m[4],r:Math.min(m[0],m[1])*.36,big:Math.max(m[0],m[1])*.4}}return AXFT[k]=v}
+// is screen point X,Y inside the art attack o drew last frame
+function axHit(o,X,Y){if(!o._o)return false;for(const[k,dx,dy,sc,r]of o._o){const f=axFit(k);if(!f)continue;const c=Math.cos(r),n=Math.sin(r),cx=dx+(f.ox*c-f.oy*n)*sc,cy=dy+(f.ox*n+f.oy*c)*sc;if(Math.hypot(X-cx,Y-cy)<f.r*sc)return true}return false}
+const bxArt=(o,x,y)=>!!o._o&&axHit(o,...scr(x,y));
+// how far a landed attack reaches, in tiles
+function bxFr(o){if(o.r)return o.r;if(o.box!==undefined)return Math.max(o.hu,o.hv)*.8;const k=(AXK[o.ak]||[])[0];if(k&&AXM[k]){const f=axFit(k);if(f)return Math.min(1.6,f.big/axT(k))}return o.tr?Math.min(o.tr,.9):.55}
+// false drops the attack: there is nowhere for it to go
+function bxFit(o){const b=R.boss;if(!b||!R.bx||!o.ak||BXMV.has(o.ak)||BXTL.has(o.ak)||o.vx!==undefined||o.an!==undefined)return true;
+ const same=e=>!e.gone&&e.ak===o.ak;
+ if(o.win){let best=null,bo=1e9;const w=clamp(W*o.wf,210,430),h=w*.6,rc=o=>[W*.03+o.fx*Math.max(0,W*.94-w),H*.15+o.fy*Math.max(0,H*.8-h)];
+  for(let i=0;i<30&&bo>0;i++){const t={fx:rnd(),fy:rnd()},[x,y]=rc(t);let ov=0;for(const e of R.bx)if(!e.gone&&e.win&&e.rc){const r=e.rc;ov+=Math.max(0,Math.min(x+w,r[0]+r[2])-Math.max(x,r[0]))*Math.max(0,Math.min(y+h,r[1]+r[3])-Math.max(y,r[1]))}if(ov<bo){bo=ov;best=t}}if(best){o.fx=best.fx;o.fy=best.fy}return true}
+ if(o.p){if(R.bx.some(e=>same(e)&&e.p===o.p)){o.gone=1;return false}return true}
+ if(o.a&&typeof o.a==='object'){if(R.bx.some(e=>same(e)&&(e.a===o.a||e.c===o.a||e.a===o.c))){o.gone=1;return false}return true}
+ if(o.k==='cage'){if(R.bx.some(e=>same(e)&&e.k==='cage'&&Math.hypot(e.x-o.x,e.y-o.y)<o.r+e.r)){o.gone=1;return false}return true}
+ const hasX=o.x!==undefined,hasB=o.u!==undefined&&o.box!==undefined;
+ if(!hasX&&!hasB||hasX&&Math.hypot(o.x-b.x,o.y-b.y)<.01){// on the Guardian, or board wide: a second cast makes the first last longer, never a second copy
+  if(o.v!==undefined||o.seg||o.sg||o.k==='wave')return true;const e=R.bx.find(e=>same(e)&&e.bon&&e.cc!==o.cc);if(e){e.t=Math.max(e.t,o.t);if(e.m!==undefined)e.m=Math.max(e.m,o.t);o.gone=1;return false}o.bon=1;return true}
+ const fr=bxFr(o),snap=o.box===undefined,x0=hasX?o.x:(o.u+o.v)/2,y0=hasX?o.y:(o.v-o.u)/2,X0=snap?Math.round(x0):x0,Y0=snap?Math.round(y0):y0;
+ const ok=(x,y)=>inB(Math.round(x),Math.round(y))&&Math.abs(x)<O-2&&Math.abs(y)<O-2&&Math.hypot(x-b.x,y-b.y)>=fr+bxBR&&!R.bx.some(e=>same(e)&&e.lr&&Math.hypot(e.lx-x,e.ly-y)<fr+e.lr-.05);
+ let best=null,bd=1e9;for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){const x=X0+i,y=Y0+j,d=Math.hypot(x-x0,y-y0);if(d<bd&&d<=3.2+fr*.8&&ok(x,y)){bd=d;best=[x,y]}}
+ if(!best){// the board is full of this attack: land it clear of the Guardian at least, and never lose what it does
+  for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){const x=X0+i,y=Y0+j,d=Math.hypot(x-x0,y-y0);if(d<bd&&inB(Math.round(x),Math.round(y))&&Math.abs(x)<O-2&&Math.abs(y)<O-2&&Math.hypot(x-b.x,y-b.y)>=fr+bxBR){bd=d;best=[x,y]}}if(!best)best=[X0,Y0]}const[x,y]=best;if(hasX){o.x=x;o.y=y;if(o.u!==undefined){o.u=x-y;o.v=x+y}}else{o.u=x-y;o.v=x+y}o.lx=x;o.ly=y;o.lr=fr;return true}
 // the jelly look for new things: a tube, a slab with an etched label, and a puddle
 function jtube(P,w,c,a=1){if(P.length<2||w<.5)return;g.lineCap=g.lineJoin='round';const L=(ox,oy,cl,lw,al)=>{g.globalAlpha=a*al;g.strokeStyle=cl;g.lineWidth=lw;g.beginPath();P.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x+ox,y+oy));g.stroke()};
  L(0,w*.28,dim(c,.5),w*1.25,.55);L(0,0,c,w,1);L(-w*.06,-w*.12,lite(c,.45),w*.55,1);L(-w*.12,-w*.24,'#ffffff',w*.17,.85);g.globalAlpha=1}
@@ -1880,14 +1909,14 @@ function axOut(L){for(const d of L)if(AXM[d[0]][5].o)R.bxfx.push({d,a0:R.t})}
 // a strand from screen point 1 to 2, with the length made for it picked from Ls
 function axStr(o,b,Ls,x1,y1,x2,y2,a){const d=Math.hypot(x2-x1,y2-y1);if(d<2)return true;let L=Ls[0];for(const l of Ls)if(Math.abs(l-d/s)<Math.abs(L-d/s))L=l;return axP(o,b+L,(x1+x2)/2,(y1+y2)/2,{sc:d/(L*72),r:Math.atan2(y2-y1,x2-x1),a})}
 const BXA={
- seed(b){for(let i=0;i<3+b.ph;i++){const[x,y]=bxPt(b.x,b.y,2.6,6.5);bxAdd({x,y,t:4,m:4,tr:1.1,tap:o=>bxPop(o,'#8ee06a'),
+ seed(b){for(let i=0;i<3+b.ph;i++){const[x,y]=bxPt(b.x,b.y,2.6,6.5);bxAdd({x,y,t:4,m:4,tr:1.1,tap:o=>bxPop(o,'#8ee06a'),touch:o=>bxPop(o,'#8ee06a'),
   end(o){const p=bxNear(o.x,o.y,3.2)[0];ring(o.x,o.y,1.3,'#6fd35a');if(p){p.bh=1;text(p.x,p.y,'Rooted','#9ff07a',1)}},
   dr(o){const[X,Y]=scr(o.x,o.y),u=1-o.t/o.m,z=s*(.24+u*.1)*(1+.08*Math.sin(T*9));if(axP(o,'seed',X,Y))return;bxB('#9a6a3c',X,Y,z);bxB('#7ee06a',X+z*.2,Y-z*.75,z*(.25+u*.35));bxB('#7ee06a',X-z*.25,Y-z*.6,z*(.2+u*.3))}})}sfx.brick()},
  heap(b){const[x,y]=bxPt(b.x,b.y,2.6,3.6);bxTgt({x,y,t:12,hp:3,c:'#8a6a3a',tk:1.2,up(o,dt){if((o.tk-=dt)<=0){o.tk=2.4;bossMove(b,'shell')}},
   dr(o){const[X,Y]=scr(o.x,o.y),z=s*.42*(1+o.hit*.15);if(o.hit>=1)o.h0=R.t;o.hit=Math.max(0,(o.hit||0)-.1);{const a=R.t-(o.a0??(o.a0=R.t)),h=o.h0!==undefined?R.t-o.h0:9;if(axP(o,'heap',X,Y,{f:a<5/16?axF('heap','i',a):h<.5?axF('heap','h',h):5+clamp(3-o.hp,0,2)}))return}bxB('#7a5530',X,Y,z);bxB('#9a7040',X-z*.45,Y+z*.1,z*.6);bxB('#9a7040',X+z*.45,Y+z*.15,z*.6);bxB('#7ee06a',X+z*.1,Y-z*.6,z*.35);for(let i=0;i<o.hp;i++)bxB('#ffe28a',X-z*.4+i*z*.4,Y+z*1.05,z*.14)}})},
- green(b){const L=bxLu();for(let i=0;i<4;i++){const[x,y]=bxPt(L.x,L.y,1,4.5);bxAdd({x,y,r:1.25,t:6,sh:new Map(),
+ green(b){const L=bxLu();for(let i=0;i<4;i++){const[x,y]=bxPt(L.x,L.y,1,4.5);bxAdd({x,y,r:.95,t:6,sh:new Map(),
   up(o){for(const p of bxSh()){const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<o.r&&!(o.sh.get(p)>R.t)){o.sh.set(p,R.t+1.4);p.bh=Math.max(p.bh||0,.5);spark(p.x,p.y,'#8ee06a')}}},
-  dr(o){const[X,Y]=scr(o.x,o.y);if(axP(o,'green',X,Y,{a:Math.min(1,o.t*2,(6-o.t)*3)}))return;jdisk(X,Y,o.r*s,'#5fd36a',.55*Math.min(1,o.t*2,(6-o.t)*3))}})}},
+  dr(o){const[X,Y]=scr(o.x,o.y);if(axP(o,'green',X,Y,{z:.76,a:Math.min(1,o.t*2,(6-o.t)*3)}))return;jdisk(X,Y,o.r*s,'#5fd36a',.55*Math.min(1,o.t*2,(6-o.t)*3))}})}},
  vine(b){const p=bxSh().sort((p,q)=>SP[q.type].v-SP[p.type].v)[0];if(!p)return;bxAdd({p,t:5,
   tap0(o,x,y){return Math.hypot(o.p.x-x,o.p.y-y)<1.2||bxSegD(x,y,[b.x,b.y,o.p.x,o.p.y])<.8},tap(o){o.gone=1;burst(o.p.x,o.p.y,'#6fd35a',6);sfx.clink();text(o.p.x,o.p.y,'Cut','#9ff07a',1)},
   up(o,dt){const q=o.p,d=Math.hypot(q.x-b.x,q.y-b.y);q.bh=.1;if(d>2.4){const nx=q.x+(b.x-q.x)/d*3*dt,ny=q.y+(b.y-q.y)/d*3*dt;if(!at(Math.round(nx),Math.round(ny))){q.x=nx;q.y=ny}}},
@@ -1927,7 +1956,7 @@ const BXA={
    for(const p of bxSh())if(!o.sh.has(p)&&Math.hypot(p.x-o.x,p.y-o.y)<.6){o.sh.add(p);p.a=Math.atan2(p.y-o.y,p.x-o.x);p.lock=.4;p.slow=Math.max(p.slow,.6);sfx.clink()}},
   dr(o){const[X,Y]=scr(o.x,o.y),h=Math.abs(Math.sin(o.t*9))*s*.5;if(axP(o,'skip',X,Y))return;g.globalAlpha=.35;g.fillStyle='#04101c';g.beginPath();g.ellipse(X,Y,s*.25,s*.1,0,0,TAU);g.fill();g.globalAlpha=1;bxB('#a8b4c8',X,Y-h,s*.26)}})}sfx.blitz(1)},
  medit(b){bxAdd({k:'medit',n:0,t:10,dr(o){const[X,Y]=scr(b.x,b.y);{const a=R.t-(o.a0??(o.a0=R.t));if(axP(o,'medit',X,Y,{f:a<5/16?axF('medit','i',a):5+Math.min(4,o.n)}))return}jring(g,X,Y,s*2.1,s*.2,'#c58bff',Math.min(1,o.t*3));for(let i=0;i<4;i++)bxB(i<o.n?'#ffffff':'#c58bff',X-s*.9+i*s*.6,Y+s*2.35,s*.16)}});sfx.heal()},
- boil(b){for(const p of bxSh()){p.bh=Math.max(p.bh||0,.8);p.bnb=4}bxAdd({t:4,dr(o){for(const p of bxSh()){const[X,Y]=scr(p.x,p.y);if(axP(o,'boil',X,Y,{a:Math.min(1,o.t*3)}))continue;for(let i=0;i<2;i++){const u=(T*1.3+i/2+p.x)%1;g.globalAlpha=(1-u)*Math.min(1,o.t);bubble(g,X+Math.sin(i*3+T*4)*s*.3,Y-u*s*1.2,s*(.08+u*.12));g.globalAlpha=1}}}});sfx.gulp()},
+ boil(b){for(const p of bxSh()){p.bh=Math.max(p.bh||0,.8);p.bnb=4;bxAdd({x:p.x,y:p.y,r:.62,t:4,m:4,up(o){for(const q of bxSh())if(Math.hypot(q.x-o.x,q.y-o.y)<o.r+.2)q.bnb=Math.max(q.bnb||0,.3)},dr(o){const[X,Y]=scr(o.x,o.y),a=Math.min(1,o.t*3);if(axP(o,'boil',X,Y,{a}))return;jdisk(X,Y,o.r*s,'#5ab8ff',.5*a);for(let i=0;i<2;i++){const u=(T*1.3+i/2+o.x)%1;g.globalAlpha=(1-u)*a;bubble(g,X+Math.sin(i*3+T*4)*s*.3,Y-u*s*1.2,s*(.08+u*.12));g.globalAlpha=1}}})}sfx.gulp()},
  tenk(b){b.fast=6;bxAdd({t:6,dr(o){const[X,Y]=scr(b.x,b.y);if(axP(o,'tenk',X,Y,{a:Math.min(1,o.t*3)}))return;for(let i=0;i<3;i++){const u=(T*.6+i/3)%1;jring(g,X,Y,s*(1.6+u*1.5),s*.1,'#c58bff',(1-u)*Math.min(1,o.t))}}});sfx.roar()},
  blob(b){const S=bxSh();for(let i=0;i<Math.max(3,S.length);i++){const p=S[i%Math.max(1,S.length)]||bxLu(),[x,y]=bxPt(p.x,p.y,0,1.4);later(i*.12,()=>BXM(x,y,.95,1.1,'#ff7a3c',o=>{for(const q of bxNear(o.x,o.y,o.r)){q.bh=Math.max(q.bh||0,1);q.slow=Math.max(q.slow,1.2);text(q.x,q.y,'Stuck','#ffb27a',.9)}jdrops(o.x,o.y,'#ff8a3c',6)},'blob'))}},
  split(b){const grp={n:3,ok:0};for(let i=0;i<3;i++){const a=i*TAU/3+rnd(.4),x=b.x+Math.cos(a)*3,y=b.y+Math.sin(a)*3;bxTgt({x,y,hp:1,c:'#ff8a3c',t:6,done(){if(--grp.n<=0){text(b.x,b.y-1.5,'Popped!','#ffd86a',1.4)}},end(){if(!grp.ok){grp.ok=1;bxHeal(b,.05)}},
@@ -1942,7 +1971,7 @@ const BXA={
  pins(b){for(let i=0;i<10;i++){const a=i*TAU/10+rnd(.2);bxAdd({x:b.x,y:b.y,vx:Math.cos(a)*7,vy:Math.sin(a)*7,an:a,t:1.6,sh:new Set(),up(o,dt){o.x+=o.vx*dt;o.y+=o.vy*dt;for(const p of bxSh())if(!o.sh.has(p)&&Math.hypot(p.x-o.x,p.y-o.y)<.55){o.sh.add(p);p.slow=Math.max(p.slow,1.5);text(p.x,p.y,'Pinned','#ffd0dc',.9)}},
   dr(o){const[X,Y]=scr(o.x,o.y),[X2,Y2]=scr(o.x-Math.cos(o.an)*.6,o.y-Math.sin(o.an)*.6);{const a=R.t-(o.a0??(o.a0=R.t));if(axP(o,'pins',(X+X2)/2,(Y+Y2)/2,{f:a<5/16?axF('pins','i',a):5+i%3,r:Math.atan2(Y-Y2,X-X2)-PI/2,a:Math.min(1,o.t*3)}))return}jtube([[X,Y],[X2,Y2]],s*.08,'#dfe7f2',Math.min(1,o.t*3));bxB(['#ff6f9a','#ffd25a','#7fd3ff'][i%3],X2,Y2,s*.17,Math.min(1,o.t*3))}})}sfx.blitz(1)},
  oldday(b){R.bs.sepia=5;sfx.bad()},
- tape(b){const L=bxLu(),sg=[];for(let i=0;i<3;i++){const a=rnd(TAU),[x,y]=bxPt(L.x,L.y,.5,3);sg.push([x-Math.cos(a)*2.2,y-Math.sin(a)*2.2,x+Math.cos(a)*2.2,y+Math.sin(a)*2.2])}bxAdd({sg,t:7,side:new Map(),
+ tape(b){const L=bxLu(),sg=[],tl=[],took=(x,y)=>tl.some(q=>q[0]===x&&q[1]===y)||R.bx.some(e=>!e.gone&&e.tl&&e.tl.some(q=>q[0]===x&&q[1]===y));for(let i=0;i<24&&sg.length<3;i++){const[x0,y0]=bxPt(L.x,L.y,.5,3.5),x=Math.round(x0),y=Math.round(y0),ax=rnd()<.5,T3=[-1,0,1].map(d=>ax?[x+d,y]:[x,y+d]);if(T3.some(([u,v])=>!inB(u,v)||Math.abs(u)>=O-2||Math.abs(v)>=O-2||Math.hypot(u-b.x,v-b.y)<2.3||took(u,v)))continue;tl.push(...T3);sg.push(ax?[x-1.5,y,x+1.5,y]:[x,y-1.5,x,y+1.5])}if(!sg.length)return;bxAdd({sg,tl,t:7,side:new Map(),
   up(o){for(const p of bxSh())o.sg.forEach((q,i)=>{const k=p,key=i,sd=Math.sign((q[2]-q[0])*(p.y-q[1])-(q[3]-q[1])*(p.x-q[0])),m=o.side.get(p)||[];if(m[key]&&m[key]!==sd&&bxSegD(p.x,p.y,q)<.7){p.slow=Math.max(p.slow,.9);spark(p.x,p.y,'#ffd25a')}m[key]=sd;o.side.set(k,m)})},
   dr(o){for(const q of o.sg){const[a,c]=scr(q[0],q[1]),[e,f]=scr(q[2],q[3]);{let r=Math.atan2(f-c,e-a);if(r>PI/2)r-=PI;else if(r<-PI/2)r+=PI;if(axP(o,'tape',(a+e)/2,(c+f)/2,{sc:Math.hypot(e-a,f-c)/381,r,a:Math.min(1,o.t*3)}))continue}jtube([[a,c],[e,f]],s*.2,'#ffd25a',Math.min(1,o.t*3));g.setLineDash([s*.25,s*.25]);g.lineDashOffset=-T*s;g.strokeStyle='#1d1f2a';g.lineWidth=s*.11;g.beginPath();g.moveTo(a,c);g.lineTo(e,f);g.stroke();g.setLineDash([])}}})},
  cement(b){const L=bxLu();BXM(L.x+rnd(-1,1),L.y+rnd(-1,1),1.7,3,'#a9b4c4',o=>{let n=0;for(let x=Math.round(o.x-2);x<=o.x+2;x++)for(let y=Math.round(o.y-2);y<=o.y+2;y++)if(Math.hypot(x-o.x,y-o.y)<=o.r&&!R.sp.some(p=>Math.round(p.x)===x&&Math.round(p.y)===y)&&regrow(x,y,'plated'))n++;ring(o.x,o.y,2,'#d0d8e4');if(n)sfx.brick()},'cement')},
@@ -1956,13 +1985,13 @@ const BXA={
 // a warning mark that lands after t seconds
 function BXM(x,y,r,t,c,hit,k){bxAdd({x,y,r,t,m:t,end:hit,dr(o){const[X,Y]=scr(o.x,o.y),u=1-o.t/o.m;if(k){const q=AXM[k][5].i[1];if(axP(o,k,X,Y,{f:Math.min(q-1,Math.floor(u*(q+1))),z:r/(k==='blob'?.95:1.7)}))return}jmark(X,Y,o.r*s,c,u);bxB(c,X,Y-(1-u)*s*4,s*.3*(.5+u*.5),u)}})}
 const bxLow=()=>R.bx.filter(o=>o.lv!==undefined&&!o.gone).sort((a,b)=>a.lv-b.lv)[0];
-function bxMove(b,k){const f=BXA[k];if(!f)return;f(b);if(!V.seen['bx'+k]&&BXN[k][1]){V.seen['bx'+k]=1;toast(`<b>${BXN[k][0]}.</b> ${BXN[k][1]}`,3)}}
+function bxMove(b,k){const f=BXA[k];if(!f)return;const k0=bxK;bxK=k;bxCN++;try{f(b)}finally{bxK=k0}if(!V.seen['bx'+k]&&BXN[k][1]){V.seen['bx'+k]=1;toast(`<b>${BXN[k][0]}.</b> ${BXN[k][1]}`,3)}}
 const bxF=b=>(b.fast>0?1.9:1);
 const bxL=k=>R.bx&&R.bxk&&R.bxk[k];
 function bxReset(){if(R.sp)for(const p of R.sp){p.bh=p.bnb=p.borb=0;p.btie=0;p.vm=1}R.bx=[];R.bs={};R.bxk={};R.bxfx=[];R.fwm=null;if(R.grid)for(const c of R.grid)if(c){c.bk=0}}
 // every frame while a Guardian lives: timers, the things on the board and what shards touch
 function bxStep(b,dt){if(!R.bx)bxReset();axLoad(themeAt(R.depth));const S=R.bs;for(const k in S)if(S[k]>0)S[k]-=dt;for(const k of['fast','imm','hide','so','crit','wk','polish','nap'])if(b[k]>0)b[k]-=dt;
- for(let i=R.bx.length;i--;){const o=R.bx[i];if(o.cd>0)o.cd-=dt;if(!o.gone){o.up&&o.up(o,dt);if(o.touch)for(const p of bxSh())if(Math.hypot(p.x-o.x,p.y-o.y)<.8){o.touch(o,p);if(o.gone)break}}
+ for(let i=R.bx.length;i--;){const o=R.bx[i];if(o.cd>0)o.cd-=dt;if(!o.gone){o.up&&o.up(o,dt);if(o.touch)for(const p of bxSh())if(Math.hypot(p.x-o.x,p.y-o.y)<.8||bxArt(o,p.x,p.y)){o.touch(o,p);if(o.gone)break}}
   if(!o.gone&&(o.t-=dt)<=0){o.gone=1;o.end&&o.end(o)}if(o.gone){o.gone0&&o.gone0(o);if(o._o)axOut(o._o);R.bx.splice(i,1)}}}
 // before a shard moves: true keeps it where it is
 function bxS(p,dt){for(const k of['bh','bnb','borb'])if(p[k]>0)p[k]-=dt;const S=R.bs;let m=1;if(S.sepia>0)m*=.7;if(S.spot>0)m*=.5;if(p.btie&&R.bx.some(o=>o.a===p||o.c===p))m*=.6;else p.btie=0;{const q=bxS2(p,dt,S);m*=q[0];p.vm=m;if(q[1]){p.lock=Math.max(p.lock-dt,0);return true}}
@@ -1987,7 +2016,7 @@ function bxD(b,c,d,src,o){if(!R.bx)return d;const sh=src&&src.type!==undefined,t
 function bxT(c,d,src,o){if(c.bk)d/=3;return d}
 // a tap on the board: true if a special took it
 let bxNR=0,bxDC=null;
-function bxTap(x,y){if(!R.bx)return false;if(R.bs.nr>0){if(!(bxNR>R.t)){bxNR=R.t+.6;text(x,y,'Not responding','#dfe8f4',.9)}return true}for(let i=R.bx.length;i--;){const o=R.bx[i];if(o.gone||!o.tap)continue;if(o.tap0?o.tap0(o,x,y):Math.hypot(o.x-x,o.y-y)<(o.tr||1)){o.tap(o,x,y);fire('tap',x,y);return true}}return false}
+function bxTap(x,y){if(!R.bx)return false;if(R.bs.nr>0){if(!(bxNR>R.t)){bxNR=R.t+.6;text(x,y,'Not responding','#dfe8f4',.9)}return true}for(let i=R.bx.length;i--;){const o=R.bx[i];if(o.gone||!o.tap)continue;if(o.tap0?o.tap0(o,x,y):Math.hypot(o.x-x,o.y-y)<(o.tr||1)||bxArt(o,x,y)){o.tap(o,x,y);fire('tap',x,y);return true}}return false}
 function bxDraw(){if(!R.bx||!R.boss)return;for(const o of R.bx)if(!o.gone&&o.dr){o._o=null;o.dr(o)}
  const F=new Map(),bs=s/axT('bouq');R.bxfx=R.bxfx||[];for(const c of R.grid)if(c&&c.fw){const[X,Y]=scr(c.x,c.y);if(c.fw0===undefined)c.fw0=R.t;if(axDraw('bouq',axF('bouq','i',R.t-c.fw0),X,Y,bs)){F.set(c,[X,Y]);continue}for(let i=0;i<3;i++)bxB(['#ff8fb8','#ffd86a','#c58bff'][(i+c.x)%3],X+Math.cos(i*2.1)*s*.22,Y-s*.25+Math.sin(i*2.1)*s*.12,s*.17)}
  if(R.fwm)for(const[c,d]of R.fwm)if(!F.has(c)&&!(c.fw&&R.grid[ix(c.x,c.y)]===c))R.bxfx.push({d:['bouq',d[0],d[1],bs,0],a0:R.t});R.fwm=F;
@@ -2167,7 +2196,7 @@ function bxOver2(S){const lit=(r0)=>{const c=bxDC||(bxDC=document.createElement(
 
 // jumps to another spot: its 3×3 seat empties and whatever stood at the landing spot is crushed
 function bossHop(b){const o=[];for(let x=-R.A-R.B;x<=R.A+R.B;x++)for(let y=-R.A-R.B;y<=R.A+R.B;y++){const d=Math.hypot(x-b.x,y-b.y);if(d<3.5||d>8)continue;let ok=true;for(let i=-1;i<2&&ok;i++)for(let j=-1;j<2;j++)if(!inB(x+i,y+j)||Math.abs(x+i)>=O-2||Math.abs(y+j)>=O-2){ok=false;break}if(ok)o.push([x,y])}
- if(!o.length)return;const[x,y]=pick(o);for(let i=0;i<R.grid.length;i++)if(R.grid[i]&&R.grid[i].k==='warden')R.grid[i]=null;b.x=x;b.y=y;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)R.grid[ix(x+i,y+j)]=mk(x+i,y+j,'warden');R.dirty=true;R.shake=8;ring(x,y,4,'#fff');sfx.blitz(1)}
+ if(!o.length)return;const o2=R.bx?o.filter(([x,y])=>!R.bx.some(e=>!e.gone&&e.lr&&Math.hypot(e.lx-x,e.ly-y)<e.lr+bxBR)):o;const[x,y]=pick(o2.length?o2:o);for(let i=0;i<R.grid.length;i++)if(R.grid[i]&&R.grid[i].k==='warden')R.grid[i]=null;b.x=x;b.y=y;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)R.grid[ix(x+i,y+j)]=mk(x+i,y+j,'warden');R.dirty=true;R.shake=8;ring(x,y,4,'#fff');sfx.blitz(1)}
 // Smart shards score every tile that matters by worth over distance, and think again when it pops, when the battery runs low, or after five seconds; a target it could not touch in that time is skipped once
 function think(p,dt){
  const low=R.light<R.max*.4,t=p.tg;p.th=low&&!p.lo?0:(p.th||0)-dt;p.lo=low;if(p.th>0&&t&&(t.gl?t.hp>0&&R.gl.includes(t):R.grid[ix(t.x,t.y)]===t||t.k==='warden'))return t;
