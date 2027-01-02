@@ -2992,7 +2992,7 @@ function bgLoad(n){if(!BGS||!BGS[n])return null;let e=BGC[n];if(e)return e;const
  Promise.all([bgPic('bg/'+S.id+'.webp'),...S.clips.map(c=>bgPic('bg/'+c.file))]).then(([p,...cs])=>{if(BGC[n]!==e)return;if(!p||cs.some(c=>!c)){e.bad=true;return}e.plate=p;S.clips.forEach((c,i)=>e.im[c.k]=cs[i]);e.ok=true;if(R&&R.grid&&bgName()===n)fit()});return e}
 function bgWant(){if(!BGS||!R)return;const n=bgName(),keep=new Set([n]);bgLoad(n);
  if(!R.demo&&(R.depth-1)%PER>=3){const m=LOOK[themeAt(R.depth-(R.depth-1)%PER+PER)].n;keep.add(m);bgLoad(m)}
- for(const k in BGC)if(!keep.has(k))delete BGC[k]}
+ for(const k in BGC)if(!keep.has(k)){const t=BGC[k].tint;if(t)for(const c in t)t[c].width=0;delete BGC[k]}}
 const bgNow=()=>{const e=BGC[bgName()];return e&&e.ok?e:null};
 fetch('bg/scenes.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const o={};for(const k in j)o[j[k].name]={...j[k],id:k};BGS=o;bgWant()}).catch(()=>{});
 // the ground repeats every 24 units (12 tiles) and lines up with the board grid; r is half a tile's diagonal on screen
