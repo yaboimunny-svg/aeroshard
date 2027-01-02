@@ -4061,7 +4061,10 @@ requestAnimationFrame(frame);
 addEventListener('error',e=>{document.title='ERR '+e.message+' @'+e.lineno+':'+e.colno});
 (()=>{const q=location.search,m=/[?&]boss=(\d+)/.exec(q),lv=/[?&]lv=(\d+)/.exec(q);if(!m&&!lv)return;setTimeout(()=>{try{localStorage.clear()}catch(e){}TU=null;for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.runs=5;{const b=/[?&]bud=(\w+)/.exec(q);if(b)V.bud=b[1]}newRun(m?6*(+m[1]+1):6*+lv[1]+1);R.gim=null;draftLeft=0;show('play');dms();build();R.light=R.max=1e6;const p=/[?&]ph=(\d)/.exec(q),k=/[?&]atk=([\w.]+)/.exec(q);if(R.boss&&p)R.boss.ph=+p[1];if(k){const L=k[1].split('.');let n=0;const f=()=>{if(R.boss){R.boss.t=99;R.boss.hp=R.boss.max||R.boss.hp;const a=L[n++%L.length];window.AXL=a;window.AXN={};if(/[?&]both\b/.test(q)){L.forEach((k,i)=>later(i*.35,()=>R.boss&&bossMove(R.boss,k)));return}if(/[?&]clear\b/.test(q)){R.grid.forEach((c,i)=>{if(c&&!c.fw&&c.k!=='key'&&i%2)R.grid[i]=null});R.dirty=true}bossMove(R.boss,a)}};setTimeout(f,1200);setInterval(f,+(/[?&]every=(\d+)/.exec(q)||[0,3500])[1])}setInterval(()=>{if(!/^(ERR|BUD)/.test(document.title))document.title=(/[?&]all\b/.test(q)?'H '+Object.keys(window.AXH||{}).sort().join(','):'T '+(window.AXL||'')+' | '+Object.keys(window.AXN||{}).sort().join(','))},500)},900)})();
 // TEST ONLY: &fast shortens the buddy's wait between Guardian comments; the title shows the last one
-setInterval(()=>{const B=BU;if(/[?&]fast\b/.test(location.search)&&B.bb&&B.bb.w>1.5)B.bb.w=1.5;if(B.ch&&B.ch.bb)document.title='BUD ph'+(R&&R.boss?R.boss.ph:'-')+' '+budL().k+': '+B.ch.s},300);
+window.BL=[];setInterval(()=>{const B=BU,q=location.search;if(/[?&]fast\b/.test(q)&&B.bb&&B.bb.w>1.5)B.bb.w=1.5;
+ const pn=/[?&]pin=(\d)/.exec(q);if(pn&&R&&R.boss&&R.t>3&&!saying){const L=BUDB[themeAt(R.depth)][budL().k][R.boss.ph-1][+pn[1]];if(!B.ch||B.ch.s!==L)B.ch={s:L,n:0,t:0,h:999,bb:1};if(B.bb)B.bb.n=2}
+ if(B.ch&&B.ch.bb&&BL[BL.length-1]!==B.ch.s)BL.push(B.ch.s);if(B.ch&&B.ch.bb)document.title='BUD '+BL.length+' ph'+(R&&R.boss?R.boss.ph:'-')+' '+budL().k+': '+B.ch.s+' | op '+$('budsay').style.opacity},300);
+{const st=/[?&]step=(\d+)/.exec(location.search);if(st)setInterval(()=>{if(R&&R.boss&&R.phase==='play'){if(R.boss.ph<3)nextPhase(R.boss)}},+st[1]*1000)}
 
 
 }
