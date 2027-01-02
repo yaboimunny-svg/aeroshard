@@ -1853,7 +1853,7 @@ function bxFit(o){const b=R.boss;if(!b||!R.bx||!o.ak||BXMV.has(o.ak)||BXTL.has(o
   if(o.v!==undefined||o.seg||o.sg||o.k==='wave')return true;const e=R.bx.find(e=>same(e)&&e.bon&&e.cc!==o.cc);if(e){e.t=Math.max(e.t,o.t);if(e.m!==undefined)e.m=Math.max(e.m,o.t);o.gone=1;return false}o.bon=1;return true}
  const fr=bxFr(o),snap=o.box===undefined,x0=hasX?o.x:(o.u+o.v)/2,y0=hasX?o.y:(o.v-o.u)/2,X0=snap?Math.round(x0):x0,Y0=snap?Math.round(y0):y0;
  // first try a spot clear of every other landed attack and of caution tape, then one clear of copies of itself
- const ok=(x,y,any)=>inB(Math.round(x),Math.round(y))&&Math.abs(x)<O-2&&Math.abs(y)<O-2&&Math.hypot(x-b.x,y-b.y)>=fr+(o.br||bxBR)&&!R.bx.some(e=>!e.gone&&(any||same(e))&&(e.lr&&Math.hypot(e.lx-x,e.ly-y)<fr+e.lr-.05||any&&e.tl&&e.tl.some(q=>Math.hypot(q[0]-x,q[1]-y)<fr+.5)));
+ const ok=(x,y,any)=>inB(Math.round(x),Math.round(y))&&Math.abs(x)<O-2&&Math.abs(y)<O-2&&Math.hypot(x-b.x,y-b.y)>=fr+(o.br||bxBR)&&!R.bx.some(e=>!e.gone&&(any||same(e))&&(e.lr&&Math.hypot(e.lx-x,e.ly-y)<fr+e.lr+.1||any&&e.tl&&e.tl.some(q=>Math.hypot(q[0]-x,q[1]-y)<fr+.5)));
  let best=null,bd=1e9;for(const any of[1,0]){for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){const x=X0+i,y=Y0+j,d=Math.hypot(x-x0,y-y0);if(d<bd&&d<=3.2+fr*.8&&ok(x,y,any)){bd=d;best=[x,y]}}if(best)break}
  if(!best){// nowhere near: take the nearest free spot anywhere on the board, and if there is none the copy is not added, so nothing ever lands on a copy of itself
   for(let i=-O;i<=O;i++)for(let j=-O;j<=O;j++){const x=X0+i,y=Y0+j,d=Math.hypot(x-x0,y-y0);if(d<bd&&ok(x,y,0)){bd=d;best=[x,y]}}if(!best){o.gone=1;return false}}const[x,y]=best;if(hasX){o.x=x;o.y=y;if(o.u!==undefined){o.u=x-y;o.v=x+y}}else{o.u=x-y;o.v=x+y}o.lx=x;o.ly=y;o.lr=fr;return true}
