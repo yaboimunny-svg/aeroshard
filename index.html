@@ -4140,9 +4140,9 @@ Object.assign(BXA,{
 
 screen0();home();
 requestAnimationFrame(frame);
-;(()=>{const q=new URLSearchParams(location.search),d=+q.get('d');if(!d)return;setTimeout(()=>{try{for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.seen.glitch=1;V.mute=1;V.gold=23400;newRun(d);draftLeft=0;show('play');build();const g=q.get('g');
+;(()=>{const go=()=>{const q=new URLSearchParams(location.hash.slice(1)||location.search),d=+q.get('d');if(!d)return;setTimeout(()=>{try{document.querySelectorAll('#gin,#gs,#lb,#dp').forEach(e=>e.classList&&e.classList.remove('on'));for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.seen.glitch=1;V.mute=1;V.gold=23400;newRun(d);draftLeft=0;show('play');build();const g=q.get('g');
  if(g==='gin')intro(q.get('k')||'maze');else if(g==='shop')stall();else if(g==='vault')vaults();else{const f=()=>{if(!BU.ch)BU.ch={s:'Stay close to me. One more and we go home!',n:0,t:0,h:40}};setInterval(f,500);setInterval(()=>{if(R&&!R.demo&&R.max)R.light=R.max},200);setTimeout(()=>toast('<b>Coin.</b> Pays 7× credits. Worth a detour.',3.5),2500)}
- document.title='OK '+LOOK[themeAt(d)].n+' '+g}catch(e){document.title='ERR '+e.message}},1500)})();
+ document.title='OK '+LOOK[themeAt(d)].n+' '+g}catch(e){document.title='ERR '+e.message}},1500)};go();addEventListener('hashchange',go)})();
 }
 
 </script>
