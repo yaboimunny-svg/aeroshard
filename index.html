@@ -1888,7 +1888,7 @@ function axStr(o,b,Ls,x1,y1,x2,y2,a){const d=Math.hypot(x2-x1,y2-y1);if(d<2)retu
 // a strand that starts at screen point 1 (its sheet's anchor is the start)
 function axStr0(o,b,Ls,x1,y1,x2,y2,a){const d=Math.hypot(x2-x1,y2-y1);if(d<2)return true;let L=Ls[0];for(const l of Ls)if(Math.abs(l-d/s)<Math.abs(L-d/s))L=l;return axP(o,b+L,x1,y1,{sc:d/(L*72),r:Math.atan2(y2-y1,x2-x1),a})}
 // a sheet frame stretched over a screen rectangle (borders and full-screen effects)
-function axRect(k,f,x,y,w,h,al){const im=axImg(k);if(!im||f<0)return false;const m=AXM[k],c=m[2];g.save();g.globalAlpha=Math.max(0,Math.min(1,al));g.drawImage(im,(f%c)*m[0],Math.floor(f/c)*m[1],m[0],m[1],x,y,w,h);g.restore();return true}
+function axRect(k,f,x,y,w,h,al){(window.AXN=window.AXN||{})[k]=1;(window.AXH=window.AXH||{})[k]=1;const im=axImg(k);if(!im||f<0)return false;const m=AXM[k],c=m[2];g.save();g.globalAlpha=Math.max(0,Math.min(1,al));g.drawImage(im,(f%c)*m[0],Math.floor(f/c)*m[1],m[0],m[1],x,y,w,h);g.restore();return true}
 // a border model round the whole screen: the tall sheet in portrait, the wide one in landscape
 const axEdge=(b,n,a,al)=>{const k=b+(n*2+(W>H?1:0));return axRect(k,axF(k,'i',a),0,0,W,H,al)};
 const BXA={
