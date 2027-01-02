@@ -1842,7 +1842,7 @@ const bxArt=(o,x,y)=>!!o._o&&axHit(o,...scr(x,y));
 // how far a landed attack reaches, in tiles
 function bxFr(o){if(o.r)return o.r;if(o.box!==undefined)return Math.max(o.hu,o.hv)*.8;const k=(AXK[o.ak]||[])[0];if(k&&AXM[k]){const f=axFit(k);if(f)return Math.min(1.6,f.big/axT(k))}return o.tr?Math.min(o.tr,.9):.55}
 // false drops the attack: there is nowhere for it to go
-function bxFit(o){const b=R.boss;if(!b||!R.bx||!o.ak||BXMV.has(o.ak)||BXTL.has(o.ak)||o.vx!==undefined||o.an!==undefined)return true;
+function bxFit(o){const b=R.boss;if(!b||!R.bx||!o.ak||BXMV.has(o.ak)||BXTL.has(o.ak)||o.vx!==undefined||o.an!==undefined||o.axSpot)return true;
  const same=e=>!e.gone&&e.ak===o.ak;
  if(o.win){let best=null,bo=1e9;const w=clamp(W*o.wf,210,430),h=w*.6,rc=o=>[W*.03+o.fx*Math.max(0,W*.94-w),H*.15+o.fy*Math.max(0,H*.8-h)],cand=[];
   for(let i=0;i<=6;i++)for(let j=0;j<=6;j++)cand.push({fx:i/6,fy:j/6});for(let i=0;i<20;i++)cand.push({fx:rnd(),fy:rnd()});
@@ -2124,7 +2124,7 @@ BXP.push([['brush','still'],['wet'],['self']],[['fastb','replay'],['goal','adbrk
  [['blue'],['wire'],['wipe']],[['mini','notresp'],['fquit','ding'],['restart','endt']],[['scan','kill'],['leak','oclock'],['dump','reboot']],[['cold','taste'],['fill','crust'],['lastl','flavour','quiet']]);
 const bxMarks=(n,c,r,f,near,k)=>{const L=bxLu(),S=bxSh();for(let i=0;i<n;i++){const q=near&&S[i]?S[i]:L,[x,y]=bxPt(q.x,q.y,0,near&&S[i]?1:4.5);later(i*.15,()=>BXM(x,y,r,1,c,f,Array.isArray(k)?k[i%k.length]:k))}};
 // a model over the Guardian (dy tiles up) or at a spot, just for show
-const axFx=(b,k,t,dy=2.7)=>bxAdd({t,m:t,dr(o){const[X,Y]=scr(b.x,b.y);axP(o,k,X,Y-s*dy+Math.sin(T*2)*2)}}),axAt=(x,y,k,t)=>bxAdd({x0:x,y0:y,t,m:t,dr(o){const[X,Y]=scr(o.x0,o.y0);axP(o,k,X,Y)}});
+const axFx=(b,k,t,dy=2.7)=>bxAdd({t,m:t,dr(o){const[X,Y]=scr(b.x,b.y);axP(o,k,X,Y-s*dy+Math.sin(T*2)*2)}}),axAt=(x,y,k,t)=>bxAdd({axSpot:1,x0:x,y0:y,t,m:t,dr(o){const[X,Y]=scr(o.x0,o.y0);axP(o,k,X,Y)}});
 const bxStuck=(c,tx)=>o=>{for(const q of bxNear(o.x,o.y,o.r)){q.bh=Math.max(q.bh||0,.9);text(q.x,q.y,tx,c,.9)}jdrops(o.x,o.y,c,5)};
 const bxWall=(b,w,c,t,f=.55,md=2.9,k)=>{const L=bxLu(),d=Math.hypot(L.x-b.x,L.y-b.y);if(d>.1)f=Math.max(f,md/d);// a wall never crosses the Guardian's own body
  return bxAdd({seg:[bxAcross(b,L,f,w)],t,m:t,dr(o){const q=o.seg[0],[a,e]=scr(q[0],q[1]),[x2,y2]=scr(q[2],q[3]);if(k&&axP(o,k,(a+x2)/2,(e+y2)/2,{sc:Math.hypot(x2-a,y2-e)/(w*AXQ[k]),r:Math.atan2(y2-e,x2-a),a:Math.min(1,o.t*3)}))return;jtube([[a,e],[(a+x2)/2,(e+y2)/2+s*.2],[x2,y2]],s*.3,c,Math.min(1,o.t*3,(o.m-o.t)*4))}})};
