@@ -1855,8 +1855,8 @@ function bxFit(o){const b=R.boss;if(!b||!R.bx||!o.ak||BXMV.has(o.ak)||BXTL.has(o
  // first try a spot clear of every other landed attack and of caution tape, then one clear of copies of itself
  const ok=(x,y,any)=>inB(Math.round(x),Math.round(y))&&Math.abs(x)<O-2&&Math.abs(y)<O-2&&Math.hypot(x-b.x,y-b.y)>=fr+(o.br||bxBR)&&!R.bx.some(e=>!e.gone&&(any||same(e))&&(e.lr&&Math.hypot(e.lx-x,e.ly-y)<fr+e.lr-.05||any&&e.tl&&e.tl.some(q=>Math.hypot(q[0]-x,q[1]-y)<fr+.5)));
  let best=null,bd=1e9;for(const any of[1,0]){for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){const x=X0+i,y=Y0+j,d=Math.hypot(x-x0,y-y0);if(d<bd&&d<=3.2+fr*.8&&ok(x,y,any)){bd=d;best=[x,y]}}if(best)break}
- if(!best){// the board is full of this attack: land it clear of the Guardian at least, and never lose what it does
-  for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){const x=X0+i,y=Y0+j,d=Math.hypot(x-x0,y-y0);if(d<bd&&inB(Math.round(x),Math.round(y))&&Math.abs(x)<O-2&&Math.abs(y)<O-2&&Math.hypot(x-b.x,y-b.y)>=fr+(o.br||bxBR)){bd=d;best=[x,y]}}if(!best)best=[X0,Y0]}const[x,y]=best;if(hasX){o.x=x;o.y=y;if(o.u!==undefined){o.u=x-y;o.v=x+y}}else{o.u=x-y;o.v=x+y}o.lx=x;o.ly=y;o.lr=fr;return true}
+ if(!best){// nowhere near: take the nearest free spot anywhere on the board, and if there is none the copy is not added, so nothing ever lands on a copy of itself
+  for(let i=-O;i<=O;i++)for(let j=-O;j<=O;j++){const x=X0+i,y=Y0+j,d=Math.hypot(x-x0,y-y0);if(d<bd&&ok(x,y,0)){bd=d;best=[x,y]}}if(!best){o.gone=1;return false}}const[x,y]=best;if(hasX){o.x=x;o.y=y;if(o.u!==undefined){o.u=x-y;o.v=x+y}}else{o.u=x-y;o.v=x+y}o.lx=x;o.ly=y;o.lr=fr;return true}
 // the jelly look for new things: a tube, a slab with an etched label, and a puddle
 function jtube(P,w,c,a=1){if(P.length<2||w<.5)return;g.lineCap=g.lineJoin='round';const L=(ox,oy,cl,lw,al)=>{g.globalAlpha=a*al;g.strokeStyle=cl;g.lineWidth=lw;g.beginPath();P.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x+ox,y+oy));g.stroke()};
  L(0,w*.28,dim(c,.5),w*1.25,.55);L(0,0,c,w,1);L(-w*.06,-w*.12,lite(c,.45),w*.55,1);L(-w*.12,-w*.24,'#ffffff',w*.17,.85);g.globalAlpha=1}
