@@ -2101,7 +2101,7 @@ BXP.push([['brush','still'],['wet'],['self']],[['fastb','replay'],['goal','adbrk
  [['blue'],['wire'],['wipe']],[['mini','notresp'],['fquit','ding'],['restart','endt']],[['scan','kill'],['leak','oclock'],['dump','reboot']],[['cold','taste'],['fill','crust'],['lastl','flavour','quiet']]);
 const bxMarks=(n,c,r,f,near)=>{const L=bxLu(),S=bxSh();for(let i=0;i<n;i++){const q=near&&S[i]?S[i]:L,[x,y]=bxPt(q.x,q.y,0,near&&S[i]?1:4.5);later(i*.15,()=>BXM(x,y,r,1,c,f))}};
 const bxStuck=(c,tx)=>o=>{for(const q of bxNear(o.x,o.y,o.r)){q.bh=Math.max(q.bh||0,.9);text(q.x,q.y,tx,c,.9)}jdrops(o.x,o.y,c,5)};
-const bxWall=(b,w,c,t,f=.55)=>{const L=bxLu(),d=Math.hypot(L.x-b.x,L.y-b.y);if(d>.1)f=Math.max(f,2.7/d);// a wall never crosses the Guardian's own body
+const bxWall=(b,w,c,t,f=.55,md=2.9)=>{const L=bxLu(),d=Math.hypot(L.x-b.x,L.y-b.y);if(d>.1)f=Math.max(f,md/d);// a wall never crosses the Guardian's own body
  return bxAdd({seg:[bxAcross(b,L,f,w)],t,m:t,dr(o){const q=o.seg[0],[a,e]=scr(q[0],q[1]),[x2,y2]=scr(q[2],q[3]);jtube([[a,e],[(a+x2)/2,(e+y2)/2+s*.2],[x2,y2]],s*.3,c,Math.min(1,o.t*3,(o.m-o.t)*4))}})};
 Object.assign(BXA,{
  brush(b){bxWall(b,5,'#ff5aa8',5);sfx.brick()},
@@ -2110,7 +2110,7 @@ Object.assign(BXA,{
  self(b){const[x,y]=bxPt(b.x,b.y,2.6,3.6);bxTgt({x,y,hp:3,half:1,c:'#f0499a',t:12,end(){bxHeal(b,.05)},dr(o){const[X,Y]=scr(o.x,o.y),z=s*(1+(o.hit=Math.max(0,(o.hit||0)-.1))*.1);jpanel(X,Y,z*1.5,z*1.2,'#e8b04a','');jpanel(X,Y,z*1.2,z*.92,'#ffd0e4','');bxLook(X,Y,z*.55,1)}});sfx.heal()},
  fastb(b){b.fast=5;bxSign(b,'Fast break!','#d8ff4a',5);sfx.roar()},
  replay(b){for(const p of bxSh()){const h=p.hq&&p.hq[0];if(!h)continue;ring(p.x,p.y,.8,'#d8ff4a');p.x=h[0];p.y=h[1];p.a=h[2];p.tr.length=0;p.hq.length=0;ring(p.x,p.y,1,'#ffffff')}text(b.x,b.y-1.5,'Instant replay!','#e8ff8a',1.3);sfx.blitz(0)},
- goal(b){const o=bxWall(b,4.4,'#ffffff',6,.4);o.dr=o=>{const q=o.seg[0],[a,e]=scr(q[0],q[1]),[x2,y2]=scr(q[2],q[3]),al=Math.min(1,o.t*3);for(let i=1;i<6;i++){const u=i/6;jtube([[a+(x2-a)*u,e+(y2-e)*u-s*1.2],[a+(x2-a)*u,e+(y2-e)*u]],s*.05,'#e8f4ff',al*.7)}jtube([[a,e-s*1.2],[x2,y2-s*1.2]],s*.18,'#ffffff',al);for(const[x,y]of[[a,e],[x2,y2]])jtube([[x,y],[x,y-s*1.25]],s*.2,'#ff7a14',al)}},
+ goal(b){const o=bxWall(b,4.4,'#ffffff',6,.4,3.6);o.dr=o=>{const q=o.seg[0],[a,e]=scr(q[0],q[1]),[x2,y2]=scr(q[2],q[3]),al=Math.min(1,o.t*3);for(let i=1;i<6;i++){const u=i/6;jtube([[a+(x2-a)*u,e+(y2-e)*u-s*1.2],[a+(x2-a)*u,e+(y2-e)*u]],s*.05,'#e8f4ff',al*.7)}jtube([[a,e-s*1.2],[x2,y2-s*1.2]],s*.18,'#ffffff',al);for(const[x,y]of[[a,e],[x2,y2]])jtube([[x,y],[x,y-s*1.25]],s*.2,'#ff7a14',al)}},
  adbrk(b){b.hide=3;b.imm=Math.max(b.imm||0,3);bxAdd({t:3,dr(o){const[X,Y]=scr(b.x,b.y);jpanel(X,Y,s*3,s*1.5,'#d8ff4a','We’ll be right back',Math.min(1,o.t*3))}});sfx.bad()},
  whistle(b){const[x,y]=bxPt(b.x,b.y,2.4,3.4);bxTimed(x,y,3,'#ffd84a','Whistle',()=>{bxHold(1.5);bxHeal(b,.04);R.shake=8;text(b.x,b.y-1.5,'Full time!','#ffe28a',1.3);sfx.bad()})},
  beat(b){R.bs.beat=6;sfx.blitz(1)},
