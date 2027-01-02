@@ -3975,7 +3975,7 @@ function tutTick(dt){const u=TU,dr=u.s&&(u.s.lb&&u.s.free||R.gl.length);R.light=
  if(u.nt>0&&(u.nt-=dt)<=0){u.n='';$('toast').classList.remove('no')}
  const x=u.nt>0?`<b class="tt">${nopeTx()}</b>`:`<b class="tt">${typeof s.t==='function'?s.t():s.t}</b>${s.w?`<small>${s.w}</small>`:''}`;
  if(!tp){tip('',1e9,s.on);tp.fade=s.fade;u.n=''}if(x!==u.n){u.n=x;$('toast').innerHTML=tDots(u.i)+x}
- $('lb').classList.toggle('tl',!!s.lb);$('ab0').classList.toggle('tl',!!s.nova);{const f=$('tfing'),on=!!s.nova&&TOUCH;if(f.hidden===on)f.hidden=!on;if(on){const b=$('ab0').getBoundingClientRect();f.style.left=(b.left+b.width*.62)+'px';f.style.top=(b.top+b.height*.58)+'px'}}
+ $('lb').classList.toggle('tl',!!s.lb);$('ab0').classList.toggle('tl',!!s.nova);{const f=$('tfing'),on=!!s.nova&&TOUCH;if(f.hidden===on)f.hidden=!on;if(on){const b=$('ab0').getBoundingClientRect();f.style.left=(ROT?b.top+b.height*.62:b.left+b.width*.62)+'px';f.style.top=(ROT?H-b.right+b.width*.58:b.top+b.height*.58)+'px'}}
  if(s.ok(dt)){if(R.phase==='play'){sfx.buy();$('toast').classList.remove('no');$('toast').innerHTML=tDots(u.i+1)+'<b class="tt">Nice!</b>'}u.nt=0;u.s=null;u.w=R.phase==='play'?.8:1e9;tutOff();if(R.phase==='play')tp.d=tp.t+.75;else tp=null}}
 // the finger: a glossy bubble that shows the gesture on the lit tile (held with a filling ring, or tapping)
 function tutHand(g,r,l){const s=TU&&TU.s;if(!s||!l.length||(s.g!=='hold'&&s.g!=='tap'))return;const c=l[0],z=r*.46;let[x,y]=scr(c.x,c.y);if(s.foe){x+=r*.75;y+=r*.55}else if(s.g==='tap'){x+=r*.42;y+=r*.36}let dy=0,sq=1;
