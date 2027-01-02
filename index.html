@@ -1836,8 +1836,13 @@ function bxFr(o){if(o.r)return o.r;if(o.box!==undefined)return Math.max(o.hu,o.h
 // false drops the attack: there is nowhere for it to go
 function bxFit(o){const b=R.boss;if(!b||!R.bx||!o.ak||BXMV.has(o.ak)||BXTL.has(o.ak)||o.vx!==undefined||o.an!==undefined)return true;
  const same=e=>!e.gone&&e.ak===o.ak;
- if(o.win){let best=null,bo=1e9;const w=clamp(W*o.wf,210,430),h=w*.6,rc=o=>[W*.03+o.fx*Math.max(0,W*.94-w),H*.15+o.fy*Math.max(0,H*.8-h)];
-  for(let i=0;i<30&&bo>0;i++){const t={fx:rnd(),fy:rnd()},[x,y]=rc(t);let ov=0;for(const e of R.bx)if(!e.gone&&e.win&&e.rc){const r=e.rc;ov+=Math.max(0,Math.min(x+w,r[0]+r[2])-Math.max(x,r[0]))*Math.max(0,Math.min(y+h,r[1]+r[3])-Math.max(y,r[1]))}if(ov<bo){bo=ov;best=t}}if(best){o.fx=best.fx;o.fy=best.fy}return true}
+ if(o.win){let best=null,bo=1e9;const w=clamp(W*o.wf,210,430),h=w*.6,rc=o=>[W*.03+o.fx*Math.max(0,W*.94-w),H*.15+o.fy*Math.max(0,H*.8-h)],cand=[];
+  for(let i=0;i<=6;i++)for(let j=0;j<=6;j++)cand.push({fx:i/6,fy:j/6});for(let i=0;i<20;i++)cand.push({fx:rnd(),fy:rnd()});
+  for(const c of cand){const[x,y]=rc(c);let ov=0;for(const e of R.bx)if(!e.gone&&e.win&&e.rc){const r=e.rc;ov+=Math.max(0,Math.min(x+w+8,r[0]+r[2])-Math.max(x-8,r[0]))*Math.max(0,Math.min(y+h+8,r[1]+r[3])-Math.max(y-8,r[1]))}if(ov<bo){bo=ov;best=c;if(!ov)break}}
+  if(best){o.fx=best.fx;o.fy=best.fy;const[x,y]=rc(best);o.rc=[x,y,w,h]}
+  // no free spot: a plain junk window is not added on top; the oldest one stays up longer instead
+  if(bo>0&&!o.end&&!o.keep){let old=null;for(const e of R.bx)if(!e.gone&&e.win&&(!old||e.a0<old.a0))old=e;if(old)old.t=Math.max(old.t,o.t);o.gone=1;return false}
+  return true}
  if(o.p){if(R.bx.some(e=>same(e)&&e.p===o.p)){o.gone=1;return false}return true}
  if(o.a&&typeof o.a==='object'){if(R.bx.some(e=>same(e)&&(e.a===o.a||e.c===o.a||e.a===o.c))){o.gone=1;return false}return true}
  if(o.k==='cage'){if(R.bx.some(e=>same(e)&&e.k==='cage'&&Math.hypot(e.x-o.x,e.y-o.y)<o.r+e.r)){o.gone=1;return false}return true}
@@ -2044,7 +2049,7 @@ const bxSweep=(c,t,f)=>{const B=R.B;bxAdd({v:-B-2,sp:(2*B+4)/t,t,side:new Map(),
 function bxLock(n,tx){const ks=[];AB.forEach((a,i)=>{if(a[4]()&&!R.bxk['ab'+i])ks.push('ab'+i)});R.pw.forEach((j,k)=>{if(!R.bxk['pw'+k])ks.push('pw'+k)});if(E.blitz&&!R.bxk.abz)ks.push('abz');const got=[];for(let i=0;i<n&&ks.length;i++){const k=ks.splice(rnd()*ks.length|0,1)[0];R.bxk[k]=2;got.push(k)}return got}
 // junk windows stuck on the screen: only the X closes one, tapped or hit by a shard
 const BXW=[['Congratulations!!','You are the 1,000,000th visitor!','Claim prize'],['Download more battery','100% free. No tiles harmed.','Download'],['Hot tiles near you','They want to be popped','Meet now'],['Is your shard lonely?','Adopt a shard buddy today','Adopt'],['One weird trick','Guardians HATE this shard','Learn more'],['Warning!','Your screen has 99 bubbles','Clean now'],['Free crystals!','Limited time. Very limited.','Get free'],['Is your battery running?','Better go catch it!','Catch it'],['Hi! I am helpful','Would you like help being helped?','Yes please'],['Toolbar installed','You now have 14 toolbars','Add more'],['Hot singles','Single tiles. Very hot. Lava, mostly.','Cool down'],['You won a cruise!','Destination: the bottom','Sail now']];
-function bxWin(k,t,drain,title,body,btn){R.bxw=(R.bxw||0)+1;const L=BXW[(k+R.bxw)%BXW.length];return bxAdd({win:1,fx:rnd(),fy:rnd(),wf:rnd(.33,.4),L:[title||L[0],body||L[1],btn||L[2]],t,m:t,bob:rnd(TAU),sh:0,
+function bxWin(k,t,drain,title,body,btn){R.bxw=(R.bxw||0)+1;const L=BXW[(k+R.bxw)%BXW.length];return bxAdd({win:1,keep:!drain,fx:rnd(),fy:rnd(),wf:rnd(.33,.4),L:[title||L[0],body||L[1],btn||L[2]],t,m:t,bob:rnd(TAU),sh:0,
  tap0:(o,x,y)=>{const[X,Y]=scr(x,y),r=o.rc;return r&&X>r[0]&&X<r[0]+r[2]&&Y>r[1]&&Y<r[1]+r[3]},
  tap(o,x,y){const[X,Y]=scr(x,y),c=o.xb;if(c&&Math.hypot(X-c[0],Y-c[1])<c[2]*1.7)bxWinX(o);else{o.sh=.35;if(!(o.nt>R.t)){o.nt=R.t+1;toast(`Hit the <b>X</b> to close it`,1.5)}}},
  up(o,dt){o.sh=Math.max(0,o.sh-dt);if(drain&&R.phase==='play')R.light-=R.max*drain*dt;const c=o.xb;if(c)for(const p of bxSh()){const[X,Y]=scr(p.x,p.y);if(Math.hypot(X-c[0],Y-c[1])<c[2]*1.5){bxWinX(o);break}}}})}
