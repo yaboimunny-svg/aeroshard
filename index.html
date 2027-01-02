@@ -754,7 +754,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 {
 // touch: finger is the main pointer. ph: phone sized, always played sideways. rot: held upright, so the page is turned.
 const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent)||/[?&]phone\b/.test(location.search);let ROT=false,PH=false;
-const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);
+const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);{const m=/testins=([\d,]+)/.exec(location.search);if(m)PB.style.padding=m[1].split(',').map(v=>v+'px').join(' ')}
 // a box pinned to the four screen edges: its size comes from layout, so it stays right when an iPhone reports a stale window size after a turn
 const VP=document.createElement('div');VP.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;visibility:hidden;pointer-events:none';DOC.append(VP);const vpSize=()=>{const r=VP.getBoundingClientRect();return r.width>50&&r.height>50?[Math.round(r.width),Math.round(r.height)]:[innerWidth,innerHeight]};
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
@@ -3739,6 +3739,10 @@ function frame(t){requestAnimationFrame(frame);CBR=TBR=null;if(mode==='play'&&R&
 screen0();home();
 requestAnimationFrame(frame);
 }
+
+// TEST ONLY (test/attack-models, never merge): ?boss=i jumps to boss i, &ph=n sets its phase, &atk=id casts that special every 4s; errors go in the title
+addEventListener('error',e=>{document.title='ERR '+e.message+' @'+e.lineno+':'+e.colno});
+(()=>{const q=location.search,m=/[?&]boss=(\d+)/.exec(q);if(!m)return;setTimeout(()=>{try{localStorage.clear()}catch(e){}TU=null;for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.runs=5;newRun(6*(+m[1]+1));R.gim=null;draftLeft=0;show('play');dms();build();R.light=R.max=1e6;const p=/[?&]ph=(\d)/.exec(q),k=/[?&]atk=(\w+)/.exec(q);if(R.boss&&p)R.boss.ph=+p[1];if(k){const f=()=>{if(R.boss){R.boss.t=99;bossMove(R.boss,k[1])}};setTimeout(f,1200);setInterval(f,4000)}},900)})();
 </script>
 
 <style>
