@@ -1685,9 +1685,9 @@ function clear(x,y){R.phase='clear';R.pend=2;if(R.combo)R.ct=E.win;R.gl.forEach(
  for(const c of R.grid)if(c){const d=Math.hypot(c.x-x,c.y-y);R.q.push({t:.25+d*.09,f:()=>smash(c,null,{wave:1})})}
  R.light=Math.min(R.max,R.light+(R.demo?0:BAL.clear))}
 // a Guardian has three phases of equal health and no cap on the damage it takes; its health is set the first time a player reaches it (bossHP), so the first fight lasts about a minute and later runs get quicker. Damage never carries over: it shields itself, changes tactics and drops some battery
-function nextPhase(b){b.ph++;b.sh=1.8;b.cast=null;b.stag=0;b.t=1;b.n=0;const v=R.max*BAL.phase;R.light=Math.min(R.max,R.light+v);R.shake=16;R.freeze=Math.max(R.freeze,.14);sfx.roar();ring(b.x,b.y,8,'#fff');ring(b.x,b.y,5,PHC[b.ph-1]);for(let i=0;i<4;i++)burst(b.x+rnd(-1,1),b.y+rnd(-1,1),PHC[b.ph-1],10);
- text(b.x,b.y-2,`+${Math.round(v)} battery`,'#8fe9ff',1.6);banner(`Phase ${b.ph}`,b.ph===2?'It calls for help and moves faster':'Last stand: it attacks twice in a row',2);later(1.9,()=>{if(R.boss===b)speak(b.ph===2?'low':'last')});
- later(.5,()=>{if(R.boss!==b)return;for(let i=0;i<b.ph-(R.th<2);i++)gloom(b.x+rnd(-1,1),b.y+rnd(-1,1),i===2&&R.th>5?'leech':'moth')});later(.9,()=>{if(R.boss===b)bossMove(b,'shell')})}
+function nextPhase(b){b.ph++;b.pt=b.age||0;b.sh=1.8;b.cast=null;b.stag=0;b.t=1;b.n=0;const v=R.max*BAL.phase;R.light=Math.min(R.max,R.light+v);R.shake=16;R.freeze=Math.max(R.freeze,.14);sfx.roar();ring(b.x,b.y,8,'#fff');ring(b.x,b.y,5,PHC[b.ph-1]);for(let i=0;i<4;i++)burst(b.x+rnd(-1,1),b.y+rnd(-1,1),PHC[b.ph-1],10);
+ text(b.x,b.y-2,`+${Math.round(v)} battery`,'#8fe9ff',1.6);banner(`Phase ${b.ph}`,b.ph===2?'It calls for help and moves faster':'Last stand: it attacks faster',2);later(1.9,()=>{if(R.boss===b)speak(b.ph===2?'low':'last')});
+ later(.5,()=>{if(R.boss!==b)return;for(let i=0;i<b.ph-(R.th<2);i++)gloom(b.x+rnd(-1,1),b.y+rnd(-1,1),i===2&&R.th>5?'leech':'moth')});later(.9,()=>{if(R.boss===b){bossMove(b,'shell');b.lk2='shell'}})}
 const PHC=['#ff6f61','#ffa23a','#e04bff'];
 function slay(){const b=R.boss;if(R.phase!=='play')return;b.nm=bossT().n;R.slain=true;R.n.ward++;R.boss=null;bxReset();for(let i=0;i<R.grid.length;i++)if(R.grid[i]&&R.grid[i].k==='warden')R.grid[i]=null;
  for(let i=0;i<5;i++)burst(b.x+rnd(-1,1),b.y+rnd(-1,1),look().t[i%4],12);ring(b.x,b.y,8,'#fff');R.freeze=Math.max(R.freeze,.18);sfx.slay(impact(12,b.x,b.y));speak('die');
@@ -1772,9 +1772,11 @@ function malware(dt){let n=0;const src=[];for(const c of R.grid)if(c){if(c.k==='
  for(const m of src){n++;m.sp=(m.sp===undefined?3:m.sp)-dt;if(m.sp<=0){m.sp=Math.max(3.5,8-R.depth*.04);const mine=[m,...R.grid.filter(c=>c&&c.inf===m)];if(mine.length<=malCap()){const o=[];for(const c of mine)for(const[a,b]of DIR){const e=at(c.x+a,c.y+b);if(e&&!e.inf&&!e.rk&&!['malware','rootkit','key','star','warden','charger','maze'].includes(e.k))o.push([e,c])}
   if(o.length){const[e,c]=pick(o);e.inf=m;e.it=0;jelly(e,2);R.pt.push({k:'z',x:c.x,y:c.y,x2:e.x,y2:e.y,t:.3,m:.3,j:rnd(9)});sfx.infect()}}}}
  return n*.22*(1+R.depth/50)}
-function bossStep(dt){const b=R.boss,B=bossT();bxStep(b,dt);if(R.boss!==b)return;b.hit=Math.max(0,b.hit-dt*5);if(b.sh>0){b.sh-=dt;return}if(b.stag>0){b.stag-=dt;return}if(b.hide>0)return;const F=bxF(b);
- if(b.cast){b.ct-=dt*F;if(b.ct<=0){const k=b.cast,l=bossMoves(b).filter(m=>m!=='gulp'&&m!=='nap'&&m!==k);b.cast=null;b.t=Math.max(2.8,6.4-R.th*.16)*[1,.78,.62][b.ph-1];bossMove(b,k);if(b.ph>2&&k!=='gulp'&&l.length)later(.6,()=>{if(R.boss===b&&!(b.sh>0)&&b.stag<=0)bossMove(b,pick(l))})}}
- else if((b.t-=dt*F)<=0){const mv=bossMoves(b);b.n=(b.n||0)+1;b.cast=mv[(b.n-1)%mv.length];if(BXN[b.cast])text(b.x,b.y-2,BXN[b.cast][0],'#ffe3a0',1.5);b.cm=b.ct=b.cast==='gulp'?2:b.cast==='nap'?3.2:.9;b.taps=0;sfx.bad();if(b.cast==='nap'&&!V.seen.nap){V.seen.nap=1;tip(`Asleep and healing. ${TAP} it 4 times to wake it`,3,()=>R.boss?[{x:R.boss.x,y:R.boss.y,z:3.2}]:[])}}}
+function bossStep(dt){const b=R.boss,B=bossT();bxStep(b,dt);if(R.boss!==b)return;b.age=(b.age||0)+dt;
+ // attack timing: nothing for 10s after the level starts, 5s between attacks, 5s after a phase change, never the same attack twice running
+ const gw=()=>Math.max(10-b.age,5-(b.age-(b.lt??-99)),5-(b.age-(b.pt??-99)));b.hit=Math.max(0,b.hit-dt*5);if(b.sh>0){b.sh-=dt;return}if(b.stag>0){b.stag-=dt;return}if(b.hide>0)return;const F=bxF(b);
+ if(b.cast){b.ct-=dt*F;if(b.ct<=0){if(gw()>0)return;const k=b.cast;b.cast=null;b.t=Math.max(2.8,6.4-R.th*.16)*[1,.78,.62][b.ph-1];b.lt=b.age;b.lk=k;b.lk2=null;bossMove(b,k)}}
+ else if((b.t-=dt*F)<=0){const mv=bossMoves(b);let n=(b.n||0)+1,c=mv[(n-1)%mv.length];for(let i=0;i<mv.length&&(c===b.lk||c===b.lk2);i++){n++;c=mv[(n-1)%mv.length]}const w=gw()-(c==='gulp'?2:c==='nap'?3.2:.9)/F;if(w>0){b.t=w;return}b.n=n;b.cast=c;if(BXN[b.cast])text(b.x,b.y-2,BXN[b.cast][0],'#ffe3a0',1.5);b.cm=b.ct=b.cast==='gulp'?2:b.cast==='nap'?3.2:.9;b.taps=0;sfx.bad();if(b.cast==='nap'&&!V.seen.nap){V.seen.nap=1;tip(`Asleep and healing. ${TAP} it 4 times to wake it`,3,()=>R.boss?[{x:R.boss.x,y:R.boss.y,z:3.2}]:[])}}}
 // phase 2 adds a wall of fresh tile around the Guardian, phase 3 a shockwave that slows every shard
 const bossMoves=b=>{const m0=bossT().mv,P=(BXP[themeAt(R.depth)]||[])[b.ph-1]||[],m=[];m0.forEach((k,i)=>{m.push(k);if(P[i])m.push(P[i])});P.slice(m0.length).forEach(k=>m.push(k));return b.ph<2?m:b.ph<3?[...m,'shell']:[...m,'quake','shell']};
 function bossMove(b,k){const z=b.z;
