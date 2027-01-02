@@ -4113,13 +4113,13 @@ const dress=c=>{const b=c.querySelector(':scope>b'),t=+((c.className.match(/\bt(
 const scan=()=>document.querySelectorAll('.card').forEach(dress);
 let w=0;new MutationObserver(()=>{if(!w){w=1;requestAnimationFrame(()=>{w=0;scan()})}}).observe(document.body,{childList:true,subtree:true});
 scan();
-}
 // TEST ONLY (test/attack-models-2, never merge): ?boss=i jumps to boss i, &ph=n sets its phase, &atk=a.b casts those specials in turn; errors go in the title
 addEventListener('error',e=>{document.title='ERR '+e.message+' @'+e.lineno+':'+e.colno});
 (()=>{const q=location.search,m=/[?&]boss=(\d+)/.exec(q),lv=/[?&]lv=(\d+)/.exec(q);if(!m&&!lv)return;setTimeout(()=>{try{localStorage.clear()}catch(e){}TU=null;for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.runs=5;{const b=/[?&]bud=(\w+)/.exec(q);if(b)V.bud=b[1]}newRun(m?6*(+m[1]+1):6*+lv[1]+1);R.gim=null;draftLeft=0;show('play');dms();build();R.light=R.max=1e6;const p=/[?&]ph=(\d)/.exec(q),k=/[?&]atk=([\w.]+)/.exec(q);if(R.boss&&p)R.boss.ph=+p[1];if(k){const L=k[1].split('.');let n=0;const f=()=>{if(R.boss){R.boss.t=99;R.boss.hp=R.boss.max||R.boss.hp;const a=L[n++%L.length];window.AXL=a;window.AXN={};if(/[?&]both\b/.test(q)){L.forEach((k,i)=>later(i*.35,()=>R.boss&&bossMove(R.boss,k)));return}if(/[?&]clear\b/.test(q)){R.grid.forEach((c,i)=>{if(c&&!c.fw&&c.k!=='key'&&i%2)R.grid[i]=null});R.dirty=true}bossMove(R.boss,a)}};setTimeout(f,1200);setInterval(f,+(/[?&]every=(\d+)/.exec(q)||[0,3500])[1])}setInterval(()=>{if(!/^(ERR|BUD)/.test(document.title))document.title=(/[?&]all\b/.test(q)?'H '+Object.keys(window.AXH||{}).sort().join(','):'T '+(window.AXL||'')+' | '+Object.keys(window.AXN||{}).sort().join(','))},500)},900)})();
 // TEST ONLY: &fast shortens the buddy's wait between Guardian comments; the title shows the last one
 setInterval(()=>{const B=BU;if(/[?&]fast\b/.test(location.search)&&B.bb&&B.bb.w>1.5)B.bb.w=1.5;if(B.ch&&B.ch.bb)document.title='BUD ph'+(R&&R.boss?R.boss.ph:'-')+' '+budL().k+': '+B.ch.s},300);
 
+}
 </script>
 </body>
 </html>
