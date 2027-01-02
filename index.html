@@ -457,6 +457,20 @@ html.dead :is(#hud,#abs,#dms,#combo){opacity:0!important;transition:opacity .45s
 @font-face{font-family:'Aeroshard Soft Pane Sleek';src:url(fonts/Aeroshard-Soft-Pane-Sleek.ttf) format('truetype');font-display:swap}
 body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sleek',var(--ui)}
 </style>
+<style>
+/* phones: the abilities nest like board tiles instead of standing in a line. Left: a triangle of three. Right: Nova, with the Dark Matter powers stacked on its shoulders (dms() gives each power its place) */
+.ph #abs:nth-child(n){--tz:60px;display:block;width:calc(var(--tz)*2.07);height:calc(var(--tz)*1.72)}
+@media(max-width:759px) and (orientation:landscape),(max-height:759px) and (orientation:portrait){.ph #abs:nth-child(n){--tz:50px}}
+.ph #abs>button:is(#ab1,#ab2,#abz):nth-child(n){position:absolute;margin:0;width:var(--tz);height:var(--tz);--bs:var(--tz);border-radius:50%;left:0;bottom:0}
+.ph #abs>button:is(#ab2,#ab1[hidden]~#abz,#ab2[hidden]~#abz):nth-child(n):nth-child(n){left:calc(var(--tz)*1.07)}
+.ph #abs>#ab1[hidden]~button:is(#ab2,#ab2[hidden]~#abz):nth-child(n):nth-child(n){left:0}
+.ph #abs>#ab1:not([hidden])~#ab2:not([hidden])~button#abz:nth-child(n):nth-child(n){left:calc(var(--tz)*.535);bottom:calc(var(--tz)*.72)}
+.ph #abs button#ab0:nth-child(n){right:calc(18px + var(--ir));border-radius:50%}
+/* the buddy's words sit above it, clear of the board */
+.ph #budsay{max-width:150px;text-align:left}
+.ph #dms:nth-child(n){inset:auto calc(60px + var(--ir)) calc(52px + var(--ib)) auto;width:0;height:0;padding:0}
+.ph.touch #dms:nth-child(n) button:nth-child(n):nth-child(n){position:absolute;margin:0;width:var(--bs);height:var(--bs);border-radius:50%;left:calc(var(--px) - var(--bs)/2);bottom:calc(var(--py) - var(--bs)/2)}
+</style>
 <section id="title" class="scr"><div class="in">
   <h1>Aeroshard</h1>
   <p>Your shards bounce, the tiles pop. Break every power core before your battery dies, and go deeper.</p>
@@ -623,19 +637,41 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 .ph #setp .row .b{min-height:40px;font-size:15px;padding:6px 12px}
 </style>
 <style>
-/* Inflate recharge: a used ability shrinks to a small pale bubble and puffs back up to full size and colour as it recharges, wobbling while it fills, then pops when it's ready. Blitz keeps its second charge as a small bubble tucked behind it that inflates the same way. */
-.touch :is(#abs,#dms) button>.wb{-webkit-mask:none;mask:none;background:none;scale:calc(.62 + .38*var(--l,1));transition:scale .12s linear}
-.touch :is(#abs,#dms) .wb em{display:none}
-.touch :is(#abs,#dms) .wb::after{filter:grayscale(.85) brightness(1.3) saturate(.6);opacity:1}
-.touch :is(#abs,#dms) .wb::before{-webkit-mask:none!important;mask:none!important;opacity:calc(var(--l,1)*var(--l,1))}
-.touch :is(#abs,#dms) button:not(.rdy)>.wb{animation:gwob 1.1s ease-in-out infinite}
-.touch :is(#abs,#dms) button.rdy>.wb{animation:gpop .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes gwob{0%,100%{transform:scale(1.05,.95)}50%{transform:scale(.95,1.05)}}
-@keyframes gpop{0%{transform:scale(.9)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
-.touch #abz s{position:absolute;inset:auto;right:-18%;top:-18%;width:56%;height:56%;z-index:-1;display:block;pointer-events:none}
+/* Board tiles: every ability is a gel tile like the ones on the board, pre-rendered twice: empty (--jo) and full (--ji). Its colour rises through the tile like water while it recharges.
+   Blitz keeps its second charge as a tile stacked underneath (--j2) that fills the same way. --bs is the button's width, --ya and --yb the top and bottom of the part that fills, as shares of the picture. */
+.touch :is(#abs,#dms) button:nth-child(n){--bs:64px;--ya:.061;--yb:.939}
+.touch #abs #ab0:nth-child(n){--bs:84px}.touch #dms.many button:nth-child(n){--bs:40px}
+.touch #abs #abz:nth-child(n){--ya:.03;--yb:.872}
+.touch :is(#abs,#dms) button>.wb,.touch #abz s{--tw:calc(var(--bs)*1.12);inset:-6%;width:auto;height:auto;right:-6%;top:-6%;overflow:visible;-webkit-mask:none;mask:none;background:none;animation:none;scale:none}
+.touch :is(#abs,#dms) button>.wb{z-index:0;transition:none}
+.touch :is(#abs,#dms) .wb::after{background-image:var(--jo);filter:none;opacity:1;animation:none}
+.touch :is(#abs,#dms) .wb::before,.touch #abz s i:last-child{--v:var(--l,1);--y:calc((var(--yb) - (var(--yb) - var(--ya))*var(--v))*var(--tw));opacity:1;animation:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='120'%3E%3Cpath d='M0 3C8 0 16 0 24 3S40 6 48 3V120H0z'/%3E%3C/svg%3E") calc(var(--v)*-190px) calc(var(--y) - 3px)/48px 120px repeat-x!important;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='120'%3E%3Cpath d='M0 3C8 0 16 0 24 3S40 6 48 3V120H0z'/%3E%3C/svg%3E") calc(var(--v)*-190px) calc(var(--y) - 3px)/48px 120px repeat-x!important}
+/* the bright crest on the water, cut to the tile's outline */
+.touch :is(#abs,#dms) .wb em{display:block;z-index:2;transform:none;-webkit-mask:var(--ji) center/contain no-repeat;mask:var(--ji) center/contain no-repeat;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='7'%3E%3Cpath d='M0 3.5C8 .5 16 .5 24 3.5S40 6.5 48 3.5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-opacity='.9'/%3E%3C/svg%3E") calc(var(--l,1)*-190px) calc((var(--yb) - (var(--yb) - var(--ya))*var(--l,1))*var(--tw) - 3.5px)/48px 7px repeat-x}
+.touch :is(#abs,#dms) .wb em>b,.touch :is(#abs,#dms) .wb em::before,.touch :is(#abs,#dms) .wb em::after,.touch :is(#abs,#dms) button.rdy .wb em{display:none}
+/* full tiles need no mask at all */
+.touch :is(#abs,#dms) button.rdy .wb::before,.touch #abz.two s i:last-child{-webkit-mask:none!important;mask:none!important}
+.touch #abz s{position:absolute;display:block;z-index:1;pointer-events:none}
 .touch #abz s i:first-child{display:none}
-.touch #abz s i:last-child{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:var(--ji) center/contain no-repeat;scale:calc(.62 + .38*var(--f,0));opacity:min(1,calc(var(--f,0)*3));filter:grayscale(calc(.85 - .85*var(--f,0))) brightness(calc(1.3 - .3*var(--f,0)));transition:scale .12s linear}
-.touch #abz.two s i:last-child{animation:gpop .5s cubic-bezier(.3,1.6,.5,1)}
+.touch #abz s i:last-child{--v:var(--f,0);--ya:.5;--yb:.97;position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:var(--j2) center/contain no-repeat;scale:none;filter:none;transition:none}
+/* used: the tile dips and a ring of its colour opens behind it. Ready again: it pops and flashes */
+.touch :is(#abs,#dms) button:not(.rdy,.lk)>.wb{animation:gtap .3s ease-out}
+.touch :is(#abs,#dms) button.rdy>.wb{animation:gpop .42s ease-out}
+.touch #abz.rdy:not(.two)>.wb{animation:gpop2 .42s ease-out}
+.touch :is(#abs,#dms) button:not(#pz,.rdy,.lk):nth-child(n)::before{content:"";display:block;position:absolute;inset:-4%;z-index:-1;border-radius:50%;background:none;border:3px solid var(--wm);opacity:0;animation:gring .45s ease-out;pointer-events:none}
+.touch :is(#abs,#dms) button.lk>.wb{filter:grayscale(.85) brightness(.85)}
+@keyframes gtap{0%{transform:scale(.9)}60%{transform:scale(1.03)}100%{transform:none}}
+@keyframes gpop{0%{transform:scale(.93);filter:brightness(1.35)}45%{transform:scale(1.09)}100%{transform:none;filter:brightness(1)}}
+@keyframes gpop2{0%{transform:scale(.93);filter:brightness(1.35)}45%{transform:scale(1.09)}100%{transform:none;filter:brightness(1)}}
+@keyframes gring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.touch :is(#abs,#dms) button>.wb,.touch :is(#abs,#dms) button:nth-child(n)::before{animation:none!important}}
+/* the tutorial's highlight follows the tile instead of its square box */
+.touch #abs button.tl:nth-child(n){animation:tlt .6s infinite alternate}@keyframes tlt{to{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px var(--hot))}}
+/* the settings gear: a board tile of its own */
+#gear{width:76px;height:76px;background-image:var(--jg);animation:none;transition:transform .12s}#gear:active{transform:scale(.92)}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pT" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/><feDiffuseLighting in="h" surfaceScale="9" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feGaussianBlur in="d" stdDeviation="1.2" result="d"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceGraphic" operator="arithmetic" k2=".7" k3=".3" result="v"/><feSpecularLighting in="h" surfaceScale="9" specularConstant="1.25" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feGaussianBlur in="sp" stdDeviation="1.2" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="v" in2="sp2" operator="arithmetic" k2="1" k3="1" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="ol"/><feFlood flood-color="#2d8a06"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="SourceAlpha" stdDeviation="4.9" result="sb"/><feOffset in="sb" dy="6" result="so"/><feFlood flood-color="#04507a66"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="olc"/><feMergeNode in="body"/></feMerge></filter></defs></svg>
 <button id="gear" aria-label="Settings" title="Settings"><svg viewBox="-6 -6 112 118" aria-hidden="true"><defs><filter id="pG" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="h"/><feDiffuseLighting in="h" surfaceScale="11" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feGaussianBlur in="d" stdDeviation="1.1" result="d"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceGraphic" operator="arithmetic" k2=".7" k3=".3" result="v"/><feSpecularLighting in="h" surfaceScale="11" specularConstant="1.25" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feGaussianBlur in="sp" stdDeviation="1.1" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="v" in2="sp2" operator="arithmetic" k2="1" k3="1" result="lit"/><feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="ol"/><feFlood flood-color="#4f1bb8"/><feComposite in2="ol" operator="in" result="olc"/><feGaussianBlur in="SourceAlpha" stdDeviation="4.2" result="sb"/><feOffset in="sb" dy="5" result="so"/><feFlood flood-color="#3a128f66"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="olc"/><feMergeNode in="body"/></feMerge></filter><linearGradient id="gjA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7434ee"/><stop offset=".5" stop-color="#9d63ff"/><stop offset="1" stop-color="#dcc2ff"/></linearGradient><radialGradient id="gjR" cx=".5" cy=".82" r=".5"><stop offset="0" stop-color="#ffd6ff" stop-opacity=".9"/><stop offset="1" stop-color="#ffd6ff" stop-opacity="0"/></radialGradient></defs><g filter="url(#pG)"><path d="M82.6 40.3 L93.1 41.3 L93.1 58.7 L82.6 59.7 L79.9 66.2 L86.7 74.3 L74.3 86.7 L66.2 79.9 L59.7 82.6 L58.7 93.1 L41.3 93.1 L40.3 82.6 L33.8 79.9 L25.7 86.7 L13.3 74.3 L20.1 66.2 L17.4 59.7 L6.9 58.7 L6.9 41.3 L17.4 40.3 L20.1 33.8 L13.3 25.7 L25.7 13.3 L33.8 20.1 L40.3 17.4 L41.3 6.9 L58.7 6.9 L59.7 17.4 L66.2 20.1 L74.3 13.3 L86.7 25.7 L79.9 33.8ZM64.5 50a14.5 14.5 0 1 0-29 0a14.5 14.5 0 1 0 29 0Z" fill="url(#gjA)" fill-rule="evenodd"/><path d="M82.6 40.3 L93.1 41.3 L93.1 58.7 L82.6 59.7 L79.9 66.2 L86.7 74.3 L74.3 86.7 L66.2 79.9 L59.7 82.6 L58.7 93.1 L41.3 93.1 L40.3 82.6 L33.8 79.9 L25.7 86.7 L13.3 74.3 L20.1 66.2 L17.4 59.7 L6.9 58.7 L6.9 41.3 L17.4 40.3 L20.1 33.8 L13.3 25.7 L25.7 13.3 L33.8 20.1 L40.3 17.4 L41.3 6.9 L58.7 6.9 L59.7 17.4 L66.2 20.1 L74.3 13.3 L86.7 25.7 L79.9 33.8ZM64.5 50a14.5 14.5 0 1 0-29 0a14.5 14.5 0 1 0 29 0Z" fill="url(#gjR)" fill-rule="evenodd"/></g><ellipse cx="33" cy="27" rx="5" ry="2.6" fill="#fff" opacity=".95" transform="rotate(-38 33 27)"/></svg></button>
@@ -2394,8 +2430,11 @@ function budBoss(dt,B){const b=R.boss;if(!b||R.phase!=='play'){B.bb=null;return}
 const budMs=(a,b)=>{let h=0;for(const m of[10,25,50,100,250,500])if(a<m&&b>=m)h=m;const k=Math.floor(b/500)*500;if(k>500&&a<k)h=k;return h};
 // it types its line into its own bubble with little blips
 function budChat(k,m){const B=BU;if(B.ch&&B.ch.bb&&k!=='m')return;const lk=budL(),T0=BUDT[lk.k]||BUDT.pebble,l=k==='m'?(m>=100?pick(T0.M).replace('{n}',m):T0.m[m>=50?2:m>=25?1:0]):pick(T0[k]);B.ch={s:l,n:0,t:0,h:1.6+l.length/30};if(k==='m')budSay('cheer',m)}
-function budBubble(el,B,dt,x,y){const c=B.ch;if(!el)return;if(!c){el.style.opacity=0;return}if(el.id==='budsay'&&$('ban').style.opacity==='1'){el.style.opacity=0;return}c.t+=dt;const n=Math.min(c.s.length,c.t*30|0);if(n>c.n){if(n%2&&/\w/.test(c.s[n-1])&&AC&&!V.mute&&(n<2||c.s!==B.ch0))budV.talk((BUP[budL().k]||600)*(1+(n%3)*.06));c.n=n;el.textContent=c.s.slice(0,n)}
- if(c.t>c.h+c.s.length/30){B.ch=null;B.ch0=c.s;el.style.opacity=0;return}el.style.opacity=1;el.style.transform=`translate(${Math.max(8+(el.id==='budsay'?parseFloat(DOC.style.getPropertyValue('--il'))||0:0),x-el.offsetWidth)|0}px,${y|0}px)`}
+function budBubble(el,B,dt,x,y,lf){const c=B.ch;if(!el)return;if(!c){el.style.opacity=0;return}if(el.id==='budsay'&&$('ban').style.opacity==='1'){el.style.opacity=0;return}c.t+=dt;const n=Math.min(c.s.length,c.t*30|0);if(n>c.n){if(n%2&&/\w/.test(c.s[n-1])&&AC&&!V.mute&&(n<2||c.s!==B.ch0))budV.talk((BUP[budL().k]||600)*(1+(n%3)*.06));c.n=n;el.textContent=c.s.slice(0,n)}
+ if(c.t>c.h+c.s.length/30){B.ch=null;B.ch0=c.s;el.style.opacity=0;return}el.style.opacity=1;el.style.transform=`translate(${(lf?x:Math.max(8+(el.id==='budsay'?parseFloat(DOC.style.getPropertyValue('--il'))||0:0),x-el.offsetWidth))|0}px,${y|0}px)`}
+// phones: the buddy sits on the left, in the gap between the depth panel and the ability column, so no button ever lies on it
+function budSlot(B){const y=e=>{const r=e.getBoundingClientRect();return ROT?[H-r.right,H-r.left]:[r.top,r.bottom]},a=y($('dp'))[1];let b=H-100;for(const e of $('abs').children)if(!/^(ab0|pz)$/.test(e.id)&&e.offsetWidth)b=Math.min(b,y(e)[0]);
+ const h=clamp(b-a,40,92);B.sz=Math.round(h*1.16);B.sx=IN[3]+72-B.sz/2;B.sy=Math.max(a+h/2,(a+b)/2)-B.sz/2;B.by=a+6}
 function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&R&&!R.demo,c=on?R.combo:0;
  if(on){if(B.pc>=10&&c<B.pc){B.diz=1;B.sp=[];budSay('dizzy');if(B.pc>=10)budChat('o')}{const m=budMs(B.pc,c);if(m){B.st=1.2;B.tw=1;B.ms=1;budChat('m',m)}}if(c<3)B.ms=0;B.pc=c;budBoss(dt,B)}else{B.pc=0;B.ch=null;B.ms=0;B.bb=null}
  const show=on;B.a=show?1:0;
@@ -2403,7 +2442,7 @@ function bud(dt){const cv2=$('bud');if(!cv2)return;const B=BU,on=mode==='play'&&
  // now and then it chats, and once a milestone is passed it twirls every so often
  if(show&&B.diz<=0){B.nc=(B.nc??6+rnd(6))-dt;if(B.nc<=0){B.nc=12+rnd(10);if(!B.ch&&c>=5&&!R.boss)budChat('a')}if(B.ms){B.nt=(B.nt??16+rnd(10))-dt;if(B.nt<=0){B.nt=18+rnd(14);B.tw=1}}}
  cv2.style.opacity=B.a.toFixed(3);if(B.a<.01){budIdle(3);budBubble($('budsay'),B,dt,0,0);if($('budsay'))$('budsay').style.opacity=0;return}
- const S=PH?Math.round(clamp(H*.26,92,140)):184;if(cv2.style.width!==S+'px')cv2.style.width=cv2.style.height=S+'px';const cb=CBR||$('combo').getBoundingClientRect(),ir=parseFloat(DOC.style.getPropertyValue('--ir'))||0;B.x=W-S-(PH?8:14)-ir;B.y=(cb.height>0?(ROT?H-cb.left:cb.bottom):150)+(PH?6:14);cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;budBubble($('budsay'),B,dt,B.x+6,B.y+4);
+ if(PH&&!((B.sc=(B.sc||0)-dt)>0)){B.sc=.5;budSlot(B)}const S=PH?B.sz||96:184;if(cv2.style.width!==S+'px')cv2.style.width=cv2.style.height=S+'px';const cb=CBR||$('combo').getBoundingClientRect(),ir=parseFloat(DOC.style.getPropertyValue('--ir'))||0;if(PH){B.x=B.sx||0;B.y=B.sy||0}else{B.x=W-S-14-ir;B.y=(cb.height>0?cb.bottom:150)+14}cv2.style.transform=`translate(${B.x|0}px,${B.y|0}px)`;PH?budBubble($('budsay'),B,dt,IN[3]+10,B.by||0,1):budBubble($('budsay'),B,dt,B.x+6,B.y+4);
  const dp=Math.min(3,devicePixelRatio||1);if(cv2.width!==Math.round(S*dp)){cv2.width=cv2.height=Math.round(S*dp)}const g=cv2.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,S,S);
  const L=c>=25?3:c>=10?2:1,dz=B.diz>0,lk=budL(),mo=!calm,q=68*S/184;
  if(B.tw>0&&mo&&!dz&&rnd()<dt*16)B.sp.push({x:rnd(-.45,.45)*S,y:rnd(-.45,.35)*S,t:.6});
@@ -2970,9 +3009,9 @@ function jic(k){if(JIM[k])return JIM[k];const q=JIC[k],S=shSculpt(q.d,q.c,240,6)
 // the candy jelly icons, made ahead of time as pictures in icons/. An icon in more than one piece has one picture per piece, so each piece can bob on its own beat.
 const JNEW={nova:2,over:1,lance:1,dash:2,gear:1,pw0:2,pw1:1,pw2:1,pw3:1,pw4:1,pw5:2,pw6:1,pw7:1,pw8:1,pw9:1};
 const jnu=k=>Array.from({length:JNEW[k]},(_,i)=>`url(icons/${k}-${i+1}.webp)`).join(',');
-// ability buttons are pre-rendered Gumdrop bubbles: a milky candy glass ball in a pastel of the ability's colour with its jelly icon inside
+// ability buttons are pre-rendered board tiles: an empty one, a full one and, for Blitz's second charge, the tile underneath
 const JBTN=new Set(['nova','over','lance','dash','pw0','pw1','pw2','pw3','pw4','pw5','pw6','pw7','pw8','pw9']);
-function jset(el,k){if(JBTN.has(k)){el.style.setProperty('--ji',`url(icons/btn-${k}.webp)`);el.style.setProperty('--jb','none')}else if(JNEW[k]){el.style.setProperty('--ji',jnu(k));el.style.setProperty('--jb','jb'+JNEW[k])}else el.style.setProperty('--ji',jic(k))}
+function jset(el,k){if(JBTN.has(k)){el.style.setProperty('--ji',`url(icons/tile-${k}-1.webp)`);el.style.setProperty('--jo',`url(icons/tile-${k}-0.webp)`);if(k==='dash')el.style.setProperty('--j2','url(icons/tile-dash-2.webp)')}else if(JNEW[k]){el.style.setProperty('--ji',jnu(k));el.style.setProperty('--jb','jb'+JNEW[k])}else el.style.setProperty('--ji',jic(k))}
 function jgear(){if(JIM.g2)return JIM.g2;jic('gear');const F=JIM.gear_c,z=F.width,cv=()=>{const c=document.createElement('canvas');c.width=c.height=z;return c},
  dk=(col,k)=>{const c=cv(),x=c.getContext('2d');x.drawImage(F,0,0);x.globalCompositeOperation='source-atop';x.globalAlpha=k;x.fillStyle=col;x.fillRect(0,0,z,z);return c},
  D1=dk('#0c3a8c',.5),D2=dk('#06205e',.68),W=Math.round(z*1.8),o=document.createElement('canvas');o.width=o.height=W;const x=o.getContext('2d');
@@ -3108,7 +3147,7 @@ function deco(x,r,k){x.save();x.lineJoin='round';x.lineCap='round';const f=(p,c)
 // branching right-angle traces, thick at the middle and thin at the tips
 function roots(x,q,w){for(const[c,k]of[['#0bb59a',1.9],['#b8fff0',.7]]){x.strokeStyle=c;x.lineCap='butt';for(let i=0;i<4;i++){x.save();x.rotate(i*PI/2);x.lineWidth=w*k;x.beginPath();x.moveTo(0,0);x.lineTo(0,-q*.42);x.lineTo(q*.2,-q*.62);x.lineTo(q*.2,-q);x.moveTo(0,-q*.42);x.lineTo(-q*.16,-q*.58);x.lineTo(-q*.16,-q*.86);x.moveTo(q*.2,-q*.62);x.lineTo(q*.42,-q*.62);x.stroke();x.restore()}}}
 let sideL=0,sideR=0;
-function layout0(){top0=(W<700?160:90)+IN[0];sideL=sideR=0;if(R&&R.demo){top0=bot0=16;return}const p=R&&R.pw.length;DOC.classList.toggle('pw',!!p);if(PH){top0=76+IN[0];bot0=12+IN[2];sideL=108+IN[3];sideR=108+IN[1]}else if(TOUCH)bot0=104+(p?Math.ceil(p/5)*68:0);else bot0=p?92:50;if(!PH)bot0+=IN[2]}
+function layout0(){top0=(W<700?160:90)+IN[0];sideL=sideR=0;if(R&&R.demo){top0=bot0=16;return}const p=R&&R.pw.length;DOC.classList.toggle('pw',!!p);if(PH){top0=76+IN[0];bot0=12+IN[2];sideL=(W<760?118:140)+IN[3];sideR=(p?W<760?114:126:108)+IN[1]}else if(TOUCH)bot0=104+(p?Math.ceil(p/5)*68:0);else bot0=p?92:50;if(!PH)bot0+=IN[2]}
 // what the screen looks like right now: size, the island's side and the safe edges. iPhone can report the old size during a turn and then send nothing more, so a check compares this with what the last fit used and fits again when it differs
 const fitNow=()=>[innerWidth,innerHeight,vpSize().join('x'),screen.orientation?screen.orientation.angle:window.orientation||0,getComputedStyle(PB).padding].join('|');let fitSig='';
 function fit(){
@@ -3625,14 +3664,14 @@ function tipDraw(dt,r){const e=$('toast');if(!tp||mode!=='play'||R.demo){if(e.st
  // the label keeps the place it opened at, so it can be read
  if(!q.p||l[0]&&l[0].rg!==undefined){const w=e.offsetWidth/2+8,h=e.offsetHeight;if(l.length){const c=l[0],[x,y]=scr(c.x,c.y),z=r*1.3*(c.z||1);let Y=y+z+6;if(Y+h>H-bot0)Y=y-z-6-h;q.p=[clamp(x,w+sideL,W-w-sideR),clamp(Y,top0,H-bot0-h)]}else q.p=[clamp(W/2,w,W-w),H-bot0-h-6];e.style.left=q.p[0]+'px';e.style.top=q.p[1]+'px'}
  e.style.opacity=q.t<q.d-.3?1:0}
-const wb=h=>`<i class="wb"><em><b></b><b></b><b></b></em>${h}</i>`,lvl=(b,v)=>{v=(v<.004?0:v>.996?1:v).toFixed(3);if(b._l!==v){b._l=v;b.style.setProperty('--l',v)}};
+const wb=h=>`<i class="wb"><em><b></b><b></b><b></b></em>${h}</i>`,lvl=(b,v)=>{v=(v<.004?0:v>.996?1:Math.round(v*250)/250).toFixed(3);if(b._l!==v){b._l=v;b.style.setProperty('--l',v)}};
 $('abs').innerHTML=AB.map((a,i)=>`<button id="ab${i}" aria-label="${a[1]}"><b class="key">${['Space','X','C'][i]}</b>${wb(i?ic(a[3]):'<i class="bl"></i>')}<span>${a[1]}</span><u></u></button>`).join('')+`<button id="abz" aria-label="Blitz" hidden><b class="key">Z</b>${wb(ic('dash'))}<span>Blitz</span><s><i></i><i></i></s></button><button id="pz" aria-label="Pause"><b class="key">P</b>${ic('pause')}<b class="key" style="background:none;padding:0">Pause</b></button>`;
-AB.forEach((a,i)=>$('ab'+i).addEventListener('pointerdown',e=>{e.preventDefault();cast(i)}));if(TOUCH){AB.forEach((a,i)=>jset($('ab'+i),a[0]));jset($('abz'),'dash');$('pz').style.setProperty('--ji',jic('pause'))}document.documentElement.style.setProperty('--jg',jnu('gear'));$('abz').addEventListener('pointerdown',e=>{e.preventDefault();blitz()});$('pz').onclick=()=>pause();
+AB.forEach((a,i)=>$('ab'+i).addEventListener('pointerdown',e=>{e.preventDefault();cast(i)}));if(TOUCH){AB.forEach((a,i)=>jset($('ab'+i),a[0]));jset($('abz'),'dash');$('pz').style.setProperty('--ji',jic('pause'))}document.documentElement.style.setProperty('--jg','url(icons/tile-gear-1.webp)');$('abz').addEventListener('pointerdown',e=>{e.preventDefault();blitz()});$('pz').onclick=()=>pause();
 let hs='',lfs='';
 function hud(full){
  if(!R||R.demo)return;const bn=R.gim==='bonus'&&R.phase==='play',f=bn?clamp(R.bl/BONUS,0,1):clamp(R.light/R.max,0,1);const cl=(f*10).toFixed(1);if(cl!==lfs){lfs=cl;[...$('lf').children].forEach((e,i)=>{const v=clamp(cl-i,0,1);e.style.opacity=v&&.25+.75*v})}const lt=bn?Math.ceil(Math.max(0,R.bl))+'s':Math.ceil(R.light)+'';if($('lt').textContent!==lt){$('lt').textContent=lt;$('ln').textContent=bn?'Bonus':'Battery'}$('lb').classList.toggle('low',f<.25&&R.phase==='play');
  AB.forEach((a,i)=>{const b=$('ab'+i);b.hidden=!a[4]();const lk=!!bxL('ab'+i),r=R.cd[i]<=0&&!lk;b.classList.toggle('rdy',r);b.classList.toggle('lk',lk);const w=clamp(1-R.cd[i]/cdOf(i),0,1);lvl(b,w);b.lastElementChild.style.transform=`scaleX(${w})`});
- {const b=$('abz');b.hidden=!E.blitz;if(E.blitz){b.classList.toggle('rdy',R.bc>0);b.classList.toggle('two',R.bc>=2);lvl(b,R.bc>0?1:clamp(1-R.bt/blitzT(),0,1));[...b.querySelectorAll('i')].forEach((e,i)=>e.style.setProperty('--f',i<R.bc?1:i===R.bc?clamp(1-R.bt/blitzT(),0,1):0))}}
+ {const b=$('abz');b.hidden=!E.blitz;if(E.blitz){b.classList.toggle('rdy',R.bc>0);b.classList.toggle('two',R.bc>=2);lvl(b,R.bc>0?1:clamp(1-R.bt/blitzT(),0,1));[...b.querySelectorAll('s i')].forEach((e,i)=>e.style.setProperty('--f',i<R.bc?1:i===R.bc?clamp(1-R.bt/blitzT(),0,1):0))}}
  R.pw.forEach((j,k)=>{const b=$('pw'+k);if(b){b.classList.toggle('rdy',R.pcd[j]<=0&&!bxL('pw'+k));b.classList.toggle('lk',!!bxL('pw'+k));const w=clamp(1-R.pcd[j]/(PW[j][1]*E.cd),0,1);lvl(b,w);b.lastElementChild.style.transform=`scaleX(${w})`}});
  const c=$('combo');if(mode==='play'&&R.combo>2){c.style.opacity=1;const t=R.combo+'';if(c.dataset.n!==t){c.dataset.n=t;c.innerHTML=`<b>${t}</b><small>×${(1+Math.min(R.combo,50)*.04).toFixed(1)} credits</small><i></i>`;if(!calm&&c.animate&&!(R.cpop&&performance.now()-R.cpop<650))c.animate([{transform:'scale(1.25)'},{transform:'none'}],140)}c.lastElementChild.style.transform=`scaleX(${clamp(R.ct/E.win,0,1)})`}else c.style.opacity=0;
  if(full){const bs=isBoss(R.depth),k=bs?PER-1:(R.depth-1)%PER+1;$('dep').innerHTML=`Depth ${R.depth}<small>${R.gim==='swarm'?Math.max(0,R.sw-R.n.kill+R.k0)+' threats left':R.gim?'Glitch: '+GF[R.gim].n:Array.from({length:PER-1},(_,i)=>`<i${i<k?' class="on"':''}></i>`).join('')+(bs?'Guardian':k+' of '+(PER-1))}</small>`;$('keys').innerHTML='<i></i>'.repeat(R.gim==='swarm'?0:Math.max(0,R.keys))}
@@ -3711,7 +3750,9 @@ function take(i){const r=hand[i];if(!r||mode!=='draft')return;if(TU){hand=[];sfx
  if((E.multi||hand.dt)&&!hand.mt&&hand.filter(Boolean).length>1){if(hand.dt)R.kt.u.dt=1;hand.mt=1;hand.p0=R.pw.length;hand.b0=R.m.blitz;hand[i]=null;apply(r.id);V.seen['r_'+r.id]=1;sfx.buy();const b=$('card'+i);b.disabled=true;b.classList.add('sold');$('bRe').hidden=true;$('dtr').innerHTML='';$('dsub').textContent='Take one more.';return}
  const p0=hand.mt?hand.p0:R.pw.length,b0=hand.mt?hand.b0:R.m.blitz;hand=[];apply(r.id);V.seen['r_'+r.id]=1;R.star=false;r.t>5?sfx.galaxy():r.t>4?sfx.legend():sfx.buy();
  if(draftLeft>0){draftLeft--;if(draftLeft>0){openDraft(`${draftLeft} more before you descend.`);return}}else{if(R.kt.xtra>0&&R.slain){R.kt.xtra--;openDraft('The Guardian leaves one more.');return}deeper()}show('play');dms();build();if(R.m.blitz&&!b0)toast(`<b>New ability: Blitz.</b> ${TOUCH?'Tap its button':'Press Z'}. Hold the lure to aim it`,5);if(R.pw.length>p0){const k=R.pw.length-1;toast(`<b>New power: ${PW[R.pw[k]][0]}.</b> ${TOUCH?'Tap its button':`Press ${PK[k]}`}.`,5)}}
-function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.pw.length>2);$('dms').innerHTML=R.pw.map((j,k)=>`<button id="pw${k}" aria-label="${PW[j][0]}"><b class="key">${PK[k]}</b>${wb(ic(RL.find(r=>r.pw===j).i))}<span>${PW[j][0]}</span><u></u></button>`).join('');R.pw.forEach((j,k)=>{const b=$('pw'+k);b.addEventListener('pointerdown',e=>{e.preventDefault();power(k)});if(TOUCH)jset(b,'pw'+j)})}
+function dms(){$('dms').hidden=!R.pw.length;$('dms').classList.toggle('many',R.pw.length>2);$('dms').innerHTML=R.pw.map((j,k)=>`<button id="pw${k}" aria-label="${PW[j][0]}"><b class="key">${PK[k]}</b>${wb(ic(RL.find(r=>r.pw===j).i))}<span>${PW[j][0]}</span><u></u></button>`).join('');R.pw.forEach((j,k)=>{const b=$('pw'+k);b.addEventListener('pointerdown',e=>{e.preventDefault();power(k)});if(TOUCH)jset(b,'pw'+j)});
+ // phones: rows that nest like tiles, built up from Nova
+ if(PH){const n=R.pw.length,z=(n<3?56:n<6?48:40)*(W<760?.86:1),rows=[[],[1],[2],[2,1],[1,2,1],[2,1,2],[3,2,1],[2,3,2],[3,2,3],[3,2,3,1],[3,2,3,2]][Math.min(n,10)];let k=0,y=(rows[0]%2?44:31)+z/2;rows.forEach((m,q)=>{for(let i=0;i<m;i++,k++){const s=$('pw'+k).style;s.setProperty('--bs',z+'px');s.setProperty('--px',(i-(m-1)/2)*z*1.08+'px');s.setProperty('--py',y+'px')}y+=z*((rows[q+1]||m+1)%2===m%2?1.08:.72)})}}
 // starting deeper hands you random cards up front (never Dark Matter), then lets you pick the last few
 const packN=z=>z*PER-Math.min(z,5);
 function packed(z){hand=[];for(let i=packN(z);i--;){let b=null;for(let k=0;k<3;k++){const r=roll(0);if(r&&r.t<7&&(!b||r.t>b.t))b=r}if(b)apply(b.id)}R.light=R.max}
@@ -3857,7 +3898,7 @@ const TS=[
  ()=>{dist();R.light=TU.L=Math.min(R.light,R.max*.72);const c=tPut(edge(),'charger');return{t:`Charger. ${TAP} it until it pops to refill 7% of your battery.`,on:()=>[c],lb:1,ok:tGone(c)}},
  ()=>{dist();const c=tPut(edge(),'volatile');return{t:`Volatile tile. ${TAP} it until it blows up the tiles around it.`,on:()=>[c],ok:tGone(c)}},
  ()=>{const o=R.sp[0];R.gl=[];gloom(o.x+1.5,o.y,'moth');const e=R.gl[0];e.cd=1e9;return{t:`${TH[foe(e)].n}! It drains your battery until you ${TAP.toLowerCase()} it.`,on:()=>R.gl.includes(e)?[e]:[],ok:()=>e.hp<=0}},
- ()=>{R.cd[0]=0;return{t:TOUCH?'Tap the round Nova button. It blasts every tile and threat near your shard. Then it refills like water, and glows when it’s ready again.':'Press Space for Nova. It blasts every tile and threat near your shard. The Nova bar below refills like water, and it’s ready again when full.',nova:1,on:()=>R.sp.map(p=>[p.x,p.y]),ok:()=>R.cd[0]>0}},
+ ()=>{R.cd[0]=0;return{t:TOUCH?'Tap the Nova button. It blasts every tile and threat near your shard. Then it refills like water, and glows when it’s ready again.':'Press Space for Nova. It blasts every tile and threat near your shard. The Nova bar below refills like water, and it’s ready again when full.',nova:1,on:()=>R.sp.map(p=>[p.x,p.y]),ok:()=>R.cd[0]>0}},
  ()=>{dist();const l=R.grid.filter(c=>c&&c.dist>1).sort((a,b)=>Math.abs(a.dist-3)-Math.abs(b.dist-3)||Math.hypot(a.x-R.sx,a.y-R.sy)-Math.hypot(b.x-R.sx,b.y-R.sy)),c=tPut(l[0]||mk(R.sx+3,R.sy,'stone'),'key');R.keys=R.kn=1;hud(true);return{t:`Break the green core to clear the depth. Hold to dig toward it, ${TAP.toLowerCase()} to help.`,on:()=>R.phase==='play'?[c]:[],fade:3,free:1,ok:()=>R.phase!=='play'}}];
 function tutStart(first){audio();const{mute,mus,shake,imp}=V;TU={v:JSON.stringify(V),first,i:-1,w:1.3,s:null};V={...fresh(),mute,mus,shake,imp,mst:V.mst,mvol:V.mvol,fx:V.fx,vv:V.vv,shk:V.shk,runs:1};for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;
  newRun(1);draftLeft=0;show('play');dms();build();R.gm=1e9;
