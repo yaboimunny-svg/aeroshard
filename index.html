@@ -827,7 +827,7 @@ const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('
 // a box pinned to the four screen edges: its size comes from layout, so it stays right when an iPhone reports a stale window size after a turn
 const VP=document.createElement('div');VP.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;visibility:hidden;pointer-events:none';DOC.append(VP);const vpSize=()=>{const r=VP.getBoundingClientRect();return r.width>50&&r.height>50?[Math.round(r.width),Math.round(r.height)]:[innerWidth,innerHeight]};
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
-function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);
+function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(v=>parseFloat(v)||0);{const m=/[?&]testins=([\d.,]+)/.exec(location.search);if(m)q=m[1].split(',').map(Number)}
  // inside another page the phone reports nothing, so guess when the game covers the whole screen
  if(PH&&/iPhone/.test(navigator.userAgent)&&!q.some(v=>v)){const L=Math.max(screen.width,screen.height);if(L>=812&&Math.max(w,h)>=L-1)q=ROT?[59,0,21,0]:[0,59,21,59]}
  return ROT?[q[1],q[2],q[3],q[0]]:q}
@@ -2594,7 +2594,8 @@ function jring(q,x,y,rad,w,c,a=1){if(rad<1)return;q.globalAlpha=a*.55;q.strokeSt
 // a soft glow, drawn once per colour and stamped, so no gradient is built each frame
 const sglow=(x,y,r,c,o='80')=>{const S=afs('gl'+c,(q,R0)=>{const l=q.createRadialGradient(0,0,0,0,0,R0);l.addColorStop(0,c);l.addColorStop(1,c+'00');q.fillStyle=l;q.fillRect(-R0,-R0,R0*2,R0*2)},64);stamp(S,x,y,r,parseInt(o,16)/255);g.globalAlpha=1};
 const stamp=(c,x,y,z,a=1,t=0)=>{if(z<.5||a<=.01)return;g.globalAlpha=Math.min(1,a);if(t){g.save();g.translate(x,y);g.rotate(t);g.drawImage(c,-z,-z,z*2,z*2);g.restore()}else g.drawImage(c,x-z,y-z,z*2,z*2)};
-function afx(f,x,y,t,o){if(R.pt.length>200)return null;const p={k:'a',f,x,y,t,m:t};if(o)Object.assign(p,o);R.pt.push(p);return p}
+const AOLD=/[?&]arcold\b/.test(location.search),AHOLD=/[?&]archold\b/.test(location.search);
+function afx(f,x,y,t,o){if(f==='arc'&&AHOLD)t*=40;if(R.pt.length>200)return null;const p={k:'a',f,x,y,t,m:t};if(o)Object.assign(p,o);R.pt.push(p);return p}
 // jelly droplets that fly out and shrink
 function jdrops(x,y,c,n,v=4){if(pcap())return;for(let i=0;i<n;i++){const a=rnd(TAU),w=rnd(v*.5,v);afx('drop',x,y,rnd(.35,.55),{vx:Math.cos(a)*w,vy:Math.sin(a)*w,c,z:rnd(.1,.2)})}}
 // where a HUD piece sits on the canvas
@@ -2632,11 +2633,11 @@ function afxB(p,x,y,u,r){const e=1-u,f=p.f;
   const d=r*(.95+e*.35),a=p.a;g.lineCap='round';for(const[w,c,o]of[[r*.2,'#7a4a1e',.5],[r*.12,'#e0a46a',.95],[r*.05,'#fff0dc',1]]){g.globalAlpha=u*o;g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const off of[-.5,.5]){g.moveTo(x+Math.cos(a+off)*d,y+Math.sin(a+off)*d);g.lineTo(x+Math.cos(a+off*.4)*(d+r*.32),y+Math.sin(a+off*.4)*(d+r*.32))}g.stroke()}}
  else if(f==='qring'){jring(g,x,y,r*(.6+e*1.1),r*.14*u+1,'#c4854c',u)}
  else if(f==='arc'){// the tile's outline crackles with jelly lightning; on a break a bolt badge pops up inside it
-  const a=Math.min(1,u*3),R1=r*1.04,N=32,sd=Math.floor(T*24)+(p.a||0)*97,V=[[0,-R1],[R1,0],[0,R1],[-R1,0]],P=[];sglow(x,y,r*1.25,'#58b9ff',p.full?'66':'38');
-  for(let i=0;i<N;i++){const k=i/N*4,s0=k|0,f0=k-s0,A=V[s0],B=V[(s0+1)%4],j=(i%2?1:-1)*r*(.025+.045*Math.abs(Math.sin(sd*12.9898+i*78.233)*43758.5453%1)),m=Math.SQRT1_2,nx=(A[0]+B[0])*m/R1,ny=(A[1]+B[1])*m/R1;P.push([x+A[0]+(B[0]-A[0])*f0+nx*j,y+A[1]+(B[1]-A[1])*f0+ny*j])}
+  const a=Math.min(1,u*3),R1=r*1.04,N=32,sd=Math.floor(T*24)+(p.a||0)*97,V=[[0,-R1],[R1,0],[0,R1],[-R1,0]],P=[];AOLD?sglow(x,y,r*1.45,'#58b9ff',p.full?'78':'44'):sglow(x,y,r*1.25,'#58b9ff',p.full?'66':'38');
+  for(let i=0;i<N;i++){const k=i/N*4,s0=k|0,f0=k-s0,A=V[s0],B=V[(s0+1)%4],j=(i%2?1:-1)*r*(AOLD?.04+.08*Math.abs(Math.sin(sd*12.9898+i*78.233)*43758.5453%1):.025+.045*Math.abs(Math.sin(sd*12.9898+i*78.233)*43758.5453%1)),m=Math.SQRT1_2,nx=(A[0]+B[0])*m/R1,ny=(A[1]+B[1])*m/R1;P.push([x+A[0]+(B[0]-A[0])*f0+nx*j,y+A[1]+(B[1]-A[1])*f0+ny*j])}
   g.globalAlpha=a;g.lineJoin=g.lineCap='round';
-  for(const[w,c]of[[r*.1,'#1d5fa8'],[r*.055,'#58b9ff'],[r*.024,'#f2fbff']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();P.forEach(([px,py],i)=>g[i?'lineTo':'moveTo'](px,py));g.closePath();g.stroke()}
-  for(let i=0;i<4;i++){const[vx,vy]=V[i];stamp(AB_.spark('#aee0ff'),x+vx*1.04,y+vy*1.04,r*(.13+.04*Math.sin(T*30+i)),a)}
+  for(const[w,c]of(AOLD?[[r*.22,'#1d5fa8'],[r*.12,'#58b9ff'],[r*.05,'#f2fbff']]:[[r*.1,'#1d5fa8'],[r*.055,'#58b9ff'],[r*.024,'#f2fbff']])){g.strokeStyle=c;g.lineWidth=w;g.beginPath();P.forEach(([px,py],i)=>g[i?'lineTo':'moveTo'](px,py));g.closePath();g.stroke()}
+  for(let i=0;i<4;i++){const[vx,vy]=V[i];stamp(AB_.spark('#aee0ff'),x+vx*(AOLD?1.06:1.04),y+vy*(AOLD?1.06:1.04),r*(AOLD?.2+.06*Math.sin(T*30+i):.13+.04*Math.sin(T*30+i)),a)}
   if(p.full)stamp(AB_.bolt(),x,y,r*.56*(e<.3?ezB(e/.3):1),a)}
  else if(f==='bore'){// a round drilled hole with sparkles on its rim
   const rad=r*.62*(e<.25?ezB(e/.25):1);g.globalAlpha=u*.8;const l=g.createRadialGradient(x,y,0,x,y,rad);l.addColorStop(0,'#1a0630');l.addColorStop(.75,'#3b1268');l.addColorStop(1,'#c47bff00');g.fillStyle=l;circ(g,x,y,rad);g.fill();
