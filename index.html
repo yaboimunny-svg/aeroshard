@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>bg format test</title><style>html,body{margin:0;height:100%;background:#000;color:#fff;font:13px system-ui;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}#st{position:fixed;left:8px;top:8px;right:8px;background:#000a;padding:6px;border-radius:8px;white-space:pre-wrap;z-index:2}</style></head><body>
+<canvas id="cv"></canvas><div id="st">starting</div>
+<script>
+const q=new URLSearchParams(location.search),mode=q.get('m')||'mp4',scene=q.get('s')||'a';
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),st=document.getElementById('st');
+let W,H,D;function fit(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D}fit();addEventListener('resize',fit);
+const land=()=>innerWidth>=innerHeight;
+const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=true;v.preload='auto';
+const cp={h264:v.canPlayType('video/mp4; codecs="avc1.640028"'),vp9:v.canPlayType('video/webm; codecs="vp9"'),av1:v.canPlayType('video/mp4; codecs="av01.0.05M.08"')};
+let src,img=null;
+if(mode==='webp'){img=new Image;img.src='a-land-anim.webp'}else{src=mode==='webm'?'a-land.webm':scene+'-'+(land()?'land':'port')+'.mp4';v.src=src;v.play().then(()=>log.play='ok').catch(e=>log.play='blocked: '+e.name)}
+const log={play:'-',loops:0,worstLoopGapMs:0,worstGapMs:0,frames:0,drawn:0,err:''};v.onerror=()=>log.err='video error '+(v.error&&v.error.code);
+let lastMT=-1,lastWall=0,gaps=[];
+function onVF(now,md){const mt=md.mediaTime;if(lastMT>=0){const gap=now-lastWall;if(mt<lastMT){log.loops++;log.worstLoopGapMs=Math.max(log.worstLoopGapMs,gap)}else log.worstGapMs=Math.max(log.worstGapMs,gap)}lastMT=mt;lastWall=now;log.frames++;v.requestVideoFrameCallback(onVF)}
+if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(onVF);
+// fallback loop detection via currentTime
+let lastCT=0;
+const cover=(s,sw,sh)=>{const k=Math.max(W/sw,H/sh),w=sw*k,h=sh*k;g.drawImage(s,(W-w)/2,(H-h)/2,w,h)};
+let samp=[],t0=performance.now();
+function frame(){g.setTransform(D,0,0,D,0,0);
+ if(img){if(img.complete&&img.naturalWidth){cover(img,img.naturalWidth,img.naturalHeight);log.drawn++;if(log.drawn%30===0){const p=g.getImageData(cv.width*.5|0,cv.height*.2|0,1,1).data.join(',');samp.push(p);if(samp.length>8)samp.shift()}}}
+ else if(v.readyState>=2){cover(v,v.videoWidth,v.videoHeight);log.drawn++;if(!v.requestVideoFrameCallback&&v.currentTime<lastCT-1)log.loops++;lastCT=v.currentTime}
+ g.fillStyle='#fff8';g.fillRect(((performance.now()-t0)/10)%W,H-6,30,6);
+ st.textContent=`UA: ${navigator.userAgent}\ncanPlay h264=${cp.h264||'no'} vp9=${cp.vp9||'no'} av1=${cp.av1||'no'}\nmode ${mode} ${src||'anim webp'} ${v.videoWidth||''}x${v.videoHeight||''} view ${W}x${H}@${D}\nplay ${log.play} ${log.err} t=${v.currentTime.toFixed(2)}\nloops ${log.loops} worst gap at loop ${log.worstLoopGapMs.toFixed(0)} ms, worst other gap ${log.worstGapMs.toFixed(0)} ms, frames ${log.frames}\n${img?'webp pixel samples (changing = animating in canvas): '+[...new Set(samp)].length+' distinct of '+samp.length:''}`;
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+addEventListener('pointerdown',()=>v.play().then(()=>log.play='ok (after tap)').catch(()=>{}));
+</script></body></html>
