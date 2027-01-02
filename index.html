@@ -1840,7 +1840,7 @@ function axFit(k){if(AXFT[k]!==undefined)return AXFT[k];const im=axImg(k);if(!im
 function axHit(o,X,Y){if(!o._o)return false;for(const[k,dx,dy,sc,r]of o._o){const f=axFit(k);if(!f)continue;const c=Math.cos(r),n=Math.sin(r),cx=dx+(f.ox*c-f.oy*n)*sc,cy=dy+(f.ox*n+f.oy*c)*sc;if(Math.hypot(X-cx,Y-cy)<f.r*sc)return true}return false}
 const bxArt=(o,x,y)=>!!o._o&&axHit(o,...scr(x,y));
 // how far a landed attack reaches, in tiles
-function bxFr(o){if(o.fr)return o.fr;if(o.r)return o.r;if(o.box!==undefined)return Math.max(o.hu,o.hv)*.8;const k=(AXK[o.ak]||[])[0];if(k&&AXM[k]){const f=axFit(k);if(f)return Math.min(1.6,f.big/axT(k))}return o.tr?Math.min(o.tr,.9):.55}
+function bxFr(o){if(o.r)return o.r;if(o.box!==undefined)return Math.max(o.hu,o.hv)*.8;const k=(AXK[o.ak]||[])[0];if(k&&AXM[k]){const f=axFit(k);if(f)return Math.min(1.6,f.big/axT(k))}return o.tr?Math.min(o.tr,.9):.55}
 // false drops the attack: there is nowhere for it to go
 function bxFit(o){const b=R.boss;if(!b||!R.bx||!o.ak||BXMV.has(o.ak)||BXTL.has(o.ak)||o.vx!==undefined||o.an!==undefined)return true;
  const same=e=>!e.gone&&e.ak===o.ak;
@@ -1949,7 +1949,7 @@ const BXA={
   dr(o){const[X,Y]=scr((o.u+o.v)/2,(o.v-o.u)/2),w=o.hu*2*s*Q,h=o.hv*2*s*Q,a=Math.min(1,o.t*3,(9-o.t)*5);if(axP(o,'tip',X,Y,{a}))return;jpanel(X,Y,w,h,'#8fd0ff','',a);jpanel(X,Y-h*.08,w*.8,h*.36,'#ffffff','Helpful tip!',a);bxB('#ff7a8a',X+w/2-h*.2,Y-h/2+h*.2,h*.13,a);g.globalAlpha=a;g.fillStyle='#29507a';g.font=`${Math.max(10,h*.16)}px 'Aeroshard Soft Pane Sleek',sans-serif`;g.textAlign='center';g.fillText(`${TAP} to close`,X,Y+h*.28);g.globalAlpha=1}})},
  wait(b){bxAdd({k:'ring',x:b.x,y:b.y,r:2.5,gaps:[[0,1.15]],sp:0,v:1.2,t:7,up(o,dt){o.sp+=o.v*dt},dr(o){const[X,Y]=scr(o.x,o.y),q=o.r*s;{const a=R.t-(o.a0??(o.a0=R.t)),j=Math.round((((o.sp*180/PI-272)%360)+360)%360/15)%24;if(axP(o,'wait',X,Y,{f:a<5/16?axF('wait','i',a):5+j}))return}for(let i=0;i<12;i++){const a=i*TAU/12+o.sp;if(bxGap(o,a))continue;const[x,y]=[X+Math.cos(a)*q,Y+Math.sin(a)*q];bxB(i%2?'#7fd3ff':'#b0e6ff',x,y,s*.3)}}})},
  unhelp(b){R.bs.flip=3.5;sfx.bad()},
- popup(b){for(let i=0;i<4;i++){const[x,y]=bxPt(b.x,b.y,3,7),[u,v]=bxU(x,y);bxAdd({box:0,x,y,u,v,hu:1.2,hv:.75,fr:2,t:10,tap0:(o,x,y)=>Math.abs(x-y-o.u)<o.hu+.4&&Math.abs(x+y-o.v)<o.hv+.4,tap:o=>{o.gone=1;ring(o.x,o.y,1.2,'#ffb0d0');sfx.clink()},
+ popup(b){for(let i=0;i<4;i++){const[x,y]=bxPt(b.x,b.y,3,7),[u,v]=bxU(x,y);bxAdd({box:0,x,y,u,v,hu:1.2,hv:.75,t:10,tap0:(o,x,y)=>Math.abs(x-y-o.u)<o.hu+.4&&Math.abs(x+y-o.v)<o.hv+.4,tap:o=>{o.gone=1;ring(o.x,o.y,1.2,'#ffb0d0');sfx.clink()},
   up(o,dt){if(R.phase==='play')R.light-=R.max*.004*dt},dr(o){const[X,Y]=scr(o.x,o.y),w=o.hu*2*s*Q,h=o.hv*2*s*Q;jpanel(X,Y+Math.sin(T*3+i)*2,w,h,['#ff9ad5','#ffd25a','#8fd0ff','#a8ff9a'][i],['Win!','Click me','Hi!','Free stuff'][i])}})}sfx.bad()},
  blub(b){for(let i=0;i<5;i++){const a=rnd(TAU);bxAdd({x:b.x,y:b.y,vx:Math.cos(a)*1.4,vy:Math.sin(a)*1.4,t:7,p:null,
   up(o,dt){if(o.p){o.x=o.p.x;o.y=o.p.y;o.p.bh=.1;if((o.ht-=dt)<=0){o.gone=1;ring(o.x,o.y,1,'#bfeaff');sfx.clink()}return}o.x+=o.vx*dt;o.y+=o.vy*dt;for(const p of bxSh())if(Math.hypot(p.x-o.x,p.y-o.y)<.65&&!R.bx.some(e=>e.p===p&&e.vx!==undefined)){o.p=p;o.ht=1.5;sfx.clink();break}},
