@@ -1208,7 +1208,7 @@ function power(s){const j=R.pw[s];if(j===undefined||bxL('pw'+s)||mode!=='play'||
  if(j===3){const ks=cs.filter(c=>c.k==='key'),o=[...ks,...cs.filter(c=>c.k!=='key').sort(()=>rnd()-.5)].slice(0,14);o.forEach((c,i)=>later(i*.11,()=>starfall(c.x,c.y,R.hp*9)));if(b)for(let i=0;i<5;i++)later(i*.2,()=>R.boss&&starfall(R.boss.x,R.boss.y,R.hp*6))}
  if(j===4)R.stop=8;
  if(j===5){R.freeze=Math.max(R.freeze,.2);const ks=cs.filter(c=>c.k==='key').sort(()=>rnd()-.5),o=cs.filter(c=>c.k!=='key').sort(()=>rnd()-.5);[...o.slice(0,Math.ceil(o.length/2)),...ks.slice(0,Math.ceil(ks.length/2))].forEach(c=>later(.15+rnd(.5),()=>smash(c,null)));if(b)hurt(at(b.x,b.y),b.hp*.5/(b.stag>0?2:1),null,{full:1,pct:1})}
- if(j===6){R.light=R.max;R.cd=[0,0,0];R.bc=BZ;R.bt=0;for(const q of R.pw)if(q!==6)R.pcd[q]=0;R.gl.forEach(e=>{if(e.on)e.on.gl=null;burst(e.x,e.y,'#8fe9ff',8)});R.gl=[];ring(R.sx,R.sy,12,'#8fe9ff');banner('Rewind','As if nothing had happened',1.4)}
+ if(j===6){R.light=R.max;R.cd=[0,0,0];R.bc=BZ;R.bt=0;for(const q of R.pw)if(q!==6)R.pcd[q]=0;R.gl.forEach(e=>{if(e.on)e.on.gl=null;burst(e.x,e.y,'#8fe9ff',8)});R.gl=[];R.gq=[];ring(R.sx,R.sy,12,'#8fe9ff');banner('Rewind','As if nothing had happened',1.4)}
  if(j===7){R.skip=1;R.boss=null;R.grid.forEach((c,i)=>{if(c&&c.k==='warden')R.grid[i]=null});R.dirty=true;clear(R.sx,R.sy);banner('Freefall','Two depths down',2)}
  if(j===8){R.beam=4;R.bk=0}
  if(j===9){const ty=Object.keys(SP).filter(k=>k!=='prism');for(let i=0;i<14;i++){const p=pick(R.sp)||{x:0,y:0};temp(pick(ty),p.x,p.y,10)}R.sp.forEach(p=>ring(p.x,p.y,1.3,'#c58bff'))}}
@@ -1477,7 +1477,7 @@ const SPN={};for(const k in SP)SPN[SP[k].n]=k;
 function adds(r){const P=lasting();if(r.n==='Hall of mirrors')return P.map(p=>p.type);if(r.n==='Locust year')return[...P,...P].map(p=>p.type);if(r.n==='Constellation')return['sol','sol'];const m=/^Add an? (\w+)/.exec(r.x);return m&&SPN[m[1]]?[SPN[m[1]]]:[]}
 function mergeWarn(r){if(!R||R.demo||R.m.one)return'';const a=adds(r);if(!a.length)return'';const c={},w={};for(const p of lasting()){c[p.type]=(c[p.type]||0)+1;w[p.type]=(w[p.type]||0)+(p.n||1)}const hit=new Map;for(const t of a){const tot=Object.values(c).reduce((x,y)=>x+y,0);if(tot>=SCAP){if(c[t]){w[t]++;c[t]=1;hit.set(t,w[t]);continue}const big=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];if(big&&c[big]>1){c[big]=1;hit.set(big,w[big])}else continue}c[t]=(c[t]||0)+1;w[t]=(w[t]||0)+1}if(!hit.size)return'';const pl=k=>SP[k].n+(SP[k].n.endsWith('s')?'es':'s');if(hit.size===1){const[k,n]=[...hit][0];return`<em class="mw">Shard limit: your ${n} ${pl(k)} merge into one super ${SP[k].n}.</em>`}return`<em class="mw">Shard limit: shards of the same type merge into super shards (${[...hit.keys()].map(k=>SP[k].n).join(', ')}).</em>`}
 function build(){glitch();
- const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);R.phase='play';R.q=[];R.gl=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=R.hot=0;if(R.combo)R.ct=E.win;R.dirty=true;R.over=bare?0:R.hc||0;if(!bare)R.hc=0;R.lance=0;
+ const d=R.depth,gk=R.gim,bare=gk==='shop'||gk==='vault',th=R.th=themeAt(d),i=(d-1)%PER,boss=isBoss(d)&&!R.demo;R.zi=Math.min(4,th/5|0);R.lk=R.demo?26:th;R.look=LOOK[R.lk];if(d>156&&!R.demo)R.look={...R.look,t:R.look.t.map(c=>mix(c,['#6a3f8a','#8a2f3f','#2f6a4a','#2f3f8a','#8a5a20'][((d-1)/PER|0)%5],.4))};skin(R.lk);R.phase='play';R.q=[];R.gl=[];R.gq=[];R.boss=null;R.beacon=null;R.gt=9;R.mt=4;R.t=R.hot=0;if(R.combo)R.ct=E.win;R.dirty=true;R.over=bare?0:R.hc||0;if(!bare)R.hc=0;R.lance=0;
  R.rb=[];R.rc={};R.fo=V.seen.fort?rnd(8,14):6;if(gk==='bonus'||gk==='swarm')R.gt=R.fo=1e9;
  layout0();const area=gk==='maze'?Math.min(110+d*2.6,215):Math.min(64+d*2.6,205),asp=clamp((W-16-sideL-sideR)/(H-top0-bot0),.5,2),k=Math.sqrt(area*2*asp);
  R.A=Math.max(4,Math.round((k-1)/2));R.B=Math.max(4,Math.round((k/asp-1)/2));R.grid=new Array(N*N).fill(null);
@@ -1658,7 +1658,7 @@ function smash(c,src,o={}){
  if(c.k==='charger'){const v=R.max*BAL.charger;R.light=Math.min(R.max,R.light+v);ring(c.x,c.y,2,'#8fe9ff');if(!R.demo)text(c.x,c.y,`+${Math.round(v)} battery`,'#8fe9ff',1.4)}
  if(R.gim==='dark'&&(c.k==='charger'||c.k==='cinder'))R.fl=3;
  if(c.k==='cinder'){R.light=Math.min(R.max,R.light+3);if(src)src.boost=3}
- if(c.k==='nest')for(let i=0;i<2+(R.depth>60);i++)gloom(c.x,c.y,i===2?'leech':'moth');
+ if(c.k==='nest')for(let i=0;i<2+(R.depth>60);i++)gloomQ(c.x,c.y,i===2?'leech':'moth');
  if(src&&has(src,'light'))feed(.6);
  if(src&&!src.life&&has(src,'split')&&R.sp.length<26){temp(src.type,c.x,c.y,5);if(src.type==='splitter')afx('sflash',c.x,c.y,.35)}
  abBreak(src,c,o);
@@ -1683,7 +1683,7 @@ function zap(x,y,d,skip){const o=[];for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){c
  if(!o.length)return null;const c=pick(o);R.pt.push({k:'z',x,y,x2:c.x,y2:c.y,t:.16,m:.16,j:rnd(9)});if(!R.demo)sfx.zap();hurt(c,d*E.zapd,null,{full:1});return c}
 // at a combo milestone the badge itself pops (no extra text on the board)
 function comboPop(){const c=$('combo');R.cpop=performance.now();if(!calm&&c.animate)c.animate([{transform:'scale(1)'},{transform:'scale(1.4)',filter:'brightness(1.25) drop-shadow(0 0 12px #ffb347)'},{transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.3,1.5,.5,1)'})}
-function clear(x,y){R.phase='clear';R.pend=2;if(R.combo)R.ct=E.win;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared',drafts()?'':'Next card after the next depth')}
+function clear(x,y){R.phase='clear';R.pend=2;if(R.combo)R.ct=E.win;R.gl.forEach(g=>burst(g.x,g.y,'#8d6aa0',4));R.gl=[];R.gq=[];R.shake=12;R.q=[];if(!R.demo){sfx.clear();banner('Depth cleared',drafts()?'':'Next card after the next depth')}
  for(const c of R.grid)if(c){const d=Math.hypot(c.x-x,c.y-y);R.q.push({t:.25+d*.09,f:()=>smash(c,null,{wave:1})})}
  R.light=Math.min(R.max,R.light+(R.demo?0:BAL.clear))}
 // a Guardian has three phases of equal health and no cap on the damage it takes; its health is set the first time a player reaches it (bossHP), so the first fight lasts about a minute and later runs get quicker. Damage never carries over: it shields itself, changes tactics and drops some battery
@@ -1701,6 +1701,11 @@ function slay(){const b=R.boss;if(R.phase!=='play')return;b.nm=bossT().n;R.slain
 /* ───────── Creatures ───────── */
 // Swarm floors have few tiles to blow up, so late builds lose most of their damage there. Past depth 32 threats toughen more slowly than tiles do
 const swarmHP=d=>(1+Math.min(d,32)*.03)/1.05**clamp(d-32,0,60);
+/* THREAT_CAP is the most threats alive at once on a normal depth. Swarm (the threat rush), the bonus room and Guardian depths have no cap.
+   A spawn that finds the cap full waits: timed spawns hold until a slot frees, and nest threats queue in R.gq and come out one at a time. */
+const THREAT_CAP=4;
+const threatFull=()=>!isBoss(R.depth)&&R.gim!=='swarm'&&R.gim!=='bonus'&&R.gl.filter(g=>g.hp>0).length>=THREAT_CAP;
+function gloomQ(x,y,k){if(!R.demo&&threatFull()){(R.gq=R.gq||[]).push({x,y,k});return}gloom(x,y,k)}
 const GH={wall:2.2,gild:2.2,moth:.9,leech:1.8,weaver:2.600};
 function gloom(x,y,k){if(R.gl.length>7||R.demo)return;const h=R.hp*GH[k]*Math.sqrt(R.tf||1)*(R.gim==='swarm'?swarmHP(R.depth):1+R.depth*.03);R.gl.push({x,y,k,hp:h,max:h,t:rnd(TAU),cd:0,rg:3,hit:0,on:null,a:0});sfx[k]();if(KH('a5cap')&&!R.shd&&['moth','leech','weaver'].includes(k)){R.shd=1;R.gl[R.gl.length-1].shd=1;text(x,y,'Shielded','#8fe9ff',1.2)}V.seen[k]=1;if(k!=='fort'){const e=R.gl[R.gl.length-1],t=foe(e);if(!V.seen['t_'+t]){V.seen['t_'+t]=1;tip(`<b>${TH[t].n}.</b> `+({wall:`Slowly bricks up tiles. ${TAP} it to stop it.`,gild:`Carries a pile of credits. ${TAP} it before it logs off.`,moth:`Drains your battery. ${TAP} it.`,leech:`Grabs a shard and slows it. ${TAP} it off.`,weaver:`Fills the open space back in. ${TAP} it.`})[k],3.5,()=>R.gl.includes(e)?[e]:[])}}}
 function hitG(g,d){if(g.hp<=0)return;g.hp-=d*E.bane;g.hit=1;num(g.x,g.y,d*E.bane);if(g.hp<=0){sfx.squish();burst(g.x,g.y,g.k==='gild'?'#ffc233':'#9a6cb8',9);if(g.on)g.on.gl=null;R.n.kill++;fire('kill',g.x,g.y);const gi=g.k==='gild';if(gi){sfx.key();for(let i=0;i<14;i++)mote(g.x,g.y);ring(g.x,g.y,3,'#ffd23d')}const a=3+E.baneL,gg=(gi?70:6)*payAt(R.depth)*E.gold;R.light=Math.min(R.max,R.light+a);V.gold+=gg;R.earned+=gg;R.score+=60*R.depth;text(g.x,g.y,gi?`+${fmt(gg)} credits`:`+${a} battery`,'#ffe9b8',gi?1.7:1.1)}}
@@ -1724,8 +1729,9 @@ function step(dt){
  let drain=0;
  if(R.phase==='play'&&!R.demo){
   drain=drainAt(R.depth)*heat()*Math.max(leastAt(R.depth)*(E.still?.5:1),E.drain*(E.still?.6:1)*(E.ever&&R.combo>=20?.4:1));R.fb=Math.min(10,R.fb+drain*(BAL.feed-.2*lateAt(R.depth))*dt);R.tb=Math.min(12,R.tb+drainAt(R.depth)*BAL.cards*dt);
-  if(!froze&&R.depth>8&&(R.gt-=dt)<=0){R.gt=Math.max(6,20-R.depth*.11);const o=[...R.grid.filter(c=>c&&c.dist===1)];if(o.length){const c=pick(o),r=rnd();gloom(c.x,c.y,R.depth>13&&rnd()<.25&&!R.gl.some(e=>e.k==='wall')?'wall':R.depth>45&&r<.25?'weaver':R.depth>30&&r<.55?'leech':'moth')}}
-  if((R.gm-=dt)<=0){R.gm=rnd(26,44)*(1.2-.5*lateAt(R.depth));const c=pick(R.grid.filter(c=>c&&c.dist===1));if(c)gloom(c.x,c.y,'gild')}
+  if(!froze&&R.depth>8&&(R.gt-=dt)<=0&&!threatFull()){R.gt=Math.max(6,20-R.depth*.11);const o=[...R.grid.filter(c=>c&&c.dist===1)];if(o.length){const c=pick(o),r=rnd();gloom(c.x,c.y,R.depth>13&&rnd()<.25&&!R.gl.some(e=>e.k==='wall')?'wall':R.depth>45&&r<.25?'weaver':R.depth>30&&r<.55?'leech':'moth')}}
+  if(!froze&&R.gq&&R.gq.length&&!threatFull()&&(R.gqt=(R.gqt||0)-dt)<=0){R.gqt=.6;const q=R.gq.shift();gloom(q.x,q.y,q.k)}
+  if((R.gm-=dt)<=0&&!threatFull()){R.gm=rnd(26,44)*(1.2-.5*lateAt(R.depth));const c=pick(R.grid.filter(c=>c&&c.dist===1));if(c)gloom(c.x,c.y,'gild')}
   if(E.fall&&(R.ft-=dt)<=0){R.ft=5;const c=pick(R.grid.filter(c=>c&&(c.k==='key'||c.k==='warden')));if(c)starfall(c.x,c.y,R.hp*3.2)}
   if(!froze&&(R.mt-=dt)<=0){R.mt=4;let n=0;for(const c of R.grid.filter(c=>c&&c.k==='moss')){c.hp=Math.min(c.max,c.hp+c.max*.3);if(n<3&&rnd()<.3){const[a,b]=pick(DIR);if(regrow(c.x+a,c.y+b,'moss'))n++}}}
   if(!froze)drain+=malware(dt);
@@ -1764,7 +1770,7 @@ function reboot(c){const i=ix(c.x,c.y),n=R.rc[i]||0;if(n>1||!rkOn(c.rk))return;R
 function purge(m){R.rb=R.rb.filter(q=>q.m!==m);const l=R.grid.filter(e=>e&&e.rk===m).sort((a,b)=>Math.hypot(a.x-m.x,a.y-m.y)-Math.hypot(b.x-m.x,b.y-m.y));l.forEach((e,i)=>{e.rk=null;later(.1+i*.06,()=>{if(at(e.x,e.y)===e)smash(e,null)})});ring(m.x,m.y,3.4,'#2fffd6');if(!R.demo&&l.length)text(m.x,m.y,'Purged','#7dffe6',1.4)}
 /* Ransomware: hovers over the edge tile nearest a power core and throws up a dome. Tiles under it take 60% less damage until it dies. */
 const FTR=2.3;GH.fort=2.4;
-function forts(dt){if(R.depth<8||R.boss||R.gl.some(e=>e.k==='fort'))return;if((R.fo-=dt)>0)return;R.fo=Math.max(14,26-R.depth*.1);const c=pick(R.grid.filter(c=>c&&c.dist===1));if(!c)return;const n=R.gl.length,s=V.seen.fort;V.seen.fort=1;gloom(c.x,c.y,'fort');
+function forts(dt){if(R.depth<8||R.boss||R.gl.some(e=>e.k==='fort'))return;if((R.fo-=dt)>0||threatFull())return;R.fo=Math.max(14,26-R.depth*.1);const c=pick(R.grid.filter(c=>c&&c.dist===1));if(!c)return;const n=R.gl.length,s=V.seen.fort;V.seen.fort=1;gloom(c.x,c.y,'fort');
  if(R.gl.length===n)V.seen.fort=s;else if(!s){const e=R.gl[n];tip(`<b>Ransomware.</b> Locks tiles under its dome, so they take 60% less damage. ${TAP} it to break the dome.`,4,()=>R.gl.includes(e)?[e]:[])}}
 function fortify(g,dt,mx,my){if((g.rg-=dt)<=0||!g.c){g.rg=1.2;let k=null,kd=1e9,bd=1e9;for(const c of R.grid)if(c&&c.k==='key'){const q=Math.hypot(c.x-mx,c.y-my);if(q<kd){kd=q;k=c}}g.c=null;if(k)for(const c of R.grid)if(c&&c.dist===1&&c.k!=='maze'){const q=Math.hypot(c.x-k.x,c.y-k.y);if(q<bd){bd=q;g.c={x:c.x,y:c.y}}}}
  g.fr=Math.min(1,(g.fr||0)+dt/2.5);const q=FTR*g.fr;for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){const c=at(Math.round(g.x)+a,Math.round(g.y)+b);if(c&&c.k!=='warden'&&c.k!=='maze'&&Math.hypot(c.x-g.x,c.y-g.y)<=q)c.fz=R.t+.15}
