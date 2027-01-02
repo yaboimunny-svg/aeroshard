@@ -754,7 +754,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 {
 // touch: finger is the main pointer. ph: phone sized, always played sideways. rot: held upright, so the page is turned.
 const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent)||/[?&]phone\b/.test(location.search);let ROT=false,PH=false;
-const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);
+const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);{const m=/testins=([\d,]+)/.exec(location.search);if(m)PB.style.padding=m[1].split(',').map(v=>v+'px').join(' ')}
 // a box pinned to the four screen edges: its size comes from layout, so it stays right when an iPhone reports a stale window size after a turn
 const VP=document.createElement('div');VP.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;visibility:hidden;pointer-events:none';DOC.append(VP);const vpSize=()=>{const r=VP.getBoundingClientRect();return r.width>50&&r.height>50?[Math.round(r.width),Math.round(r.height)]:[innerWidth,innerHeight]};
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
@@ -762,7 +762,7 @@ function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingR
  // inside another page the phone reports nothing, so guess when the game covers the whole screen
  if(PH&&/iPhone/.test(navigator.userAgent)&&!q.some(v=>v)){const L=Math.max(screen.width,screen.height);if(L>=812&&Math.max(w,h)>=L-1)q=ROT?[59,0,21,0]:[0,59,21,59]}
  return ROT?[q[1],q[2],q[3],q[0]]:q}
-function screen0(){const[w,h]=vpSize();PH=TOUCH&&Math.min(w,h)<540;ROT=PH&&h>w;W=ROT?h:w;H=ROT?w:h;DOC.classList.toggle('touch',TOUCH);DOC.classList.toggle('pc',!TOUCH);DOC.classList.toggle('ph',PH);DOC.classList.toggle('rot',ROT);DOC.style.setProperty('--w',W+'px');DOC.style.setProperty('--h',H+'px');IN=insets(w,h);const gap=TOUCH&&h>w?Math.max(screen.width,screen.height)-h:0;if(gap>20&&gap<90)IN[ROT?1:2]=0;if(PH){const e=v=>v>30?v-6:v;IN=[IN[0],e(IN[1]),Math.max(0,IN[2]-8),e(IN[3])]}['--it','--ir','--ib','--il'].forEach((k,i)=>DOC.style.setProperty(k,IN[i]+'px'))}
+function screen0(){const[w,h]=vpSize();PH=TOUCH&&(Math.min(w,h)<540||/testph/.test(location.search));ROT=PH&&h>w;W=ROT?h:w;H=ROT?w:h;DOC.classList.toggle('touch',TOUCH);DOC.classList.toggle('pc',!TOUCH);DOC.classList.toggle('ph',PH);DOC.classList.toggle('rot',ROT);DOC.style.setProperty('--w',W+'px');DOC.style.setProperty('--h',H+'px');IN=insets(w,h);const gap=TOUCH&&h>w?Math.max(screen.width,screen.height)-h:0;if(gap>20&&gap<90)IN[ROT?1:2]=0;if(PH){const e=v=>v>30?v-6:v;IN=[IN[0],e(IN[1]),Math.max(0,IN[2]-8),e(IN[3])]}['--it','--ir','--ib','--il'].forEach((k,i)=>DOC.style.setProperty(k,IN[i]+'px'))}
 const ptr=e=>ROT?inv(e.clientY,H-e.clientX):inv(e.clientX,e.clientY);
 const $=i=>document.getElementById(i),PI=Math.PI,TAU=PI*2,Q=Math.SQRT1_2,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const fmt=n=>{n=Math.floor(n);return n<1e4?n.toLocaleString('en'):n<999950?(n/1e3).toFixed(1)+'k':n<999995e3?(n/1e6).toFixed(2)+'M':n.toExponential(2)};
@@ -3767,6 +3767,18 @@ function frame(t){requestAnimationFrame(frame);CBR=TBR=null;if(mode==='play'&&R&
  music(dt);if(mode==='play')talk(dt);bud(dt);tbud(dt);if(R.phase!=='x')draw(dt)}
 screen0();home();
 requestAnimationFrame(frame);
+
+// TEST ONLY: count stacked copies, attacks over the Guardian, doubled on-boss copies, shared tape tiles; and tap each tappable model at the edge of its art
+const SEEN=new Set(),HIT={ok:0,no:0,miss:[]},CK={st:0,bo:0,du:0,tl:0};
+function chk(){const b=R.boss;if(!R.bx||!b)return CK;const L=R.bx.filter(o=>!o.gone);for(const o of L)if(o.ak)SEEN.add(o.ak);
+ for(let i=0;i<L.length;i++){const o=L[i];if(o.lr){if(Math.hypot(o.lx-b.x,o.ly-b.y)<o.lr+bxBR-.02){CK.bo++;console.log('BOSS',o.ak)}for(let j=i+1;j<L.length;j++){const e=L[j];if(e.lr&&e.ak===o.ak&&Math.hypot(e.lx-o.lx,e.ly-o.ly)<o.lr+e.lr-.1){CK.st++;console.log('STACK',o.ak)}}}
+  if(o.bon&&L.some(e=>e!==o&&e.bon&&e.ak===o.ak&&e.cc!==o.cc)){CK.du++}
+  if(o.tl)for(const e of L)if(e!==o&&e.tl)for(const q of o.tl)if(e.tl.some(r=>r[0]===q[0]&&r[1]===q[1]))CK.tl++}
+ return CK}
+function hitT(){if(!R.bx)return;for(const o of R.bx){if(o.gone||!o.tap||o.tap0||!o._o||o.tested)continue;const[k,dx,dy,sc,r]=o._o[0],f=axFit(k);if(!f)continue;o.tested=1;const c=Math.cos(r),n=Math.sin(r),cx=dx+(f.ox*c-f.oy*n)*sc,cy=dy+(f.ox*n+f.oy*c)*sc,X=cx+f.r*sc*.8,Y=cy;const[x,y]=inv(X,Y),was=o.hp;lastT=-9;const got=bxTap(x,y);if(got){HIT.ok++}else{HIT.no++;HIT.miss.push(o.ak)}}}
+// TEST ONLY (test/attack-models, never merge): ?boss=i jumps to boss i, &ph=n sets its phase, &atk=id casts that special every 4s; errors go in the title
+addEventListener('error',e=>{document.title='ERR '+e.message+' @'+e.lineno+':'+e.colno});
+(()=>{const q=location.search,m=/[?&]boss=(\d+)/.exec(q);if(!m)return;setTimeout(()=>{try{localStorage.clear()}catch(e){}TU=null;for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.runs=5;newRun(6*(+m[1]+1));R.gim=null;draftLeft=0;show('play');dms();build();R.light=R.max=1e6;const p=/[?&]ph=(\d)/.exec(q),k=/[?&]atk=([\w.]+)/.exec(q);if(R.boss&&p)R.boss.ph=+p[1];if(k){const L=k[1].split('.');let n=0;const f=()=>{if(R.boss){R.boss.t=99;R.boss.hp=R.boss.max||R.boss.hp;const a=L[n++%L.length];window.AXL=a;if(/[?&]clear\b/.test(q)){R.grid.forEach((c,i)=>{if(c&&!c.fw&&c.k!=='key'&&i%2)R.grid[i]=null});R.dirty=true}bossMove(R.boss,a)}};setTimeout(f,1200);setInterval(f,+(/[?&]every=(\d+)/.exec(q)||[0,3500])[1])}setInterval(()=>{const C=chk();if(!/^ERR/.test(document.title))document.title='T '+(window.AXL||'')+' | S'+C.st+' B'+C.bo+' D'+C.du+' TL'+C.tl+' | hit '+HIT.ok+'/'+(HIT.ok+HIT.no)+(HIT.miss.length?' miss:'+HIT.miss.join(','):'')+' | seen '+[...SEEN].sort().join(',')},400);if(/[?&]hit\b/.test(q))setInterval(hitT,700)},900)})();
 }
 </script>
 
