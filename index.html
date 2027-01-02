@@ -754,7 +754,7 @@ body .card,body .card :is(b,span,small,i,em){font-family:'Aeroshard Soft Pane Sl
 {
 // touch: finger is the main pointer. ph: phone sized, always played sideways. rot: held upright, so the page is turned.
 const DOC=document.documentElement,TOUCH=matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent)||/[?&]phone\b/.test(location.search);let ROT=false,PH=false;
-const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);
+const TAP=TOUCH?'Tap':'Click';let IN=[0,0,0,0];const PB=document.createElement('div');PB.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';DOC.append(PB);{const m=/testins=([\d,]+)/.exec(location.search);if(m)PB.style.padding=m[1].split(',').map(v=>v+'px').join(' ')}
 // a box pinned to the four screen edges: its size comes from layout, so it stays right when an iPhone reports a stale window size after a turn
 const VP=document.createElement('div');VP.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;visibility:hidden;pointer-events:none';DOC.append(VP);const vpSize=()=>{const r=VP.getBoundingClientRect();return r.width>50&&r.height>50?[Math.round(r.width),Math.round(r.height)]:[innerWidth,innerHeight]};
 // how far the island and rounded corners reach in, as [top,right,bottom,left] of the game
@@ -762,7 +762,7 @@ function insets(w,h){const c=getComputedStyle(PB);let q=[c.paddingTop,c.paddingR
  // inside another page the phone reports nothing, so guess when the game covers the whole screen
  if(PH&&/iPhone/.test(navigator.userAgent)&&!q.some(v=>v)){const L=Math.max(screen.width,screen.height);if(L>=812&&Math.max(w,h)>=L-1)q=ROT?[59,0,21,0]:[0,59,21,59]}
  return ROT?[q[1],q[2],q[3],q[0]]:q}
-function screen0(){const[w,h]=vpSize();PH=TOUCH&&Math.min(w,h)<540;ROT=PH&&h>w;W=ROT?h:w;H=ROT?w:h;DOC.classList.toggle('touch',TOUCH);DOC.classList.toggle('pc',!TOUCH);DOC.classList.toggle('ph',PH);DOC.classList.toggle('rot',ROT);DOC.style.setProperty('--w',W+'px');DOC.style.setProperty('--h',H+'px');IN=insets(w,h);const gap=TOUCH&&h>w?Math.max(screen.width,screen.height)-h:0;if(gap>20&&gap<90)IN[ROT?1:2]=0;if(PH){const e=v=>v>30?v-6:v;IN=[IN[0],e(IN[1]),Math.max(0,IN[2]-8),e(IN[3])]}['--it','--ir','--ib','--il'].forEach((k,i)=>DOC.style.setProperty(k,IN[i]+'px'))}
+function screen0(){const[w,h]=vpSize();PH=TOUCH&&(Math.min(w,h)<540||/testph/.test(location.search));ROT=PH&&h>w;W=ROT?h:w;H=ROT?w:h;DOC.classList.toggle('touch',TOUCH);DOC.classList.toggle('pc',!TOUCH);DOC.classList.toggle('ph',PH);DOC.classList.toggle('rot',ROT);DOC.style.setProperty('--w',W+'px');DOC.style.setProperty('--h',H+'px');IN=insets(w,h);const gap=TOUCH&&h>w?Math.max(screen.width,screen.height)-h:0;if(gap>20&&gap<90)IN[ROT?1:2]=0;if(PH){const e=v=>v>30?v-6:v;IN=[IN[0],e(IN[1]),Math.max(0,IN[2]-8),e(IN[3])]}['--it','--ir','--ib','--il'].forEach((k,i)=>DOC.style.setProperty(k,IN[i]+'px'))}
 const ptr=e=>ROT?inv(e.clientY,H-e.clientX):inv(e.clientX,e.clientY);
 const $=i=>document.getElementById(i),PI=Math.PI,TAU=PI*2,Q=Math.SQRT1_2,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const fmt=n=>{n=Math.floor(n);return n<1e4?n.toLocaleString('en'):n<999950?(n/1e3).toFixed(1)+'k':n<999995e3?(n/1e6).toFixed(2)+'M':n.toExponential(2)};
@@ -1935,7 +1935,7 @@ function axAq(k,a){const q=AXM[k][5];if(!q.i)return axFq(k,q.l?'l':Object.keys(q
 // grow in, then hold frame f (a number, or [frame, next, fraction]), blending the last grow-in frame into it
 function axHold(k,a,f){const q=AXM[k][5].i,n=q[1],r=Math.max(0,a*16),t=Array.isArray(f)?f[0]:f;if(r<n-1){const i=Math.floor(r);return[q[0]+i,q[0]+i+1,r-i]}if(r<n)return[q[0]+n-1,t,r-(n-1)];return Array.isArray(f)?f:[f,-1,0]}
 function axA(k,a){const q=AXM[k][5];if(!q.i)return axF(k,q.l?'l':Object.keys(q)[0],a);const n=q.i[1]/16;return a<n||!q.l?axF(k,'i',a):axF(k,'l',a-n)}
-function axDraw(k,f,X,Y,sc,rot,al,f2,u){const im=axImg(k);if(!im||f<0)return false;const m=AXM[k],w=m[0],h=m[1],c=m[2],A=al===undefined?1:Math.max(0,Math.min(1,al));g.save();g.translate(X,Y);if(rot)g.rotate(rot);g.scale(sc,sc);g.globalAlpha=A;
+function axDraw(k,f,X,Y,sc,rot,al,f2,u){(window.AXN=window.AXN||{})[k]=1;(window.AXH=window.AXH||{})[k]=1;const im=axImg(k);if(!im||f<0)return false;const m=AXM[k],w=m[0],h=m[1],c=m[2],A=al===undefined?1:Math.max(0,Math.min(1,al));g.save();g.translate(X,Y);if(rot)g.rotate(rot);g.scale(sc,sc);g.globalAlpha=A;
  g.drawImage(im,(f%c)*w,Math.floor(f/c)*h,w,h,-m[3],-m[4],w,h);if(f2>=0&&u>.02){g.globalAlpha=A*u;g.drawImage(im,(f2%c)*w,Math.floor(f2/c)*h,w,h,-m[3],-m[4],w,h)}g.restore();return true}
 // draw sheet k for attack o at screen X,Y; p: z size, sc exact scale, r turn, a see-through, f frame, no (leave out of the burst)
 function axP(o,k,X,Y,p={}){if(!AXM[k])return false;const sc=p.sc||(AXZ[k]?s*AXZ[k]:s/axT(k))*(p.z||1),v=p.f!==undefined?(Array.isArray(p.f)?p.f:[p.f,-1,0]):axAq(k,R.t-(o.a0??(o.a0=R.t)));if(!axDraw(k,v[0],X,Y,sc,p.r||0,p.a,v[1],v[2]))return false;if(!p.no)(o._o||(o._o=[])).push([k,X,Y,sc,p.r||0]);return true}
@@ -1946,7 +1946,7 @@ function axStr(o,b,Ls,x1,y1,x2,y2,a){const d=Math.hypot(x2-x1,y2-y1);if(d<2)retu
 // a strand that starts at screen point 1 (its sheet's anchor is the start)
 function axStr0(o,b,Ls,x1,y1,x2,y2,a){const d=Math.hypot(x2-x1,y2-y1);if(d<2)return true;let L=Ls[0];for(const l of Ls)if(Math.abs(l-d/s)<Math.abs(L-d/s))L=l;return axP(o,b+L,x1,y1,{sc:d/(L*72),r:Math.atan2(y2-y1,x2-x1),a})}
 // a sheet frame stretched over a screen rectangle (borders and full-screen effects)
-function axRect(k,f,x,y,w,h,al){let f2=-1,u=0;if(Array.isArray(f))[f,f2,u]=f;const im=axImg(k);if(!im||f<0)return false;const m=AXM[k],c=m[2],A=Math.max(0,Math.min(1,al));g.save();g.globalAlpha=A;g.drawImage(im,(f%c)*m[0],Math.floor(f/c)*m[1],m[0],m[1],x,y,w,h);if(f2>=0&&u>.02){g.globalAlpha=A*u;g.drawImage(im,(f2%c)*m[0],Math.floor(f2/c)*m[1],m[0],m[1],x,y,w,h)}g.restore();return true}
+function axRect(k,f,x,y,w,h,al){let f2=-1,u=0;if(Array.isArray(f))[f,f2,u]=f;(window.AXN=window.AXN||{})[k]=1;(window.AXH=window.AXH||{})[k]=1;const im=axImg(k);if(!im||f<0)return false;const m=AXM[k],c=m[2],A=Math.max(0,Math.min(1,al));g.save();g.globalAlpha=A;g.drawImage(im,(f%c)*m[0],Math.floor(f/c)*m[1],m[0],m[1],x,y,w,h);if(f2>=0&&u>.02){g.globalAlpha=A*u;g.drawImage(im,(f2%c)*m[0],Math.floor(f2/c)*m[1],m[0],m[1],x,y,w,h)}g.restore();return true}
 // a border model round the whole screen: the tall sheet in portrait, the wide one in landscape
 const axEdge=(b,n,a,al)=>{const k=b+(n*2+(W>H?1:0));return axRect(k,axFq(k,'i',a),0,0,W,H,al)};
 const BXA={
@@ -4003,6 +4003,9 @@ Object.assign(BXA,{
 
 screen0();home();
 requestAnimationFrame(frame);
+// TEST ONLY (test/attack-models-2, never merge): ?boss=i jumps to boss i, &ph=n sets its phase, &atk=a.b casts those specials in turn; errors go in the title
+addEventListener('error',e=>{document.title='ERR '+e.message+' @'+e.lineno+':'+e.colno});
+(()=>{const q=location.search,m=/[?&]boss=(\d+)/.exec(q);if(!m)return;setTimeout(()=>{try{localStorage.clear()}catch(e){}TU=null;for(const k of[...Object.keys(KD),...Object.keys(GH),'hold','boss'])V.seen[k]=1;V.runs=5;newRun(6*(+m[1]+1));R.gim=null;draftLeft=0;show('play');dms();build();R.light=R.max=1e6;const p=/[?&]ph=(\d)/.exec(q),k=/[?&]atk=([\w.]+)/.exec(q);if(R.boss&&p)R.boss.ph=+p[1];if(k){const L=k[1].split('.');let n=0;const f=()=>{if(R.boss){R.boss.t=99;R.boss.hp=R.boss.max||R.boss.hp;const a=L[n++%L.length];window.AXL=a;window.AXN={};if(/[?&]clear\b/.test(q)){R.grid.forEach((c,i)=>{if(c&&!c.fw&&c.k!=='key'&&i%2)R.grid[i]=null});R.dirty=true}bossMove(R.boss,a)}};setTimeout(f,1200);setInterval(f,+(/[?&]every=(\d+)/.exec(q)||[0,3500])[1])}setInterval(()=>{if(!/^ERR/.test(document.title))document.title=(/[?&]all\b/.test(q)?'H '+Object.keys(window.AXH||{}).sort().join(','):'T '+(window.AXL||'')+' | '+Object.keys(window.AXN||{}).sort().join(','))},500)},900)})();
 }
 </script>
 
