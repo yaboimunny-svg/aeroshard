@@ -1560,7 +1560,7 @@ const GF={
  vault:{n:'Vaults',b:'',t:'Three sealed vaults, and you open one. They hold a rare card, a pile of credits and an ambush.'}};
 const lure=()=>R.beacon,rep=()=>R.gim==='mirror'||!!(R.bs&&R.bs.flip>0);
 // decides what this depth is; a resumed dive gets back the floor it left
-function glitch(){const d=R.depth,o=R.re;R.re=null;R.gim=R.sv=null;R.fl=R.na=0;R.fk={};if(R.demo||TU)return;
+function glitch(){const d=R.depth,o=R.re;R.re=null;R.gim=R.sv=null;R.fl=R.na=0;R.fk={};if(R.demo||TU||/[?&]lv=/.test(location.search))return;
  if(o&&o.gim!==undefined&&(!o.gim||GF[o.gim])){R.gim=o.gim;R.sv=o.sv||null}
  else if(!isBoss(d)){if(!R.gd&&d>=GF1){R.gd=1;R.gim=nextG()}else if(R.gd&&rnd()<GFP)R.gim=nextG()}
  if(R.gim==='bonus'){R.sv=R.sv||{bl:BONUS};R.bl=R.sv.bl;R.e0=R.earned;R.gw=2}
