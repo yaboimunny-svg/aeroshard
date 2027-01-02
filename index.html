@@ -3127,14 +3127,15 @@ function mood(x,i,Z,cx,cy,M){const m=(Z.lt?MOOD:MOODD)[i];if(m){x.save();x.globa
    the parts that move (bg/NN_name.webp). One style is kept at a time, plus the next one near the end of a style.
    If a style has no ground yet, or it hasn't loaded, the old painted backdrop shows instead */
 const BG_P=24,BG_L=12,BGC={};let BGS=null;
-const bgName=()=>!R?null:R.demo?'Frutiger Aero':(R.look||LOOK[R.lk]).n;
+// a glitch floor has a ground of its own ('glitch-' and its key); until that has loaded it stands on its level's ground
+const bgBase=()=>!R?null:R.demo?'Frutiger Aero':(R.look||LOOK[R.lk]).n,bgOwn=n=>!!n&&n.startsWith('glitch-'),bgName=()=>{const k=R&&!R.demo&&R.gim&&'glitch-'+R.gim;return k&&BGS&&BGS[k]?k:bgBase()};
 const bgPic=src=>new Promise(ok=>{const i=new Image();i.decoding='async';i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>ok(null);i.src=src});
 function bgLoad(n){if(!BGS||!BGS[n])return null;let e=BGC[n];if(e)return e;const S=BGS[n];e=BGC[n]={S,ok:false,im:{},tint:null,ti:''};
- Promise.all([bgPic('bg/'+S.id+'.webp'),...S.clips.map(c=>bgPic('bg/'+c.file))]).then(([p,...cs])=>{if(BGC[n]!==e)return;if(!p||cs.some(c=>!c)){e.bad=true;return}e.plate=p;S.clips.forEach((c,i)=>e.im[c.k]=cs[i]);e.ok=true;if(R&&R.grid&&bgName()===n)fit()});return e}
-function bgWant(){if(!BGS||!R)return;const n=bgName(),keep=new Set([n]);bgLoad(n);
- if(!R.demo&&(R.depth-1)%PER>=3){const m=LOOK[themeAt(R.depth-(R.depth-1)%PER+PER)].n;keep.add(m);bgLoad(m)}
+ Promise.all([bgPic('bg/'+S.id+'.webp'),...S.clips.map(c=>bgPic('bg/'+c.file))]).then(([p,...cs])=>{if(BGC[n]!==e)return;if(!p||cs.some(c=>!c)){e.bad=true;return}e.plate=p;S.clips.forEach((c,i)=>e.im[c.k]=cs[i]);e.ok=true;if(R&&R.grid&&bgNow()===e)fit()});return e}
+function bgWant(){if(!BGS||!R)return;const n=bgName(),keep=new Set([n,bgBase()]);bgLoad(n);
+ if(!R.demo&&!bgOwn(n)&&(R.depth-1)%PER>=3){const m=LOOK[themeAt(R.depth-(R.depth-1)%PER+PER)].n;keep.add(m);bgLoad(m)}
  for(const k in BGC)if(!keep.has(k)){const t=BGC[k].tint;if(t)for(const c in t)t[c].width=0;delete BGC[k]}}
-const bgNow=()=>{const e=BGC[bgName()];return e&&e.ok?e:null};
+const bgNow=()=>{const e=BGC[bgName()],b=BGC[bgBase()];return e&&e.ok?e:b&&b.ok?b:null};
 fetch('bg/scenes.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const o={};for(const k in j)o[j[k].name]={...j[k],id:k};BGS=o;bgWant()}).catch(()=>{});
 // the ground repeats every 24 units (12 tiles) and lines up with the board grid; r is half a tile's diagonal on screen
 function groundPlate(x,img,cx,cy,r,w,h){const p=BG_P*r,a=((cx%p)+p)%p-p,b=((cy%p)+p)%p-p;x.imageSmoothingQuality='high';for(let i=a;i<w;i+=p)for(let j=b;j<h;j+=p)x.drawImage(img,i,j,p+.6,p+.6)}
@@ -3151,7 +3152,7 @@ function bgTint(e,i,Z){const m=(Z.lt?MOOD:MOODD)[i];if(!m)return e.im;const key=
  if(e.tint)for(const k in e.tint)e.tint[k].width=0;e.tint=o;e.ti=key;return o}
 // a moving part that sits wholly under the board is hidden by the board anyway, so it isn't drawn
 const bgSkip=(x,y,w,h)=>{for(const[a,b]of[[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){const[i,j]=inv(a,b);if(!inB(Math.round(i),Math.round(j)))return false}return true};
-function bgLive(){const e=bgNow();if(!e)return false;const i=R.demo?0:(R.depth-1)%PER;groundClips(g,e.S,bgTint(e,i,look()),ox,oy,s*Q,W,H,T,bgSkip);return true}
+function bgLive(){const e=bgNow();if(!e)return false;const i=R.demo||bgOwn(e.S.name)?0:(R.depth-1)%PER;groundClips(g,e.S,bgTint(e,i,look()),ox,oy,s*Q,W,H,T,bgSkip);return true}
 /* ───────── Drawing ───────── */
 const cv=$('cv'),g=cv.getContext('2d');let bg,brd,PX=0,PY=0,SPR={};
 // if the browser drops its canvas memory (graphics reset), the saved board pictures come back blank: build them again
@@ -3207,7 +3208,7 @@ function fit(){
  LM=Math.max(W,H)*.8;if(!R.demo)for(const k in LSP)SPR['L'+k]=cvs(64,64,x=>{x.translate(32,32);LSP[k](x)});else SPR.Lbub=cvs(64,64,x=>{x.translate(32,32);LSP.bub(x)});
  for(const[k,c]of[['G','#5fffb0'],['B','#4fc8ff'],['V','#b07cff']])SPR['Lv'+k]=cvs(4,64,x=>{x.fillStyle=grad(x,0,64,c+'00',c+'66',c+'dd',c+'00');x.fillRect(0,0,4,64)});
  let q=R.demo?7:R.depth*7919+5;const n=()=>{q=(q*16807+11)%2147483647;return q/2147483647},hz=o=>{x0.fillStyle=Z.f+o;x0.fillRect(0,0,W,H)};let x0;
- const gd=bgNow();bg=cvs(W,H,x=>{x0=x;if(gd)groundPlate(x,gd.plate,ox,oy,r,W,H);else ART[Z.n](x,W,H,n,LM);if(!R.demo)mood(x,(R.depth-1)%PER,Z,ox,oy,LM)});
+ const gd=bgNow();bg=cvs(W,H,x=>{x0=x;if(gd){groundPlate(x,gd.plate,ox,oy,r,W,H);if((calm||plainBg)&&bgOwn(gd.S.name))groundClips(x,gd.S,gd.im,ox,oy,r,W,H,0)}else ART[Z.n](x,W,H,n,LM);if(!R.demo)mood(x,gd&&bgOwn(gd.S.name)?0:(R.depth-1)%PER,Z,ox,oy,LM)});
  // the board: a bright rim, then the scene again, calmed down so the shards stay readable
  brd=cvs(W,H,x=>{x0=x;
   const cells=e=>{x.beginPath();for(let a=-O+1;a<O-1;a++)for(let b=-O+1;b<O-1;b++)if(inB(a,b)){const[px,py]=scr(a,b);x.moveTo(px,py-e);x.lineTo(px+e,py);x.lineTo(px,py+e);x.lineTo(px-e,py);x.closePath()}};
