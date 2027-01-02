@@ -18,12 +18,12 @@ if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(onVF);
 let lastCT=0;
 const cover=(s,sw,sh)=>{const k=Math.max(W/sw,H/sh),w=sw*k,h=sh*k;g.drawImage(s,(W-w)/2,(H-h)/2,w,h)};
 let samp=[],t0=performance.now();
-function frame(){g.setTransform(D,0,0,D,0,0);
+function frame(){try{g.setTransform(D,0,0,D,0,0);
  if(img){if(img.complete&&img.naturalWidth){cover(img,img.naturalWidth,img.naturalHeight);log.drawn++;if(log.drawn%30===0){const p=g.getImageData(cv.width*.5|0,cv.height*.2|0,1,1).data.join(',');samp.push(p);if(samp.length>8)samp.shift()}}}
  else if(v.readyState>=2){cover(v,v.videoWidth,v.videoHeight);log.drawn++;if(!v.requestVideoFrameCallback&&v.currentTime<lastCT-1)log.loops++;lastCT=v.currentTime}
  g.fillStyle='#fff8';g.fillRect(((performance.now()-t0)/10)%W,H-6,30,6);
  st.textContent=`UA: ${navigator.userAgent}\ncanPlay h264=${cp.h264||'no'} vp9=${cp.vp9||'no'} av1=${cp.av1||'no'}\nmode ${mode} ${src||'anim webp'} ${v.videoWidth||''}x${v.videoHeight||''} view ${W}x${H}@${D}\nplay ${log.play} ${log.err} t=${v.currentTime.toFixed(2)}\nloops ${log.loops} worst gap at loop ${log.worstLoopGapMs.toFixed(0)} ms, worst other gap ${log.worstGapMs.toFixed(0)} ms, frames ${log.frames}\n${img?'webp pixel samples (changing = animating in canvas): '+[...new Set(samp)].length+' distinct of '+samp.length:''}`;
- requestAnimationFrame(frame)}
+ }catch(e){st.textContent='ERR '+e.message+'\n'+st.textContent.slice(0,400)}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 addEventListener('pointerdown',()=>v.play().then(()=>log.play='ok (after tap)').catch(()=>{}));
 </script></body></html>
