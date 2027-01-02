@@ -2646,12 +2646,22 @@ function afxB(p,x,y,u,r){const e=1-u,f=p.f;
  else if(f==='blades'){// three crescent blades spin out of the threat
   for(let i=0;i<3;i++){const an=p.a+i*TAU/3+e*5,d=r*(.35+e*.95),bx=x+Math.cos(an)*d,by=y+Math.sin(an)*d;stamp(AB_.blade(),bx,by,r*.42*(e<.2?ezB(e/.2):1),u*1.4,an+PI/2);stamp(AB_.spark('#ffd0dc'),bx+Math.cos(an)*r*.3,by+Math.sin(an)*r*.3,r*.16,u)}}
  g.globalAlpha=1}
-// marks that sit on a target while a shard chases it: Seeker's core beacon, Reaper's target mark
-function chaseMarks(r){if(R.demo)return;const seen=new Set;
- for(const p of R.sp){const q=p.ht;if(!q||R.t-(p.hT||0)>.3||seen.has(q))continue;seen.add(q);
-  if(p.type==='seeker'){if(q.dead)continue;const[x,y]=scr(q.x,q.y);sglow(x,y,r*1.5,'#49dcc8','50');for(let i=0;i<3;i++){const k=(T*.85+i/3)%1;jring(g,x,y,r*(.7+k*1.7),r*.14*(1-k)+1,'#49dcc8',(1-k)*.95)}}
-  else if(p.type==='reaper'){if(q.hp<=0||!R.gl.includes(q))continue;const[x,y]=scr(q.x,q.y),rad=r*(.95+.06*Math.sin(T*8)),a=T*1.4;jring(g,x,y,rad,r*.12,'#ff4f7b',.95);g.lineCap='round';
-   for(const[w,c]of[[r*.2,'#7a0f2e'],[r*.12,'#ff4f7b'],[r*.05,'#ffe0e8']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<4;i++){const an=a+i*PI/2;g.moveTo(x+Math.cos(an)*rad*.72,y+Math.sin(an)*rad*.72);g.lineTo(x+Math.cos(an)*rad*1.26,y+Math.sin(an)*rad*1.26)}g.stroke()}}}
+// the candy reticle on whatever a targeting shard is after: Wealth's corners, Seeker's arrows, Smart's circuit, Reaper's blades.
+// The pictures are made ahead of time: aim.webp holds two layers for each of the first three, aim-blades.webp the blades in 40 turns, so the light on them stays put
+const AIM={gilt:0,seeker:1,smart:2,reaper:3},AIMP=[];
+const aimPic=i=>{let v=AIMP[i];if(!v){v=AIMP[i]=new Image;v.src=i?'icons/aim-blades.webp':'icons/aim.webp';if(v.decode)v.decode().catch(()=>{})}return v.complete&&v.naturalWidth?v:null};
+function aimAt(p){if(p.type==='smart')return p.th>0&&p.tg&&has(p,'smart')?p.tg:null;return p.ht&&R.t-(p.hT||0)<=.3?p.ht:null}
+function chaseMarks(r){if(R.demo||R.phase!=='play')return;const seen=new Set;
+ for(const p of R.sp){const k=AIM[p.type];if(k===undefined)continue;const im=aimPic(k===3?1:0);let q=aimAt(p);if(q&&q.k==='warden')q=R.boss;// a Guardian fills many cells but gets one reticle
+  if(!q||q.dead||q.hp<=0||q.hide>0||seen.has(q)){p.aq=null;continue}seen.add(q);
+  if(p.aq!==q){p.aq=q;p.a0=T}if(!im)continue;
+  // it drops onto the target from a bigger size, then breathes
+  const e=Math.min(1,(T-p.a0)/.28),b=calm?1:1+(1-e)**2*.9-Math.sin(e*PI)*.07,big=q===R.boss,[x,y]=scr(big?q.vx??q.x:q.x,big?q.vy??q.y:q.y),z=r*1.6*(big?3:1)*b,u=calm?0:T;
+  const put=(c,w,sx,sy,m,a=1)=>{g.globalAlpha=a*Math.min(1,e*2)*(big?clamp(1.6-(T-p.a0)*.5,.6,1):1);g.drawImage(c,sx,sy,w,w,x-z*m,y-z*m,z*m*2,z*m*2)};
+  if(k===3){const i=Math.floor(u*24)%40;put(im,192,i%8*192,(i>>3)*192,1.15)}
+  else if(k===0){const s0=Math.sin(u*5);put(im,256,0,0,1+.035*s0);put(im,256,256,0,1-.03*s0)}
+  else if(k===1){const d=u*1.5%1;put(im,256,512,0,1.1-.14*(d<.35?ezB(d/.35):1-(d-.35)/.65));put(im,256,768,0,1)}
+  else{put(im,256,1024,0,1+.025*Math.sin(u*4));put(im,256,1280,0,1+.025*Math.sin(u*4),.78+.22*Math.sin(u*9))}}
  g.globalAlpha=1}
 // Comet's heat: pink, then rose, then white-hot as its damage ramps up
 const cometC=p=>{const k=Math.round(Math.min(1,Math.sqrt((p.rp||0)/4))*8)/8;return k<.5?mix('#ff77c2','#ffb4dc',k*2):mix('#ffb4dc','#fff0f8',(k-.5)*2)};
@@ -3269,7 +3279,6 @@ function draw(dt){
   g.globalAlpha=ga;g.rotate(p.a+PI/4);
   if(R.over>0||p.boost>0){g.strokeStyle='#fff';g.lineWidth=1.5;g.globalAlpha=.6;g.beginPath();g.arc(0,0,z*2,-.8,.8);g.stroke()}g.restore();
    if(p.n>1){const f=Math.max(12,Math.round(z*.85));g.font=`800 ${f}px "M PLUS Rounded 1c","Varela Round",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle='#04101c';g.strokeText('×'+p.n,x+z*1.1,y-z*1.1);g.fillStyle='#fff';g.fillText('×'+p.n,x+z*1.1,y-z*1.1)}}
- for(const p of R.sp)if(p.tg&&p.th>0&&R.phase==='play'&&(!R.beacon||OWN.has(p.type))&&!R.demo&&has(p,'smart')){const[x,y]=scr(p.tg.x,p.tg.y),q=r*(.78+.08*Math.sin(T*6));g.lineCap='round';for(const[c,w]of[[Z.lt?'#06331f':'#00000099',5],['#4dffa8',2.4]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){g.moveTo(x+a*q,y+b*q*.55);g.lineTo(x+a*q,y+b*q);g.lineTo(x+a*q*.55,y+b*q)}g.stroke()}}
  for(const q of R.rb||[])ghost(q,r);
  for(const e of R.gl)if(e.k==='fort')dome(e);
  for(const e of R.gl)critter(e);
